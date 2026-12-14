@@ -18,6 +18,9 @@ import "Readable.js" as Readable
 // at the right edge (its own thumb-wide target) and a long-press anywhere
 // open it, while a plain tap still toggles. A tile with `longPress` only
 // has the long-press: related settings, with no chevron taking up room.
+// A tile with `hold` gives its long-press to a page of its own (the eSIM
+// behind Mobile data), working even while the tile can't toggle; its
+// chevron, if any, keeps the details page.
 BorderSurface {
   id: root
 
@@ -31,12 +34,14 @@ BorderSurface {
   // The chevron opens the page even while the tile can't toggle.
   property bool detailsUnavailable: false
   property bool longPress: false
+  property bool hold: false
 
   property color foreground: Commons.Color.popups.text
   property color accent: Commons.Color.accent
 
   signal clicked()
   signal detailsRequested()
+  signal holdRequested()
 
   implicitHeight: Math.max(64, Style.space(68))
   radius: Style.cornerRadius
@@ -110,13 +115,16 @@ BorderSurface {
 
     TapHandler {
       id: touch
-      enabled: root.available
+      enabled: root.available || root.hold
       gesturePolicy: TapHandler.DragThreshold
       cursorShape: Qt.PointingHandCursor
       longPressThreshold: 0.45
-      onTapped: root.clicked()
+      onTapped: if (root.available) root.clicked()
       // Handling longPressed is what stops the release from also tapping.
-      onLongPressed: if (root.details || root.longPress) root.detailsRequested()
+      onLongPressed: {
+        if (root.hold) root.holdRequested()
+        else if (root.details || root.longPress) root.detailsRequested()
+      }
     }
   }
 

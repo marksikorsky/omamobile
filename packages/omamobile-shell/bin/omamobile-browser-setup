@@ -160,9 +160,45 @@ def configure(path, factor, done, program):
         marker.touch()
 
 
+GEOLOCATION = Path("/usr/share/omamobile/chromium/geolocation")
+
+
+def add_geolocation(path, done):
+    # Chromium on Linux asks only Google's web service for positions; the
+    # omamobile-gnss extension gives sites the phone's fixes behind the site
+    # permission. Added once to Chromium's one --load-extension list, so a
+    # user who removes it later keeps it removed.
+    marker = done / "omamobile-chromium-geolocation"
+    if marker.exists() or not (GEOLOCATION / "manifest.json").exists():
+        return
+    before = path.read_text() if path.exists() else ""
+    lines = before.splitlines(keepends=True)
+    for i, line in enumerate(lines):
+        if line.startswith("--load-extension="):
+            paths = line.strip().split("=", 1)[1].split(",")
+            if str(GEOLOCATION) not in paths:
+                end = "\n" if line.endswith("\n") else ""
+                lines[i] = line.rstrip("\n") + "," + str(GEOLOCATION) + end
+            break
+    else:
+        if not any(flag.startswith("--load-extension=") for flag in parse_flags(before)):
+            lines.append(("\n" if before and not before.endswith("\n") else "") + f"--load-extension={GEOLOCATION}\n")
+        # A quoted --load-extension is the user's own: leave it alone.
+    after = "".join(lines)
+    if after != before:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(after)
+    done.mkdir(parents=True, exist_ok=True)
+    marker.touch()
+
+
 def main():
     config = Path.home() / ".config"
     done = Path.home() / ".local/state/omarchy/done"
+    try:
+        add_geolocation(config / "chromium-flags.conf", done)
+    except (OSError, ValueError) as error:
+        print(f"omamobile-browser-setup: chromium-flags.conf: {error}", file=__import__("sys").stderr)
     programs = (("chromium", "chromium-flags.conf"), ("grok-bot", "grok-bot-flags.conf"))
     if all((done / ("omamobile-browser-fit-" + program)).exists() for program, _ in programs):
         return  # No geometry or browser process at subsequent logins.

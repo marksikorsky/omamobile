@@ -48,6 +48,34 @@ class BrowserSetupTest(unittest.TestCase):
                 self.assertEqual(M.factor_for(M.logical_width(monitors)), expected)
         self.assertIsNone(M.logical_width([{'name': 'DSI-1', 'width': 0, 'height': 0, 'scale': 0}]))
 
+    def test_geolocation_extension_added_once(self):
+        ext = self.root / 'geolocation'
+        ext.mkdir()
+        (ext / 'manifest.json').write_text('{}')
+        with patch.object(M, 'GEOLOCATION', ext):
+            self.path.write_text('--load-extension=/a,/b\n--no-first-run\n')
+            M.add_geolocation(self.path, self.done)
+            self.assertEqual(self.path.read_text(), f'--load-extension=/a,/b,{ext}\n--no-first-run\n')
+            # Once: a user who removes it keeps it removed.
+            self.path.write_text('--load-extension=/a,/b\n')
+            M.add_geolocation(self.path, self.done)
+            self.assertEqual(self.path.read_text(), '--load-extension=/a,/b\n')
+            # No list yet: a line of its own.
+            (self.done / 'omamobile-chromium-geolocation').unlink()
+            self.path.write_text('--no-first-run')
+            M.add_geolocation(self.path, self.done)
+            self.assertEqual(self.path.read_text(), f'--no-first-run\n--load-extension={ext}\n')
+            # A quoted list is the user's own and stays as written.
+            (self.done / 'omamobile-chromium-geolocation').unlink()
+            self.path.write_text("'--load-extension=/x y'\n")
+            M.add_geolocation(self.path, self.done)
+            self.assertEqual(self.path.read_text(), "'--load-extension=/x y'\n")
+        # Without omamobile-gnss's extension nothing changes and nothing is marked.
+        (self.done / 'omamobile-chromium-geolocation').unlink()
+        with patch.object(M, 'GEOLOCATION', self.root / 'missing'):
+            M.add_geolocation(self.path, self.done)
+        self.assertFalse((self.done / 'omamobile-chromium-geolocation').exists())
+
     def test_numeric_scale_only(self):
         self.assertEqual(M.monitor_scale('local omarchy_monitor_scale = 8 / 3\n'), 8 / 3)
         for text in ['"auto"', 'os.execute("touch bad")', '1 / 0', '-1', '0', 'math.huge']:

@@ -1066,6 +1066,14 @@ Item {
       root.dismiss()
       Quickshell.execDetached(["omarchy-shell", "shell", "summon", "omamobile.mobilenetwork", "{}"])
     }
+    // A long press: the eSIM profiles (Settings > eSIM), with or without a
+    // modem up, on a phone whose Settings app has the page (it says why
+    // when the modem is off). The chevron keeps the Mobile network page.
+    readonly property bool hold: root.probedHas("esim")
+    function openHold() {
+      root.dismiss()
+      Quickshell.execDetached(["omamobile-settings", "--page", "esim"])
+    }
   }
 
   // Rotation lock over omamobile-autorotate (omamobile-sensors): it rotates
@@ -2114,7 +2122,9 @@ Item {
     details: !!backend && backend.details === true
     detailsUnavailable: !!backend && backend.detailsUnavailable === true
     longPress: !!backend && backend.longPress === true
+    hold: !!backend && backend.hold === true
     onClicked: if (backend) backend.toggle()
+    onHoldRequested: if (backend && typeof backend.openHold === "function") backend.openHold()
     onDetailsRequested: if (backend && typeof backend.openDetails === "function") backend.openDetails()
   }
 }

@@ -28,6 +28,9 @@
 #                 Mobile network page) has the modem off for this boot: the
 #                 tile stays dimmed but keeps its chevron, so the page that
 #                 turns it back on can be reached; absent otherwise
+#   esim          yes when the Settings app can manage the eSIM's profiles
+#                 (its eSIM helper, lpac and omamobile-esim are installed):
+#                 a long press on Mobile data opens that page; none otherwise
 #   dictation     voxtype: on while recording, busy while transcribing, off
 #                 when idle; down when its user service isn't running, none
 #                 without voxtype (in the root image; Remove > Dictation
@@ -164,4 +167,12 @@ sys.exit(0 if isinstance(s, dict) and s.get("available") and not s.get("running"
     [ -n "$why" ] || why="Modem off"
   fi
   if [ -n "$why" ]; then echo "data_status=$why"; fi
+fi
+
+# esim
+if [ -x /usr/lib/omamobile-settings/esim ] && [ -x /usr/bin/lpac ] && [ -x /usr/bin/omamobile-esim ] &&
+   have omamobile-settings; then
+  echo "esim=yes"
+else
+  echo "esim=none"
 fi
