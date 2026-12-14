@@ -148,10 +148,17 @@ static binder_status_t cb_transact(AIBinder *binder, transaction_code_t code,
 		    AParcel_readString(in, &s, string_alloc) == STATUS_OK && s) {
 			size_t n = strlen(s);
 
+			/*
+			 * The NMEA bridge may close the FIFO before systemd
+			 * stops this session (its idle exit): drop the
+			 * sentence and keep running, so that the stop stays a
+			 * clean one (SIGPIPE is ignored in main()).
+			 */
 			fputs(s, nmea_out);
 			if (n == 0 || s[n - 1] != '\n')
 				fputc('\n', nmea_out);
-			fflush(nmea_out);
+			if (fflush(nmea_out) == EOF)
+				clearerr(nmea_out);
 		}
 		free(s);
 		break;
@@ -273,6 +280,7 @@ int main(int argc, char **argv)
 	}
 	signal(SIGINT, on_signal);
 	signal(SIGTERM, on_signal);
+	signal(SIGPIPE, SIG_IGN);
 
 	ndk = dlopen("libbinder_ndk.so", RTLD_NOW);
 	wait_for_service = ndk ? (AIBinder *(*)(const char *))dlsym(ndk, "AServiceManager_waitForService") : NULL;

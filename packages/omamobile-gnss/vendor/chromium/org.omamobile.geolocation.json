@@ -1,0 +1,7 @@
+{
+  "name": "org.omamobile.geolocation",
+  "description": "The phone's GNSS position for the Omamobile location extension",
+  "path": "/usr/lib/omamobile-vendor/omamobile-geolocation-host",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://nfagmfdpkpbhmnbnpkjhhamnffbkcpeh/"]
+}

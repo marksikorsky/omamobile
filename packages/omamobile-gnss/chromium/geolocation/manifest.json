@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Omamobile location",
+  "description": "Gives sites the phone's GNSS position (Omarchy's Location switch) through the browser's own location permission.",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA73K6/tdaJy5zE0A2EI8Zrkq061NtfO1ohQP+D/bGg3JWjoFybVNe3yDysmY4brUR/XJYKbMv4nYM4CyHJiuA8+cXmku2ACE6ZwMJcXZ89xwJL8EuFGXPM0fVOF3SFPZGhJ/jFTuI6nKyDuCN0zSyheWexXcBys5IgA3tDWiKSLve1JypBA5p5nXqfjQR5qdQDFhDnQHFb+bBXbc/tlj1eVvNwDEJS/pwvyICDdTxud79G50hOi+pez1vwo1GIk8lIET5vdm4ImOlKjqutagk9z4WVixJiGn3XeBlJQMw0zS2pRp56uasTn+JgZN7FzL1OrPsaM5YoHVoDTyFMNjeJQIDAQAB",
+  "permissions": ["nativeMessaging"],
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["page.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

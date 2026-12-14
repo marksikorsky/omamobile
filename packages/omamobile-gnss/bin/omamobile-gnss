@@ -104,7 +104,7 @@ status() {
       none|unknown) echo "orbit predictions (LTO): $lto" ;;
       *) echo "orbit predictions (LTO): ${lto} h old" ;;
     esac
-    [[ -d $ROOT ]] || echo "vendor files: missing ($ROOT; tools/extract-vendor-chroot -p gnss, or -p gnss-slsi -d tegu or -d stallion)"
+    [[ -d $ROOT ]] || echo "vendor files: missing ($ROOT; tools/extract-vendor-chroot -p gnss, or -p gnss-slsi -d tegu, -d stallion or -d komodo)"
   fi
 }
 

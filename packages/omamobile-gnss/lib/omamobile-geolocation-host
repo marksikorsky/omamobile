@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Chromium native messaging host org.omamobile.geolocation.
+
+The Omamobile location extension (chromium/geolocation) runs one of these per
+page request. It reads the first message, {"mode": "once"} or
+{"mode": "watch"}, connects to the Location switch's NMEA socket (which
+starts the receiver on demand, as GeoClue's NMEA source does) and sends
+{"type": "fix", lat, lon, alt, acc, speed, heading, ts} for every fixed GGA,
+once or until Chromium closes stdin. With Location off the socket is gone
+and it answers {"type": "error", "code": 2}.
+"""
+import json
+import math
+import os
+import select
+import socket
+import struct
+import sys
+import time
+
+SOCKET = os.environ.get('OMAMOBILE_GNSS_NMEA_SOCKET', '/run/omamobile-gnss/nmea.sock')
+KNOTS = 0.514444
+
+
+def send(msg):
+    data = json.dumps(msg).encode()
+    sys.stdout.buffer.write(struct.pack('=I', len(data)) + data)
+    sys.stdout.buffer.flush()
+
+
+def receive():
+    head = sys.stdin.buffer.read(4)
+    if len(head) < 4:
+        return None
+    size = struct.unpack('=I', head)[0]
+    if size > 1 << 20:
+        return None
+    return json.loads(sys.stdin.buffer.read(size) or b'null')
+
+
+def checksum_ok(line):
+    if not line.startswith('$') or '*' not in line:
+        return False
+    body, _, given = line[1:].partition('*')
+    total = 0
+    for ch in body:
+        total ^= ord(ch)
+    try:
+        return total == int(given[:2], 16)
+    except ValueError:
+        return False
+
+
+def degrees(value, hemi):
+    if not value:
+        return None
+    dot = value.find('.')
+    if dot < 3:
+        return None
+    deg = float(value[:dot - 2]) + float(value[dot - 2:]) / 60
+    return -deg if hemi in ('S', 'W') else deg
+
+
+def number(value):
+    try:
+        return float(value)
+    except ValueError:
+        return None
+
+
+class Fixes:
+    """Joins GGA (position), RMC (speed, course) and GST (error) by epoch."""
+
+    def __init__(self):
+        self.motion = {}
+        self.error = {}
+
+    def feed(self, line):
+        if not checksum_ok(line):
+            return None
+        f = line.split('*')[0].split(',')
+        kind = f[0][3:]
+        if kind == 'RMC' and len(f) > 8 and f[2] == 'A':
+            speed, course = number(f[7]), number(f[8])
+            self.motion = {'t': f[1],
+                           'speed': speed * KNOTS if speed is not None else None,
+                           'heading': course}
+        elif kind == 'GST' and len(f) > 7:
+            lat_sd, lon_sd = number(f[6]), number(f[7])
+            if lat_sd is not None and lon_sd is not None:
+                self.error = {'t': f[1], 'acc': math.hypot(lat_sd, lon_sd)}
+        elif kind == 'GGA' and len(f) > 9 and f[6] not in ('', '0'):
+            lat, lon = degrees(f[2], f[3]), degrees(f[4], f[5])
+            if lat is None or lon is None:
+                return None
+            hdop = number(f[8])
+            acc = self.error.get('acc') if self.error.get('t') == f[1] else None
+            if acc is None:
+                # No GST: HDOP times a typical 5 m user range error.
+                acc = max(5.0, (hdop or 10.0) * 5.0)
+            fix = {'type': 'fix', 'lat': lat, 'lon': lon, 'alt': number(f[9]),
+                   'acc': round(acc, 1), 'speed': None, 'heading': None,
+                   'ts': int(time.time() * 1000)}
+            if self.motion.get('t') == f[1]:
+                fix['speed'] = self.motion['speed']
+                # A course means nothing at walking pace or standing still.
+                if (self.motion['speed'] or 0) >= 0.5:
+                    fix['heading'] = self.motion['heading']
+            return fix
+        return None
+
+
+def main():
+    request = receive()
+    if request is None:
+        return
+    once = not (isinstance(request, dict) and request.get('mode') == 'watch')
+    sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    try:
+        sock.connect(SOCKET)
+    except OSError:
+        send({'type': 'error', 'code': 2, 'message': 'Location is off'})
+        return
+    fixes = Fixes()
+    buf = b''
+    stdin = sys.stdin.buffer.fileno()
+    while True:
+        ready, _, _ = select.select([sock, stdin], [], [])
+        if stdin in ready:
+            # Chromium closes stdin when the page's request ends.
+            if not os.read(stdin, 4096):
+                return
+        if sock in ready:
+            data = sock.recv(4096)
+            if not data:
+                send({'type': 'error', 'code': 2, 'message': 'GNSS stopped'})
+                return
+            buf += data
+            *lines, buf = buf.split(b'\n')
+            for raw in lines:
+                fix = fixes.feed(raw.decode('ascii', 'replace').strip())
+                if fix:
+                    send(fix)
+                    if once:
+                        return
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (BrokenPipeError, KeyboardInterrupt):
+        pass

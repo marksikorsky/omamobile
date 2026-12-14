@@ -20,7 +20,7 @@ say() { printf 'omamobile-gnss: %s\n' "$*" >&2; }
 # Kepler core) run the gnss-slsi profile, the Pixel 7 Pro gnss
 # OMAMOBILE_DT lets the tests run both branches on any machine (as
 # omamobile-setup-user does).
-tegu() { tr -d '\0' < "${OMAMOBILE_DT:-/proc/device-tree}/compatible" 2>/dev/null | grep -cE 'google,zumapro-(tegu|stallion)' >/dev/null; }
+tegu() { tr -d '\0' < "${OMAMOBILE_DT:-/proc/device-tree}/compatible" 2>/dev/null | grep -cE 'google,zumapro-(tegu|stallion|komodo)' >/dev/null; }
 own_session() {
   [[ ${INVOCATION_ID:-} =~ ^[0-9a-f]{32}$ && -f $SESSION && ! -L $SESSION ]] &&
     [[ $(cat "$SESSION") == "$INVOCATION_ID" ]]
