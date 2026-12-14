@@ -3,6 +3,225 @@
 
 Part of [the review lessons](../LESSONS.md), which says how they are used and how they grow.
 
+- **L-1248. A GPT writer's "one copy stays valid" property is checked against
+  the target's own headers, because a disk can point both headers at one entry
+  array.** On a second Pixel 3a both headers point their entries at LBA 2, so
+  `SLOT_B_MARK`'s primary and backup entry sectors are the same, every mark
+  passes through a moment with no valid table, and the tool's "copies equal"
+  check passes trivially. *Check:* for a new or reported `SLOT_B_MARK`,
+  compare `P_ENT` with `B_ENT` and ask for each header's `PartitionEntryLBA`
+  (bytes 72-79) as read; equal values mean the write order changes (one
+  header, the entries, the other header), or the §3.1 entry names the window
+  and the owner accepts the EDL case explicitly. Extends L-727 and L-698.
+  *From:* #1070, round 73, 2026-11-29.
+- **L-1247. A third party's bring-up report on a device PR is read for
+  protected writes before its results, and a fix it proposes is checked for
+  the phone family it was written for.** A report on #1070 recorded a GPT slot
+  mark made by hand with a locally changed `tools/mark-slot-b`, on a phone
+  with no CONTRIBUTING §3.1 entry, planned to repeat it after every kernel
+  flash, and proposed extending `omamobile-boot-success` (a Tensor `devinfo`
+  writer) to eMMC; the PR's author endorsed the last. *Check:* `grep -n -i
+  'mark\|slot_successful\|fastboot .*flash\|devinfo\|boot-success\|by hand'
+  <the comment>`; for each hit name the rule (AGENTS.md §1's GPT line,
+  CONTRIBUTING §3.1), and for a proposed tool change, `git grep -l '<tool>'
+  origin/main -- 'packages/omamobile-device-*'` for which devices ship it.
+  Extends L-359, L-1193 and L-486. *From:* #1070, round 72, 2026-11-29.
+- **L-1246. A fixture that hands PID 1 to stock Android init is read for every
+  init script that init can parse, not only the services its own rc starts,
+  and the record is asked for the boot's evidence of what started.** #1002's
+  RAM boot replaces `init.rc`, and its packer refuses any other `.rc` under
+  the auto-import directories, which is what keeps storageproxyd (an RPMB
+  writer) out; the record's sections said what the design keeps out, not what
+  the log showed. *Check:* `grep -n 'service \|import\|AUTO_IMPORT\|glob('
+  <the packer and rc>` for every place another script could be read, then ask
+  for one ramoops or last-kmsg line per trial that lists the started services.
+  Extends L-1012, L-1185 and L-158. *From:* #1002, round 72, 2026-11-29.
+- **L-1245. A hang marker around a start that the kernel also makes on its own
+  is read for which boots it guards.** #1138's marker sits around the firmware
+  script's `echo start` for the remote processors, but the script returns at
+  "already installed" before it reads the marker, and from the second boot on
+  `qcom_q6v5_pas` boots the DSPs itself at module load, so a hang on any later
+  boot leaves a marker that nothing reads. *Check:* for a marker in a boot
+  unit, list every path to the guarded action (the script's own start, the
+  driver's probe or auto-boot, udev) and find the `[[ -e $marker ]]` line on
+  each; for a remoteproc, read the driver's `auto_boot` and whether the module
+  is blacklisted. Extends L-1108 and L-170. *From:* #1138, round 72,
+  2026-11-29.
+- **L-1244. A superblock-only difference in a protected partition's compare is
+  dated with the phone's own journal, in the clock the superblock was written
+  with, before anyone guesses which boot made it.** #931's `persist` showed
+  one more mount and new mount and write times since its reference set, and
+  the record called it "most likely one of our boots" from the 1970 date: a
+  raw RTC clock, which a stock Qualcomm boot also starts with. *Check:*
+  `debugfs -c -R stats <node>` for the last mount time, `journalctl
+  --list-boots` for the boot that covers it, then `journalctl -b <id> -k -g
+  'EXT4-fs'`; no covering boot means a boot that didn't write this root's
+  journal (stock, a RAM boot, the initramfs). Report it to the maintainer as a
+  CONTRIBUTING §3.1 event, and keep the old reference until the cause is
+  named. Extends L-168 and L-1043. *From:* #931, round 72, 2026-11-29.
+- **L-1243. A stock-restore runbook's recovery step is read against what that
+  screen offers and what stock may do before any screen, with the reference
+  phone's and the 9a's records beside it.** #1070's A5 told the owner to pick
+  "Reboot to bootloader" on "Cannot load Android system", a prompt that offers
+  only "Try again" and "Factory data reset" on the 7 Pro (AGENTS.md, boot
+  chain), and called the step low risk with the Arch root on `userdata`, while
+  the 9a's stock overwrote `userdata` with no prompt at all. *Check:* for each
+  "stock is expected to stop in recovery" in a runbook, `grep -n -i
+  'recovery\|Try again\|Factory data reset\|overwrote userdata' AGENTS.md
+  device/*/NOTES.md`, name the button path the records show works (Volume Down
+  + Power), and ask that the step's Risk name `userdata` when stock reaches
+  it. Extends L-260, L-158 and L-205. *From:* #1070, round 71, 2026-11-28.
+- **L-1242. A file-sharing daemon is read for whether it follows symlinks, and
+  its unit for what else in the home it can open.** #1145's umtprd lists with
+  `stat64`, so a link in a shared folder reaches `~/.ssh`, while the package's
+  text promised "never the home". *Check:* `grep -n
+  'lstat\|stat(\|stat64\|O_NOFOLLOW\|realpath' <daemon source>` in the pinned
+  tarball, and the unit's `ProtectHome=` and `BindPaths=`; ask for the shared
+  folders to be bound into an otherwise empty home. Extends L-1186 and L-571.
+  *From:* #1145, round 71, 2026-11-28.
+- **L-1241. A sensor daemon that gains an actuator in a later commit of the
+  same PR is re-read as an actuator, its default included.** #931's
+  `omamobile-hotdog-sar` arrived as "nothing is sent to the modem", and two
+  commits later it sent the modem a SAR state and Wi-Fi a power limit from a
+  unit started at boot. *Check:* for a new daemon in a device PR, `git log -p
+  <first reviewed head>..<head> -- <the daemon>` for added `sendto`,
+  `subprocess.run`, `iw `, `qmicli` and QMI service ids; list each with its
+  default and the unit's wants link, and put any radio change that is on by
+  default to the maintainer (L-137, L-1125). *From:* #931, round 71,
+  2026-11-28.
+- **L-1200. A "microphone off" switch built on device-node permissions is
+  checked against the root daemons that open the same PCM.** #1066 locks every
+  capture PCM away from the session, while the 7 Pro's phone service, running
+  as root, opens the AoC capture PCM itself for every call, so a call with the
+  switch "off" still carries the microphone. *Check:* `git grep -n
+  'snd_pcm_open\|hw:{\|arecord\|CapturePCM' origin/main -- packages` outside
+  the session's own audio, and for each hit read the unit's `User=`; a root
+  holder is either made to honour the switch or named in the switch's text.
+  Extends L-1128 and L-608. *From:* #1066, round 69, 2026-11-26.
+- **L-1199. A privacy fix that keeps the old source as a fallback is read for
+  when the fallback runs and what it gives with no input.** #1073's Bluetooth
+  address used `systemd-id128` as asked, but fell back to `sha256` of the
+  serial, and of the empty string when there is none, which gives every such
+  device one address. *Check:* for each `|| fallback` around an identifier,
+  run the fallback with its input absent and print the result. Extends L-563.
+  *From:* #1073, round 69.
+- **L-1198. A fetch tool's docstring that says "verifying" is read against the
+  code before a PR adds a security component through it.**
+  `tools/alpine-fetch.py` says "verifying checksums" and compares sizes only,
+  with the index's signature unread; #1103 would bring cryptsetup, the program
+  the disk PIN goes into, through it. *Check:* for every new package a PR adds
+  to an existing fetch, `grep -n 'sha\|sign\|verify\|gpg\|SIGN' <fetcher>` and
+  say what the downloaded bytes are compared with (a pinned hash, a signed
+  index, a size, nothing). Extends L-632 and L-895. *From:* #1103, round 69.
+- **L-1197. A marker that a later change will read as "the owner proved who
+  they are" lands with its reader, not before.** #1103's init writes
+  `/run/omamobile/disk-unlocked` for a lock skip that is still decision PD3.
+  *Check:* `git grep` each new `/run` or `/var/lib` marker in the head for its
+  readers; a security marker with none is asked out until the reader comes.
+  Extends L-1017. *From:* #1103, round 69.
+- **L-1196. Before mutating away a refusal that stands in front of phone I/O,
+  read which phone tools the test puts first on `PATH`, and run the mutation
+  under `timeout -s KILL`.** Removing `cmd_fastboot`'s `qcom-abl-v2` refusal
+  sent #1102's test into `fastboot`'s `adb get-state` loop;
+  `tests/boot-method` stubs `adb`, `fastboot`, `ssh` and `docker` in `$t/bin`,
+  so nothing reached the Pixel 7 Pro on the review machine's cable, but only
+  because of the stubs, and the run hung rather than failed. *Check:* `grep -n
+  'for cmd in .*adb\|PATH=' <test>` before the mutation; if a phone tool is
+  not stubbed, don't run it. Extends L-963 and L-1029. *From:* #1102, round
+  69.
+- **L-1195. A device PR that carries a writer the maintainer has put on hold
+  is asked what merges of it, not only what runs.** #931's hold covers running
+  `slot-a-mark write` and `restore`; the merge itself would ship the GPT
+  writer to main with no §3.1 entry. *Check:* for each hold on a write, `git
+  grep -n '<the tool>' <head>` and ask whether the writing verbs are in what
+  merges; prefer the read-only verbs now and the writer with its entry.
+  Extends L-224 and L-284. *From:* #931, round 69.
+- **L-1194. A kexec flow that sets `androidboot.slot_suffix` by hand opens the
+  storage guard's slot B allowlist without slot B having booted.** #1099's
+  boot 3 did so to `dd` slot B's images from a kexec'd initramfs. *Check:*
+  grep a bring-up record for `slot_suffix=` on a hand-written command line,
+  and name the writer it enabled; a flow the tools can't serve is a tool
+  request, not a precedent. Extends L-82 and L-89. *From:* #1099, round 69,
+  2026-11-26.
+- **L-1193. A device PR's "before step 2" prep is read for a write to a
+  partition our rules forbid, however it is worded.** #1099 recorded `fastboot
+  --slot=b flash bootloader` as the step that made the slots' bootloaders
+  match, "with the owner's yes", in the results of a first light; CONTRIBUTING
+  §3.1 forbids exactly that fix and gives the OTA-twice path. *Check:* `grep
+  -n -i 'fastboot .*flash\|--slot\|flash bootloader\|flash radio\|flashing'
+  device/<x>/*.md` on every new device PR, and for each target that isn't slot
+  B's boot images or `userdata` through the installer, report it apart from
+  the verdict as a §3.1 event. Extends L-359 and L-2. *From:* #1099, round 69,
+  2026-11-26.
+- **L-1192. A device package's storage rule is diffed against the reference
+  phone's for mode, not only for presence.** #1073 had a
+  `10-omamobile-storage.rules` (L-1120's file check passes) whose
+  `MODE="0440"` left the whole eMMC readable by group `disk`, where cheetah's
+  whole-disk rule is `0000`, and whose `SUBSYSTEM=="block"` can't reach the
+  eMMC's RPMB node (`mmc_rpmb`). *Check:* `diff` the new rule with
+  `packages/omamobile-device-cheetah/vendor/udev/rules.d/10-omamobile-storage.rules`,
+  read each `MODE=` and `UDISKS_IGNORE`, and list the device's protected nodes
+  that are not block devices. Extends L-1120. *From:* #1073, round 69.
+- **L-1191. A new device's storage-guard work is searched for a twin across
+  every open device and guard PR, not only the device's own, because each new
+  SoC family brings its own copy and a split-out fix can restate an older
+  one.** #1072 (eMMC for a MediaTek tablet) and #1070 (eMMC for the Pixel 3a)
+  arrived two hours apart and rewrite the same three functions differently;
+  #1074 restates #919's fix with one difference (the node), a week after #919
+  was reviewed as ready, and neither mentions the other. *Check:* `gh pr list
+  --state open --json number,files` filtered to `initramfs/init` (and
+  `--search "initramfs in:title"` for the older ones), `git diff
+  origin/main...<head> -- initramfs/init | grep '^+.*mmcblk\|^+.*nvme'` on
+  each, then the L-1030 base-versus-head run for each twin on the same fake;
+  name the twin in both reviews and say which cells differ. Extends L-923,
+  L-720 and L-1031. *From:* #1072 with #1070, and #1074 with #919, round 69.
+- **L-1190. A storage-guard extension for a new bus is probed with the device
+  at the index the code doesn't name.** #1072 guarded `mmcblk0` by name;
+  mainline takes the number from the DT `mmc` alias or probe order, so an eMMC
+  at `mmcblk1` (no alias, or a microSD host first) was entirely writable and
+  the hand-over check reported nothing, while the suite passed. *Check:* for
+  any new disk family in `ufs_ro_pass`, run the head's guard on a fake with
+  the internal device at index 1 and a removable one at 0, plus every
+  sub-device the driver creates (`boot0/1`, `gp0-3`, `rpmb`); the internal
+  device must end read-only or allowlisted, and `ufs_unguarded` must name
+  anything left writable. Extends L-1030 and L-321. *From:* #1072, round 69.
+- **L-1188. A plan that ends every trial with a stock boot makes its backup
+  older than the next trial by construction.** #1002's backup was taken in a
+  rescue; v40 and v41 each followed a return to stock on slot A, and a stock
+  boot rewrites `efs`, `persist` and `modem_userdata`. *Check:* for a bring-up
+  plan whose return step boots stock, list each trial with the stock boot
+  before it, and ask which backup or `tools/nv-backup --check` covers the
+  PMIC, CPM or radio work in it. Extends L-168 and L-1061. *From:* #1002,
+  round 68, 2026-11-25.
+- **L-1187. A device draft's commits are checked for shared paths every round,
+  because a bring-up branch can pick up a guard change on the way.** #1002's
+  round-68 head gained `initramfs/init` and `tools/nv-backup` commits under
+  device-sounding subjects, while the phone ran neither (its rescue used a
+  stock kernel and a device ramdisk). *Check:* `git diff --stat
+  origin/main...<head> -- bin tools initramfs rootfs tests packages AGENTS.md
+  CONTRIBUTING.md` at the start of each round, and for each hit ask whether
+  the record's boots ran that file. Extends L-1121 and L-1156. *From:* #1002,
+  round 68, 2026-11-25.
+- **L-1186. A bind mount added to a vendor chroot is judged by what every
+  process in the chroot can then open, not only by what our helper needs.**
+  #1055 bound the host's whole `/dev/input` read-only so the bridge could find
+  a rebound touchscreen; read-only still lets Google's HAL and storage proxy
+  read every key and keyboard. *Check:* `git diff origin/main...<head> --
+  'packages/*/lib/*chroot*' | grep '^+.*bind '`, list for each new bind the
+  device nodes it exposes and the processes the runner starts in that root,
+  and offer the narrowest node the helper needs, bound by the host-side
+  runner. Extends L-571 and L-1126. *From:* #1055, round 68, 2026-11-25.
+- **L-1185. A package step that turns on an upstream unit "as upstream's first
+  run does" is read for the safety condition in that unit's own comment, and
+  the condition is checked on a phone.** #1054 enables Omarchy's
+  `bt-agent.service`, whose comment calls auto-accepting pairings safe because
+  the adapter is pairable only while Omarchy's panel scans; the PR's own
+  reading on a 9a was `Pairable: yes`. *Check:* `bsdtar -xOf` the signed
+  package's unit, list each "safe because" clause, and ask for the read-only
+  state that tests it (here `bluetoothctl show | grep -E
+  'Pairable|Discoverable'`, never the full output, which holds the address) on
+  the reference phone. Extends L-1166 and L-1126. *From:* #1054, round 68,
+  2026-11-25.
 - **L-1162. A driver that starts writing a PMIC function's shadow registers is
   checked against the vendor's load for any command that commits them to
   non-volatile memory, and the write table is compared with the vendor's list
@@ -188,230 +407,3 @@ Part of [the review lessons](../LESSONS.md), which says how they are used and ho
   after the waiver; ask for the backup now, labelled with what preceded it
   (L-198). Extends L-359, L-486 and L-168. *From:* #914, round 63,
   2026-11-20.
-- **L-1060. A descriptor's `DTB_OVERLAYS` is read as "what every builder of
-  this device gets enabled", so a test overlay in it is a default.** #914's
-  list included a Wi-Fi host test overlay (a PCIe function with vendor
-  firmware and a `shared-dma-pool`), which made the L-777 decision by default
-  for the model; `tests/device-overlays` checks only that each name exists
-  and compiles. *Check:* for each name in a new or changed `DTB_OVERLAYS`,
-  list the nodes the overlay sets to `okay`, and for each DMA master say
-  what confines it; a descriptor whose own header says "temporary" or "do
-  not commit" is a finding by itself (`grep -n -i 'temporary\|do not
-  commit\|test' device/<x>/device.conf`). Extends L-777, L-49 and L-679.
-  *From:* #914, round 63, 2026-11-20.
-- **L-1053. A program that runs only on a first boot with no account can't be
-  tested through its unit on a development phone, so its runbook reproduces
-  the unit's sandbox by hand, and the review asks for that run by name.**
-  #771's unit is conditioned on no first-boot `done`; its runbook's `--demo`
-  alone would pass with a sandbox that later refuses the DRM device.
-  *Check:* for a unit with `Condition*=!<a file every used phone has>`, find
-  the runbook line that runs the binary under the unit's own properties
-  (`systemd-run -p ...` copied from the unit), and list the `DeviceAllow=`
-  and capability lines it must prove. Extends L-320 and L-754. *From:* #771,
-  round 63, 2026-11-20.
-- **L-1048. Two changes to one boot-time guard that are each "waiting for the
-  7 Pro" are sequenced explicitly, the merged one first.** Main's
-  running-slot allowlist and #484's boot-LUN guard were both unbooted, and an
-  image from the PR carries both, against one change per boot. *Check:* for
-  a PR whose phone run changes `initramfs/init`, `git log <last booted
-  image's commit>..origin/main -- initramfs/init`, and name each unbooted
-  change and its own runbook. Extends L-173 and CONTRIBUTING §3.6. *From:*
-  #484, round 63, 2026-11-20.
-- **L-1047. A runbook written before a safety rule is re-read against AGENTS
-  when the PR is revived, command by command.** #484's plan of 11-07 pushes
-  and `reboot-to`s the 7 Pro with the modem up; the stop-the-modem rule is
-  from 11-08, and a newer plan in the same tree already has it. *Check:* `git
-  log --since=<plan date> -- AGENTS.md`, then grep the runbook for `push`,
-  `reboot-to`, `flash` and each version number it expects. Extends L-250,
-  L-564 and L-723. *From:* #484, round 63, 2026-11-20.
-- **L-1044. Two holds on one device are walked together.** "No `devinfo`
-  write" and "R2 stops before `--set-active=b`" each read as safe; together,
-  after one bad flash, they leave the owner's phone on stock until the
-  maintainer answers. *Check:* for every pair of holds on one device, walk
-  the owner's most likely failure through both, and say in the comment how
-  long the answer will take. Extends L-284 and L-451. *From:* #203, round 63,
-  2026-11-20.
-- **L-1030. A change to the storage guard is shown neutral on the reference
-  phone by running the base's and the head's guard on one fake phone and
-  diffing nodes, flags and log, case by case.** The head's own test can't
-  show it, because its closed-case assertions changed with the code. For
-  #919 a six-case table (three valid, three closed) answered "what does a 7
-  Pro see" in a minute and went into the squash body. *Check:* extract
-  `ufs_ro_log` to `ufs_ro_pass` from both inits as `tests/storage-guard`
-  does, run each on the same fake sysfs with cheetah's packed list on slot
-  B, slot A and no slot, then with no file, an empty file and a forbidden
-  name, and `diff` the `ro` files, the `/dev` listing and kmsg. Extends L-173
-  and L-8. *From:* #919, round 63, 2026-11-20.
-- **L-1029. When a PR lets a boot method through `load_device`, the review
-  tabulates every `cmd_*` that calls it and removes each new refusal once.**
-  #918's five `die` lines are each one edit away from a write path; taking
-  them out one at a time showed the test names every one (and, for
-  `fastboot`, printed the crash line the guard exists to stop). *Check:* `awk
-  '/^cmd_[a-z_]+\(\)/{fn=$1} /load_device/{print fn}' bin/omamobile`, then
-  one mutation per refusal, and the test's `not ok` line read for its name.
-  Extends L-322 and L-742. *From:* #918, round 63, 2026-11-20.
-- **L-1025. A notes sentence that says a hold "remains" is checked against
-  sections of the same day.** #714 said "NFS remains paused" three times
-  under one date and recorded two NFS boots under the same date. *Check:*
-  `grep -n -i 'remains paused\|still paused\|not resumed' <notes>` and read
-  every same-dated or later-dated section for the act. Extends L-445 and
-  L-663. *From:* #714, round 63, 2026-11-20.
-- **L-1024. When a contributor asks "would X be acceptable?" about a write,
-  the next round reads the notes for X in the past tense before anything
-  else.** #714's question about replacing a phone's `boot` partition went
-  unanswered; a commit nine hours later recorded the flash, the thread never
-  said so, and a second question (resuming NFS boots) was followed by the
-  boots within seven hours. *Check:* for every open "does this satisfy / may
-  I" in a thread, `git log --since=<its time> --format='%cI %s'` on the PR
-  and grep the notes for the verb (`flashed`, `booted`, `resumed`); lay the
-  times in UTC beside the maintainer's last comment; and answer quickly,
-  because an unanswered question ages into a decision. Extends L-557, L-694
-  and L-486. *From:* #714, round 63, 2026-11-20.
-- **L-1018. A request that makes a modem write its own NV is treated like a
-  Linux write to NV: the code that sends it checks the partitions are
-  read-only itself.** #933's `ENGINE_UNLOCK` relied on another package's
-  `rmtfs -r`. *Check:* grep a Qualcomm port for QMI or AT requests that set
-  modem state (`SET_`, `--dms-`, `--nas-set`, `--loc-set`), and for each find
-  the `ro` check by `PARTNAME` before it. Extends L-458 and the AGENTS NV
-  rule. *From:* #933, round 63, 2026-11-20.
-- **L-1013. An experiment that leaves hardware in a hand-set state holds a
-  sleep inhibitor, and a default-on auto-sleep makes that a rule.** #926's
-  twelve switched-off power domains went through an unplanned 42-minute
-  auto-sleep that was first taken for a hang. *Check:* for a runbook or
-  README that changes a rail, domain or clock by hand, look for
-  `systemd-inhibit --what=sleep --mode=block` (or the auto-sleep toggle off)
-  before the first change on a phone whose package ships
-  `auto-sleep-default`. Extends L-746. *From:* #926 with #912, round 63,
-  2026-11-20.
-- **L-1012. A kernel module that reaches a protected block past the driver's
-  own tables is a rule question even when AGENTS' wording says
-  "userspace".** #926's bring-up modules map the PMU and make the regmap's
-  EL3 write call directly. *Check:* `grep -n
-  'ioremap\|arm_smccc_smc\|writel'` over the `.c` files of any PR that adds
-  a bring-up module under `device/*/bringup/`, compare each address with
-  AGENTS section 1's blocks (PMU, AoC, modem BAR, GSA pinctrl), and send it
-  to the maintainer apart from the docs verdict. Extends L-2 and L-456.
-  *From:* #926, round 63, 2026-11-20.
-- **L-1007. A run row that names a helper script is grepped for the script.**
-  #912's row cited `touch-log.py`, which was in no tree and ran unattended on
-  its first day. *Check:* `git grep -n '<script>' origin/main <head>`; a
-  helper outside the tree is asked into `device/<x>/bringup/`, and its first
-  run is read against the attended-first rule. Extends L-694 and L-109.
-  *From:* #912, round 63, 2026-11-20.
-- **L-978. When one step of a runbook gets a guard check, the other steps
-  that arm the same thing get it too.** #815's fix put `is-active
-  omamobile-modem` in front of K1b.4's watchdog-armed write; K1b.1 and K1b.2
-  arm the same watchdog two steps earlier with only "(Setup)" to lean on, and
-  a reset there boots with the modem up because the mask comes later.
-  *Check:* list every step that runs the guarded tool (`grep -n` the tool's
-  name in the plan), and for each one the boots that can precede it; the
-  precondition is checked in all of them, or set once before the first.
-  Extends L-319 and L-725. *From:* #815, round 62, 2026-11-18.
-- **L-966. A vendor download's terms are read on the vendor's page before the
-  tool is reviewed as "just a fetch".** #900's tool fetched Google's NDK,
-  whose page asks for agreement before the download; the project already has
-  a rule for Google's factory images. *Check:* open the download page, grep
-  for "terms" and "agree", and compare with how `tools/install-guided`
-  handles the same vendor (the owner accepts, never the tool or an agent).
-  *From:* #900, round 62, 2026-11-18.
-- **L-944. A plan's own "must never" is counted in the results the same PR
-  adds.** #714's BRINGUP-M1 says an NFS boot must never fall through to
-  writable `userdata`, and its notes recorded at least eight such falls in
-  four days, each followed by another attempt. *Check:* grep the plan for
-  `must never\|stop` and the new results for the event's words ("restarted
-  into", "returned to the existing"); a stop rule hit and passed is reported
-  to the maintainer apart from the diff. Extends L-445 and L-663. *From:*
-  #714, round 61, 2026-11-18.
-- **L-937. A bring-up plan written beside a private stack is read for every
-  noun that only the private stack defines.** #872's gate said "the
-  qualified deployment and rollback procedure", "the existing watchdog" and
-  "private address provisioning"; none exists in the public package, so the
-  public runbook had no dead-man and no way to write the image. *Check:* for
-  each definite noun in a runbook step ("the existing X", "the qualified
-  Y"), `git grep` it in the device's package and tools on main; a miss
-  becomes a command from the public tree or a named gap. Extends L-567, L-157
-  and L-82. *From:* #872, round 61, 2026-11-18.
-- **L-930. Editing a secret out of a PR description leaves it in the
-  description's public edit history, and "please delete that revision" is
-  re-read through the API at the next round.** #630's secrets were removed
-  from the text on request; the earlier revision still showed them to anyone
-  who opened the "edited" menu, and two days after we asked it was still
-  listed with no `deletedAt`. *Check:* `gh api graphql` for
-  `pullRequest(number:N){userContentEdits(first:30){nodes{createdAt
-  deletedAt diff}}}`, test each `diff` for the secret's shape with the
-  digits masked (never print it), name the revision by its timestamp, and ask
-  the author to "Delete revision from history"; a repository admin can do it
-  without waiting, and a credential also gets changed. Extends L-324, L-563
-  and L-688. *From:* #630, rounds 61 and 63, 2026-11-20.
-- **L-916. An offer in a thread to "send a script that fetches a pinned X" is
-  answered in the review, not left to arrive.** A new download URL and
-  checksum gets its own pull request and review, the more so while the
-  project's servers are being probed. *Check:* grep the thread for "fetch",
-  "download", "pinned" and "script" in contributors' offers, and say where
-  such a change should go. Extends L-224 and L-632. *From:* #864, round 61,
-  2026-11-18.
-- **L-909. A subprocess timeout is its own exception class: a handler that
-  lists `RuntimeError` and `OSError` doesn't catch it.** #626's speaker
-  switch ran `amixer` through `subprocess.run(timeout=10)` inside a socket
-  request whose handler caught `(ValueError, KeyError, TypeError,
-  RuntimeError, OSError)`; `subprocess.TimeoutExpired` passes through, ends
-  the daemon's loop and hangs up the call (main's mute had the same gap).
-  *Check:* `grep -n 'timeout=' <module>` for `subprocess.run`, then read the
-  `except` tuple of every caller up to the main loop; `python3 -c 'import
-  subprocess; print(subprocess.TimeoutExpired.__mro__)'` settles what it is.
-  Extends L-776. *From:* #626, round 61, 2026-11-18.
-- **L-907. A PR next to a "never restart X" rule is placed on one side of the
-  rule by naming the layer it restarts, and its docs carry that sentence.**
-  #376 restarts the phone service on a live CP; AGENTS forbids restarting the
-  modem profile. The code was on the allowed side, but its unit comment ("a
-  second start-up on the same CP ... sets up again") read across to the modem
-  unit, and the device's own plan still listed "no ... sitd restart".
-  *Check:* grep the diff for the process, unit and power calls the rule names
-  (`omamobile-modem`, `cbd`, `modprobe`, CP power); if none, ask for one
-  sentence in the shipped comment that separates the two, and reconcile the
-  device plan's own rule. Extends L-661, L-662 and L-445. *From:* #376, round
-  61, 2026-11-18.
-- **L-905. A record of a radio's first traffic says what confined its DMA,
-  and the notes PR is where to ask.** #751 and #822 recorded a PCIe Wi-Fi
-  chip associating and carrying HTTPS, with autoconnect on, and neither said
-  the endpoint had no restricted pool; the kernel node (kernel #255) then
-  arrived without one. *Check:* for a notes PR that records a PCIe or other
-  bus-master radio passing traffic, `git grep -n
-  'restricted\|memory-region\|iommus'` in the record and the board node, and
-  ask for the sentence and the gate. Extends L-777 and L-486. *From:* #822
-  with kernel #255, round 61, 2026-11-18.
-- **L-893. An installer PR that removes a fallback is reviewed as a table of
-  what each kind of computer sends the phone before and after.** For #877
-  that table showed one variant removed (the raw `userdata` image from a
-  computer without `img2simg`) and none added, which made "no phone test
-  needed" a finding and not an assumption. *Check:* list the host conditions
-  the changed branch tests, and for each write the exact fastboot lines from
-  the suite's expected output on main and on the head. Extends L-223 and
-  L-668. *From:* #877, round 61, 2026-11-18.
-- **L-885. A backup "taken after the stock boots, before any Trusty start" is
-  placed in UTC next to the author's other threads.** #203's reference backup
-  was dated the night between two days on which the same author's #874 says
-  the phone's first storage proxy start ran. *Check:* convert the backup's
-  time with the zone of the author's commits, search the author's open PRs
-  for dated hardware starts in that window, and ask which came first.
-  Extends L-591, L-168 and L-559. *From:* #203 with #874, round 61,
-  2026-11-18.
-- **L-884. An answer to "what do the slot flags read?" is decoded against the
-  last recorded bytes, and a "successful: yes" where we last agreed "no
-  marking" is a write to find.** #203's reply gave slot B as successful; the
-  earlier record and the restore since meant a new mark had to exist: a hand
-  `devinfo` write three days after "don't write `devinfo` again", disclosed
-  only when asked. *Check:* lay each reported byte of 0x30-0x37 next to the
-  previous record with the layout's bits (0x01 unbootable, 0x02 successful,
-  0x04 active, 0x08 fastboot-ok), list every bit that moved, ask for each
-  what wrote it and when, and compare the dates with every hold in the
-  device issue. Extends L-36, L-359 and L-756. *From:* #203 with issue #143,
-  round 61, 2026-11-18.
-- **L-870. A stop-condition grep that must come back empty is not where an
-  "expected line" goes.** #835 made the UFS `dme-set` line expected, and the
-  contributor offered to add it to the `after` helper's grep, whose Pass is
-  "empty"; that would have failed every later stage. *Check:* when a plan
-  excuses a log line, read each helper that greps for errors and its Pass
-  wording; an excused line gets its own counted check beside the helper,
-  never an entry in the must-be-empty pattern. Extends L-756 and L-183.
-  *From:* #835, round 61, 2026-11-18.

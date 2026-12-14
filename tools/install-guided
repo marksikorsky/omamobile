@@ -766,6 +766,9 @@ step_phone() {
               "$keys_fastboot. Then run the dry run again."
           fi
           ask "    Press Enter to restart the phone into Fastboot Mode: "
+          [[ -z $REPLY ]] ||
+            stop "Not restarted. Put the phone in Fastboot Mode yourself:" \
+              "$keys_fastboot."
           "$ADB" -s "$adb_serial" reboot bootloader ||
             stop "The phone didn't take the restart. Put it in Fastboot Mode by hand:" "$keys_fastboot."
           note "waiting for Fastboot Mode"
@@ -1195,7 +1198,9 @@ step_warning() {
     "2. Omamobile replaces Android as the phone's system. There are no" \
     "   Google apps and no Play Store, and Android apps don't run on it. This" \
     "   release is a $label: some things a phone normally does" \
-    "   are missing or unfinished. The list for this phone:" \
+    "   are missing or unfinished. Emergency calls (911, 112) don't work on" \
+    "   this phone yet. Keep another phone for emergencies. The list for this" \
+    "   phone:" \
     "   $device_page" \
     "" \
     "${way_back[@]}"
@@ -1738,10 +1743,13 @@ owner_answers() {
   tz=$(timedatectl show -p Timezone --value 2>/dev/null || true)
   [[ -n $tz ]] || tz=$(readlink /etc/localtime 2>/dev/null | sed 's|.*/zoneinfo/||' || true)
   tz=${tz:-UTC}
+  # The laptop's own zone list. Most distributions keep it in
+  # /usr/share/zoneinfo; NixOS in /etc/zoneinfo, and TZDIR names it where set.
+  zoneinfo_has() { local d; for d in ${TZDIR:-} /usr/share/zoneinfo /etc/zoneinfo; do [[ -f $d/$1 ]] && { echo "$d"; return; }; done; }
   while true; do
     ask "    Time zone [$tz]: "
     timezone=${REPLY:-$tz}
-    [[ $timezone =~ ^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$ && -f /usr/share/zoneinfo/$timezone ]] && break
+    [[ $timezone =~ ^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$ && -n $(zoneinfo_has "$timezone") ]] && break
     note "That isn't a time zone (they look like Europe/Paris or America/New_York)."
   done
   while true; do

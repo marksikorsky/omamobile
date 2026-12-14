@@ -22,6 +22,11 @@ assert.strictEqual(M.cellText(c({})), "LTE")
 assert.strictEqual(M.cellText(c({ roaming: true })), "LTE R")
 assert.strictEqual(M.cellText(c({ tech: "", roaming: true })), "R")
 assert.strictEqual(M.parseCell("nope"), null)
+assert.strictEqual(M.cellGlyph(c({ state: "connected", strength: 90, data: false })), cp(0xF0783), "mobile data off: crossed out, as the tile")
+assert.strictEqual(M.cellGlyph(c({ state: "connected", strength: 90, data: true })), cp(0xF08BE))
+assert.strictEqual(M.cellGlyph(M.parseCell('{"modem":true,"state":"connected","strength":90,"tech":"LTE"}')), cp(0xF08BE), "a watcher without data: the bars")
+assert.strictEqual(M.parseCell('{"modem":true,"state":"connected","data":false}').data, false)
+assert.strictEqual(M.cellText(c({ state: "connected", data: false })), "LTE", "the network type stays beside it")
 console.log("ok - status model: the mobile network's icon and words")
 
 const now = 1760000000000
@@ -93,4 +98,18 @@ assert.strictEqual(M.batteryLow(10, false), true)
 assert.strictEqual(M.batteryLow(10, true), false, "charging is never the low colour")
 assert.strictEqual(M.batteryLow(11, false), false)
 assert.strictEqual(M.batteryLow(-1, false), false, "no reading is not low")
-console.log("ok - status model: battery styles, icon switches, the bolt")
+assert.deepStrictEqual(M.parseCutout('{"left": 56}'), { left: 56 })
+assert.deepStrictEqual(M.parseCutout('{"left": 40, "right": 30}'), { left: 40, right: 30 })
+assert.deepStrictEqual(M.parseCutout('{"left": "56", "right": -4}'), {}, "only positive numbers")
+assert.deepStrictEqual(M.parseCutout("not json"), {})
+assert.deepStrictEqual(M.parseCutout(""), {}, "no device file")
+console.log("ok - status model: battery styles, icon switches, the bolt, cutout insets")
+
+const WIFI = 1, WIRED = 2
+const awareUnmanaged = { type: WIFI, connected: false, nmManaged: false, name: "aware_nmi0" }
+const p2pManaged = { type: WIFI, connected: false, nmManaged: true, name: "p2p-dev-wlan0" }
+const wlan0 = { type: WIFI, connected: false, nmManaged: true, name: "wlan0" }
+const wiredConn = { type: WIRED, connected: true, name: "eth0" }
+assert.strictEqual(M.findDevice([wiredConn, awareUnmanaged, p2pManaged, wlan0], WIFI), wlan0)
+assert.strictEqual(M.findDevice([awareUnmanaged], WIFI), awareUnmanaged)
+console.log("ok - status model: managed primary Wi-Fi selection")
