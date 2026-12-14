@@ -679,7 +679,11 @@ pad = lambda n: -(-n // page) * page
 o_rd = pad(2128)
 o_dtb = o_rd + pad(rd_size)
 o_table = o_dtb + pad(dtb_size)
-if len(img) != o_table + pad(table_size) + pad(bootconfig_size):
+end = o_table + pad(table_size) + pad(bootconfig_size)
+# Reading is fine past an AVB hash footer (padded to its partition); only
+# "set" needs the bare image, and a signed ramdisk image never reaches it.
+footer = len(img) > end and img[-64:-60] == b"AVBf" and sys.argv[1] == "get"
+if len(img) != end and not footer:
     bad("its sections don't add up to its size (a footer?)")
 if struct.unpack_from("<2I", img, o_table) != (rd_size, 0):
     bad("its ramdisk table doesn't match its header")
@@ -697,8 +701,10 @@ PY
 ramdisk_image=""
 if [[ " $BOOT_IMAGES " == *" vendor_kernel_boot "* ]]; then ramdisk_image=vendor_kernel_boot
 elif [[ " $BOOT_IMAGES " == *" vendor_boot "* ]]; then ramdisk_image=vendor_boot; fi
-[[ -z $ramdisk_image || -z ${avb_size[$ramdisk_image]:-} ]] ||
-  die "$conf: AVB_FOOTERS names $ramdisk_image, which carries the ramdisk: the owner's key can't be added to a signed image"
+# A signed ramdisk image can't take the owner's key; one built as a
+# development initramfs (keys already in it) is flashed as built (below).
+ramdisk_signed=""
+[[ -z $ramdisk_image || -z ${avb_size[$ramdisk_image]:-} ]] || ramdisk_signed=1
 # An AVB_FOOTERS image is padded to its declared partition size and carries a
 # 64-byte AVB footer starting with "AVBf" at the end of the image
 # (bin/omamobile images), because ABL reads the footer from the end of the
@@ -1276,6 +1282,8 @@ for p in $BOOT_IMAGES; do image_file[$p]=$images/$p.img; done
 if [[ -n $ramdisk_image ]]; then
   if grep -qE '^(\./)?root/\.ssh/authorized_keys$' <<<"$listing"; then
     note "$ramdisk_image.img's initramfs already holds SSH keys (a development build): left as built"
+  elif [[ -n $ramdisk_signed ]]; then
+    die "$conf: AVB_FOOTERS names $ramdisk_image, which carries the ramdisk: the owner's key can't be added to a signed image"
   else
     # omamobile-boot-images' commands. The hook runs under pacman's umask
     # (022), so root/ is 0755; its mode is set here because not every

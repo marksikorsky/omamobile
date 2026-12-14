@@ -61,6 +61,8 @@ alarm_die() { printf '\e[31merror:\e[0m %s\n' "$*" >&2; exit 1; }
 # Debian/Arch: the qemu-aarch64 node is enough. NixOS: aarch64-linux must be
 # enabled and its flags: line must contain F, or the container cannot run it.
 alarm_require_binfmt() {
+  # Native aarch64 host (Apple Silicon under Docker Desktop): no emulation needed
+  [[ $(uname -m) == aarch64 ]] && return 0
   local node=/proc/sys/fs/binfmt_misc/aarch64-linux
   # An aarch64 laptop runs the container natively: no emulator needed
   [[ $(uname -m) == aarch64 ]] && return 0

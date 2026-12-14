@@ -87,7 +87,7 @@ profile_lists() {
       # patch file and configuration run in the same chroot once the CP is
       # ONLINE (device/tegu/MODEM-PLAN.md F5). The 10a's is the S5400's
       # (device/stallion/MODEM-PLAN.md F4).
-      if [[ $DEVICE == tegu || $DEVICE == stallion ]]; then
+      if [[ $DEVICE == tegu || $DEVICE == stallion || $DEVICE == komodo ]]; then
         VENDOR_BINS+=(bin/hw/gnssd)
         VENDOR_FILES+=(firmware/kepler.bin etc/gnss/gps.cfg etc/gnss/ca.pem
                        etc/init/init.gnss.rc)
@@ -227,8 +227,8 @@ shift $((OPTIND - 1))
 [[ $# -eq 1 && -n $PROFILE ]] || { usage >&2; exit 2; }
 # Google's modem service platform as packaged here is the Pixel 10a's; on
 # another device its files may be missing or different.
-[[ $PROFILE != modem-svc || $DEVICE == stallion ]] ||
-  die "$DEVICE: the modem-svc profile is the Pixel 10a's only so far (-d stallion)"
+[[ $PROFILE != modem-svc || $DEVICE == stallion || $DEVICE == komodo ]] ||
+  die "$DEVICE: the modem-svc profile is the Pixel 10a's and 9 Pro XL's only so far (-d stallion, -d komodo)"
 case $DEVICE in
   cheetah) ;;
   raven) [[ $PROFILE == gnss || $PROFILE == modem ]] || die "raven: gnss and modem profiles only so far" ;;
@@ -238,6 +238,8 @@ case $DEVICE in
   husky) [[ $PROFILE == gnss ]] || die "husky: the gnss profile only so far" ;;
   tegu) [[ $PROFILE == gnss-slsi || $PROFILE == modem ]] || die "tegu: gnss-slsi and modem profiles only so far" ;;
   stallion) [[ $PROFILE == modem || $PROFILE == modem-svc || $PROFILE == gnss-slsi ]] || die "stallion: the modem, modem-svc and gnss-slsi profiles only so far" ;;
+  # The 9 Pro XL's S5400, as the 10a's (local komodo port).
+  komodo) [[ $PROFILE == modem || $PROFILE == modem-svc || $PROFILE == gnss-slsi ]] || die "komodo: the modem, modem-svc and gnss-slsi profiles only so far" ;;
   *) die "unknown device $DEVICE (cheetah, raven, husky, tegu or stallion)" ;;
 esac
 profile_lists "$PROFILE"
