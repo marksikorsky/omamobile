@@ -20,7 +20,7 @@ else
   printf 'skip - full-repository descriptor, overlay, and DTBO-source checks (standalone package build)\n'
 fi
 
-bash -n PKGBUILD bin/omamobile-komodo-root-ready bin/omamobile-komodo-gpu-start || fail "package scripts parse"
+bash -n PKGBUILD bin/omamobile-komodo-root-ready bin/omamobile-komodo-gpu-start bin/omamobile-komodo-idle-power || fail "package scripts parse"
 grep -q '^check()' PKGBUILD || fail "PKGBUILD runs this test"
 pass "package scripts parse and PKGBUILD enables the check"
 
@@ -36,6 +36,8 @@ for path in \
   usr/share/omamobile/device.conf \
   usr/bin/omamobile-komodo-root-ready \
   usr/bin/omamobile-komodo-gpu-start \
+  usr/bin/omamobile-komodo-idle-power \
+  usr/lib/systemd/system/omamobile-komodo-idle-power.service \
   usr/lib/systemd/system/omamobile-komodo-root-ready.service \
   usr/lib/systemd/system/omamobile-komodo-gpu.service \
   usr/lib/modprobe.d/omamobile-komodo-gpu.conf \
@@ -102,3 +104,22 @@ grep -qxF 'options cpif keep_link_up=0' vendor/modprobe.d/komodo-modem.conf || f
 grep -qxF 'options pcie_gs201_cp elbi_order=2' vendor/modprobe.d/komodo-modem.conf || fail "the ELBI reset comes after the PHY is on"
 grep -qE '^follow_screen = yes$' vendor/omamobile/modem-sit.conf.d/50-komodo.conf || fail "the modem is told when the panel goes off"
 pass "the modem's link options and screen state, and the units' programs, are the package's"
+
+# Idle power: the memory rate follows the panels, and ASPM L1 goes to the root port first.
+idle=$tmp/idle; mkdir -p "$idle/acpm" "$idle/drm/card0-DSI-1" "$idle/net/wlp1s0" "$idle/pci/0000:00:00.0/0000:01:00.0"
+ln -s "$idle/pci/0000:00:00.0/0000:01:00.0" "$idle/net/wlp1s0/device"
+printf '#!/bin/bash\necho "$*" >> "%s/setpci.log"\n[[ $3 == *=* ]] || echo 0040\n' "$idle" > "$idle/setpci"; chmod +x "$idle/setpci"
+idle_run() { OMAMOBILE_KOMODO_ACPM=$idle/acpm OMAMOBILE_KOMODO_DRM=$idle/drm OMAMOBILE_KOMODO_NET=$idle/net \
+  OMAMOBILE_KOMODO_SETPCI=$idle/setpci OMAMOBILE_KOMODO_IDLE_CONF=$idle/conf XDG_RUNTIME_DIR=$idle \
+  OMAMOBILE_KOMODO_IDLE_ONCE=1 bin/omamobile-komodo-idle-power >/dev/null; }
+echo 2028000 > "$idle/acpm/mif_khz"; echo Off > "$idle/drm/card0-DSI-1/dpms"; idle_run
+[[ $(<"$idle/acpm/mif_khz") == 421000 ]] || fail "memory interface goes to 421 MHz with every panel off"
+echo On > "$idle/drm/card0-DSI-1/dpms"; idle_run
+[[ $(<"$idle/acpm/mif_khz") == 2028000 ]] || fail "memory interface is back at the boot rate with a panel on"
+[[ $(grep -c '=0002:0003' "$idle/setpci.log") == 4 && $(grep '=0002:0003' "$idle/setpci.log" | head -n 1) == *0000:00:00.0* ]] \
+  || fail "ASPM L1 is set on the root port, then on the Wi-Fi function"
+: > "$idle/setpci.log"; echo OMAMOBILE_KOMODO_WIFI_L1=0 > "$idle/conf"; idle_run
+[[ ! -s $idle/setpci.log ]] || fail "OMAMOBILE_KOMODO_WIFI_L1=0 leaves the link alone"
+rm -r "$idle/drm/card0-DSI-1"; echo 2028000 > "$idle/acpm/mif_khz"; idle_run
+[[ $(<"$idle/acpm/mif_khz") == 2028000 ]] || fail "no panel to read keeps the memory fast"
+pass "idle power follows the panels and sets ASPM L1 upstream first"
