@@ -82,6 +82,14 @@ def looks_silent(routed, before, after):
     return routed and after[1] > before[1] and after[0] == before[0]
 
 
+def outranks(route, metric=700):
+    """Whether a default route wins over the bearer's metric-700 one."""
+    try:
+        return int(route.get('metric', 0)) < metric
+    except (TypeError, ValueError):
+        return True
+
+
 def internet_path(routed, others):
     """What leads out, as the journal names it: the bearer alone, something
     else (Wi-Fi, a VPN, the USB gadget's route; the bearer may be behind it),
@@ -432,7 +440,12 @@ def main():
             nonlocal last, seen, check_at
             routes = json.loads(run('ip', '-j', 'route', 'show', 'default'))
             routed = any(r.get('dev') == dev for r in routes)
-            others = [r for r in routes if r.get('dev') != dev]
+            # Only a route that wins over the bearer's (a lower metric: Wi-Fi,
+            # a VPN) leads out instead of it. One that loses (the USB
+            # gadget's metric-2048 route to a computer that may share
+            # nothing) never carries traffic while the bearer's is there, so
+            # it must not keep the bearer's route away either.
+            others = [r for r in routes if r.get('dev') != dev and outranks(r)]
             if roaming_blocked():
                 if routed:
                     run('ip', 'route', 'del', 'default', 'dev', dev, 'metric', '700')

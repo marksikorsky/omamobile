@@ -21,6 +21,12 @@ class ResolverTests(unittest.TestCase):
             with self.assertRaises(ValueError): configuration(data)
 
 class RouteTests(unittest.TestCase):
+    def test_only_better_routes_lead_out_instead(self):
+        # Wi-Fi (600) wins over the bearer's 700; the USB gadget's 2048 doesn't
+        self.assertTrue(data_network.outranks({'dev': 'wlan0', 'metric': 600}))
+        self.assertFalse(data_network.outranks({'dev': 'usb0', 'metric': 2048}))
+        self.assertTrue(data_network.outranks({'dev': 'tun0'}))
+
     def test_only_logind_sleep_announcements_count(self):
         line = '{"type":"signal","member":"PrepareForSleep","payload":{"type":"b","data":[%s]}}'
         self.assertIs(sleep_signal(line % 'true'), True)

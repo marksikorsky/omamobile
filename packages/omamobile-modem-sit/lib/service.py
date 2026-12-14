@@ -68,6 +68,10 @@ RATS = {0: '', 1: 'GPRS', 2: 'EDGE', 3: 'UMTS', 9: 'HSDPA', 10: 'HSUPA', 11: 'HS
 SOCKET = paths.RUN / 'socket'
 # The panel's power, which the shell drives (bl_power 4 = off, 0 = on).
 BACKLIGHT = Path(os.environ.get('OMAMOBILE_SIT_BACKLIGHT', '/sys/class/backlight'))
+# The built-in panel's connector, where a panel driver leaves bl_power at 0
+# with the display off (the Pixel 9 Pro XL, 2026-12-14): its dpms reads "Off".
+DRM = Path(os.environ.get('OMAMOBILE_SIT_DRM', '/sys/class/drm'))
+PANEL_CONNECTORS = ('DSI', 'eDP', 'LVDS')
 # GET_RADIO_POWER / IND_RADIO_STATE_CHANGED (MODEM-SIT-RESEARCH 3.1):
 # INITIALIZED and STOP_NETWORK are off, START_NETWORK on, POWER_OFF is the
 # state without a SIM (M4.1i), RESET is unavailable. GET_RADIO_POWER answers
@@ -885,6 +889,8 @@ class Service:
         if not states:
             return
         on = not any(states)
+        if on and self.panels_off():
+            on = False
         if on == self.screen_on or (not on and self.live()):
             return
         try:
@@ -893,6 +899,24 @@ class Service:
         except (OSError, RuntimeError, ValueError) as e:
             print('Screen state not sent:', e, flush=True)
             self.next_screen_check = now + 30
+
+    @staticmethod
+    def panels_off():
+        """Whether every built-in panel's connector positively reads dpms
+        "Off": for a panel whose backlight keeps bl_power at 0 with the
+        display off. False without such a connector or on any other value."""
+        states = []
+        for dpms in sorted(DRM.glob('card*-*/dpms')):
+            kind = dpms.parent.name.split('-', 1)[1].rsplit('-', 1)[0]
+            if kind not in PANEL_CONNECTORS:
+                continue
+            try:
+                if (dpms.parent / 'status').read_text().strip() != 'connected':
+                    continue
+                states.append(dpms.read_text().strip() == 'Off')
+            except OSError:
+                return False
+        return bool(states) and all(states)
 
     def dispatch(self, request):
         action = request.get('action')

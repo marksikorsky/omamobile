@@ -225,6 +225,35 @@ class ServiceTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.service.dispatch(dict(action='screen-state',on=False,hold=bad))
 
+    def test_a_panel_whose_backlight_stays_on_is_read_from_its_connector(self):
+        # The Pixel 9 Pro XL: bl_power stays 0 with the display off, and the
+        # DSI connector's dpms says so.
+        light=self.root/'backlight'/'panel'; light.mkdir(parents=True)
+        (light/'bl_power').write_text('0\n')
+        dsi=self.root/'drm'/'card0-DSI-1'; dsi.mkdir(parents=True)
+        (dsi/'status').write_text('connected\n'); dpms=dsi/'dpms'
+        other=self.root/'drm'/'card0-DP-1'; other.mkdir()
+        (other/'status').write_text('connected\n'); (other/'dpms').write_text('On\n')
+        def at(t, value):
+            dpms.write_text(value+'\n')
+            self.client.request.reset_mock()
+            self.service.follow_screen(now=t)
+            return [c.args for c in self.client.request.call_args_list]
+        with patch.object(app_service,'BACKLIGHT',self.root/'backlight'), \
+             patch.object(app_service,'DRM',self.root/'drm'), patch('builtins.print'):
+            self.service.follow=True
+            self.assertEqual(at(0,'On'),[(0x0902,b'\x01\0\0\0'),(0x0928,b'\xff'*4)])
+            self.assertEqual(at(2,'Off'),[(0x0902,bytes(4)),(0x0928,bytes(4))])
+            self.assertEqual(at(4,'Off'),[])
+            self.assertEqual(at(6,'Standby'),[(0x0902,b'\x01\0\0\0'),(0x0928,b'\xff'*4)])
+            # A disconnected panel connector says nothing.
+            (dsi/'status').write_text('disconnected\n')
+            self.assertEqual(at(8,'Off'),[])
+            self.assertTrue(self.service.screen_on)
+            # A backlight that reads off still wins without any connector.
+            (light/'bl_power').write_text('4\n')
+            self.assertEqual(at(10,'On'),[(0x0902,bytes(4)),(0x0928,bytes(4))])
+
     def test_public_state_has_no_numbers(self):
         self.service.new_call('+12025550123','incoming','ringing-in',7)
         state=json.loads((self.root/'state.json').read_text())
