@@ -15,12 +15,15 @@ void ActionRunner::post(const QString &tool, const QVariantMap &result, int id) 
 }
 
 int ActionRunner::run(const QString &tool, const QStringList &args) {
-    static const QRegularExpression word("\\A[a-z0-9]{1,16}\\z");
-    static const QStringList tools = {"display", "charge"};
+    static const QRegularExpression word("\\A[a-z0-9]{1,22}\\z");
+    static const QStringList tools = {"display", "charge", "esim"};
     const int id = ++m_next;
     auto fail = [this, &tool, id](const QString &why) { post(tool, {{"error", why}}, id); return id; };
     if (!tools.contains(tool) || args.size() > 3) return fail("unknown action");
-    for (const auto &a : args) if (!word.match(a).hasMatch()) return fail("bad argument");
+    // the eSIM page's download passes the activation code as one base64url word
+    static const QRegularExpression token("\\A[A-Za-z0-9_-]{1,224}\\z");
+    const auto &pattern = tool == QLatin1String("esim") ? token : word;
+    for (const auto &a : args) if (!pattern.match(a).hasMatch()) return fail("bad argument");
     auto *p = new QProcess(this);
     // bash would run a startup file named by these
     auto env = QProcessEnvironment::systemEnvironment();
@@ -30,7 +33,7 @@ int ActionRunner::run(const QString &tool, const QStringList &args) {
     p->setProgram("/usr/bin/bash");
     p->setArguments(QStringList{m_dir + "/" + tool + ".sh"} + args);
     connect(p, &QProcess::finished, this, [this, p, tool, id](int code, QProcess::ExitStatus st) {
-        const auto raw = p->readAllStandardOutput().left(4096);
+        const auto raw = p->readAllStandardOutput().left(16384);
         p->readAllStandardError();
         auto obj = QJsonDocument::fromJson(raw).object();
         if (obj.isEmpty() || st != QProcess::NormalExit)
@@ -43,6 +46,6 @@ int ActionRunner::run(const QString &tool, const QStringList &args) {
     });
     p->start();
     p->closeWriteChannel();
-    QTimer::singleShot(20000, p, [p] { if (p->state() != QProcess::NotRunning) p->kill(); });
+    QTimer::singleShot(tool == QLatin1String("esim") ? 300000 : 20000, p, [p] { if (p->state() != QProcess::NotRunning) p->kill(); });
     return id;
 }

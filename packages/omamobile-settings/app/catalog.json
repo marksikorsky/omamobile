@@ -10,6 +10,14 @@
         "page": "display"
       },
       {
+        "id": "esim",
+        "title": "eSIM",
+        "detail": "Mobile network profiles",
+        "icon": "sim",
+        "page": "esim",
+        "requires": "esim"
+      },
+      {
         "id": "battery",
         "title": "Battery",
         "detail": "Charge limit",
@@ -36,6 +44,10 @@
   },
   "battery": {
     "title": "Battery",
+    "rows": []
+  },
+  "esim": {
+    "title": "eSIM",
     "rows": []
   }
 }

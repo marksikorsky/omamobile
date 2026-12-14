@@ -31,13 +31,13 @@ Backend::Backend(QObject *parent) : QObject(parent) {
     });
     reloadTheme();
     rebuild();
-    QTimer::singleShot(0, this, [this] { probe("charge"); });
+    QTimer::singleShot(0, this, [this] { probe("charge"); probe("esim"); });
 }
 void Backend::probe(const QString &tool) {
     // The same fixed-argument call the page makes (actionrunner.cpp): bash, no startup file, one `get`.
-    auto *p = &m_chargeProbe;
+    auto *p = tool == QLatin1String("esim") ? &m_esimProbe : &m_chargeProbe;
     connect(p, &QProcess::finished, this, [this, p, tool](int code, QProcess::ExitStatus status) {
-        const auto raw = p->readAllStandardOutput().left(4096);
+        const auto raw = p->readAllStandardOutput().left(16384);
         p->readAllStandardError();
         const auto obj = QJsonDocument::fromJson(raw).object();
         setToolAvailable(tool, code == 0 && status == QProcess::NormalExit && obj["available"].toBool());
@@ -60,10 +60,12 @@ bool Backend::shown(const QJsonObject &row) const {
     return tool.isEmpty() || m_availableTools.contains(tool);
 }
 Backend::~Backend() {
-    m_chargeProbe.disconnect(this);
-    if (m_chargeProbe.state() != QProcess::NotRunning) {
-        m_chargeProbe.kill();
-        m_chargeProbe.waitForFinished(1000);
+    for (auto *p : {&m_chargeProbe, &m_esimProbe}) {
+        p->disconnect(this);
+        if (p->state() != QProcess::NotRunning) {
+            p->kill();
+            p->waitForFinished(1000);
+        }
     }
     m_roundingQuery.disconnect(this);
     if (m_roundingQuery.state() != QProcess::NotRunning) {

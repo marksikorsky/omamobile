@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: MIT
+// The Settings app's eSIM page: let the active local user start
+// omamobile-esim@list.service, omamobile-esim@enable-ICCID.service,
+// omamobile-esim@disable-ICCID.service, omamobile-esim@delete-ICCID.service
+// and omamobile-esim@download-TOKEN.service (TOKEN: the activation code in
+// base64url, checked again by the helper), which run
+// "/usr/lib/omamobile-settings/esim ACTION" as root. Nothing else.
+polkit.addRule(function(action, subject) {
+  if (action.id == "org.freedesktop.systemd1.manage-units" &&
+      subject.local && subject.active &&
+      /^omamobile-esim@(list|(enable|disable|delete)-[0-9]{18,22}|download-[A-Za-z0-9_-]{8,224})\.service$/.test(action.lookup("unit")) &&
+      action.lookup("verb") == "start") {
+    return polkit.Result.YES;
+  }
+});

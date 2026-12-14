@@ -73,6 +73,7 @@ private:
     QFileSystemWatcher m_watcher;
     QProcess m_roundingQuery;
     QProcess m_chargeProbe;
+    QProcess m_esimProbe;
     QSet<QString> m_availableTools;
     QString m_backendDir = QStringLiteral("/usr/lib/omamobile-settings/backends");
     quint64 m_roundingGeneration = 0;

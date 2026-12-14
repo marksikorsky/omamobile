@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""The Settings app's eSIM page, as root: one action, then the profile list.
+
+  esim list                 read the eSIM chip's profiles
+  esim enable-ICCID         switch to that profile (the chip disables the one
+                            that was on), with lpac's refresh flag so the
+                            modem loads it at once
+  esim disable-ICCID        switch that profile off
+  esim download-CODE        download a profile from the carrier's activation
+                            code (the text under its QR code): CODE is the
+                            code, a newline and the optional confirmation
+                            code, in unpadded base64url (a unit name can
+                            carry nothing else)
+  esim delete-ICCID         delete that profile for good (switched off first
+                            if it is on); the Settings app asks before it
+
+Run by omamobile-esim@ACTION.service (the polkit rule lets the active local
+user start it), never by the app itself. The answer goes to STATE as JSON,
+readable by the app: per profile the ICCID, names and state; never the EID,
+icons or anything the operator sent.
+
+The modem's SIT channel for the eSIM is sitd's while it runs, so the phone
+service is stopped for the action and started again after it, when the
+modem is up and the phone service was running or meant to (its unit is
+enabled through the modem's boot unit, or it was active). Before it starts,
+[network] carrier_manifest in /etc/omamobile/modem-sit.conf is set to the
+modem's own carrier profile for the enabled profile's ICCID (the carrier
+database in the modem's firmware: iin -> carrier -> manifest), or emptied
+when the database has none, so a profile switch never keeps the previous
+operator's profile.
+"""
+import base64
+import fcntl
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import time
+
+RUN = '/run/omamobile-esim'
+STATE = os.path.join(RUN, 'state.json')
+ESIM = '/usr/bin/omamobile-esim'
+LPAC = '/usr/bin/lpac'
+SIT_CONF = '/etc/omamobile/modem-sit.conf'
+CFG_DB = '/usr/lib/omamobile-vendor/modem/root/vendor/firmware/carrierconfig/cfg.db'
+MODEM_CP = '/usr/lib/omamobile-vendor/omamobile-modem-cp'
+ICCID = re.compile(r'\A[0-9]{18,22}\Z')
+# SGP.22's activation code: LPA:1$SM-DP+ address$matching ID, then optional
+# fields; no spaces, nothing a parser would read as an option
+ACTIVATION = re.compile(r'\ALPA:1\$[A-Za-z0-9.-]{1,253}(:[0-9]{1,5})?\$[A-Za-z0-9._~+/=:-]{0,128}(\$[A-Za-z0-9.]{0,64}){0,2}\Z')
+CONFIRMATION = re.compile(r'\A[A-Za-z0-9]{0,32}\Z')
+B64 = re.compile(r'\A[A-Za-z0-9_-]{8,224}\Z')
+
+
+def activation(token):
+    """(code, confirmation) from download's unit-name token, or None."""
+    if not B64.match(token):
+        return None
+    try:
+        text = base64.urlsafe_b64decode(token + '=' * (-len(token) % 4)).decode('ascii')
+    except (ValueError, UnicodeDecodeError):
+        return None
+    code, _, confirm = text.partition('\n')
+    code, confirm = code.strip(), confirm.strip()
+    if not ACTIVATION.match(code) or not CONFIRMATION.match(confirm):
+        return None
+    return code, confirm
+
+
+def write_state(state):
+    os.makedirs(RUN, mode=0o755, exist_ok=True)
+    state['updated'] = int(time.time())
+    tmp = STATE + '.tmp'
+    with open(tmp, 'w') as f:
+        json.dump(state, f)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, STATE)
+
+
+def read_state():
+    try:
+        with open(STATE) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def systemctl(*args):
+    return subprocess.run(['systemctl', *args], capture_output=True, text=True).returncode
+
+
+def unit_state(unit):
+    return subprocess.run(['systemctl', 'show', '-p', 'ActiveState', '--value', unit],
+                          capture_output=True, text=True).stdout.strip()
+
+
+def modem_online():
+    try:
+        return subprocess.run([MODEM_CP, 'state'], capture_output=True, text=True,
+                              timeout=10).stdout.strip() == 'ONLINE'
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def lpac(*args, timeout=180):
+    """lpac's final lpa answer: (code, message, data)."""
+    try:
+        out = subprocess.run([ESIM, *args], capture_output=True, text=True, timeout=timeout).stdout
+    except subprocess.TimeoutExpired:
+        return -1, 'the eSIM chip did not answer in time', None
+    return last_answer(out)
+
+
+def lpac_delete(iccid, timeout=180):
+    """omamobile-esim's profile delete without its terminal question: the
+    Settings app asked the owner before it started this unit. Runs the
+    installed tool's own main() with its confirmation answered yes, in a
+    child, so its signal handlers and exit stay its own."""
+    code = (
+        "import importlib.machinery, importlib.util, sys\n"
+        "l = importlib.machinery.SourceFileLoader('omamobile_esim', %r)\n"
+        "m = importlib.util.module_from_spec(importlib.util.spec_from_loader(l.name, l))\n"
+        "l.exec_module(m)\n"
+        "m.confirm = lambda question: True\n"
+        "sys.exit(m.main(['omamobile-esim', 'profile', 'delete', %r]))\n" % (ESIM, iccid))
+    try:
+        out = subprocess.run([sys.executable, '-I', '-c', code], capture_output=True, text=True,
+                             timeout=timeout).stdout
+    except subprocess.TimeoutExpired:
+        return -1, 'the eSIM chip did not answer in time', None
+    return last_answer(out)
+
+
+def last_answer(out):
+    answer = None
+    for line in out.splitlines():
+        try:
+            message = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(message, dict) and message.get('type') == 'lpa':
+            answer = message.get('payload') or {}
+    if answer is None:
+        return -1, 'no answer from lpac', None
+    return answer.get('code', -1), str(answer.get('message', '')), answer.get('data')
+
+
+def profiles(data):
+    out = []
+    for p in data if isinstance(data, list) else []:
+        iccid = str(p.get('iccid') or '')
+        if not ICCID.match(iccid):
+            continue
+        out.append({
+            'iccid': iccid,
+            'provider': (p.get('serviceProviderName') or '').strip(),
+            'name': (p.get('profileName') or '').strip(),
+            'nickname': (p.get('profileNickname') or '').strip(),
+            'enabled': p.get('profileState') == 'enabled',
+            'operational': p.get('profileClass', 'operational') == 'operational',
+        })
+    return out
+
+
+def sim_plmn(wait=25):
+    """(MCC, [MNC candidates]) of the USIM that is ready on either SIM
+    stack, read the way sitd reads it (GET_IMSI); None if none gets ready.
+    Only the network code leaves this function: the IMSI is never kept."""
+    sys.path.insert(0, '/usr/lib/omamobile-sit')
+    try:
+        import sit, bringup, carrier_apn
+    except ImportError:
+        return None
+    deadline = time.monotonic() + wait
+    while time.monotonic() < deadline:
+        for device in ('/dev/umts_ipc0', '/dev/umts_ipc1'):
+            try:
+                # sitd's client (GET_IMSI is on its allow-list, not on the
+                # eSIM bridge's); sitd is stopped while this runs
+                stack = sit.Sit(device=device)
+            except Exception:
+                continue
+            try:
+                aid = bringup.usim_aid(stack.request(0x0200))
+                if aid:
+                    return carrier_apn.home_plmn(bringup.read_imsi(stack, aid))
+            except Exception:
+                pass
+            finally:
+                stack.close()
+        time.sleep(2)
+    return None
+
+
+def manifest_for(iccid, plmn=None):
+    """The modem's carrier manifest for this SIM, or '' (none known): by the
+    ICCID's issuer (iin), else by the network code (carrier_info rows for
+    that MCC and MNC with no further condition)."""
+    try:
+        db = sqlite3.connect(f'file:{CFG_DB}?mode=ro', uri=True)
+        rows = db.execute("select carrier_id, iccid_prefix from iin").fetchall()
+        best = None
+        for carrier, prefix in rows:
+            stem = (prefix or '').rstrip('%')
+            if stem and iccid.startswith(stem) and (best is None or len(stem) > len(best[1])):
+                best = (str(carrier), stem)
+        carrier = best[0] if best else None
+        if carrier is None and plmn:
+            mcc, mncs = plmn
+            for mnc in mncs:
+                row = db.execute(
+                    "select carrier_id from carrier_info where mccmnc = ? and imsi_prefix_xpattern = '%' "
+                    "and spn = '%' and gid1 = '%' and gid2 = '%' and iccid_prefix is null "
+                    "order by carrier_id limit 1", (mcc + mnc,)).fetchone()
+                if row:
+                    carrier = str(row[0])
+                    break
+        seen = set()
+        while carrier and carrier not in seen:
+            seen.add(carrier)
+            row = db.execute("select parent_id, confman from confmap where carrier_id = ?",
+                             (carrier,)).fetchone()
+            if row and re.fullmatch(r'[0-9a-f]{40}', row[1] or ''):
+                return row[1]
+            parent = db.execute("select parent_id from carrier_parent where carrier_id = ?",
+                                (int(carrier),)).fetchone()
+            carrier = str(parent[0]) if parent else None
+    except (sqlite3.Error, ValueError):
+        pass
+    return ''
+
+
+def set_manifest(value):
+    """[network] carrier_manifest in sitd's configuration, in place."""
+    try:
+        with open(SIT_CONF) as f:
+            text = f.read()
+    except OSError:
+        return
+    line = f'carrier_manifest = {value}'
+    if re.search(r'(?m)^carrier_manifest\s*=.*$', text):
+        new = re.sub(r'(?m)^carrier_manifest\s*=.*$', line, text, count=1)
+    else:
+        new = re.sub(r'(?m)^\[network\]\s*$', '[network]\n' + line, text, count=1)
+    if new != text:
+        tmp = SIT_CONF + '.tmp'
+        with open(tmp, 'w') as f:
+            f.write(new)
+        os.chmod(tmp, os.stat(SIT_CONF).st_mode & 0o777)
+        os.replace(tmp, SIT_CONF)
+
+
+def main(argv):
+    action = argv[1] if len(argv) == 2 else ''
+    verb, _, iccid = action.partition('-')
+    code = None
+    if verb == 'download':
+        code, iccid = activation(iccid), ''
+    if (verb not in ('list', 'enable', 'disable', 'delete', 'download')
+            or (verb in ('enable', 'disable', 'delete') and not ICCID.match(iccid))
+            or (verb == 'list' and iccid) or (verb == 'download' and not code)):
+        print('usage: esim list | enable-ICCID | disable-ICCID | delete-ICCID | download-CODE',
+              file=sys.stderr)
+        return 2
+    os.makedirs(RUN, mode=0o755, exist_ok=True)
+    lock = os.open(os.path.join(RUN, 'lock'), os.O_CREAT | os.O_RDWR | os.O_CLOEXEC, 0o600)
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    state = read_state()
+    state.update(available=True, busy=verb, error='')
+    write_state(state)
+
+    if not os.path.exists(LPAC) or not os.path.exists(ESIM):
+        write_state({'available': False, 'busy': '', 'error': 'lpac is not installed', 'profiles': []})
+        return 1
+    if not modem_online():
+        state.update(busy='', error='modem-off')
+        write_state(state)
+        return 1
+
+    sitd = unit_state('omamobile-sitd.service')
+    # a switch always brings the phone service back (it is what the switch
+    # is for); a plain read only when it was running
+    restart = verb != 'list' or sitd in ('active', 'activating', 'reloading')
+    if sitd in ('active', 'activating', 'reloading'):
+        systemctl('stop', 'omamobile-sitd.service')
+    systemctl('reset-failed', 'omamobile-sitd.service')
+
+    error = ''
+    try:
+        was_on = next((p['iccid'] for p in state.get('profiles') or [] if p.get('enabled')), '')
+        if verb in ('enable', 'disable'):
+            rc, message, _ = lpac('profile', verb, iccid, '1')
+            # "profile already enabled/disabled" is no failure for a switch
+            if rc != 0 and 'already' not in message.lower() and 'not_in' not in message.lower():
+                error = f'{verb}: {message or rc}'
+            time.sleep(2)
+        elif verb == 'delete':
+            # the chip refuses to delete the profile in use: switch it off first
+            rc, message, _ = lpac('profile', 'disable', iccid, '1')
+            if rc == 0:
+                time.sleep(2)
+            rc, message, _ = lpac_delete(iccid)
+            if rc != 0:
+                error = f'delete: {message or rc}'
+            else:
+                # the operator's delete notice; a failure here deletes nothing
+                lpac('notification', 'process', '-a', '-r', timeout=120)
+        elif verb == 'download':
+            args = ['profile', 'download', '-a', code[0]]
+            if code[1]:
+                args += ['-c', code[1]]
+            rc, message, data = lpac(*args, timeout=240)
+            if rc != 0:
+                detail = data if isinstance(data, str) and data else ''
+                error = 'download: ' + (f'{message} ({detail})' if detail else (message or str(rc)))
+            else:
+                lpac('notification', 'process', '-a', '-r', timeout=120)
+        code, message, data = lpac('profile', 'list', timeout=90)
+        if code == 0:
+            state['profiles'] = profiles(data)
+        elif not error:
+            error = f'list: {message or code}'
+        enabled = next((p['iccid'] for p in state.get('profiles', []) if p['enabled']), '')
+        if verb in ('enable', 'disable') or (verb == 'delete' and was_on == iccid):
+            state['manifest'] = manifest_for(enabled, sim_plmn()) if enabled else ''
+            set_manifest(state['manifest'])
+    finally:
+        restart = restart if verb != 'download' else sitd in ('active', 'activating', 'reloading')
+        if restart and modem_online():
+            systemctl('start', '--no-block', 'omamobile-sitd.service')
+        state.update(busy='', error=error)
+        write_state(state)
+    return 0 if not error else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# The Settings app's eSIM page: one action on the eSIM chip as root
+# (list, enable-ICCID, disable-ICCID, delete-ICCID, download-TOKEN), started through polkit
+# (50-omamobile-esim.rules). The phone service stops for it and starts again.
+[Unit]
+Description=eSIM profiles: %i
+ConditionPathExists=/usr/bin/lpac
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/omamobile-settings/esim %i
+TimeoutStartSec=300

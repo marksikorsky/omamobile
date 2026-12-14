@@ -5,6 +5,8 @@
     <file>AboutPage.qml</file>
     <file>DisplayPage.qml</file>
     <file>BatteryPage.qml</file>
+    <file>EsimPage.qml</file>
+    <file>icons/sim.svg</file>
     <file>icons/battery.svg</file>
     <file>icons/display.svg</file>
     <file>catalog.json</file>
