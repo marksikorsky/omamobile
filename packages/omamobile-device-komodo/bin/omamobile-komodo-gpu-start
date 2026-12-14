@@ -33,6 +33,18 @@ rm -f "$ready"
 # The watchdog resets the phone if the GPU probe wedges the kernel. It feeds
 # for at most 60 seconds; successful or failed probes stop it with the magic
 # close character. The timeout path deliberately omits that character.
+# When systemd's runtime watchdog already holds watchdog0 (system.conf
+# WatchdogDevice), a wedged kernel stops its feeding too: that is the guard.
+systemd_wdt() {
+  [[ $(systemctl show -p RuntimeWatchdogUSec --value 2>/dev/null) =~ ^[1-9] ]] || return 1
+  local dev
+  dev=$(systemctl show -p WatchdogDevice --value 2>/dev/null)
+  [[ -z $dev || $dev == /dev/watchdog || $dev == /dev/watchdog0 ]]
+}
+if systemd_wdt; then
+  log "watchdog0 is systemd's runtime watchdog; it guards the probe"
+  watchdog_pid=
+else
 (
   exec 3>/dev/watchdog0 || exit 1
   echo $$ > /run/komodo-gpu-watchdog.pid
@@ -51,8 +63,10 @@ if ! kill -0 "$watchdog_pid" 2>/dev/null; then
   log 'could not start watchdog feeder; refusing the GPU probe'
   exit 1
 fi
+fi
 
 stop_watchdog() {
+  [[ -n $watchdog_pid ]] || return 0
   kill -TERM "$watchdog_pid" 2>/dev/null || true
   wait "$watchdog_pid" 2>/dev/null || true
 }

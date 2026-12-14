@@ -39,6 +39,25 @@ for path in \
   usr/lib/systemd/system/omamobile-komodo-root-ready.service \
   usr/lib/systemd/system/omamobile-komodo-gpu.service \
   usr/lib/modprobe.d/omamobile-komodo-gpu.conf \
+  usr/lib/modprobe.d/omamobile-komodo-clk-acpm.conf \
+  usr/lib/modprobe.d/komodo-audio.conf \
+  usr/lib/modprobe.d/komodo-modem.conf \
+  usr/bin/omamobile-komodo-modem-up \
+  usr/bin/komodo-aoc-start \
+  usr/lib/systemd/system/omamobile-aoc.service \
+  usr/lib/systemd/system/multi-user.target.wants/omamobile-aoc.service \
+  usr/lib/systemd/system/omamobile-komodo-modem-boot.service \
+  usr/lib/systemd/system/omamobile-komodo-modem-svc.service \
+  usr/lib/systemd/system/omamobile-modem.service.d/10-komodo-no-start.conf \
+  usr/lib/systemd/system/omamobile-sitd.service.d/10-device-modem.conf \
+  usr/lib/systemd/system/omamobile-sitd.service.d/20-komodo-restart.conf \
+  usr/lib/omamobile/modem-sit.conf.d/50-komodo.conf \
+  usr/lib/omamobile-vendor/profiles/modem-svc.conf \
+  usr/share/alsa/ucm2/Google/komodo/HiFi.conf \
+  usr/share/alsa/ucm2/conf.d/aoc-snd-card/google,komodo-aoc-snd-card.conf \
+  usr/share/wireplumber/wireplumber.conf.d/55-komodo-aoc.conf \
+  usr/lib/udev/rules.d/20-omamobile-torch.rules \
+  usr/lib/systemd/system.conf.d/10-komodo-watchdog.conf \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-root-ready.service \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-gpu.service \
   usr/lib/systemd/network/20-usb-gadget.network \
@@ -65,5 +84,21 @@ probe_line=$(grep -nF 'if ! modprobe panthor;' bin/omamobile-komodo-gpu-start | 
 [[ -n $marker_line && -n $probe_line && $marker_line -lt $probe_line ]] || fail "GPU attempt marker precedes probe"
 [[ $(grep -cF 'if ! modprobe panthor;' bin/omamobile-komodo-gpu-start) == 1 ]] || fail "GPU driver is loaded only by the guard"
 [[ " $(sed -n 's/^DTB_OVERLAYS="\(.*\)"$/\1/p' device.conf) " != *' wifi-host-test '* ]] || fail "unverified Wi-Fi overlay is not selected"
-grep -q '^DTB_OVERLAYS="synaptics-touch-test gpu-test"$' device.conf || fail "only the individually qualified touch and guarded GPU overlays are selected"
+grep -qE '^DTB_OVERLAYS="(synaptics-touch-test gpu-test|modem-cpif)?"$' device.conf || fail "only the individually qualified overlays are selected (touch and the guarded GPU, or the modem's CPIF node)"
 pass "unverified Wi-Fi is excluded and GPU loading stays guarded"
+
+grep -qE '^options clk_acpm zumapro_gpu_max_khz=[0-9]+$' "$tmp/pkg/usr/lib/modprobe.d/omamobile-komodo-clk-acpm.conf" \
+  || fail "the GPU clock file sets clk_acpm's zumapro_gpu_max_khz"
+# Every row of the 9 Pro XL's BCL caps its GPU at 723 MHz (google-bcl freq_qos, stock dtbo)
+(( $(sed -n 's/^options clk_acpm zumapro_gpu_max_khz=//p' vendor/modprobe.d/omamobile-komodo-clk-acpm.conf) <= 723000 )) \
+  || fail "the GPU's ceiling stays at or below the 9 Pro XL's BCL cap, 723 MHz"
+pass "the GPU clock file sets a ceiling of at most 723 MHz"
+
+for unit in vendor/systemd/system/*.service; do
+  exe=$(sed -n 's/^ExecStart=\([^ ]*\).*/\1/p' "$unit" | head -1)
+  [[ $exe != /usr/local/* && $exe != /etc/* ]] || fail "$unit starts a packaged program, not a hand-copied one"
+done
+grep -qxF 'options cpif keep_link_up=0' vendor/modprobe.d/komodo-modem.conf || fail "the modem link follows the CP's idle power-off"
+grep -qxF 'options pcie_gs201_cp elbi_order=2' vendor/modprobe.d/komodo-modem.conf || fail "the ELBI reset comes after the PHY is on"
+grep -qE '^follow_screen = yes$' vendor/omamobile/modem-sit.conf.d/50-komodo.conf || fail "the modem is told when the panel goes off"
+pass "the modem's link options and screen state, and the units' programs, are the package's"

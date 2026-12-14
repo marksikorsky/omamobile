@@ -32,17 +32,54 @@ package() {
     "$pkgdir/usr/share/uwsm/env.d/omamobile-komodo-gpu"
   install -Dm644 "$startdir/vendor/modprobe.d/omamobile-komodo-gpu.conf" \
     "$pkgdir/usr/lib/modprobe.d/omamobile-komodo-gpu.conf"
+  install -Dm644 "$startdir/vendor/modprobe.d/omamobile-komodo-clk-acpm.conf" \
+    "$pkgdir/usr/lib/modprobe.d/omamobile-komodo-clk-acpm.conf"
   install -Dm644 "$startdir/vendor/systemd/network/20-usb-gadget.network" \
     "$pkgdir/usr/lib/systemd/network/20-usb-gadget.network"
   install -Dm644 "$startdir/vendor/NetworkManager/conf.d/10-omamobile-usb.conf" \
     "$pkgdir/usr/lib/NetworkManager/conf.d/10-omamobile-usb.conf"
   install -Dm644 "$startdir/vendor/udev/rules.d/10-omamobile-storage.rules" \
     "$pkgdir/usr/lib/udev/rules.d/10-omamobile-storage.rules"
+  install -Dm644 "$startdir/vendor/udev/rules.d/20-omamobile-torch.rules" \
+    "$pkgdir/usr/lib/udev/rules.d/20-omamobile-torch.rules"
+  install -Dm644 "$startdir/vendor/systemd/system.conf.d/10-komodo-watchdog.conf" \
+    "$pkgdir/usr/lib/systemd/system.conf.d/10-komodo-watchdog.conf"
+  # The modem, the AoC sound card and the GPU clock: bring-up files that
+  # were hand-copied to /etc and /usr/local until 0.0.6 (delete those copies
+  # when this version is installed: a file in /etc/modprobe.d or
+  # /etc/systemd/system hides the package's).
+  install -Dm755 "$startdir/bin/omamobile-komodo-modem-up" \
+    "$pkgdir/usr/bin/omamobile-komodo-modem-up"
+  install -Dm755 "$startdir/bin/komodo-aoc-start" \
+    "$pkgdir/usr/bin/komodo-aoc-start"
+  local f
+  for f in komodo-audio.conf komodo-modem.conf; do
+    install -Dm644 "$startdir/vendor/modprobe.d/$f" "$pkgdir/usr/lib/modprobe.d/$f"
+  done
+  for f in omamobile-aoc.service omamobile-komodo-modem-boot.service \
+           omamobile-komodo-modem-svc.service \
+           omamobile-modem.service.d/10-komodo-no-start.conf \
+           omamobile-sitd.service.d/10-device-modem.conf \
+           omamobile-sitd.service.d/20-komodo-restart.conf; do
+    install -Dm644 "$startdir/vendor/systemd/system/$f" "$pkgdir/usr/lib/systemd/system/$f"
+  done
+  install -Dm644 "$startdir/vendor/omamobile/modem-sit.conf.d/50-komodo.conf" \
+    "$pkgdir/usr/lib/omamobile/modem-sit.conf.d/50-komodo.conf"
+  install -Dm644 "$startdir/vendor/omamobile-vendor/profiles/modem-svc.conf" \
+    "$pkgdir/usr/lib/omamobile-vendor/profiles/modem-svc.conf"
+  install -Dm644 "$startdir/vendor/alsa-ucm2/Google/komodo/HiFi.conf" \
+    "$pkgdir/usr/share/alsa/ucm2/Google/komodo/HiFi.conf"
+  install -Dm644 "$startdir/vendor/alsa-ucm2/conf.d/aoc-snd-card/google,komodo-aoc-snd-card.conf" \
+    "$pkgdir/usr/share/alsa/ucm2/conf.d/aoc-snd-card/google,komodo-aoc-snd-card.conf"
+  install -Dm644 "$startdir/vendor/wireplumber/wireplumber.conf.d/55-komodo-aoc.conf" \
+    "$pkgdir/usr/share/wireplumber/wireplumber.conf.d/55-komodo-aoc.conf"
   install -d "$pkgdir/usr/lib/systemd/system/multi-user.target.wants"
   ln -s ../omamobile-komodo-root-ready.service \
     "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-root-ready.service"
   ln -s ../omamobile-komodo-gpu.service \
     "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-gpu.service"
+  ln -s ../omamobile-aoc.service \
+    "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/omamobile-aoc.service"
   install -Dm644 "$startdir/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
