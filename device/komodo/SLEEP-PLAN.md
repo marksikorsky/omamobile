@@ -78,3 +78,7 @@ excludes wake time and network recovery. Wi-Fi and mobile data were
 interrupted and restored after wake. Resume still reported a UFS lane
 calibration warning. Keep automatic suspend disabled pending storage,
 radio reachability and repeated wake validation.
+
+The gated on-phone order for the open suspend and power changes (Wi-Fi
+hook, AK7375, CS40L26 and UFS resume, and the wired power meter) is in
+[SUSPEND-RUNBOOK](SUSPEND-RUNBOOK.md).
