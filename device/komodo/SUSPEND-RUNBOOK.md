@@ -202,7 +202,8 @@ this radio, a pending restore.
 *Risk:* low; it only acts in a systemd sleep.
 
 **3.3 One sleep with Wi-Fi up. (ask: screen dark, Wi-Fi drops for the sleep)**
-Run 2.2. *Pass, in addition:* both hook messages in the journal; no pending
+Run 2.2. *Pass, in addition:* both hook messages in the journal (`Komodo Wi-Fi
+host detached` before the sleep, `Komodo Wi-Fi host restored` after); no pending
 directory under `/run` afterwards; within about 15 s NetworkManager
 reconnects; a fresh scan lists access points and
 `curl -4 --interface wlp1s0 --max-time 10 -sS -o /dev/null -w '%{http_code}\n' https://example.org/`
@@ -296,10 +297,14 @@ input device on this build: record and skip to phase 6.
 **5.4 Sleep with an effect playing. (ask: haptics and dark screen)**
 
 ```sh
-python3 /run/ff-rumble --ms 4000 --strength 20 &
-sleep 0.5; rtcwake -m no -s 60 && systemctl --check-inhibitors=yes suspend
+rtcwake -m no -s 60
+python3 /run/ff-rumble --ms 2000 --strength 20 & systemctl --check-inhibitors=yes suspend
 ```
 
+`ff-rumble` plays at most 2 s, so the suspend has to start inside that
+window: check that `PM: suspend entry` comes less than 2 s after the
+command (`journalctl -k -o short-monotonic`). If it came later the effect
+had already ended and this step is inconclusive, not passed.
 *Pass:* the buzz stops when the phone sleeps (the human feels it); none
 during the sleep; no buzz on wake; `dmesg` has no `failed to stop`
 warning; afterwards 5.2 plays normally.
