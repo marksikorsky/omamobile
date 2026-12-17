@@ -9,7 +9,8 @@ and does not touch I2C, charger settings, USB roles or sleep policy.
 
 From `device/komodo/bringup`, run `python3 -B test-wired-power.py` on the host.
 Fixtures cover a missing USB Type-C port manager (TCPM), several advertised
-states, changing limits, missing readings and a simulated one-minute window.
+states, changing limits, missing readings, a gauge without `temp` and a
+simulated one-minute window.
 
 ## W1. Identify the baseline
 
@@ -41,12 +42,23 @@ With stable charging, run `python3 -B wired-power.py --measure`. It samples
 readings, elapsed seconds and a quality flag. A missing or changing port,
 a charging interruption, an inconsistent sample or a long gap can invalidate
 the window. A consistently absent TCPM still allows a battery-only estimate.
+The estimate is given only while the charger is online and the battery
+reports `Charging` for the whole window. Any other status, at a charge
+limit for example, makes the window `not-charging` (or `unstable` if the
+status changes during it), and `mean_battery_w` is null.
 
 When `quality` is `battery-only`, `mean_battery_w` is the time-weighted mean
 of battery current_avg (µA) times voltage_now (µV), divided by 10¹².
 The gauge averages current internally. A negative value means a net loss.
+The estimate uses only `voltage_now` and `current_avg`. `capacity` is a
+validity check, not part of the estimate: every sample must report it,
+between 0 and 100, and a positive `voltage_now`, or the window is
+`missing-data`.
 The temperature field `temp` is in tenths of a degree Celsius and
-`peak_temp_c` is the highest sampled battery temperature in °C.
+`peak_temp_c` is the highest sampled battery temperature in °C. The
+MAX77779 gauge withholds `temp` when its firmware is unknown or
+uncalibrated. Then `temp` is null, and `peak_temp_c` is null when any
+sample lacks it. The power estimate is still given.
 
 Changes between samples can be missed. The phone's workload and conversion
 losses affect the result. Use matched windows and record the source and

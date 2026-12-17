@@ -119,8 +119,10 @@ def analyze(points):
         return dict(result, quality="unstable")
     if frames[0]["online"] != 1 or frames[0]["status"] != "Charging":
         return dict(result, quality="not-charging")
+    # Not temp: the MAX77779 gauge withholds it when its firmware is unknown
+    # or uncalibrated, and the estimate doesn't need it.
     for f in frames:
-        if any(f[key] is None for key in ("voltage_now", "current_avg", "temp", "capacity")):
+        if any(f[key] is None for key in ("voltage_now", "current_avg", "capacity")):
             return dict(result, quality="missing-data")
         if f["voltage_now"] <= 0 or not 0 <= f["capacity"] <= 100:
             return dict(result, quality="missing-data")
@@ -128,11 +130,13 @@ def analyze(points):
     # Preserve the gauge's sign. A plugged-in phone can still drain its battery.
     watts = [(t, f["current_avg"] * f["voltage_now"] / 1e12) for t, f in points]
     joules = sum((b - a) * (u + v) / 2 for (a, u), (b, v) in zip(watts, watts[1:]))
+    temps = [f["temp"] for f in frames]
     return dict(
         result,
         quality="battery-only",
         mean_battery_w=round(joules / seconds, 3),
-        peak_temp_c=max(f["temp"] for f in frames) / 10,
+        # Only a peak over every sample: null when the gauge withheld any.
+        peak_temp_c=None if None in temps else max(temps) / 10,
     )
 
 

@@ -100,6 +100,28 @@ class Meter(unittest.TestCase):
         loss = dict(frame, current_avg=-100000)
         self.assertEqual(wired.analyze([(0, loss), (4, loss)])["mean_battery_w"], -0.4)
 
+    def test_missing_temp(self):
+        # An unknown or uncalibrated gauge firmware withholds temp: the
+        # estimate stands on voltage, current and capacity, the peak is null.
+        frame = wired.sample()
+        (self.gauge / "temp").unlink()
+        bare = wired.sample()
+        self.assertIsNone(bare["temp"])
+        result = wired.analyze([(0, bare), (5, bare)])
+        self.assertEqual(result["quality"], "battery-only")
+        self.assertEqual(result["mean_battery_w"], 4.8)
+        self.assertIsNone(result["peak_temp_c"])
+        result = wired.analyze([(0, frame), (5, bare), (10, frame)])
+        self.assertEqual(result["mean_battery_w"], 4.8)
+        self.assertIsNone(result["peak_temp_c"])
+        self.assertEqual(wired.analyze([(0, frame), (5, frame)])["peak_temp_c"], 31.4)
+        for key in ("voltage_now", "current_avg", "capacity"):
+            with self.subTest(key=key):
+                other = dict(bare, **{key: None})
+                result = wired.analyze([(0, bare), (5, other)])
+                self.assertEqual(result["quality"], "missing-data")
+                self.assertIsNone(result["mean_battery_w"])
+
     def test_transitions(self):
         frame = wired.sample()
         for key, value in [
@@ -107,7 +129,7 @@ class Meter(unittest.TestCase):
             ("tcpm_limit_ua", 1500000), ("input_limit_ua", 500000),
             ("charge_setting_ua", 1000000), ("udc", "configured"),
             ("status", "Full"), ("voltage_now", None), ("current_avg", None),
-            ("capacity", 101), ("temp", None),
+            ("capacity", 101),
         ]:
             with self.subTest(key=key):
                 other = dict(frame, **{key: value})
