@@ -176,7 +176,9 @@ human.
 
 ```sh
 s0=$(cat /sys/power/suspend_stats/success); r0=$(cat /sys/class/rtc/rtc0/since_epoch)
-rtcwake -m no -s 60 && systemctl --check-inhibitors=yes suspend
+# a sleep inhibitor (the modem's above all) is a stop, never something to pass
+systemd-inhibit --list --mode=block | grep -w sleep && exit 1
+rtcwake -m no -s 60 && systemctl suspend
 # after the wake, from a fresh login:
 r1=$(cat /sys/class/rtc/rtc0/since_epoch); echo "slept $((r1 - r0)) s by the RTC"
 cat /sys/power/suspend_stats/success /sys/power/suspend_stats/fail /sys/power/pm_wakeup_irq
@@ -189,6 +191,9 @@ up by one and `fail` unchanged; an RTC length near 60 s; a fresh
 key; the storage check is clean; the UFS lines recorded as K0's baseline
 (the calibration warning SLEEP-PLAN describes is expected here and is what
 phase 6 compares against).
+`systemctl --check-inhibitors=yes` is not used: it also refuses whenever
+the owner's session is logged in, which on a phone in use is always
+(2026-12-17). The block-inhibitor check before the alarm takes its place.
 *Stop:* the request refused (read the inhibitor list), no entry line, a
 dark phone after 2 minutes, any storage line.
 *Rollback:* none. *Risk:* medium: a first sleep on a boot can hang.
@@ -305,7 +310,7 @@ input device on this build: record and skip to phase 6.
 
 ```sh
 rtcwake -m no -s 60
-python3 /run/ff-rumble --ms 2000 --strength 20 & systemctl --check-inhibitors=yes suspend
+python3 /run/ff-rumble --ms 2000 --strength 20 & systemctl suspend
 ```
 
 `ff-rumble` plays at most 2 s, so the suspend has to start inside that
