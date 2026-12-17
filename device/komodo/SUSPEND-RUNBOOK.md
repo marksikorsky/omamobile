@@ -89,7 +89,7 @@ anything else and check `uname -r` would match.
 cat /sys/power/mem_sleep /sys/power/state
 grep -h . /etc/systemd/sleep.conf.d/* /usr/lib/systemd/sleep.conf.d/* 2>/dev/null
 ls /sys/class/rtc/rtc0/wakealarm
-U=$(ls -d /sys/devices/platform/*/*.ufs /sys/devices/platform/*.ufs 2>/dev/null); echo "$U"
+U=$(find /sys/devices/platform -maxdepth 2 -type d -name '*.ufs'); echo "$U"
 cat $U/spm_lvl $U/spm_target_link_state $U/rpm_lvl $U/power_info/* 2>/dev/null
 ls /sys/devices/system/cpu/cpu0/cpuidle/ 2>/dev/null
 ls /usr/lib/systemd/system-sleep/ /etc/systemd/system-sleep/ 2>/dev/null
@@ -110,6 +110,11 @@ on a key); more than one UFS host; a sleep hook nobody can account for; a
 deeper cpuidle state with no hook that keeps the cores in WFI for a sleep
 (on the 9a, C2 through s2idle's own path gave silent no-wakes): ask the
 maintainer before any sleep.
+*Note:* a `komodo-wifi-sleep` hook already in `system-sleep/` from earlier
+work is a second variable for phase 2: move it to `/run/komodo-wifi-sleep`
+(ask) and put it back only in phase 3.
+*Note:* `suspend_stats` above zero means this boot already slept; record
+how (with the modem up or not) before going on.
 *Note:* if `mem_sleep` shows `[deep]`, every sleep below first runs
 `echo s2idle > /sys/power/mem_sleep` (lost at reboot, nothing persistent).
 *Risk:* none.
@@ -149,10 +154,12 @@ the results in WIRED-POWER.md under a dated heading.
 This is the reference every later stage is compared against.
 
 **2.1 A boot without the modem. (ask: reboot)** Get a boot in which the
-modem's drivers never load: the shell's Modem switch set to Off where it is
-offered, then `systemctl reboot` (which stops the modem cleanly; never
-`reboot-to` with the modem up). If the switch is not offered on this build,
-stop and decide with the maintainer how this boot skips the modem.
+modem's drivers never load. On the komodo development build (2026-12-17)
+the modem starts from `omamobile-komodo-modem-boot.service` and the shell
+has no Modem switch (`omamobile-modem-switch status` reports
+`available:false`), so: `systemctl disable omamobile-komodo-modem-boot.service`,
+then `systemctl reboot` (which stops the modem cleanly; never `reboot-to`
+with the modem up). Where the switch is offered, use it instead.
 *Pass after boot:* `omamobile-modem-sleep-policy check` and
 `systemd-inhibit --list` show no `omamobile-modem` block; no
 `/sys/module/cpif`; Wi-Fi radio off for this phase (`nmcli radio wifi off`,
@@ -160,8 +167,8 @@ so the Wi-Fi stall #1468 describes is not in the baseline); the shell's
 auto-sleep off for the session (it puts a screen-off wake back to sleep
 after 5 s, which looks like a no-wake from the laptop); NFC polling
 stopped if `neard` runs.
-*Rollback:* switch the modem back on and `systemctl reboot` at the end of
-the runbook.
+*Rollback:* `systemctl enable omamobile-komodo-modem-boot.service` (or the
+switch back on) and `systemctl reboot` at the end of the runbook.
 *Risk:* low. The phone has no cellular service for these phases: tell the
 human.
 
