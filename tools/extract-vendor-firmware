@@ -153,6 +153,13 @@
 # and BCM.hcd belong to other revisions, and the Bluetooth destination
 # carries no revision. Select this set only for an independently identified
 # G6BB V27 module. The image alone cannot identify the installed radio.
+# On the phone, brcmfmac names the chip and its revision in the kernel log:
+# as root (or a member of the journal group, the systemd-journal group on
+# Arch), `journalctl -k -b | grep 'chip BCM4390'`; `dmesg` also works as
+# root. This set needs revision 5, "BCM4390/5", the B1. On a Komodo with
+# that chip, brcmfmac was seen to request brcm/brcmfmac4390b1-pcie with this
+# B1 set staged. That rules a wrong chip revision out, but nothing in this
+# tree reads which module (G6BB V27 or another) carries the chip.
 #
 # The Pixel 8 Pro (-d husky; <board> is "google,zuma-husky"): Wi-Fi, Bluetooth
 # and haptics:
@@ -304,7 +311,10 @@ Usage: extract-vendor-firmware [-d DEV] [-o OUTDIR] [-w WORKDIR] [-f] SOURCE
   -d DEV   cheetah (default), panther, lynx, raven, tegu, komodo, husky, akita, kodiak, dipper or enchilada
   -r RADIO komodo: add Wi-Fi and Bluetooth for G6BB_V27_KM4 (BCM4390 B1)
            only if you have identified this module on your phone. Without -r
-           only cs40l26.wmfw is staged, replacing any earlier output
+           only cs40l26.wmfw is staged, replacing any earlier output. The
+           kernel log must show the B1 chip, "BCM4390/5" (on the phone, as
+           root: journalctl -k -b | grep 'chip BCM4390'); it doesn't name
+           the module
   -s SKU   husky: the hardware SKU (androidboot.hardware.sku), which picks the NVRAM
   -f       skip the device checks (android-info.txt board=$DEVICE, the vendor build.prop;
            enchilada's modem image build); dipper always requires vendor/build.prop
