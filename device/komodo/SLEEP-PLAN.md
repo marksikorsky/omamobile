@@ -58,7 +58,9 @@ exceeded 25 ms with power save on. Real touch latency remains untested.
 
 With cameras closed and runtime PM settled, run `sudo python3 lens-idle.py`
 before and after an independently validated sleep cycle, and after each
-camera has streamed and closed. This requires two bound AK7375 actuators,
+camera has streamed and closed. A sleep cycle with the modem up runs
+attended, on the charger, and its boot ends in `systemctl reboot`
+(see System sleep below). This requires two bound AK7375 actuators,
 runtime PM debug attributes and the kernel regulator summary in debugfs.
 Exit 0 means all four per-consumer enable counts are zero. Stop on exit 1
 (a retained vote) or 2 (inconclusive). The check changes no PM state.
@@ -71,10 +73,26 @@ zero after streaming. Rail measurements overlap battery measurements.
 
 ## System sleep remains experimental
 
-A separate development kernel and suspend harness confirmed SoC and
-memory power-down in nine complete cycles. Charge divided by 158.27 s
-inside sleep gave 65.21 mA. One interrupted trial was excluded. This
-excludes wake time and network recovery. Wi-Fi and mobile data were
-interrupted and restored after wake. Resume still reported a UFS lane
-calibration warning. Keep automatic suspend disabled pending storage,
-radio reachability and repeated wake validation.
+A separate development kernel (komodo build #8) and suspend harness
+confirmed SoC and memory power-down in nine complete cycles on
+2026-12-15: one single sleep, then a series of eight. An RTC alarm woke every one
+of them, set for 18 s each time except the eighth (17 s), and the
+measured sleeps lasted 17.05 to 17.91 s. The modem stayed online throughout and the CP was online
+after each exit, so all nine were sleeps with the modem up. Wi-Fi and
+the cellular route came back after each wake. Charge divided by
+158.27 s inside sleep, the sum of all nine, gave 65.21 mA. A further attempt, cut short by
+hand, was excluded. This excludes wake time and network recovery.
+Resume still reported a UFS lane calibration warning.
+
+The runs were attended: the owner was present and stopped the series
+by hand. They were on battery, not on the charger: the cable was out
+before the series began. That broke the rule for sleeps with the modem
+up ([AGENTS.md](../../AGENTS.md), "Suspend with the modem up"): on every
+phone except the Pixel 7 Pro, such a sleep runs attended, on the
+charger, and the boot ends in `systemctl reboot`, until the device has
+its own decision. Komodo has none, so the next run of sleeps with the
+modem up on Komodo is attended, on the charger, and its boot ends in
+`systemctl reboot`.
+
+Keep automatic suspend disabled pending storage, radio reachability
+and repeated wake validation.
