@@ -53,6 +53,18 @@ class ApnSettings(unittest.TestCase):
 
 
 class Derive(unittest.TestCase):
+    def test_ims_needs_an_explicit_flag_for_each_service(self):
+        for kwargs in (dict(radio='off'), dict(registration='searching'),
+                       dict(sim={'state': 'pin'}), dict(voice='false', sms=1)):
+            with self.subTest(kwargs=kwargs):
+                d = bridge.derive(registered_status(**kwargs))
+                self.assertFalse(d['voice_ready'] or d['sms_ready'])
+        status = registered_status(data=True, ready=True)
+        del status['modem']['voice'], status['modem']['sms']
+        d = bridge.derive(status)
+        self.assertFalse(d['voice_ready'] or d['sms_ready'])
+        self.assertEqual(d['state'], mm.STATE_CONNECTED)
+
     def test_states(self):
         cases = [
             (blank_status(), mm.STATE_FAILED, mm.FAILED_SIM_MISSING),
@@ -193,6 +205,68 @@ class NoSim(BridgeTests):
 
 class Registered(BridgeTests):
     status = staticmethod(registered_status)
+
+    def availability(self):
+        return self.client.prop(mm.IMS_PATH, mm.IMS, 'Availability')
+
+    def test_ims_independent_of_packet_state(self):
+        self.push(data=True, registration='roaming')
+        wait_until(lambda: self.modem() == mm.STATE_CONNECTED, 5, 'internet')
+        # Drain the initial availability publication before counting changes.
+        self.signals('StateChanged', lambda got: got and got[-1][3][1] == mm.STATE_CONNECTED,
+                     'connected')
+        offset = len(self.client.named('PropertiesChanged'))
+        bearer, = self.modem('Bearers')
+        for voice, sms in ((False, False), (True, False), (False, True), (True, True)):
+            self.push(voice=voice, sms=sms, ready=voice)
+            wait_until(lambda: self.availability() == (MODEM0, voice, sms), 5, 'IMS update')
+            self.assertEqual(self.modem(), mm.STATE_CONNECTED)
+            self.assertEqual(self.modem('RegistrationState', mm.MODEM_3GPP), mm.REG_ROAMING)
+            self.assertEqual(self.modem('Bearers'), [bearer])
+            self.assertTrue(self.client.prop(bearer, mm.BEARER, 'Connected'))
+            objects = self.client.objects()
+            self.assertNotIn(mm.IMS_PATH, objects)
+            self.assertNotIn(mm.IMS, objects[MODEM0])
+        spin(.1)
+        changes = [s[3][1]['Availability'] for s in self.client.named('PropertiesChanged')[offset:]
+                   if s[0] == mm.IMS_PATH and s[3][0] == mm.IMS]
+        self.assertEqual(changes, [(MODEM0, False, False), (MODEM0, True, False),
+                                   (MODEM0, False, True), (MODEM0, True, True)])
+        self.assertEqual(self.sitd.actions(), [])
+
+    def test_ims_loss_before_start_or_send(self):
+        props = {'number': GLib.Variant('s', OTHER)}
+        path = self.client.call(MODEM0, mm.VOICE, 'CreateCall', 'a{sv}', (props,))[0]
+        msg = self.client.call(MODEM0, mm.MESSAGING, 'Create', 'a{sv}',
+                               (dict(props, text=GLib.Variant('s', 'draft')),))[0]
+        self.push(voice=False, sms=True)
+        wait_until(lambda: self.availability() == (MODEM0, False, True), 5, 'voice lost')
+        self.assertEqual(self.error_of(MODEM0, mm.VOICE, 'CreateCall', 'a{sv}', (props,)),
+                         mm.ERROR_PREFIX + 'WrongState')
+        self.assertEqual(self.error_of(path, mm.CALL, 'Start'), mm.ERROR_PREFIX + 'WrongState')
+        self.assertEqual(self.modem('Calls', mm.VOICE), [path])
+        self.push(voice=True, sms=False)
+        wait_until(lambda: self.availability() == (MODEM0, True, False), 5, 'SMS lost')
+        self.assertEqual(self.error_of(msg, mm.SMS, 'Send'), mm.ERROR_PREFIX + 'WrongState')
+        self.assertEqual(self.client.prop(msg, mm.SMS, 'State'), mm.SMS_UNKNOWN)
+        self.assertEqual(self.client.prop(msg, mm.SMS, 'Text'), 'draft')
+        self.assertEqual(self.sitd.actions(), [])
+
+    def test_ims_loss_preserves_call_and_message(self):
+        self.sitd.status['calls'] = [call('a', 'active')]
+        self.sitd.status['sms']['received'] = ['sit:a']
+        message = dict(id='sit:a', number=SENDER, text='hello there', timestamp='2026-09-29T12:34:56+00:00',
+                       data='', state='received')
+        self.sitd.handlers['sms-list'] = lambda r: [message]
+        self.push()
+        wait_until(lambda: self.modem('Messages', mm.MESSAGING), 5, 'existing SMS')
+        sms, = self.modem('Messages', mm.MESSAGING)
+        active, = self.modem('Calls', mm.VOICE)
+        self.push(voice=False, sms=False)
+        wait_until(lambda: self.availability() == (MODEM0, False, False), 5, 'IMS loss')
+        self.assertEqual(self.client.prop(active, mm.CALL, 'State'), mm.CALL_ACTIVE)
+        self.assertEqual(self.client.prop(sms, mm.SMS, 'State'), mm.SMS_RECEIVED)
+        self.assertEqual(self.sitd.actions(), ['sms-list'])
 
     def test_objects_and_properties(self):
         objects = self.client.objects()
@@ -706,12 +780,14 @@ class Registered(BridgeTests):
         wait_until(lambda: self.client.named('CallAdded'), 5, 'call')
         self.sitd.stop()
         wait_until(lambda: self.client.objects() == {}, 10, 'the modem to go')
+        self.assertEqual(self.availability(), ('/', False, False))
         removed = self.signals('InterfacesRemoved', lambda got: got and got[-1][3][0] == MODEM0,
                                'InterfacesRemoved for the modem')[-1][3]
         self.assertEqual(removed[0], MODEM0)
         self.assertEqual(sorted(removed[1]), sorted(bridge.FULL_INTERFACES))
         self.sitd.start()
         objects = wait_until(lambda: self.client.objects(), 15, 'a new modem')
+        self.assertEqual(self.availability(), (ROOT + '/Modem/1', True, True))
         self.assertEqual(list(objects), [ROOT + '/Modem/1'])
 
     def test_introspection(self):

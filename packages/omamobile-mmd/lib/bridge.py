@@ -57,7 +57,11 @@ def derive(status):
     radio = m.get('radio', 'unknown')
     reg = m.get('registration', 'unknown')
     registered = reg in ('home', 'roaming')
+    # An internet bearer says nothing about IMS registration. In particular
+    # sitd's "ready" means voice, and SMS can be registered on its own.
+    online = sim == 'ready' and radio == 'on' and registered
     d = dict(sim=sim, radio=radio, failed=mm.FAILED_NONE, unlock=mm.LOCK_UNKNOWN, retries={},
+             voice_ready=online and m.get('voice') is True, sms_ready=online and m.get('sms') is True,
              emergency_only=sim != 'ready', data=bool(m.get('data')) and sim == 'ready')
     if sim == 'absent':
         state, d['failed'] = mm.STATE_FAILED, mm.FAILED_SIM_MISSING
@@ -136,6 +140,7 @@ class Bridge:
 
     def export_manager(self):
         self.x.add(mm.PATH, {mm.MM: dict(Version=mm.VERSION), mm.OBJECT_MANAGER: {}}, self.handle_manager)
+        self.x.add(mm.IMS_PATH, {mm.IMS: {}}, self.handle_manager)
 
     def handle_manager(self, interface, method, args, reply):
         if interface == mm.OBJECT_MANAGER and method == 'GetManagedObjects':
@@ -151,12 +156,14 @@ class Bridge:
             self.create_modem(d)
         else:
             self.update_modem(d)
+        self.x.set(mm.IMS_PATH, mm.IMS, Availability=(self.modem, d['voice_ready'], d['sms_ready']))
         self.sync_calls()
         self.sync_messages()
 
     def on_lost(self):
         if self.modem is None:
             return
+        self.x.set(mm.IMS_PATH, mm.IMS, Availability=('/', False, False))
         for path in list(self.calls):
             self.finish_pending_delete(path, MMError('Failed', 'omamobile-sitd went away before call release'))
         for path in list(self.calls) + list(self.messages) + [self.sim, self.bearer]:
@@ -582,6 +589,8 @@ class Bridge:
                 raise unsupported(NOT_YET['emergency'])
             if d['emergency_only']:
                 raise MMError('Unauthorized', 'Only emergency calls are allowed')
+            if not d['voice_ready']:
+                raise MMError('WrongState', 'Voice service is not registered')
             return reply.ok(self.new_call(mm.DIRECTION_OUTGOING, number.strip(), mm.CALL_UNKNOWN))
         if method == 'DeleteCall':
             path = args[0]
@@ -664,6 +673,8 @@ class Bridge:
         if method == 'Start':
             if call['direction'] != mm.DIRECTION_OUTGOING or call['state'] != mm.CALL_UNKNOWN or call['busy']:
                 raise MMError('WrongState', 'This call cannot be started')
+            if not self.derived['voice_ready']:
+                raise MMError('WrongState', 'Voice service is not registered')
             call['busy'] = True
             self.starting += 1
 
@@ -772,6 +783,8 @@ class Bridge:
             raise MMError('WrongState', 'This SMS was already sent')
         if not record['request_id']:
             raise MMError('WrongState', 'A received SMS cannot be sent')
+        if not self.derived['sms_ready']:
+            raise MMError('WrongState', 'SMS service is not registered')
         record['busy'] = True
         self.x.set(path, mm.SMS, State=mm.SMS_SENDING)
 
