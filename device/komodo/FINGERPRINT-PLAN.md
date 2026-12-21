@@ -246,6 +246,31 @@ timeout 30 /usr/lib/omamobile-fp/omamobile-fp-chroot run /vendor/bin/hw/qfp-daem
 - Stop on a Trusty panic or an AoC crash. Calibration (`persist:/qti_fp`) is not given yet: never mount `persist`; a read-only copy comes in F5b once we know the daemon wants it.
 - After: `systemctl stop omamobile-fp-stage`; reboot before the next storage start.
 
+**F5a.1 result, 2026-12-21: the sensor answers.** Slot B #13 (rolled back to #11 afterwards), stage `keys`, then qfp-daemon by hand for 30 s: "Added Fingerprint AIDL service"; through qfs.app `getSensorPropsVer` status 0, QFS4008, fw 40, strength 3, 4 enrollments max. Then `qfp_init` fails -402: `openFrameworkVer` -402, `loadBGEBinsVer` -110, no `/mnt/vendor/persist/qti_fp/vfs_bge.dat`, no `/data/vendor/misc/qti_fp/vfs_calib.dat`, "Error data magic code 0/0, expect 424c4143" ("CALB"). Harmless for now: no Power HAL, no Suez client, no IStats, no `/sys/class/fts/touch_aoi/aoi_set`, `cbge_info_0..7` unset. No crash or panic; the daemon then waits for events.
+
+## 2e. F5b: the factory calibration, read-only
+
+`vfs_bge.dat` (background estimation) is per-phone factory data in `persist:/qti_fp`. `vfs_calib.dat` lived on stock's userdata, which Arch replaced; the daemon may rebuild it from the BGE (stock writes it to `/data`), so only `persist` is copied. `persist` is never mounted and never opened for writing.
+
+**F5b.0, offline (preferred; nothing on the phone is read).** The NV backup already holds `persist` if it is among its 10 partitions. On the Mac, work on a copy of that image:
+```sh
+cp persist.img /tmp/persist-copy.img        # the backup itself is never opened
+debugfs -R 'ls -l /qti_fp' /tmp/persist-copy.img
+mkdir -p ~/komodo-work/qti_fp && debugfs -R 'rdump /qti_fp ~/komodo-work/qti_fp' /tmp/persist-copy.img
+sha256sum ~/komodo-work/qti_fp/qti_fp/*
+```
+(debugfs opens read-only without `-w`.) If `persist` isn't in the backup: the same commands on the phone against the partition found by `PARTNAME=persist`, after checking `ro=1` and that it is not mounted, as the runner's `persist_dump` does.
+
+**F5b.1, install (Linux-owned copy).** On the phone:
+```sh
+install -d -m 0700 /var/lib/omamobile-fp/persist-qti_fp /var/lib/omamobile-fp/persist-qti_fp.orig
+# the files from F5b.0, mode 0600, into both; .orig is never bound and stays as copied
+sha256sum /var/lib/omamobile-fp/persist-qti_fp.orig/* > /var/lib/omamobile-fp/persist-qti_fp.orig/SHA256SUMS
+```
+The runner binds `persist-qti_fp` read-write into the chroot (the daemon may update it); `.orig` is the way back. Never copied off the phone or committed (per-phone data).
+
+**F5b.2, run.** As F5a.1 (slot B #13, `start keys`, qfp-daemon by hand for 30 s). Pass: `loadBGEBinsVer` and `qfp_init` succeed, the daemon reaches its event loop. If `vfs_calib.dat` is still required and not rebuilt: stop and report; that would need a factory calibration we don't have.
+
 ## 3. Risks
 
 - **RPMB (irreversible).** The first storageproxyd write moves Trusty's secure storage on from what stock Android on the other slot knows; stock may then lose its fingerprints/keys and need re-enrolment. Gate F4 only.
