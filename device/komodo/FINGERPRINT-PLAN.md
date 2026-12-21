@@ -128,7 +128,7 @@ dtc -q -I dtb -O dts /tmp/f2.dtb | grep -A6 'fingerprint {'
 - Expect: the phone answers with a new boot id.
 - Stop if: no answer in 2 min: wait for the watchdog, then ask Mark for Power held ~30 s. Rollback: `systemctl reboot` (slot B is untouched).
 
-**F2.3, read-only checks, then one module.**
+**F2.3, read-only checks, then one module.** Copy the module after the jump (`/run` is new): `tools/phone-ssh 'cat > /run/qcom-qbt.ko' < qcom-qbt.ko`. As root on the phone:
 ```sh
 cat /sys/kernel/debug/regulator/regulator_summary | grep -i udfps   # udfps-1v85, 0 users, off or on
 ls -l /dev/trusty-ipc-dev0
