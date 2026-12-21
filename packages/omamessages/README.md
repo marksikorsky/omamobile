@@ -7,6 +7,12 @@ its own repository, [omamessages](https://github.com/derekross/omamessages)
 
 - It depends on `omatel-agent` ([packages/omatel](../omatel)), the
   background service that talks to the modem.
+- Since 0.2.2-2 Send, Enter and Retry follow `Messages1.Ready`.
+  History and drafts remain available offline. A pending request
+  disables duplicate submissions in that conversation. Acceptance by
+  the agent clears the submitted draft and preserves later edits.
+  Independent SMS status requires omatel-agent 0.2.4-3 and
+  omamobile-mmd 0.1.6 or later.
 - Its `Cargo.lock` pins omatel's crates to an omatel release tag; cargo
   fetches them from git in `prepare()`.
 - Up to 0.1.1 the package was built from omatel. The name is unchanged, so

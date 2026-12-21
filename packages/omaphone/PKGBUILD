@@ -14,20 +14,23 @@
 # pinned tag, in prepare(), and builds offline.
 pkgname=omaphone
 pkgver=0.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Phone: dialpad with smart dial, call log, favorites, contacts and the in-call screen"
 arch=(aarch64)
 url="https://github.com/derekross/omaphone"
 license=('GPL-3.0-or-later' 'MIT')
 depends=('omatel-agent>=0.2.1' gcc-libs glib2 glibc 'gtk4>=4.14' 'libadwaita>=1.5' sqlite hicolor-icon-theme)
-makedepends=(cargo git pkgconf gtk4 libadwaita sqlite)
+makedepends=(cargo git pkgconf gtk4 libadwaita sqlite patch)
 install=omaphone.install
 options=('!debug' '!lto')
-source=("omaphone-$pkgver.tar.gz::https://github.com/derekross/omaphone/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9373997a478f8882119a9775adf366ca40cca0ce3c239403c6604587c6a32b13')
+source=("omaphone-$pkgver.tar.gz::https://github.com/derekross/omaphone/archive/refs/tags/v$pkgver.tar.gz"
+        'ims-readiness.patch')
+sha256sums=('9373997a478f8882119a9775adf366ca40cca0ce3c239403c6604587c6a32b13'
+            '7b732c262ded7acccec900d3a94d26592a3e63f31b8261d31a531f2c2b994121')
 
 prepare() {
   cd "omaphone-$pkgver"
+  patch -Np1 --fuzz=0 -i "$srcdir/ims-readiness.patch"
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 

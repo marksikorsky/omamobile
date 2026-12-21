@@ -1,0 +1,355 @@
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -153,6 +153,10 @@
+     region: RefCell<String>,
+     proxy: RefCell<Option<Messages1Proxy<'static>>>,
+     service: Cell<bool>,
++    sms_ready: Cell<bool>,
++    retry_button: glib::WeakRef<gtk::Button>,
++    // Last local draft for each outstanding handoff, even if its page closes.
++    pending: RefCell<HashMap<i64, String>>,
+     main_list: Rc<ConversationList>,
+     archived: RefCell<Option<Rc<ConversationList>>>,
+     search: gtk::SearchEntry,
+@@ -243,6 +247,9 @@
+             region: RefCell::new(region),
+             proxy: RefCell::new(None),
+             service: Cell::new(false),
++            sms_ready: Cell::new(false),
++            retry_button: glib::WeakRef::new(),
++            pending: RefCell::new(HashMap::new()),
+             main_list,
+             archived: RefCell::new(None),
+             search,
+@@ -329,24 +336,41 @@
+ 
+     fn toast(&self, text: &str) {
+         self.toasts.add_toast(adw::Toast::new(text));
++    }
++
++    fn unavailable(&self) -> &'static str {
++        if self.service.get() {
++            "SMS is unavailable"
++        } else {
++            "Messages service isn't running"
++        }
+     }
+ 
+     fn banner(&self) -> adw::Banner {
+-        let b = adw::Banner::new("Messages service isn't running: you can read, not send");
+-        b.set_revealed(!self.service.get());
++        let b = adw::Banner::new(self.unavailable());
++        b.set_revealed(!self.sms_ready.get());
+         self.banners.borrow_mut().push(b.clone());
+         b
+     }
+ 
+-    fn set_service(self: &Rc<Self>, up: bool) {
++    fn set_service(&self, up: bool, ready: bool) {
+         if self.service.replace(up) != up {
+             tracing::info!(up, "messages service");
+         }
++        let ready = up && ready;
++        let lost = self.sms_ready.replace(ready) && !ready;
+         self.banners.borrow_mut().retain(|b| {
+-            b.set_revealed(!up);
++            b.set_title(self.unavailable());
++            b.set_revealed(!ready);
+             b.root().is_some() || b.parent().is_some()
+         });
++        if let Some(button) = self.retry_button.upgrade() {
++            button.set_sensitive(ready);
++        }
+         if let Some(t) = self.thread.borrow().as_ref() {
++            if lost {
++                self.save_thread_draft(t);
++            }
+             self.update_send(t);
+         }
+     }
+@@ -475,24 +499,32 @@
+             .cache_properties(zbus::proxy::CacheProperties::No)
+             .build()
+             .await?;
+-        let mut owners = proxy.inner().receive_owner_changed().await?;
++        let mut events = status_events(proxy.inner(), "Ready").await?;
+         let mut changes = proxy.receive_messages_changed().await?;
+-        let up = activate_service(&conn).await;
++        let mut up = activate_service(&conn).await;
++        let ready = up && proxy.ready().await.unwrap_or(false);
+         {
+             let Some(ui) = weak.upgrade() else {
+                 return Ok(());
+             };
+-            *ui.proxy.borrow_mut() = Some(proxy);
+-            ui.set_service(up);
++            *ui.proxy.borrow_mut() = Some(proxy.clone());
++            ui.set_service(up, ready);
+         }
+         let weak2 = weak.clone();
+         glib::MainContext::default().spawn_local(async move {
+-            while let Some(owner) = owners.next().await {
++            while let Some(event) = events.next().await {
+                 let Some(ui) = weak2.upgrade() else { break };
+-                ui.set_service(owner.is_some());
+-                if owner.is_some() {
++                if let Some(owner) = event {
++                    up = owner;
++                    ui.set_service(up, false);
++                }
++                ui.set_service(up, up && proxy.ready().await.unwrap_or(false));
++                if event == Some(true) {
+                     ui.refresh_all();
+                 }
++            }
++            if let Some(ui) = weak2.upgrade() {
++                ui.set_service(false, false);
+             }
+         });
+         while let Some(signal) = changes.next().await {
+@@ -746,7 +778,7 @@
+     }
+ 
+     /// An action sheet: a dialog that sits at the bottom on a phone.
+-    fn sheet(self: &Rc<Self>, title: &str, items: Vec<SheetItem>) {
++    fn sheet(self: &Rc<Self>, title: &str, items: Vec<SheetItem>) -> Vec<gtk::Button> {
+         self.close_sheet();
+         let dialog = adw::Dialog::builder()
+             .title(title)
+@@ -759,7 +791,7 @@
+         col.set_margin_end(12);
+         col.set_margin_bottom(12);
+         col.set_size_request(300, -1);
+-        let items: Vec<Rc<dyn Fn()>> = items
++        let buttons = items
+             .into_iter()
+             .map(|(text, destructive, f)| {
+                 let b = gtk::Button::with_label(&text);
+@@ -768,24 +800,22 @@
+                 if destructive {
+                     b.add_css_class("destructive-action");
+                 }
+-                let f: Rc<dyn Fn()> = Rc::from(f);
+                 let weak = Rc::downgrade(self);
+-                let ff = f.clone();
+                 b.connect_clicked(move |_| {
+                     if let Some(ui) = weak.upgrade() {
+                         ui.close_sheet();
+                     }
+-                    ff();
++                    f();
+                 });
+                 col.append(&b);
+-                f
++                b
+             })
+             .collect();
+-        drop(items);
+         tv.set_content(Some(&col));
+         dialog.set_child(Some(&tv));
+         dialog.present(Some(&self.window));
+         *self.sheet.borrow_mut() = Some(dialog);
++        buttons
+     }
+ 
+     fn close_sheet(&self) {
+@@ -972,10 +1002,13 @@
+     }
+ 
+     fn open_thread(self: &Rc<Self>, id: i64) {
+-        let Ok(Some(c)) = self.store.conversation(id) else {
++        self.save_draft();
++        let Ok(Some(mut c)) = self.store.conversation(id) else {
+             return;
+         };
+-        self.save_draft();
++        if let Some(text) = self.pending.borrow().get(&id) {
++            c.draft.clone_from(text);
++        }
+         self.close_sheet();
+         self.nav.pop_to_tag("list");
+         // An archived list stays underneath when that's where we came from.
+@@ -1087,9 +1120,10 @@
+         tv.set_content(Some(&scroller));
+         tv.add_bottom_bar(&composer);
+         tv.set_bottom_bar_style(adw::ToolbarStyle::Raised);
++        // The previous page can still be animating out when another
++        // conversation opens. No navigation operation needs a thread tag.
+         let page = adw::NavigationPage::builder()
+             .title(&name)
+-            .tag("thread")
+             .child(&tv)
+             .build();
+ 
+@@ -1263,12 +1297,11 @@
+     fn update_send(&self, t: &Thread) {
+         let text = Self::composer_text(t);
+         let has_text = !text.trim().is_empty();
+-        t.send.set_sensitive(has_text && self.service.get());
+-        t.send.set_tooltip_text(Some(if self.service.get() {
+-            "Send"
+-        } else {
+-            "The messages service isn't running"
+-        }));
++        let ready = self.sms_ready.get();
++        t.send
++            .set_sensitive(has_text && ready && !self.pending.borrow().contains_key(&t.conv));
++        t.send
++            .set_tooltip_text(Some(if ready { "Send" } else { self.unavailable() }));
+         match segments::label(&text) {
+             Some(l) => {
+                 t.counter.set_label(&l);
+@@ -1281,8 +1314,12 @@
+     fn save_thread_draft(&self, t: &Thread) {
+         let text = Self::composer_text(t);
+         if *t.saved_draft.borrow() != text {
++            if let Some(latest) = self.pending.borrow_mut().get_mut(&t.conv) {
++                latest.clone_from(&text);
++            }
+             if let Err(e) = self.store.set_draft(t.conv, &text) {
+                 tracing::warn!(error = %e, "saving a draft failed");
++                return;
+             }
+             *t.saved_draft.borrow_mut() = text;
+         }
+@@ -1295,36 +1332,62 @@
+     }
+ 
+     fn send(self: &Rc<Self>, t: &Rc<Thread>) {
+-        let text = Self::composer_text(t).trim_end().to_string();
+-        if text.trim().is_empty() {
++        let draft = Self::composer_text(t);
++        let conv = t.conv;
++        if draft.trim().is_empty() || self.pending.borrow().contains_key(&conv) {
++            return;
++        }
++        // Enter also reaches here when the button is insensitive.
++        self.save_thread_draft(t);
++        if !self.sms_ready.get() {
++            self.toast(self.unavailable());
+             return;
+         }
+         let Some(proxy) = self.proxy() else {
+-            self.toast("The messages service isn't running");
+             return;
+         };
+-        t.buffer.set_text("");
+-        *t.saved_draft.borrow_mut() = String::new();
+-        let _ = self.store.set_draft(t.conv, "");
+-        t.stick_bottom.set(true);
+-        let conv = t.conv;
++        self.pending.borrow_mut().insert(conv, draft.clone());
++        self.update_send(t);
+         let weak = Rc::downgrade(self);
+-        let wt = Rc::downgrade(t);
+         glib::MainContext::default().spawn_local(async move {
+-            let result = proxy.send_to_conversation(conv, &text).await;
++            let result = proxy.send_to_conversation(conv, draft.trim_end()).await;
+             let Some(ui) = weak.upgrade() else { return };
++            let saved = ui.pending.borrow_mut().remove(&conv);
++            // The agent clears the stored draft when it accepts a message.
++            // Keep edits made while waiting, including after reopening the thread.
++            let current = ui.thread.borrow().clone().filter(|t| t.conv == conv);
+             match result {
+-                Ok(id) => tracing::info!(message = id, "message handed to the service"),
+-                Err(e) => {
+-                    tracing::warn!(error = %e, "sending failed");
+-                    ui.toast("Couldn't send the message");
+-                    if let Some(t) = wt.upgrade() {
+-                        if Self::composer_text(&t).is_empty() {
+-                            t.buffer.set_text(&text);
++                Ok(id) => {
++                    tracing::info!(message = id, "message handed to the service");
++                    if let Some(t) = &current {
++                        t.saved_draft.borrow_mut().clear();
++                        if Self::composer_text(t) == draft {
++                            t.buffer.set_text("");
++                            t.stick_bottom.set(true);
++                        } else {
++                            ui.save_thread_draft(t);
++                        }
++                    } else if let Some(edit) =
++                        saved.filter(|text| !text.is_empty() && text != &draft)
++                    {
++                        // Switching conversations saves the edit before the
++                        // agent clears the draft. Never overwrite newer text.
++                        if matches!(ui.store.conversation(conv), Ok(Some(c)) if c.draft.is_empty())
++                        {
++                            if let Err(e) = ui.store.set_draft(conv, &edit) {
++                                tracing::warn!(error = %e, "restoring the edited draft failed");
++                            }
+                         }
+                     }
+                 }
++                Err(e) => {
++                    tracing::warn!(error = %e, "sending failed");
++                    ui.toast("Couldn't send the message");
++                }
+             }
++            if let Some(t) = current {
++                ui.update_send(&t);
++            }
+             ui.refresh_all();
+         });
+     }
+@@ -1453,7 +1516,7 @@
+     fn failed_menu(self: &Rc<Self>, id: i64) {
+         let w = Rc::downgrade(self);
+         let w2 = w.clone();
+-        self.sheet(
++        let buttons = self.sheet(
+             "Message not sent",
+             vec![
+                 (
+@@ -1477,9 +1540,16 @@
+                 ),
+             ],
+         );
++        let retry = &buttons[0];
++        retry.set_sensitive(self.sms_ready.get());
++        self.retry_button.set(Some(retry));
+     }
+ 
+     fn retry(self: &Rc<Self>, id: i64) {
++        if !self.sms_ready.get() {
++            self.toast(self.unavailable());
++            return;
++        }
+         let Some(proxy) = self.proxy() else {
+             self.toast("The messages service isn't running");
+             return;
+@@ -2165,4 +2235,34 @@
+         Err(e) => tracing::warn!(error = %e, "messages service activation failed"),
+     }
+     dbus.name_has_owner(name.into()).await.unwrap_or(false)
++}
++
++// These proxies deliberately have no property cache. Subscribe before the
++// first read, and re-read on invalidation as well as ordinary changes.
++// Some(up) means the bus owner changed. None means the property changed.
++async fn status_events(
++    proxy: &zbus::Proxy<'static>,
++    key: &'static str,
++) -> zbus::Result<impl futures_util::Stream<Item = Option<bool>> + Unpin> {
++    let owners = proxy.receive_owner_changed().await?;
++    let props = zbus::fdo::PropertiesProxy::builder(proxy.connection())
++        .destination(proxy.destination().to_owned())?
++        .path(proxy.path().to_owned())?
++        .build()
++        .await?;
++    let interface = proxy.interface().to_owned();
++    let changes = props
++        .receive_properties_changed()
++        .await?
++        .filter(move |signal| {
++            futures_util::future::ready(signal.args().is_ok_and(|a| {
++                a.interface_name().as_str() == interface.as_str()
++                    && (a.changed_properties().contains_key(key)
++                        || a.invalidated_properties().contains(&key))
++            }))
++        });
++    Ok(futures_util::stream::select(
++        owners.map(|owner| Some(owner.is_some())),
++        changes.map(|_| None),
++    ))
+ }

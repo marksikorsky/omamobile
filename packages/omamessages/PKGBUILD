@@ -14,20 +14,23 @@
 # pinned tag, in prepare(), and builds offline.
 pkgname=omamessages
 pkgver=0.2.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Messages: SMS conversations with search, drafts, delivery reports and blocking"
 arch=(aarch64)
 url="https://github.com/derekross/omamessages"
 license=('GPL-3.0-or-later' 'MIT')
 depends=('omatel-agent>=0.2.1' gcc-libs glib2 glibc 'gtk4>=4.14' 'libadwaita>=1.5' sqlite hicolor-icon-theme)
-makedepends=(cargo git pkgconf gtk4 libadwaita sqlite)
+makedepends=(cargo git pkgconf gtk4 libadwaita sqlite patch)
 install=omamessages.install
 options=('!debug' '!lto')
-source=("omamessages-$pkgver.tar.gz::https://github.com/derekross/omamessages/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('063786445c822b8e915ea9097fbaa53986e9f02633fa3681e90206f865d8a0ee')
+source=("omamessages-$pkgver.tar.gz::https://github.com/derekross/omamessages/archive/refs/tags/v$pkgver.tar.gz"
+        'ims-readiness.patch')
+sha256sums=('063786445c822b8e915ea9097fbaa53986e9f02633fa3681e90206f865d8a0ee'
+            '27ace099e225abb023413dda82d000af40d31401f4ae9b9c8ea54832511c1e96')
 
 prepare() {
   cd "omamessages-$pkgver"
+  patch -Np1 --fuzz=0 -i "$srcdir/ims-readiness.patch"
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 

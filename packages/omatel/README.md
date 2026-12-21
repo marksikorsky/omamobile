@@ -11,6 +11,18 @@ notifications, and serves `org.omamobile.Phone1` and
 (GPL-3.0-or-later), which also holds the crates the apps share. This
 package builds a pinned release from it.
 
+- Since 0.2.4-4 the agent checks registration for outgoing calls, new
+  SMS and retries, including actions from older notifications. If it
+  observes a loss during setup, that request cannot start when the
+  service returns. An unavailable inline reply stays unsent. It is saved
+  only if the conversation has no draft. An existing draft takes
+  precedence and the incoming message stays unread.
+- Since 0.2.4-3 the agent reads the optional `org.omamobile.Ims1.Availability`
+  property from omamobile-mmd 0.1.6. Phone's `ModemState` tracks voice and
+  Messages' `ModemState` and `Ready` track SMS. Either service can report
+  `unregistered` while mobile data stays connected. Older bridges and stock
+  ModemManager lack this property, so the agent keeps the previous
+  registration-based behavior with them.
 - **Up to 0.1.1** this one PKGBUILD built all three packages. **Since 0.2.0**
   the apps have repositories and PKGBUILDs of their own. The package names
   stay the same, so a plain upgrade replaces the 0.1.1 packages.
@@ -18,7 +30,9 @@ package builds a pinned release from it.
   they pull this package in. Without ModemManager's API on the system bus
   (no modem stack installed, as in the first release's image) the agent
   waits for the name without polling and reports `ModemState` "no-modem";
-  a dial is refused with `NoModem` and a sent SMS is marked failed.
+  a dial is refused with `NoModem`. In this state the original
+  `Send(number, text)` API still records a failed message for manual
+  retry. Requests to send a composer draft are refused before insertion.
 - The agent's user unit ships disabled, and that is the design: D-Bus
   activation starts it when Phone or Messages opens. 0.2.4-2 changes only
   the install message, which used to tell users to enable it.

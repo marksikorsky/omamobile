@@ -7,6 +7,11 @@ its own repository, [omaphone](https://github.com/derekross/omaphone)
 
 - It depends on `omatel-agent` ([packages/omatel](../omatel)), the
   background service that talks to the modem.
+- Since 0.2.3-2 outgoing calls require `Phone1.ModemState` to be
+  `ready`. The incoming-call reply button follows `Messages1.Ready`.
+  Contacts, recent calls and in-call controls stay accessible when
+  registration changes. Independent voice and SMS status requires
+  omatel-agent 0.2.4-3 and omamobile-mmd 0.1.6 or later.
 - Its `Cargo.lock` pins omatel's crates to an omatel release tag; cargo
   fetches them from git in `prepare()`.
 - Up to 0.1.1 the package was built from omatel. The name is unchanged, so

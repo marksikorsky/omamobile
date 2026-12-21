@@ -1,0 +1,222 @@
+--- a/apps/omatel-agent/src/lib.rs
++++ b/apps/omatel-agent/src/lib.rs
+@@ -125,6 +125,32 @@
+     pub messaging: Option<mm::MessagingProxy<'static>>,
+ }
+ 
++// Optional on the same bus name, outside MM's managed object tree.
++#[zbus::proxy(
++    interface = "org.omamobile.Ims1",
++    default_service = "org.freedesktop.ModemManager1",
++    default_path = "/org/omamobile/Ims1"
++)]
++trait Ims {
++    #[zbus(property)]
++    fn availability(&self) -> zbus::Result<(zbus::zvariant::OwnedObjectPath, bool, bool)>;
++}
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub(crate) struct ServiceState {
++    voice: &'static str,
++    sms: &'static str,
++}
++
++impl ServiceState {
++    fn both(state: &'static str) -> Self {
++        Self {
++            voice: state,
++            sms: state,
++        }
++    }
++}
++
+ pub struct Agent {
+     pub(crate) cfg: Config,
+     pub(crate) system: Connection,
+@@ -137,7 +163,7 @@
+     pub(crate) modem: Mutex<Option<ModemHandle>>,
+     pub(crate) calls: Mutex<HashMap<String, Tracked>>,
+     pub(crate) notes: Mutex<Notes>,
+-    pub(crate) modem_state: Mutex<String>,
++    pub(crate) modem_state: Mutex<ServiceState>,
+     pub(crate) emergency: Mutex<Vec<String>>,
+     pub(crate) muted: Mutex<bool>,
+     pub(crate) route: Mutex<String>,
+@@ -233,18 +259,18 @@
+         }
+     }
+ 
+-    async fn set_modem_state(&self, state: &str) {
++    async fn set_modem_state(&self, state: ServiceState) {
+         let changed = {
+             let mut s = self.modem_state.lock().unwrap();
+             if *s == state {
+                 false
+             } else {
+-                *s = state.to_string();
++                *s = state;
+                 true
+             }
+         };
+         if changed {
+-            tracing::info!(state, "modem state");
++            tracing::info!(voice = state.voice, sms = state.sms, "modem state");
+             iface::modem_state_changed(self).await;
+         }
+     }
+@@ -289,7 +315,7 @@
+         modem: Mutex::new(None),
+         calls: Mutex::new(HashMap::new()),
+         notes: Mutex::new(Notes::default()),
+-        modem_state: Mutex::new("no-modem".into()),
++        modem_state: Mutex::new(ServiceState::both("no-modem")),
+         emergency: Mutex::new(Vec::new()),
+         muted: Mutex::new(false),
+         route: Mutex::new("earpiece".into()),
+@@ -334,7 +360,7 @@
+         if let Some(m) = mm::modems(&agent.system).await?.into_iter().next() {
+             break m;
+         }
+-        agent.set_modem_state("no-modem").await;
++        agent.set_modem_state(ServiceState::both("no-modem")).await;
+         tokio::select! {
+             _ = added.next() => {}
+             Some(sig) = owners.next() => {
+@@ -376,10 +402,18 @@
+         voice: voice.clone(),
+         messaging: messaging.clone(),
+     });
+-    refresh_modem_state(agent, &modem_proxy, voice.as_ref()).await;
++    // Subscribe before the first read. IMS can change without a change
++    // in the modem's packet registration or internet connectivity.
++    let ims = ImsProxy::new(&agent.system).await?;
++    let mut changes = ims.receive_availability_changed().await;
++    let mut state_changes = modem_proxy.receive_state_changed().await;
++    let availability = match ims.availability().await {
++        Err(e) if missing_ims(&e) => None,
++        _ => Some(&ims),
++    };
++    refresh_modem_state(agent, &modem_proxy, voice.as_ref(), availability).await;
+     refresh_emergency(agent, &modem_proxy).await;
+ 
+-    let mut state_changes = modem_proxy.receive_state_changed().await;
+     let mut call_added = match &voice {
+         Some(v) => Some(v.receive_call_added().await?),
+         None => None,
+@@ -403,9 +437,12 @@
+     loop {
+         tokio::select! {
+             Some(_) = state_changes.next() => {
+-                refresh_modem_state(agent, &modem_proxy, voice.as_ref()).await;
++                refresh_modem_state(agent, &modem_proxy, voice.as_ref(), availability).await;
+                 refresh_emergency(agent, &modem_proxy).await;
+             }
++            Some(_) = changes.next(), if availability.is_some() => {
++                refresh_modem_state(agent, &modem_proxy, voice.as_ref(), availability).await;
++            }
+             Some(sig) = async { match call_added.as_mut() { Some(s) => s.next().await, None => std::future::pending().await } } => {
+                 if let Ok(a) = sig.args() {
+                     calls::track(agent.clone(), a.path.clone()).await;
+@@ -441,10 +478,30 @@
+     }
+ }
+ 
++// Ordinary ModemManager and older bridges have no IMS extension. A read
++// error on a bridge that does have it must never grant an operation.
++fn missing_ims(error: &zbus::Error) -> bool {
++    use zbus::fdo::Error as Fdo;
++    match error {
++        zbus::Error::FDO(e) => matches!(
++            e.as_ref(),
++            Fdo::UnknownMethod(_) | Fdo::UnknownObject(_) | Fdo::UnknownInterface(_)
++        ),
++        zbus::Error::MethodError(name, ..) => matches!(
++            name.as_str(),
++            "org.freedesktop.DBus.Error.UnknownObject"
++                | "org.freedesktop.DBus.Error.UnknownMethod"
++                | "org.freedesktop.DBus.Error.UnknownInterface"
++        ),
++        _ => false,
++    }
++}
++
+ async fn refresh_modem_state(
+     agent: &Agent,
+     modem: &mm::ModemProxy<'static>,
+     voice: Option<&mm::VoiceProxy<'static>>,
++    ims: Option<&ImsProxy<'_>>,
+ ) {
+     let state = modem.state().await.unwrap_or(mm::modem_state::UNKNOWN);
+     let reason = modem.state_failed_reason().await.unwrap_or(0);
+@@ -452,9 +509,22 @@
+         Some(v) => v.emergency_only().await.unwrap_or(false),
+         None => false,
+     };
+-    agent
+-        .set_modem_state(util::modem_state_name(state, reason, emergency_only))
+-        .await;
++    let name = util::modem_state_name(state, reason, emergency_only);
++    let mut services = ServiceState::both(name);
++    if let (Some(ims), "ready") = (ims, name) {
++        services = ServiceState::both("unregistered");
++        if let Ok((path, can_call, can_send)) = ims.availability().await {
++            if path.as_str() == modem.inner().path().as_str() {
++                if can_call && voice.is_some() {
++                    services.voice = "ready";
++                }
++                if can_send && agent.modem_handle().is_some_and(|m| m.messaging.is_some()) {
++                    services.sms = "ready";
++                }
++            }
++        }
++    }
++    agent.set_modem_state(services).await;
+ }
+ 
+ async fn refresh_emergency(agent: &Agent, modem: &mm::ModemProxy<'static>) {
+@@ -484,5 +554,5 @@
+     for p in paths {
+         calls::ended(agent, &p, mm::call_reason::ERROR).await;
+     }
+-    agent.set_modem_state("no-modem").await;
++    agent.set_modem_state(ServiceState::both("no-modem")).await;
+ }
+--- a/apps/omatel-agent/src/iface.rs
++++ b/apps/omatel-agent/src/iface.rs
+@@ -187,7 +187,7 @@
+ 
+     #[zbus(property)]
+     fn modem_state(&self) -> String {
+-        self.agent.modem_state.lock().unwrap().clone()
++        self.agent.modem_state.lock().unwrap().voice.into()
+     }
+ 
+     #[zbus(property)]
+@@ -325,7 +325,7 @@
+ 
+     #[zbus(property)]
+     fn ready(&self) -> bool {
+-        self.agent.modem_state.lock().unwrap().as_str() == "ready"
++        self.agent.modem_state.lock().unwrap().sms == "ready"
+             && self
+                 .agent
+                 .modem_handle()
+@@ -334,7 +334,7 @@
+ 
+     #[zbus(property)]
+     fn modem_state(&self) -> String {
+-        self.agent.modem_state.lock().unwrap().clone()
++        self.agent.modem_state.lock().unwrap().sms.into()
+     }
+ 
+     #[zbus(signal)]
+--- a/crates/omatel-api/src/lib.rs
++++ b/crates/omatel-api/src/lib.rs
+@@ -167,6 +167,7 @@
+ pub fn modem_state_label(state: &str) -> &'static str {
+     match state {
+         "ready" => "Ready",
++        "unregistered" => "Service not registered",
+         "no-modem" => "No modem",
+         "no-sim" => "No SIM",
+         "locked" => "SIM locked",
