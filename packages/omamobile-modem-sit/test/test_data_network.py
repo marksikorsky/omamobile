@@ -112,6 +112,68 @@ class WatchTests(unittest.TestCase):
 
 
 class DeviceTests(unittest.TestCase):
+    def test_wait_rereads_the_bearer_when_permitted(self):
+        with tempfile.TemporaryDirectory() as temp, \
+             patch.object(data_network, 'RESPONSE', Path(temp) / 'bearer') as response, \
+             patch.object(data_network, 'roaming_blocked', side_effect=[True, True, False]), \
+             patch.object(data_network.cp, 'online', return_value=True), \
+             patch.object(data_network.time, 'sleep') as sleep, \
+             patch.object(data_network, 'find_device', return_value='rmnet2') as find:
+            response.write_bytes(b'old')
+            def switch(_):
+                find.assert_not_called()
+                packet = bytearray(132)
+                packet[2:5] = bytes([3, 2, 1])
+                packet[5:9] = bytes([192, 0, 2, 10])
+                packet[26:30] = bytes([192, 0, 2, 53])
+                response.write_bytes(packet)
+            sleep.side_effect = switch
+            stopped = lambda: False
+            self.assertEqual(data_network.wait_for_device(stopped), ('rmnet2', '192.0.2.10', ['192.0.2.53']))
+            self.assertEqual(sleep.call_count, 2)
+            find.assert_called_once_with('192.0.2.10', 3, stopped=stopped)
+
+    def test_blocked_wait_ends_on_stop_or_lost_bearer(self):
+        with tempfile.TemporaryDirectory() as temp, \
+             patch.object(data_network, 'RESPONSE', Path(temp) / 'bearer') as response, \
+             patch.object(data_network, 'roaming_blocked', return_value=True), \
+             patch.object(data_network.cp, 'online', return_value=True) as online, \
+             patch.object(data_network.time, 'sleep') as sleep, \
+             patch.object(data_network, 'find_device') as find:
+            with self.assertRaises(InterruptedError):
+                data_network.wait_for_device(lambda: False)
+            response.touch()
+            with self.assertRaises(InterruptedError):
+                data_network.wait_for_device(lambda: sleep.called)
+            online.return_value = False
+            with self.assertRaises(InterruptedError):
+                data_network.wait_for_device(lambda: False)
+            find.assert_not_called()
+            sleep.assert_called_once()
+
+    def test_roaming_off_prevents_even_the_first_probe(self):
+        with patch.object(data_network, 'roaming_blocked', return_value=True):
+            self.assertEqual(self.run_find('rmnet0'), (None, None, []))
+
+    def test_block_during_probe_puts_back_device_and_skips_rest(self):
+        blocked = False
+        def probe(dev):
+            nonlocal blocked
+            blocked = True
+            return True
+        with patch.object(data_network, 'roaming_blocked', side_effect=lambda: blocked):
+            dev, recorded, commands = self.run_find('rmnet0', probe=probe)
+        self.assertEqual((dev, recorded), (None, None))
+        self.assertIn(('ip', 'link', 'set', 'dev', 'rmnet0', 'down'), commands)
+        self.assertFalse([c for c in commands if 'rmnet1' in c])
+
+    def test_block_between_ping_targets_stops_second_ping(self):
+        with patch.object(data_network, 'roaming_blocked', side_effect=[False, True]), \
+             patch.object(data_network.subprocess, 'run') as ping:
+            ping.return_value.returncode = 1
+            self.assertFalse(data_network.answers('rmnet0'))
+            self.assertEqual(ping.call_count, 1)
+
     def run_find(self, carrier, busy=(), cid=1, fail=None, stopped=lambda: False, probe=None):
         commands = []
         def run(*args):

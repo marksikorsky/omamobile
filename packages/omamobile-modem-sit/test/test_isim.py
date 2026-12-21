@@ -217,9 +217,7 @@ class AddPdnTests(unittest.TestCase):
 
                 def request(self, ident, payload=b'', timeout=8):
                     if ident == 0x0602:
-                        item = bytearray(132)
-                        item[2] = 2
-                        return bytes([1]) + bytes(item)
+                        return bytes([1]) + bearer()[:132]
                     self.bodies.append((ident, payload))
                     return b''
             client = Client()

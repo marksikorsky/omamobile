@@ -234,10 +234,12 @@ class BringupTests(unittest.TestCase):
         self.assertIsNone(bringup.usim_aid(sim(1, (2, 2))))
         self.assertIsNone(bringup.usim_aid(b''))
 
-    def attach_run(self, attach_apn):
+    def attach_run(self, attach_apn, profiles=None):
         settings = paths.config('/nonexistent')
         settings['network']['apn'] = 'internet.example'
         settings['network']['attach_apn'] = attach_apn
+        if profiles:
+            settings['profiles'].update(profiles)
         service = Mock()
         with patch.object(bringup, 'wait_for'), patch.object(bringup, 'radio'), \
              patch.object(bringup, 'radio_state', return_value=0), \
@@ -269,6 +271,29 @@ class BringupTests(unittest.TestCase):
             attach, profile, _ = self.attach_run(value)
             self.assertEqual(attach.call_args.args[1], 'internet.example')
             self.assertEqual([p.apn for p in profile.call_args.args[1]], ['internet.example'])
+
+    def test_explicit_attach_protocols_do_not_change_internet_setup(self):
+        for name, ident, roles, ims in (('ims', '2', 'ia,ims', True),
+                                         ('data.example', '1001', 'ia', False),
+                                         ('internet.example', '0', 'ia,default', False)):
+            with self.subTest(name=name):
+                line = f'{name.upper()}; types={roles}; ip=ipv6; roaming_ip=ipv4'
+                attach, _, activate = self.attach_run(name, {ident: line})
+                self.assertEqual(attach.call_args.args[1:], (name, 'ipv6'))
+                self.assertEqual(attach.call_args.kwargs, dict(ims=ims, roaming_ip='ipv4'))
+                self.assertEqual(activate.call_args.args[1], 'internet.example')
+                self.assertEqual(activate.call_args.kwargs['ip_type'], 'ipv4v6')
+
+    def test_attach_protocols_require_one_matching_ia_profile(self):
+        for profiles in ({'2': 'ims; types=ims; ip=ipv6'},
+                         {'2': 'other; types=ia,ims; ip=ipv6'},
+                         {'2': 'ims; types=ia,default; ip=ipv6'},
+                         {'2': 'ims; types=ia,default,ims; ip=ipv6'},
+                         {'2': 'ims; types=ia,ims; ip=ipv6', '1001': 'IMS; types=ia,ims; ip=ipv4'}):
+            with self.subTest(profiles=profiles):
+                attach, _, _ = self.attach_run('ims', profiles)
+                self.assertEqual(attach.call_args.args[1:], ('ims', 'ipv4v6'))
+                self.assertEqual(attach.call_args.kwargs, dict(ims=True))
 
     def test_apns_default_to_auto(self):
         net = paths.config('/nonexistent')['network']
@@ -494,22 +519,26 @@ class IsimFallbackWiringTests(unittest.TestCase):
         self.assertIsNotNone(self.run_ims(None))
         self.assertIsNone(self.run_ims('no'))
 
-    def test_ims_bearer_ip_type_follows_the_ims_profile(self):
+    def test_ims_setup_uses_both_protocols_and_all_types_from_one_matching_profile(self):
         from data_call import Profile, APN_TYPES
         ims = Profile(2, 'IMS', APN_TYPES['ia'] | APN_TYPES['ims'], 'ipv4v6', 'ipv6')
-        internet = Profile(0, 'internet.example', APN_TYPES['default'])
-        self.assertEqual(bringup.ims_ip_type([internet, ims], 'ims'), 'ipv4v6')
-        self.assertEqual(bringup.ims_ip_type([internet], 'ims'), 'ipv6')
-        self.assertEqual(bringup.ims_ip_type([internet, ims], 'vzwims'), 'ipv6')
+        internet = Profile(0, 'ims', APN_TYPES['default'], 'ipv4')
+        self.assertEqual(bringup.ims_setup([internet, ims], 'ims'),
+                         dict(ip_type='ipv4v6', roaming_ip='ipv6', apn_types=0x140))
+        self.assertEqual(bringup.ims_setup([internet], 'ims'), dict(ip_type='ipv6'))
+        self.assertEqual(bringup.ims_setup([internet, ims], 'vzwims'), dict(ip_type='ipv6'))
+        self.assertEqual(bringup.ims_setup([ims], 'ims', fallback_ip='ipv4'),
+                         dict(ip_type='ipv4v6', roaming_ip='ipv6', apn_types=0x140))
 
-    def test_ims_setup_apn_types_follow_the_ims_profile(self):
-        from data_call import Profile, APN_TYPES
-        ims = Profile(2, 'IMS', APN_TYPES['ia'] | APN_TYPES['ims'], 'ipv4v6', 'ipv6')
-        internet = Profile(0, 'internet.example', APN_TYPES['default'])
-        # Stock's builder copies the APN's whole bitmask: ims|ia on Verizon.
-        self.assertEqual(bringup.ims_apn_types([internet, ims], 'ims'), 0x140)
-        self.assertIsNone(bringup.ims_apn_types([internet], 'ims'))
-        self.assertIsNone(bringup.ims_apn_types([internet, ims], 'vzwims'))
+    def test_ims_fallback_changes_only_pdp_and_pcscf_without_a_matching_profile(self):
+        from data_call import setup_payload
+        original = setup_payload(2, 14, 0, 'ims', ims=True)
+        for value, expected in [('IPv4', 1), ('ipv6', 2), (' IPV4V6 ', 3)]:
+            setup = bringup.ims_setup([], 'ims', fallback_ip=value)
+            actual = setup_payload(2, 14, 0, 'ims', ims=True, **setup)
+            self.assertEqual(actual, original[:0xda - 12] + bytes([expected, expected]) + original[0xdc - 12:])
+        with self.assertRaisesRegex(ValueError, 'ims_fallback_ip'):
+            bringup.ims_setup([], 'ims', fallback_ip='invalid')
 
     def test_isim_names_try_the_internet_bearers_dns_first(self):
         import ipaddress, tempfile, pathlib
