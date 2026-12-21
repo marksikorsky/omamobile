@@ -271,6 +271,20 @@ The runner binds `persist-qti_fp` read-write into the chroot (the daemon may upd
 
 **F5b.2, run.** As F5a.1 (slot B #13, `start keys`, qfp-daemon by hand for 30 s). Pass: `loadBGEBinsVer` and `qfp_init` succeed, the daemon reaches its event loop. If `vfs_calib.dat` is still required and not rebuilt: stop and report; that would need a factory calibration we don't have.
 
+**F5b.0 result, 2026-12-21: nothing to copy.** `persist:/qti_fp` is empty, today and in the stock-era backup of 12-13 (same files, same hashes); no `vfs_bge`/`vfs_calib`/`cbge_info` strings in any of the 10 NV images or `mfg_data`. So this phone never had a factory BGE file: the stock daemon makes its own (repair shops also report that the 9 Pro needs no calibration tool after a screen swap, only a new enrollment). The -402/-110 are then the daemon's own first-time path failing, not missing factory data.
+
+## 2f. F5b': why the daemon's own BGE capture fails (diagnostic, same risk as F5a)
+
+Leading guess: -110 is ETIMEDOUT. The TA asks the sensor for a capture and waits for the sensor's IPC line (gpa7-6 → `/dev/qbt_ipc`); if that interrupt never fires (wrong line, polarity, pull, or the sensor not driving it), every capture times out. Second guess: the daemon wants touch or display state (int2, `aoi_set`) before it captures.
+
+Run as F5a.1 (slot B #13, `start keys`), with:
+1. Verbose logs: in `/var/lib/omamobile-fp/props.conf` (applied last) `log.tag.QFP=V` and `persist.vendor.qfp.log_to_file=1`.
+2. Before and after: `grep -i qbt /proc/interrupts`, `cat /sys/kernel/debug/gpio | grep -i gpa7`, `findmnt -S /dev/sda1` (must be empty: real persist never mounted).
+3. The daemon under strace from the host: start it with `omamobile-fp-chroot run /vendor/bin/hw/qfp-daemon &`, then `strace -f -tt -X raw -e trace=ioctl,openat,read,poll,ppoll -p <host pid> -o /var/lib/omamobile-fp-f5b/strace.txt` for 30 s.
+4. After: `ls -la` of `persist-qti_fp` and `data/vendor/misc/qti_fp` (did it create a BGE?).
+
+Read: the ioctls on `/dev/qbt_ipc` (102 ENABLE_IPC?) and whether a `read` on it ever returns; the IPC IRQ count; the TA call that returns -110. If the IRQ count stays 0 while the daemon waits, the IPC line is the fault (next: polarity/edge, or the line in the stock DT). If it fires, the fault is further up.
+
 ## 3. Risks
 
 - **RPMB (irreversible).** The first storageproxyd write moves Trusty's secure storage on from what stock Android on the other slot knows; stock may then lose its fingerprints/keys and need re-enrolment. Gate F4 only.
