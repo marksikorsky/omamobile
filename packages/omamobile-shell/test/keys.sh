@@ -216,6 +216,32 @@ grep -qE "omarchy-system-lock|lock dark|omamobile-sleepd" "$log" && fail "a doub
 [[ ! -e $t/run/omamobile-keys/power-wake ]] || fail "a double tap doesn't swallow the next power press"
 echo "ok - double tap: wakes a dark screen, locked or not, and leaves a lit one alone"
 
+# The gesture detector sees DRM Off. The compositor may still say On or
+# return no state, and the backlight may stay at 0 even on a dark panel.
+panel="$t/sys/class/drm/card0-DSI-1"
+printf '#!/bin/bash\necho panel\n' >"$t/bin/omarchy-hw-display"
+printf '#!/bin/bash\n[[ $* == "-d panel get" ]] && echo 2083\n' >"$t/bin/brightnessctl"
+echo 0 >"$t/sys/class/backlight/panel/bl_power"
+echo Off >"$panel/dpms"; echo connected >"$panel/status"
+echo true >"$t/locked"
+for answer in true null; do
+  echo "$answer" >"$t/dpms"
+  tap2
+  [[ $(grep -xc 'omarchy-shell lock wake' "$log") == 1 &&
+     $(grep -xc 'omarchy-brightness-display on' "$log") == 1 &&
+     $(wc -l <"$log") == 2 ]] || fail "double tap: locked, panel Off, compositor $answer"
+done
+echo true >"$t/dpms"
+echo disconnected >"$panel/status"
+tap2; [[ ! -s $log ]] || fail "double tap: a disconnected panel cannot wake the lock"
+echo connected >"$panel/status"; echo Unknown >"$panel/dpms"
+tap2; [[ ! -s $log ]] || fail "double tap: unknown panel state is insufficient"
+echo Off >"$panel/dpms"; echo false >"$t/locked"
+tap2; [[ ! -s $log ]] || fail "double tap: a conflicting panel state cannot wake an unlocked session"
+echo On >"$panel/dpms"
+cp "$t"/orig/omarchy-hw-display "$t"/orig/brightnessctl "$t/bin/"
+echo "ok - double tap: connected internal panel Off can wake a confirmed lock"
+
 # The screen gone dark while unlocked (omamobile-doubletap tells): it locks,
 # and the new lock hears it is dark, so a touch on the dark screen reaches
 # the lock, never the app under it. Lit, or already locked: nothing.

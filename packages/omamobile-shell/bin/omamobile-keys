@@ -217,7 +217,8 @@ serially() {
 # the lock screen for an instant at full brightness, then goes black.
 # So wait for what the panel reports: the backlight's bl_power, or a connected
 # internal connector's dpms; Hyprland's answer only on a machine with neither.
-# panel_dark takes the backlight device name (may be empty).
+# panel_dark takes the backlight device name (may be empty). A caller
+# that already queried Hyprland can suppress the fallback with no-fallback.
 panel_dark() {
   local sys=${OMAMOBILE_KEYS_SYSFS:-/sys} device=$1 f source=
   if [[ -n $device && -r $sys/class/backlight/$device/bl_power ]]; then
@@ -229,7 +230,7 @@ panel_dark() {
     source=1
     [[ $(<"$f/dpms") == Off ]] && return 0
   done
-  [[ -z $source ]] && screen_off
+  [[ -z $source && ${2:-} != no-fallback ]] && screen_off
 }
 
 # At most 1 s by the clock (the panel took 0.35 s on the Pixel 8 Pro), so a
@@ -568,8 +569,13 @@ case "${1:-}" in
     # omamobile-doubletap: a double tap on the touchscreen. Only a dark
     # screen wakes; the lock ignores touches while dark (patches/omarchy/0029),
     # so this is the double tap's only wake, and it lights the panel too.
-    screen_off || exit 0
-    if locked; then wake_locked; else wake_unlocked; fi
+    if screen_off; then
+      if locked; then wake_locked; else wake_unlocked; fi
+    elif panel_dark "" no-fallback && locked; then
+      # The detector sees DRM Off even when Hyprland still reports On
+      # and bl_power stays at 0. Only wake a confirmed lock in this case.
+      wake_locked
+    fi
     ;;
   dark-unlocked)
     # omamobile-doubletap: the screen went dark while unlocked (an idle
