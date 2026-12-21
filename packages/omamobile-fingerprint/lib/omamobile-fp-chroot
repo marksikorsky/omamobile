@@ -662,6 +662,14 @@ setup_data() {
   # A mapped store needs its link in place before storageproxyd starts, as
   # on stock: without it storageproxyd answers "pending symlink" and Trusty
   # reads the store as empty.
+  # Qualcomm's daemon: its templates and log in data/vendor/misc/qti_fp, its
+  # calibration dir as a Linux-owned directory (never persist itself; F5b
+  # fills it from a read-only copy once the daemon is known to want it)
+  if [[ $DEVICE == komodo ]]; then
+    mkdir -p "$STATE/data/vendor/misc/qti_fp" "$STATE/persist-qti_fp"
+    chmod 0700 "$STATE/persist-qti_fp"
+    bind "$STATE/persist-qti_fp" "$ROOT/mnt/vendor/persist/qti_fp"
+  fi
   if ((MAP_STORES)); then
     [[ -f $STATE/td.img ]] && link_store /dev/block/ss-td "$STATE/data/vendor/ss/0"
     [[ -f $STATE/tdp.img ]] && link_store /dev/block/ss-tdp "$STATE/persist-ss/0"
