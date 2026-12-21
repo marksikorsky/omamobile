@@ -27,6 +27,10 @@ install -Dm644 lib/props-panther.conf "$l/props-panther.conf"
 # instead of publishing a package that breaks fingerprint on Pixels.
 install -Dm644 prebuilt/omamobile-fp-shim.so "$l/omamobile-fp-shim.so"
 install -Dm755 prebuilt/omamobile-fp-bridge "$l/omamobile-fp-bridge"
+# komodo's calibration call (fingerprint/calib): optional, staged when built
+if [[ -f prebuilt/omamobile-fp-calib ]]; then
+  install -Dm755 prebuilt/omamobile-fp-calib "$l/omamobile-fp-calib"
+fi
 # r8q (Samsung Galaxy S20 FE) prebuilts: built by the owner from their own
 # vendor image via fingerprint/Makefile.r8q, never committed; staged only when
 # present in prebuilt/.

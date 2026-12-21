@@ -311,6 +311,25 @@ If `CALB` sits in `mfg_data` (or a `udfps` area that ABL fills): copy those byte
 2b. Google's copy (Mark asked 06:51): in the same bootloader visit, `fastboot oem udfps get-cal-url` and `get-cal-url-chip` (they only print). Download that URL on the Mac (`curl -fo ~/komodo-work/private/udfps/<name>.signed.cal`; the URL holds the phone's id: it goes nowhere else). Look at it offline: size, magic (`CALB`? `QFSP`?), where the signature ends. If it holds a `CALB` block, first try it as `vfs_calib.dat` in the Linux-owned `data/vendor/misc/qti_fp` (no NV write, undone by deleting it).
 4. Only if 1-3 fail: `get-cal-url` + download + `update-cal` writes `mfg_data` (an NV partition): Mark's explicit yes first, after a fresh backup.
 
+**F5d steps 1 and 3, 2026-12-21.** ABL hands nothing to the kernel (no udfps/qfp in bootconfig, cmdline or `/chosen`); no `QFSP` in `mfg_data`. The methods: `IQfpExtendedFingerprint` (openFramework, calibTest, captureAirImage, ...) and Google's `IFingerprintExt.onPreEnroll(ICalibrationCallback)` with `onCalibrationStarted/Finished/Error(int)`. Stock calibrates through `onPreEnroll` before the first enrollment, so that is the call.
+
+## 2i. F5e: the pre-enroll calibration call
+
+`fingerprint/calib/omamobile-fp-calib.c`: gets `IFingerprint/default`, takes its binder extension, calls the transaction given with `--code` with a callback binder, prints every callback. The runner binds it into the chroot as `/omamobile/omamobile-fp-calib` when `/usr/lib/omamobile-fp/omamobile-fp-calib` exists. The AIDL is not public, so first, on the Mac, read from `fingerprint-ext-V3-ndk.so`:
+```sh
+strings -n 8 lib64/com.google.hardware.biometrics.fingerprint.fingerprint-ext-V3-ndk.so | grep -E 'com\.google\.hardware|^[0-9a-f]{40}$'   # descriptors, hash
+llvm-objdump -d --demangle lib64/com.google.hardware.biometrics.fingerprint.fingerprint-ext-V3-ndk.so |
+  awk '/BpFingerprintExt::onPreEnroll/,/ret$/' | grep -E 'mov\s+w1|AIBinder_transact'   # the code (w1 before the transact)
+```
+Build: `make -C fingerprint NDK=... CHROOT=~/komodo-work/fp-komodo/root`, copy `out/omamobile-fp-calib` to the phone.
+
+Run (slot B #13, `start keys`, as F5a.1): start qfp-daemon by hand in the background, then
+```sh
+omamobile-fp-chroot run /omamobile/omamobile-fp-calib --probe
+omamobile-fp-chroot run /omamobile/omamobile-fp-calib --code N --ext <descriptor> --callback <descriptor> --hash <callback hash> --timeout 180
+```
+Nothing on the sensor (no finger), screen on. Pass: "finished", then `vfs_calib.dat` (and BG-E files) appear in the Linux-owned `data/vendor/misc/qti_fp` or `persist-qti_fp`, and a fresh daemon start passes `qfp_init`. Stop on a TA error loop or a Trusty panic. Rollback: delete the new files.
+
 ## 3. Risks
 
 - **RPMB (irreversible).** The first storageproxyd write moves Trusty's secure storage on from what stock Android on the other slot knows; stock may then lose its fingerprints/keys and need re-enrolment. Gate F4 only.

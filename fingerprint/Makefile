@@ -3,6 +3,7 @@
 #
 #   out/omamobile-fp-shim.so   the preload shim (every Android process)
 #   out/omamobile-fp-bridge    the HAL client that fprintd's driver talks to
+#   out/omamobile-fp-calib     a one-shot pre-enroll calibration call (komodo F5d)
 #
 #   make NDK=/opt/android-ndk CHROOT=...   (Android NDK r27 or later)
 #   make CLANG=... BIONIC=... CHROOT=...   (an AOSP/LineageOS tree: its
@@ -19,6 +20,7 @@ CFLAGS   ?= -O2
 WARN     := -Wall -Wextra -Werror
 SHIM_SRC := shim/omamobile-fp-shim.c
 BRIDGE_SRC := bridge/omamobile-fp-bridge.c
+CALIB_SRC := calib/omamobile-fp-calib.c
 
 ifndef CHROOT
 $(error set CHROOT=<extract-fingerprint-vendor output>/root)
@@ -41,7 +43,7 @@ else
 $(error set NDK=<android-ndk> or CLANG=, BIONIC= and CHROOT=)
 endif
 
-all: $(OUT)/omamobile-fp-shim.so $(OUT)/omamobile-fp-bridge
+all: $(OUT)/omamobile-fp-shim.so $(OUT)/omamobile-fp-bridge $(OUT)/omamobile-fp-calib
 
 $(OUT)/omamobile-fp-shim.so: $(SHIM_SRC)
 	@mkdir -p $(OUT)
@@ -62,3 +64,12 @@ clean:
 	rm -rf $(OUT)
 
 .PHONY: all clean
+
+# Built like the bridge (its own _start, the chroot's libbinder_ndk).
+$(OUT)/omamobile-fp-calib: $(CALIB_SRC)
+	@mkdir -p $(OUT)
+	$(CC) $(CFLAGS) $(WARN) -fPIE -pie -nostdlib -fno-stack-protector \
+		-Wl,--dynamic-linker=/system/bin/linker64 -Wl,-z,now \
+		-Wl,-z,relro -Wl,--hash-style=gnu -Wl,--no-undefined \
+		-Wl,--allow-shlib-undefined \
+		-o $@ $< $(LIBBINDER_NDK) $(LIBC)

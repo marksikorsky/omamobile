@@ -67,6 +67,8 @@ set -euo pipefail
 IMAGE=${OMAMOBILE_FP_IMAGE:-/usr/lib/omamobile-fp/root}
 SHIM=${OMAMOBILE_FP_SHIM:-/usr/lib/omamobile-fp/omamobile-fp-shim.so}
 BRIDGE=${OMAMOBILE_FP_BRIDGE:-/usr/lib/omamobile-fp/omamobile-fp-bridge}
+# A one-shot pre-enroll calibration call, run by hand with 'run' (komodo F5d)
+CALIB=${OMAMOBILE_FP_CALIB:-/usr/lib/omamobile-fp/omamobile-fp-calib}
 PROBE=${OMAMOBILE_FP_PROBE:-/usr/lib/omamobile-fp/omamobile-tipc-probe}
 PROPS_EXTRA=${OMAMOBILE_FP_PROPS_EXTRA:-/usr/lib/omamobile-fp/props.conf}
 # The phone, from the device tree (OMAMOBILE_FP_DEVICE overrides): what
@@ -691,6 +693,7 @@ setup() {
   mount -t proc -o nosuid,nodev,noexec proc "$ROOT/proc"
   bind "$SHIM" "$ROOT/omamobile/omamobile-fp-shim.so" ro
   [[ -x $BRIDGE ]] && bind "$BRIDGE" "$ROOT/omamobile/omamobile-fp-bridge" ro
+  [[ -x $CALIB ]] && bind "$CALIB" "$ROOT/omamobile/omamobile-fp-calib" ro
   setup_dev "$sg"
   setup_sys
   setup_data
