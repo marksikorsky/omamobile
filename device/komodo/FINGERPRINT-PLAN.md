@@ -330,6 +330,10 @@ omamobile-fp-chroot run /omamobile/omamobile-fp-calib --code N --ext <descriptor
 ```
 Nothing on the sensor (no finger), screen on. Pass: "finished", then `vfs_calib.dat` (and BG-E files) appear in the Linux-owned `data/vendor/misc/qti_fp` or `persist-qti_fp`, and a fresh daemon start passes `qfp_init`. Stop on a TA error loop or a Trusty panic. Rollback: delete the new files.
 
+## 2j. F5f: calibration inside enrollment (Mark, 2026-12-21)
+
+Mark wants no separate step: the calibration runs on its own when a finger is added, as on stock. Once F5e shows the call works, it moves into the bridge: on `ENROLL`, before the session's enroll, the bridge calls `IFingerprintExt.onPreEnroll` and waits for its callback (finished: go on; error: `ERROR` to fprintd with the code, nothing enrolled). Stock calls it before every enrollment and lets the HAL decide whether work is needed, so the bridge does the same, per device (`--pre-enroll CODE` from the runner's komodo case; other phones don't pass it). fprintd and the lock screen see only a slightly longer first enrollment. `omamobile-fp-calib` stays as the diagnostic tool.
+
 ## 3. Risks
 
 - **RPMB (irreversible).** The first storageproxyd write moves Trusty's secure storage on from what stock Android on the other slot knows; stock may then lose its fingerprints/keys and need re-enrolment. Gate F4 only.
