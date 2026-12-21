@@ -44,10 +44,26 @@ and gives the active seat access. It only takes effect when the kernel
 registers that device. The board description and the `cs40l26.wmfw` DSP
 firmware are separate prerequisites.
 
-The current driver holds the DSP awake while bound. The package blocks
-automatic module loading through udev pending idle power tests. For an
-explicit load during bring-up, the module option caps each hardware
-effect at 100 ms in case the stop event is lost.
+The driver loads at boot (the motor was checked through feedbackd on the
+phone, 2026-12-21). The module option caps each hardware effect at 100 ms
+in case the stop event is lost.
+
+## NFC
+
+The ST54L at 0x08 on HSI2C9 comes up as `nfc0` through nxp-nci once the
+device tree describes it with its chip enable (gpa0-1) held high and the
+PMU's clock pad as its clock, and nxp-nci carries the ST54L's boot wait
+and runs the clock only while the adapter is on (kernel patches outside
+this package). Checked on the phone 2026-12-21: the adapter powered up and
+read a contactless card.
+
+`/usr/lib/systemd/system-sleep/omamobile-komodo-nfc` is the 9a's sleep
+hook: it stops neard's poll loop before a sleep and starts it again after,
+because on the 9a polling through s2idle reset the phone. It does nothing
+without neard or with the adapter off. Powering the adapter off across the
+sleep runs only while `/etc/omamobile/nfc-power-off-across-sleep` exists.
+Log: `/var/log/omamobile/nfc-sleep.log`. A sleep with NFC on has not been
+tried on this phone yet.
 
 ## Offline package checks
 

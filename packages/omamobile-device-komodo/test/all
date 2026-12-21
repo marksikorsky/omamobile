@@ -20,7 +20,7 @@ else
   printf 'skip - full-repository descriptor, overlay, and DTBO-source checks (standalone package build)\n'
 fi
 
-bash -n PKGBUILD bin/omamobile-komodo-root-ready bin/omamobile-komodo-gpu-start bin/omamobile-komodo-idle-power || fail "package scripts parse"
+bash -n PKGBUILD bin/omamobile-komodo-root-ready bin/omamobile-komodo-gpu-start bin/omamobile-komodo-idle-power vendor/systemd/system-sleep/omamobile-komodo-nfc test/nfc-sleep || fail "package scripts parse"
 grep -q '^check()' PKGBUILD || fail "PKGBUILD runs this test"
 pass "package scripts parse and PKGBUILD enables the check"
 
@@ -62,6 +62,7 @@ for path in \
   usr/lib/udev/rules.d/72-omamobile-feedbackd.rules \
   usr/lib/modprobe.d/omamobile-komodo-haptics.conf \
   usr/lib/systemd/system.conf.d/10-komodo-watchdog.conf \
+  usr/lib/systemd/system-sleep/omamobile-komodo-nfc \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-root-ready.service \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-gpu.service \
   usr/lib/systemd/network/20-usb-gadget.network \
@@ -81,9 +82,9 @@ if command -v udevadm >/dev/null && udevadm --help | grep -q '  verify '; then
   udevadm verify "$feedback_rule" || fail "udev accepts the haptics rule"
 fi
 haptics_conf="$tmp/pkg/usr/lib/modprobe.d/omamobile-komodo-haptics.conf"
-grep -Fxq 'blacklist cs40l26_vibra' "$haptics_conf" || fail "CS40L26 requires an explicit load"
+! grep -q '^blacklist cs40l26_vibra' "$haptics_conf" || fail "CS40L26 loads at boot"
 grep -Fxq 'options cs40l26_vibra max_buzz_ms=100' "$haptics_conf" || fail "each haptic effect is bounded"
-pass "CS40L26 haptics require an explicit load and have a dedicated feedbackd rule"
+pass "CS40L26 haptics load at boot, bounded, with a dedicated feedbackd rule"
 
 grep -q 'KERNEL=="sda", MODE="0000"' \
   "$tmp/pkg/usr/lib/udev/rules.d/10-omamobile-storage.rules" || fail "main UFS disk node stays inaccessible"
@@ -148,3 +149,6 @@ echo OMAMOBILE_KOMODO_STOP_FRAMES=0 >> "$idle/conf"
 echo 0 > "$idle/screen_off"; idle_run
 [[ $(<"$idle/screen_off") == 0 ]] || fail "frame stopping can be disabled"
 pass "idle power stops black frames only when supported and enabled"
+
+[[ -x $tmp/pkg/usr/lib/systemd/system-sleep/omamobile-komodo-nfc ]] || fail "the NFC sleep hook is executable"
+test/nfc-sleep
