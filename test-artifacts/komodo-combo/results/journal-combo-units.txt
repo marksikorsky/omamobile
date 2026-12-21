@@ -1,0 +1,169 @@
+Dec 21 20:13:56.636100 <host> kernel: nfc: nfc_init: NFC Core ver 0.1
+Dec 21 20:13:57.203409 <host> (bluetoothd)[791]: bluetooth.service: ConfigurationDirectory 'bluetooth' already exists but the mode is different. (File system: 555 ConfigurationDirectoryMode: 755)
+Dec 21 20:13:57.313998 <host> bluetoothd[791]: Bluetooth daemon 5.88
+Dec 21 20:13:57.325950 <host> bluetoothd[791]: Starting SDP server
+Dec 21 20:13:57.361479 <host> bluetoothd[791]: Bluetooth management interface 1.23 initialized
+Dec 21 20:13:57.643060 <host> omamobile-komodo-gpu[840]: komodo-gpu: watchdog0 is systemd's runtime watchdog; it guards the probe
+Dec 21 20:13:57.696540 <host> omamobile-komodo-gpu[862]: komodo-gpu: Panthor bound and the render node is ready
+Dec 21 20:13:57.696000 <host> audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=omamobile-komodo-gpu comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 20:13:57.849463 <host> systemd[1]: Started [systemd-run] /usr/bin/systemd-inhibit --what=sleep --who=omamobile-komodo-modem "--why=suspend with the modem up isn't qualified on the Pixel 9 Pro XL" --mode=block sleep infinity.
+Dec 21 20:13:57.844000 <host> audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=omamobile-komodo-modem-nosleep comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 20:13:57.876391 <host> omamobile-komodo-modem-up[873]: omamobile-komodo-modem-up: drivers: the running kernel's
+Dec 21 20:13:57.997793 <host> omamobile-komodo-modem-up[921]: omamobile-vendor[modem]: no /dev/umts_boot0 (the CPIF port is not loaded)
+Dec 21 20:13:57.997793 <host> omamobile-komodo-modem-up[921]: omamobile-vendor[modem]: no /dev/umts_rfs0 (the CPIF port is not loaded)
+Dec 21 20:13:58.199867 <host> systemd[1]: omamobile-komodo-modem-boot.service: Main process exited, code=exited, status=1/FAILURE
+Dec 21 20:13:58.200206 <host> systemd[1]: omamobile-komodo-modem-boot.service: Failed with result 'exit-code'.
+Dec 21 20:13:58.196000 <host> audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=omamobile-komodo-modem-boot comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+Dec 21 20:13:58.202331 <host> kernel: audit: type=1130 audit(1797894838.196:119): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=omamobile-komodo-modem-boot comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+Dec 21 20:13:59.587912 <host> uwsm_env-preloader[1065]: Sourcing environment file "/usr/share/uwsm/env.d/omamobile-komodo-gpu".
+Dec 21 20:14:01.208448 <host> bluetoothd[791]: Battery Provider Manager created
+Dec 21 20:14:01.208468 <host> bluetoothd[791]: Ranging Provider Manager created
+Dec 21 20:14:01.622229 <host> kernel: cs35l41 spi1.0: Subsystem ID: komodo
+Dec 21 20:14:01.626238 <host> kernel: cs35l41 spi1.0: Cirrus Logic CS35L41 (35a40), Revision: B2
+Dec 21 20:14:01.638271 <host> kernel: cs35l41 spi1.1: Subsystem ID: komodo
+Dec 21 20:14:01.642227 <host> kernel: cs35l41 spi1.1: Cirrus Logic CS35L41 (35a40), Revision: B2
+Dec 21 20:14:02.665377 <host> komodo-aoc-start[1417]: [    8.481228] cs35l41 spi1.0: Subsystem ID: komodo
+Dec 21 20:14:02.665377 <host> komodo-aoc-start[1417]: [    8.482164] cs35l41 spi1.0: Cirrus Logic CS35L41 (35a40), Revision: B2
+Dec 21 20:14:02.665377 <host> komodo-aoc-start[1417]: [    8.496936] cs35l41 spi1.1: Subsystem ID: komodo
+Dec 21 20:14:02.665377 <host> komodo-aoc-start[1417]: [    8.497980] cs35l41 spi1.1: Cirrus Logic CS35L41 (35a40), Revision: B2
+Dec 21 20:14:02.724000 <host> audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=omamobile-aoc comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 20:14:02.730595 <host> kernel: audit: type=1130 audit(1797894842.724:124): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=omamobile-aoc comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 20:14:02.888000 <host> audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=omamobile-fp comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 20:14:02.894221 <host> kernel: audit: type=1130 audit(1797894842.888:125): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=omamobile-fp comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 20:14:03.007100 <host> omamobile-fp-chroot[1455]: omamobile-fp: RPMB: /dev/sg1
+Dec 21 20:14:03.007100 <host> omamobile-fp-chroot[1455]: omamobile-fp: no /var/lib/omamobile-fp/mfg_data.img: the HAL will run without factory calibration
+Dec 21 20:14:03.008123 <host> omamobile-fp-chroot[1455]: omamobile-fp: preconditions met
+Dec 21 20:14:03.205601 <host> omamobile-fp-chroot[1512]: omamobile-fp: RPMB: /dev/sg1
+Dec 21 20:14:03.205601 <host> omamobile-fp-chroot[1512]: omamobile-fp: no /var/lib/omamobile-fp/mfg_data.img: the HAL will run without factory calibration
+Dec 21 20:14:03.206681 <host> omamobile-fp-chroot[1512]: omamobile-fp: preconditions met
+Dec 21 20:14:04.149406 <host> omamobile-fp-chroot[1512]: omamobile-fp: starting servicemanager
+Dec 21 20:14:04.150004 <host> omamobile-fp-chroot[1512]: omamobile-fp: starting vndservicemanager
+Dec 21 20:14:04.158533 <host> omamobile-fp-chroot[1846]: [vndservicemanager] ERROR: ld.so: object '/omamobile/omamobile-fp-shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+Dec 21 20:14:04.160768 <host> omamobile-fp-chroot[1846]: [vndservicemanager] linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:04.160768 <host> omamobile-fp-chroot[1846]: [vndservicemanager] WARNING: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:04.162984 <host> omamobile-fp-chroot[1847]: [servicemanager] ERROR: ld.so: object '/omamobile/omamobile-fp-shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+Dec 21 20:14:04.162984 <host> omamobile-fp-chroot[1847]: [servicemanager] linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:04.162984 <host> omamobile-fp-chroot[1847]: [servicemanager] WARNING: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:04.176871 <host> omamobile-fp-chroot[1846]: [vndservicemanager] I -[178]: Starting sm instance on /dev/vndbinder
+Dec 21 20:14:04.180460 <host> omamobile-fp-chroot[1847]: [servicemanager] I -[177]: Starting sm instance on /dev/binder
+Dec 21 20:14:04.180826 <host> omamobile-fp-chroot[1847]: [servicemanager] I omamobile-fp-shim[177]: servicemanager.ready
+Dec 21 20:14:05.146231 <host> kernel: cs35l41 spi1.0: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: format 3 timestamp 0x64903825
+Dec 21 20:14:05.147111 <host> kernel: cs35l41 spi1.0: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: Mon 19 Jun 2023 13:12:37 W. Europe Daylight Time
+Dec 21 20:14:05.156649 <host> omamobile-fp-chroot[1512]: omamobile-fp: starting storageproxyd
+Dec 21 20:14:05.164510 <host> omamobile-fp-chroot[2210]: [storageproxyd] ERROR: ld.so: object '/omamobile/omamobile-fp-shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+Dec 21 20:14:05.165683 <host> omamobile-fp-chroot[2210]: [storageproxyd] linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:05.165768 <host> omamobile-fp-chroot[2210]: [storageproxyd] WARNING: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:05.176258 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: starting storageproxyd
+Dec 21 20:14:05.176258 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.176486 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: storage data root: /data/vendor/ss
+Dec 21 20:14:05.176486 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.176486 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: trusty dev: /dev/trusty-ipc-dev0
+Dec 21 20:14:05.176486 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.176486 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: rpmb dev: /dev/sg-rpmb
+Dec 21 20:14:05.176486 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.176486 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: File Mappings:
+Dec 21 20:14:05.176486 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.176599 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]:         persist/0 -> /dev/block/ss-tdp
+Dec 21 20:14:05.176599 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.176599 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]:         0 -> /dev/block/ss-td
+Dec 21 20:14:05.176599 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.176654 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: max file size from: /dev/block/ss-td
+Dec 21 20:14:05.176654 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.176807 <host> omamobile-fp-chroot[2210]: [storageproxyd] W libbinder.ProcessState[183]: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+Dec 21 20:14:05.176881 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: Backed storage mapping exists for /dev/block/ss-td
+Dec 21 20:14:05.176881 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.176961 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: Using /dev/block/ss-td to determine max file size.
+Dec 21 20:14:05.176961 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.177079 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: /dev/block/ss-td is a block device, determining block device size
+Dec 21 20:14:05.177079 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.177140 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: Using 0x8000000 as max file size
+Dec 21 20:14:05.177140 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.178862 <host> omamobile-fp-chroot[2210]: [storageproxyd] I omamobile-fp-shim[183]: android.system.vold.IVold/default
+Dec 21 20:14:05.178928 <host> omamobile-fp-chroot[2210]: [storageproxyd] I omamobile-fp-shim[183]: android.system.vold.IVold/default
+Dec 21 20:14:05.178992 <host> omamobile-fp-chroot[2210]: [storageproxyd] E storageproxyd[183]: Got null binder for android.system.vold.IVold/default (was not declared)
+Dec 21 20:14:05.178992 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.185707 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: Found backing file /dev/block/ss-td for 0
+Dec 21 20:14:05.185707 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.185883 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: open_possibly_mapped_file Attempting to open mapped file: /dev/block/ss-td
+Dec 21 20:14:05.185883 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.185883 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: check_symlink: Found valid symlink from /data/vendor/ss/0 to /dev/block/ss-td
+Dec 21 20:14:05.185883 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.186166 <host> omamobile-fp-chroot[2210]: [storageproxyd] W storageproxyd[183]: Checkpoint status not supported for filesystem ext4
+Dec 21 20:14:05.186166 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.186290 <host> omamobile-fp-chroot[2210]: [storageproxyd] I omamobile-fp-shim[183]: ro.vendor.trusty.storage.fs_ready_rw
+Dec 21 20:14:05.186352 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: Set property ro.vendor.trusty.storage.fs_ready_rw
+Dec 21 20:14:05.186352 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.186409 <host> omamobile-fp-chroot[2210]: [storageproxyd] I omamobile-fp-shim[183]: ro.vendor.trusty.storage.fs_ready
+Dec 21 20:14:05.186471 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: Set property ro.vendor.trusty.storage.fs_ready
+Dec 21 20:14:05.186471 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.188389 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: Found backing file /dev/block/ss-tdp for persist/0
+Dec 21 20:14:05.188389 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.188389 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: open_possibly_mapped_file Attempting to open mapped file: /dev/block/ss-tdp
+Dec 21 20:14:05.188389 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.188389 <host> omamobile-fp-chroot[2210]: [storageproxyd] I storageproxyd[183]: check_symlink: Found valid symlink from /data/vendor/ss/persist/0 to /dev/block/ss-tdp
+Dec 21 20:14:05.188389 <host> omamobile-fp-chroot[2210]: [storageproxyd]
+Dec 21 20:14:05.218241 <host> kernel: cs35l41 spi1.0: DSP1: Firmware: 400a4 vendor: 0x2 v0.66.0, 2 algorithms
+Dec 21 20:14:05.219236 <host> kernel: cs35l41 spi1.0: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo-top.bin (v1): v0.66.0
+Dec 21 20:14:05.219672 <host> kernel: cs35l41 spi1.0: DSP1: Protection: C:\Users\atreptow\Documents\Prince_Customer_Tuning\Google_Taiwan\KM4_CM4_TK4_EVT_Deliverable_240429\
+Dec 21 20:14:05.230227 <host> kernel: cs35l41 spi1.1: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: format 3 timestamp 0x64903825
+Dec 21 20:14:05.230910 <host> kernel: cs35l41 spi1.1: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: Mon 19 Jun 2023 13:12:37 W. Europe Daylight Time
+Dec 21 20:14:05.263878 <host> omamobile-fp-chroot[1512]: omamobile-fp: secure storage ready
+Dec 21 20:14:05.306704 <host> omamobile-fp-chroot[1512]: omamobile-fp: loading qfs.app
+Dec 21 20:14:05.308683 <host> omamobile-fp-chroot[2317]: ERROR: ld.so: object '/omamobile/omamobile-fp-shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+Dec 21 20:14:05.309872 <host> omamobile-fp-chroot[2318]: ERROR: ld.so: object '/omamobile/omamobile-fp-shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+Dec 21 20:14:05.310974 <host> omamobile-fp-chroot[2318]: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:05.310974 <host> omamobile-fp-chroot[2318]: WARNING: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:05.314207 <host> kernel: cs35l41 spi1.1: DSP1: Firmware: 400a4 vendor: 0x2 v0.66.0, 2 algorithms
+Dec 21 20:14:05.314621 <host> kernel: cs35l41 spi1.1: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo-bottom.bin (v1): v0.66.0
+Dec 21 20:14:05.314833 <host> kernel: cs35l41 spi1.1: DSP1: Protection: C:\Users\atreptow\Documents\Prince_Customer_Tuning\Google_Taiwan\KM4_CM4_TK4_EVT_Deliverable_240429\
+Dec 21 20:14:05.338304 <host> kernel: cs35l41 spi1.1: DSP1: Legacy support not available
+Dec 21 20:14:05.338642 <host> kernel: cs35l41 spi1.0: DSP1: Legacy support not available
+Dec 21 20:14:05.398504 <host> omamobile-fp-chroot[1512]: omamobile-fp: qfs.app loaded
+Dec 21 20:14:05.398504 <host> omamobile-fp-chroot[1512]: omamobile-fp: starting keymint
+Dec 21 20:14:05.398504 <host> omamobile-fp-chroot[1512]: omamobile-fp: starting gatekeeper
+Dec 21 20:14:05.398504 <host> omamobile-fp-chroot[1512]: omamobile-fp: starting fingerprint
+Dec 21 20:14:05.398504 <host> omamobile-fp-chroot[1512]: omamobile-fp: starting bridge
+Dec 21 20:14:05.398504 <host> omamobile-fp-chroot[1512]: omamobile-fp: stage bridge running
+Dec 21 20:14:05.413111 <host> omamobile-fp-chroot[2426]: [gatekeeper] ERROR: ld.so: object '/omamobile/omamobile-fp-shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+Dec 21 20:14:05.416416 <host> omamobile-fp-chroot[1846]: [vndservicemanager] E cutils-trace[178]: Error opening trace file: No such file or directory (2)
+Dec 21 20:14:05.417262 <host> omamobile-fp-chroot[2424]: [keymint] ERROR: ld.so: object '/omamobile/omamobile-fp-shim.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+Dec 21 20:14:05.417262 <host> omamobile-fp-chroot[2424]: [keymint] linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:05.417262 <host> omamobile-fp-chroot[2424]: [keymint] WARNING: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:05.417262 <host> omamobile-fp-chroot[2424]: [keymint] I keymint-hal-trusty[192]: keymint_hal_main: Trusty KM HAL service is starting.
+Dec 21 20:14:05.417262 <host> omamobile-fp-chroot[2424]: [keymint] I keymint-hal-trusty[192]: keymint_hal_main: Starting thread pool now.
+Dec 21 20:14:05.417262 <host> omamobile-fp-chroot[2424]: [keymint] E cutils-trace[192]: Error opening trace file: No such file or directory (2)
+Dec 21 20:14:05.417262 <host> omamobile-fp-chroot[2424]: [keymint] I keymint-hal-trusty[192]: kmr_hal: Successfully registered android.hardware.security.keymint.IKeyMintDevice/default
+Dec 21 20:14:05.417262 <host> omamobile-fp-chroot[2424]: [keymint] I keymint-hal-trusty[192]: kmr_hal: Successfully registered android.hardware.security.keymint.IRemotelyProvisionedComponent/default
+Dec 21 20:14:05.417262 <host> omamobile-fp-chroot[2424]: [keymint] I keymint-hal-trusty[192]: kmr_hal: Successfully registered android.hardware.security.secureclock.ISecureClock/default
+Dec 21 20:14:05.417262 <host> omamobile-fp-chroot[2424]: [keymint] I keymint-hal-trusty[192]: kmr_hal: Successfully registered android.hardware.security.sharedsecret.ISharedSecret/default
+Dec 21 20:14:05.418853 <host> omamobile-fp-chroot[2426]: [gatekeeper] linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:05.419067 <host> omamobile-fp-chroot[2426]: [gatekeeper] WARNING: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+Dec 21 20:14:05.421915 <host> omamobile-fp-chroot[2424]: [keymint] I keymint-hal-trusty[192]: kmr_hal: HAL->TA: environment info is SetHalInfoRequest { os_version: 170000, os_patchlevel: 202611, vendor_patchlevel: 20261105 }
+Dec 21 20:14:05.422078 <host> omamobile-fp-chroot[2424]: [keymint] I keymint-hal-trusty[192]: kmr_hal: HAL->TA: setting KeyMint HAL version to 500
+Dec 21 20:14:05.422128 <host> omamobile-fp-chroot[2424]: [keymint] I keymint-hal-trusty[192]: keymint_hal_main: Joining thread pool now.
+Dec 21 20:14:05.422715 <host> omamobile-fp-chroot[2426]: [gatekeeper] E cutils-trace[193]: Error opening trace file: No such file or directory (2)
+Dec 21 20:14:05.422927 <host> omamobile-fp-chroot[2426]: [gatekeeper] W libbinder.BackendUnifiedServiceManager[193]: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: android.hardware.gatekeeper.IGatekeeper/default
+Dec 21 20:14:05.435484 <host> omamobile-fp-chroot[1846]: [vndservicemanager] I -[178]: Caller(pid=195,uid=0,sid=u:r:omamobile_fp:s0) Since 'android.hardware.biometrics.fingerprint.IFingerprint/default' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+Dec 21 20:14:05.439812 <host> omamobile-fp-chroot[1846]: [vndservicemanager] I omamobile-fp-shim[205]: ctl.interface_start
+Dec 21 20:14:05.501848 <host> omamobile-fp-chroot[1846]: [vndservicemanager] I libbinder.BpBinder[178]: onLastStrongRef automatically unlinking death recipients for binder (0xb400ffff29a0b820) with descriptor: '(not cached)'
+Dec 21 20:14:05.784114 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/ldac
+Dec 21 20:14:05.784274 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSink/aptx_hd
+Dec 21 20:14:05.784371 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/aptx_hd
+Dec 21 20:14:05.784451 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSink/aptx
+Dec 21 20:14:05.784539 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/aptx
+Dec 21 20:14:05.784616 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSink/aac
+Dec 21 20:14:05.784708 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/aac
+Dec 21 20:14:05.784791 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSink/opus_g
+Dec 21 20:14:05.784879 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/opus_g
+Dec 21 20:14:05.784996 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSink/sbc
+Dec 21 20:14:05.785077 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/sbc
+Dec 21 20:14:05.785155 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/aptx_ll_1
+Dec 21 20:14:05.785262 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/aptx_ll_0
+Dec 21 20:14:05.785349 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_1
+Dec 21 20:14:05.785520 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/aptx_ll_duplex_0
+Dec 21 20:14:05.785634 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/faststream
+Dec 21 20:14:05.785870 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/faststream_duplex
+Dec 21 20:14:05.786270 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSink/opus_05
+Dec 21 20:14:05.786546 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/opus_05
+Dec 21 20:14:05.786806 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSink/opus_05_duplex
+Dec 21 20:14:05.787115 <host> bluetoothd[791]: Endpoint registered: sender=:1.51 path=/MediaEndpoint/A2DPSource/opus_05_duplex
