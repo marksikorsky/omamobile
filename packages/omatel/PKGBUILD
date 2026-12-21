@@ -16,7 +16,7 @@
 # cross-compiles instead (omatel's bin/cross).
 pkgname=omatel-agent
 pkgver=0.2.4
-pkgrel=2
+pkgrel=4
 pkgdesc="Phone and Messages background service: rings, call log, SMS storage, notifications"
 arch=(aarch64)
 url="https://github.com/derekross/omatel"
@@ -31,15 +31,21 @@ optdepends=('omaphone: the Phone app'
             'omamessages: the Messages app'
             'omamobile-mmd: the modem (ModemManager API) on Omamobile phones'
             'callaudiod: call audio routing (speaker, mute), with call audio (T4)')
-makedepends=(cargo pkgconf sqlite)
+makedepends=(cargo pkgconf sqlite patch)
 checkdepends=(dbus)
 install=omatel-agent.install
 options=('!debug' '!lto')
-source=("omatel-$pkgver.tar.gz::https://github.com/derekross/omatel/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e02986f33b70e89accb67bf62c4d4e1b695b2d12acc801008db80c1bf6242670')
+source=("omatel-$pkgver.tar.gz::https://github.com/derekross/omatel/archive/refs/tags/v$pkgver.tar.gz"
+        'ims-readiness.patch'
+        'ims-actions.patch')
+sha256sums=('e02986f33b70e89accb67bf62c4d4e1b695b2d12acc801008db80c1bf6242670'
+            '66a659d3848a3c4018217f5e8c045d00009e61e421ea39f4c9d93bc15f4f097c'
+            '0fb91b13b4d4bbcac0952f8ee95a63f606196c948e88d19f698bfafec61f71a2')
 
 prepare() {
   cd "omatel-$pkgver"
+  patch -Np1 --fuzz=0 -i "$srcdir/ims-readiness.patch"
+  patch -Np1 --fuzz=0 -i "$srcdir/ims-actions.patch"
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 

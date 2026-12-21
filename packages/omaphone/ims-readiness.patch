@@ -1,0 +1,363 @@
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -130,6 +130,7 @@
+     pub avatar: adw::Avatar,
+     pub name: gtk::Label,
+     pub number: gtk::Label,
++    pub reply: gtk::Button,
+     pub replies: gtk::Revealer,
+     pub replies_list: gtk::ListBox,
+ }
+@@ -171,6 +172,8 @@
+     pub phone: RefCell<Option<Phone1Proxy<'static>>>,
+     pub messages: RefCell<Option<Messages1Proxy<'static>>>,
+     pub available: Cell<bool>,
++    pub voice_ready: Cell<bool>,
++    sms_ready: Cell<bool>,
+     pub emergency_numbers: RefCell<Vec<String>>,
+     /// Every call the agent told us about, by ID.
+     pub calls: RefCell<HashMap<String, CallInfo>>,
+@@ -303,6 +306,8 @@
+             phone: RefCell::new(None),
+             messages: RefCell::new(None),
+             available: Cell::new(false),
++            voice_ready: Cell::new(false),
++            sms_ready: Cell::new(false),
+             emergency_numbers: RefCell::new(Vec::new()),
+             calls: RefCell::new(HashMap::new()),
+             shown: RefCell::new(None),
+@@ -317,7 +322,8 @@
+         });
+         ui.assemble();
+         ui.watch_contacts();
+-        ui.set_available(false);
++        ui.set_voice(false);
++        ui.set_reply(false);
+         glib::spawn_future_local(Self::connect(ui.clone()));
+         // The call timer.
+         let weak = Rc::downgrade(&ui);
+@@ -461,12 +467,35 @@
+         self.toasts.add_toast(adw::Toast::new(text));
+     }
+ 
+-    pub fn set_available(&self, on: bool) {
+-        self.available.set(on);
+-        self.banner.set_revealed(!on);
+-        self.call_button.set_sensitive(on);
++    fn set_voice(&self, ready: bool) {
++        let ready = self.available.get() && ready;
++        self.voice_ready.set(ready);
++        self.banner.set_title(if self.available.get() {
++            "Voice calls are unavailable"
++        } else {
++            "Phone service isn't running"
++        });
++        self.banner.set_revealed(!ready);
++        self.call_button.set_sensitive(ready);
+     }
+ 
++    // Bind outgoing buttons only. Answer, hang up and the in-call keypad
++    // must keep working if registration changes mid-call.
++    pub fn bind_dial(&self, button: &gtk::Button) {
++        self.call_button
++            .bind_property("sensitive", button, "sensitive")
++            .sync_create()
++            .build();
++    }
++
++    fn set_reply(&self, ready: bool) {
++        self.sms_ready.set(ready);
++        self.incoming.reply.set_sensitive(ready);
++        if !ready {
++            self.incoming.replies.set_reveal_child(false);
++        }
++    }
++
+     // ---- command lines -------------------------------------------------
+ 
+     fn handle(self: &Rc<Self>, cli: Cli) {
+@@ -546,7 +575,7 @@
+             return;
+         };
+         *ui.phone.borrow_mut() = Some(phone.clone());
+-        *ui.messages.borrow_mut() = Some(messages);
++        *ui.messages.borrow_mut() = Some(messages.clone());
+ 
+         // Signals first, so nothing is missed between the check and them.
+         let u = ui.clone();
+@@ -614,29 +643,49 @@
+                 u.refresh_favorites();
+             }
+         });
++        let Ok(mut events) = status_events(phone.inner(), "ModemState").await else {
++            tracing::warn!("cannot watch phone registration");
++            return;
++        };
++        let has = activate_service(&conn).await;
+         let u = ui.clone();
+-        let p = phone.clone();
+         glib::spawn_future_local(async move {
+-            let Ok(mut s) = p.inner().receive_owner_changed().await else {
++            let Ok(mut changes) = status_events(messages.inner(), "Ready").await else {
+                 return;
+             };
+-            while let Some(owner) = s.next().await {
+-                u.service_changed(owner.is_some()).await;
++            u.set_reply(messages.ready().await.unwrap_or(false));
++            while let Some(owner) = changes.next().await {
++                u.set_reply(owner != Some(false) && messages.ready().await.unwrap_or(false));
+             }
++            u.set_reply(false);
+         });
+ 
+-        let has = activate_service(&conn).await;
+         ui.service_changed(has).await;
++        while let Some(event) = events.next().await {
++            if let Some(up) = event {
++                ui.service_changed(up).await;
++            } else if ui.available.get() {
++                ui.set_voice(
++                    phone
++                        .modem_state()
++                        .await
++                        .is_ok_and(|state| state == "ready"),
++                );
++            }
++        }
++        ui.service_changed(false).await;
+     }
+ 
+     async fn service_changed(self: &Rc<Self>, up: bool) {
+         tracing::info!(up, "phone service");
+-        self.set_available(up);
++        self.available.set(up);
++        self.set_voice(false);
+         if !up {
+             return;
+         }
+         let phone = self.phone.borrow().clone();
+         if let Some(p) = phone {
++            self.set_voice(p.modem_state().await.is_ok_and(|state| state == "ready"));
+             if let Ok(list) = p.emergency_numbers().await {
+                 *self.emergency_numbers.borrow_mut() = list;
+             }
+@@ -784,6 +833,10 @@
+             self.toast("Phone service isn't running");
+             return;
+         }
++        if !self.voice_ready.get() {
++            self.toast("Voice calls are unavailable");
++            return;
++        }
+         let Some(phone) = self.phone.borrow().clone() else {
+             return;
+         };
+@@ -1068,7 +1121,7 @@
+         let ui = self.clone();
+         let answer = find_button(&self.incoming.root, "answer");
+         let decline = find_button(&self.incoming.root, "decline");
+-        let reply = find_button(&self.incoming.root, "reply");
++        let reply = &self.incoming.reply;
+         answer.connect_clicked(move |_| ui.answer());
+         let ui = self.clone();
+         decline.connect_clicked(move |_| ui.decline(None));
+@@ -1145,6 +1198,10 @@
+         let Some(c) = self.shown_call() else {
+             return;
+         };
++        if reply.is_some() && !self.sms_ready.get() {
++            self.toast("SMS is unavailable");
++            return;
++        }
+         if let (Some(text), Some(m)) = (reply, self.messages.borrow().clone()) {
+             if !self.fake.get() && !c.number.is_empty() {
+                 let n = c.number.clone();
+@@ -1777,6 +1834,7 @@
+         avatar,
+         name,
+         number,
++        reply,
+         replies,
+         replies_list,
+     }
+@@ -1878,4 +1936,34 @@
+         Err(e) => tracing::warn!(error = %e, "phone service activation failed"),
+     }
+     dbus.name_has_owner(name.into()).await.unwrap_or(false)
++}
++
++// These proxies deliberately have no property cache. Subscribe before the
++// first read, and re-read on invalidation as well as ordinary changes.
++// Some(up) means the bus owner changed. None means the property changed.
++async fn status_events(
++    proxy: &zbus::Proxy<'static>,
++    key: &'static str,
++) -> zbus::Result<impl futures_util::Stream<Item = Option<bool>> + Unpin> {
++    let owners = proxy.receive_owner_changed().await?;
++    let props = zbus::fdo::PropertiesProxy::builder(proxy.connection())
++        .destination(proxy.destination().to_owned())?
++        .path(proxy.path().to_owned())?
++        .build()
++        .await?;
++    let interface = proxy.interface().to_owned();
++    let changes = props
++        .receive_properties_changed()
++        .await?
++        .filter(move |signal| {
++            futures_util::future::ready(signal.args().is_ok_and(|a| {
++                a.interface_name().as_str() == interface.as_str()
++                    && (a.changed_properties().contains_key(key)
++                        || a.invalidated_properties().contains(&key))
++            }))
++        });
++    Ok(futures_util::stream::select(
++        owners.map(|owner| Some(owner.is_some())),
++        changes.map(|_| None),
++    ))
+ }
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -50,7 +50,7 @@
+ /// An icon, a label and what the button does.
+ type Action<'a> = (&'a str, &'a str, Rc<dyn Fn()>);
+ 
+-fn action_bar(items: &[Action]) -> gtk::Box {
++fn action_bar(ui: &Ui, items: &[Action]) -> gtk::Box {
+     let row = gtk::Box::builder()
+         .orientation(gtk::Orientation::Horizontal)
+         .spacing(12)
+@@ -65,6 +65,9 @@
+             .tooltip_text(*label)
+             .halign(gtk::Align::Center)
+             .build();
++        if *icon == "call-start-symbolic" {
++            ui.bind_dial(&b);
++        }
+         let f = f.clone();
+         b.connect_clicked(move |_| f());
+         let v = gtk::Box::new(gtk::Orientation::Vertical, 4);
+@@ -106,18 +109,21 @@
+         if let Some(first) = c.phones.first() {
+             let (ui1, n1) = (self.clone(), first.number.clone());
+             let (ui2, n2) = (self.clone(), first.number.clone());
+-            content.append(&action_bar(&[
+-                (
+-                    "call-start-symbolic",
+-                    "Call",
+-                    Rc::new(move || ui1.dial(&n1)),
+-                ),
+-                (
+-                    "chat-message-new-symbolic",
+-                    "Message",
+-                    Rc::new(move || ui2.message(&n2)),
+-                ),
+-            ]));
++            content.append(&action_bar(
++                self,
++                &[
++                    (
++                        "call-start-symbolic",
++                        "Call",
++                        Rc::new(move || ui1.dial(&n1)),
++                    ),
++                    (
++                        "chat-message-new-symbolic",
++                        "Message",
++                        Rc::new(move || ui2.message(&n2)),
++                    ),
++                ],
++            ));
+         }
+ 
+         if !c.phones.is_empty() {
+@@ -135,6 +141,7 @@
+                 let call = icon_button("call-start-symbolic", "Call");
+                 let ui = self.clone();
+                 let n = p.number.clone();
++                self.bind_dial(&call);
+                 call.connect_clicked(move |_| ui.dial(&n));
+                 row.add_suffix(&msg);
+                 row.add_suffix(&call);
+@@ -557,24 +564,27 @@
+                 Rc::new(move || u3.edit_contact(None, Some(n3.clone()))),
+             ),
+         };
+-        content.append(&action_bar(&[
+-            ("call-start-symbolic", "Call", Rc::new(move || u1.dial(&n1))),
+-            (
+-                "chat-message-new-symbolic",
+-                "Message",
+-                Rc::new(move || u2.message(&n2)),
+-            ),
+-            contact_action,
+-            (
+-                "action-unavailable-symbolic",
+-                if blocked { "Unblock" } else { "Block" },
+-                Rc::new(move || {
+-                    u4.set_blocked(&n4, !blocked);
+-                    u4.nav.pop();
+-                    u4.show_details(&n4);
+-                }),
+-            ),
+-        ]));
++        content.append(&action_bar(
++            self,
++            &[
++                ("call-start-symbolic", "Call", Rc::new(move || u1.dial(&n1))),
++                (
++                    "chat-message-new-symbolic",
++                    "Message",
++                    Rc::new(move || u2.message(&n2)),
++                ),
++                contact_action,
++                (
++                    "action-unavailable-symbolic",
++                    if blocked { "Unblock" } else { "Block" },
++                    Rc::new(move || {
++                        u4.set_blocked(&n4, !blocked);
++                        u4.nav.pop();
++                        u4.show_details(&n4);
++                    }),
++                ),
++            ],
++        ));
+ 
+         let calls = self
+             .log
+--- a/src/views.rs
++++ b/src/views.rs
+@@ -240,6 +240,7 @@
+             let call = icon_button("call-start-symbolic", "Call");
+             let ui = self.clone();
+             let n = s.number.clone();
++            self.bind_dial(&call);
+             call.connect_clicked(move |_| ui.dial(&n));
+             row.add_suffix(&call);
+             let ui = self.clone();
+@@ -307,8 +308,8 @@
+                 let first = c.phones.first().map(|p| p.number.clone());
+                 let uid = c.uid.clone();
+                 tile.connect_clicked(move |_| match &first {
+-                    Some(n) => ui.dial(n),
+-                    None => ui.show_contact(&uid),
++                    Some(n) if ui.voice_ready.get() => ui.dial(n),
++                    _ => ui.show_contact(&uid),
+                 });
+                 // A long press opens the contact instead.
+                 let g = gtk::GestureLongPress::new();
+@@ -356,6 +357,7 @@
+                 let call = icon_button("call-start-symbolic", "Call");
+                 let ui = self.clone();
+                 let n = raw.clone();
++                self.bind_dial(&call);
+                 call.connect_clicked(move |_| ui.dial(&n));
+                 row.add_suffix(&call);
+                 let ui = self.clone();
+@@ -424,6 +426,7 @@
+                 let call = icon_button("call-start-symbolic", "Call back");
+                 let ui = self.clone();
+                 let n = c.raw_number.clone();
++                self.bind_dial(&call);
+                 call.connect_clicked(move |_| ui.dial(&n));
+                 row.add_suffix(&call);
+                 let ui = self.clone();

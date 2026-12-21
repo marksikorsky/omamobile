@@ -1,0 +1,893 @@
+--- a/apps/omatel-agent/src/calls.rs
++++ b/apps/omatel-agent/src/calls.rs
+@@ -379,10 +379,11 @@
+     } else {
+         (format!("{count} missed calls"), format!("Latest: {who}"))
+     };
+-    let mut n = Notification::new(PHONE, summary, body)
+-        .action(DEFAULT_ACTION, "Open")
+-        .action("call-back", "Call back")
+-        .action("message", "Message");
++    let mut n = Notification::new(PHONE, summary, body).action(DEFAULT_ACTION, "Open");
++    if agent.voice_registration().is_some() {
++        n = n.action("call-back", "Call back");
++    }
++    n = n.action("message", "Message");
+     n.category = "call.unanswered".into();
+     n.resident = true;
+     n.public_summary = Some("Missed call".into());
+@@ -429,6 +430,11 @@
+         .modem_handle()
+         .and_then(|m| m.voice)
+         .ok_or(DialError::NoModem)?;
++    // Dial and a callback from an older notification share this path.
++    // Never block controls on an existing call.
++    let registration = agent
++        .voice_registration()
++        .ok_or_else(|| DialError::Failed("Voice service is not registered".into()))?;
+     let path = voice
+         .create_call(mm::call_properties(main))
+         .await
+@@ -445,6 +451,10 @@
+     let call = proxy(agent, &key)
+         .await
+         .map_err(|e| DialError::Failed(e.to_string()))?;
++    if agent.voice_registration() != Some(registration) {
++        ended(agent, &key, mm::call_reason::ERROR).await;
++        return Err(DialError::Failed("Voice registration changed".into()));
++    }
+     if let Err(e) = call.start().await {
+         tracing::warn!(path = %key, error = %e, "the call could not be placed");
+         ended(agent, &key, mm::call_reason::ERROR).await;
+--- a/apps/omatel-agent/src/iface.rs
++++ b/apps/omatel-agent/src/iface.rs
+@@ -233,7 +233,7 @@
+     agent: Arc<Agent>,
+ }
+ 
+-fn store_error(e: omatel_store::Error) -> zbus::fdo::Error {
++pub(super) fn store_error(e: omatel_store::Error) -> zbus::fdo::Error {
+     zbus::fdo::Error::Failed(format!("message store: {e}"))
+ }
+ 
+@@ -246,58 +246,30 @@
+         if number.trim().is_empty() {
+             return Err(zbus::fdo::Error::InvalidArgs("Missing number".into()));
+         }
+-        let address = number::normalize(number, &self.agent.region());
+-        let conv = self
+-            .agent
+-            .messages
+-            .lock()
+-            .unwrap()
+-            .conversation_for(&address, &[number.trim()])
+-            .map_err(store_error)?;
+-        let (a, t) = (self.agent.clone(), text.to_string());
+-        let id = self
+-            .agent
+-            .on_runtime(async move { sms::send(&a, conv, &t).await })
++        let (a, n, t) = (self.agent.clone(), number.to_string(), text.to_string());
++        self.agent
++            .on_runtime(async move { sms::send(&a, sms::Recipient::Number(&n), &t).await })
+             .await
+-            .map_err(store_error)?;
+-        Ok((conv, id))
+     }
+ 
+     async fn send_to_conversation(&self, conversation: i64, text: &str) -> zbus::fdo::Result<i64> {
+         if text.trim().is_empty() {
+             return Err(zbus::fdo::Error::InvalidArgs("Empty message".into()));
+         }
+-        let exists = self
+-            .agent
+-            .messages
+-            .lock()
+-            .unwrap()
+-            .conversation(conversation)
+-            .map_err(store_error)?
+-            .is_some();
+-        if !exists {
+-            return Err(zbus::fdo::Error::InvalidArgs("No such conversation".into()));
+-        }
+         let (a, t) = (self.agent.clone(), text.to_string());
+         self.agent
+-            .on_runtime(async move { sms::send(&a, conversation, &t).await })
++            .on_runtime(
++                async move { sms::send(&a, sms::Recipient::Composer(conversation), &t).await },
++            )
+             .await
+-            .map_err(store_error)
++            .map(|(_, id)| id)
+     }
+ 
+     async fn retry(&self, message: i64) -> zbus::fdo::Result<()> {
+         let a = self.agent.clone();
+-        if self
+-            .agent
++        self.agent
+             .on_runtime(async move { sms::retry(&a, message).await })
+             .await
+-        {
+-            Ok(())
+-        } else {
+-            Err(zbus::fdo::Error::InvalidArgs(
+-                "Not a failed outgoing message".into(),
+-            ))
+-        }
+     }
+ 
+     async fn mark_read(&self, conversation: i64) {
+@@ -325,11 +297,7 @@
+ 
+     #[zbus(property)]
+     fn ready(&self) -> bool {
+-        self.agent.modem_state.lock().unwrap().sms == "ready"
+-            && self
+-                .agent
+-                .modem_handle()
+-                .is_some_and(|m| m.messaging.is_some())
++        self.agent.sms_registration().is_some()
+     }
+ 
+     #[zbus(property)]
+@@ -488,10 +456,13 @@
+                 let target = agent.notes.lock().unwrap().by_id.get(&id).cloned();
+                 if let Some(Target::Conversation(c)) = target {
+                     tracing::info!(id, conversation = c, "inline reply");
+-                    if !text.trim().is_empty() {
+-                        let _ = sms::send(&agent, c, &text).await;
++                    if text.trim().is_empty() {
++                        continue;
+                     }
+-                    sms::mark_read(&agent, c).await;
++                    match sms::send(&agent, sms::Recipient::Inline(c), &text).await {
++                        Ok(_) => sms::mark_read(&agent, c).await,
++                        Err(_) => sms::reply_not_sent(&agent, c, &text).await,
++                    }
+                 }
+             }
+             Event::Closed { id, .. } => {
+--- a/apps/omatel-agent/src/lib.rs
++++ b/apps/omatel-agent/src/lib.rs
+@@ -140,6 +140,10 @@
+ pub(crate) struct ServiceState {
+     voice: &'static str,
+     sms: &'static str,
++    // A request outliving an observed loss must not start on a later
++    // registration. Voice and SMS can change independently.
++    voice_generation: u64,
++    sms_generation: u64,
+ }
+ 
+ impl ServiceState {
+@@ -147,6 +151,8 @@
+         Self {
+             voice: state,
+             sms: state,
++            voice_generation: 0,
++            sms_generation: 0,
+         }
+     }
+ }
+@@ -237,6 +243,18 @@
+ 
+     pub(crate) fn modem_handle(&self) -> Option<ModemHandle> {
+         self.modem.lock().unwrap().clone()
++    }
++
++    pub(crate) fn sms_registration(&self) -> Option<u64> {
++        let state = *self.modem_state.lock().unwrap();
++        (state.sms == "ready" && self.modem_handle().is_some_and(|m| m.messaging.is_some()))
++            .then_some(state.sms_generation)
++    }
++
++    pub(crate) fn voice_registration(&self) -> Option<u64> {
++        let state = *self.modem_state.lock().unwrap();
++        (state.voice == "ready" && self.modem_handle().is_some_and(|m| m.voice.is_some()))
++            .then_some(state.voice_generation)
+     }
+ 
+     pub(crate) fn emergency_numbers(&self) -> Vec<String> {
+@@ -259,12 +277,14 @@
+         }
+     }
+ 
+-    async fn set_modem_state(&self, state: ServiceState) {
++    async fn set_modem_state(&self, mut state: ServiceState) {
+         let changed = {
+             let mut s = self.modem_state.lock().unwrap();
+-            if *s == state {
++            if s.voice == state.voice && s.sms == state.sms {
+                 false
+             } else {
++                state.voice_generation = s.voice_generation + u64::from(s.voice != state.voice);
++                state.sms_generation = s.sms_generation + u64::from(s.sms != state.sms);
+                 *s = state;
+                 true
+             }
+--- a/apps/omatel-agent/src/sms.rs
++++ b/apps/omatel-agent/src/sms.rs
+@@ -170,7 +170,7 @@
+         Notification::new(MESSAGES, summary, lines.join("\n"))
+     };
+     n = n.action(DEFAULT_ACTION, "Open");
+-    if !private {
++    if !private && agent.sms_registration().is_some() {
+         if agent.notifier.supports_inline_reply().await {
+             n.reply_placeholder = Some("Reply".into());
+         } else {
+@@ -225,33 +225,102 @@
+     }
+ }
+ 
+-/// Queue a text to a conversation; it is sent in the background.
+-pub async fn send(agent: &Arc<Agent>, conversation: i64, text: &str) -> omatel_store::Result<i64> {
+-    let id = agent
++pub(super) enum Recipient<'a> {
++    Number(&'a str),
++    Composer(i64),
++    Inline(i64),
++}
++
++fn unavailable() -> zbus::fdo::Error {
++    zbus::fdo::Error::Failed("SMS service is not registered".into())
++}
++
++/// Check on the agent runtime, before creating a conversation, changing
++/// the draft, or scheduling delivery. Registration never replays a request.
++pub(super) async fn send(
++    agent: &Arc<Agent>,
++    target: Recipient<'_>,
++    text: &str,
++) -> zbus::fdo::Result<(i64, i64)> {
++    // The original Send(number, text) contract records a retryable
++    // failure on a system with no modem. Never pass it to a later modem.
++    let no_modem = matches!(target, Recipient::Number(_))
++        && agent.modem_state.lock().unwrap().sms == "no-modem"
++        && agent.modem_handle().is_none();
++    let registration = if no_modem {
++        None
++    } else {
++        agent.sms_registration()
++    };
++    if !no_modem && registration.is_none() {
++        return Err(unavailable());
++    }
++    let (conversation, id) = {
++        let store = agent.messages.lock().unwrap();
++        let conversation = match target {
++            Recipient::Number(number) => {
++                let address = number::normalize(number, &agent.region());
++                store
++                    .conversation_for(&address, &[number.trim()])
++                    .map_err(iface::store_error)?
++            }
++            Recipient::Composer(c) | Recipient::Inline(c) => {
++                if store.conversation(c).map_err(iface::store_error)?.is_none() {
++                    return Err(zbus::fdo::Error::InvalidArgs("No such conversation".into()));
++                }
++                c
++            }
++        };
++        let id = match target {
++            Recipient::Composer(_) => store.insert_composed(conversation, text),
++            _ => store.insert_reply(conversation, text),
++        }
++        .map_err(iface::store_error)?;
++        if no_modem {
++            store
++                .set_state(id, MessageState::Failed, Some("no modem"))
++                .map_err(iface::store_error)?;
++        }
++        (conversation, id)
++    };
++    iface::messages_changed(agent, conversation).await;
++    if let Some(registration) = registration {
++        tokio::spawn(deliver(agent.clone(), conversation, id, registration));
++    }
++    Ok((conversation, id))
++}
++
++// An inline reply may come from a notification shown before registration
++// was lost. Never echo its contents, consume an existing draft or mark read.
++pub(super) async fn reply_not_sent(agent: &Agent, conversation: i64, text: &str) {
++    let saved = agent
+         .messages
+         .lock()
+         .unwrap()
+-        .insert_outgoing(conversation, text)?;
+-    iface::messages_changed(agent, conversation).await;
+-    tokio::spawn(deliver(agent.clone(), conversation, id));
+-    Ok(id)
++        .save_reply_if_empty(conversation, text)
++        .unwrap_or(false);
++    let reason = if saved {
++        iface::messages_changed(agent, conversation).await;
++        "Saved as a draft"
++    } else {
++        "Open Messages to try again"
++    };
++    let note = Notification::new(MESSAGES, "Reply not sent", reason);
++    let _ = agent.notifier.show(&note).await;
+ }
+ 
+-/// Send a failed message again, in its place in the thread.
+-pub async fn retry(agent: &Arc<Agent>, id: i64) -> bool {
+-    let msg = agent.messages.lock().unwrap().message(id).ok().flatten();
+-    let Some(m) = msg else { return false };
+-    if m.direction != Direction::Out || m.state != MessageState::Failed {
+-        return false;
+-    }
+-    let _ = agent
++pub(super) async fn retry(agent: &Arc<Agent>, id: i64) -> zbus::fdo::Result<()> {
++    let registration = agent.sms_registration().ok_or_else(unavailable)?;
++    let conversation = agent
+         .messages
+         .lock()
+         .unwrap()
+-        .set_state(id, MessageState::Sending, None);
+-    iface::messages_changed(agent, m.conversation_id).await;
+-    tokio::spawn(deliver(agent.clone(), m.conversation_id, id));
+-    true
++        .begin_retry(id)
++        .map_err(iface::store_error)?
++        .ok_or_else(|| zbus::fdo::Error::InvalidArgs("Not a failed outgoing message".into()))?;
++    iface::messages_changed(agent, conversation).await;
++    tokio::spawn(deliver(agent.clone(), conversation, id, registration));
++    Ok(())
+ }
+ 
+ async fn fail(agent: &Arc<Agent>, conversation: i64, id: i64, why: &str) {
+@@ -264,7 +333,7 @@
+     iface::messages_changed(agent, conversation).await;
+ }
+ 
+-async fn deliver(agent: Arc<Agent>, conversation: i64, id: i64) {
++async fn deliver(agent: Arc<Agent>, conversation: i64, id: i64, registration: u64) {
+     let (numbers, body) = {
+         let store = agent.messages.lock().unwrap();
+         let c = store.conversation(conversation).ok().flatten();
+@@ -280,6 +349,9 @@
+     let Some(messaging) = agent.modem_handle().and_then(|m| m.messaging) else {
+         return fail(&agent, conversation, id, "no modem").await;
+     };
++    if agent.sms_registration() != Some(registration) {
++        return fail(&agent, conversation, id, "SMS registration changed").await;
++    }
+     let report = agent.settings().delivery_reports;
+     let path = match messaging
+         .create(mm::sms_properties(&to, &body, report))
+@@ -301,6 +373,11 @@
+         Err(_) => return fail(&agent, conversation, id, "the modem lost it").await,
+     };
+     let mut delivery = sms.receive_delivery_state_changed().await;
++    if agent.sms_registration() != Some(registration) {
++        let _ = messaging.delete(&path.as_ref()).await;
++        let _ = agent.messages.lock().unwrap().set_mm_path(id, None);
++        return fail(&agent, conversation, id, "SMS registration changed").await;
++    }
+     if let Err(e) = sms.send().await {
+         tracing::warn!(path = %path, error = %e, "SMS send failed");
+         let _ = messaging.delete(&path.as_ref()).await;
+--- a/crates/omatel-store/src/messages.rs
++++ b/crates/omatel-store/src/messages.rs
+@@ -247,6 +247,12 @@
+ 
+ pub struct MessageStore {
+     conn: Connection,
++}
++
++enum ClearDraft {
++    Always,
++    IfSubmitted,
++    Never,
+ }
+ 
+ /// A 64-bit FNV-1a hash, for the dedupe key (stable across builds).
+@@ -364,6 +370,27 @@
+ 
+     /// Add an outgoing message written at `now` (ms), for imports and demos.
+     pub fn insert_outgoing_at(&self, conversation: i64, body: &str, now: i64) -> Result<i64> {
++        self.insert_text(conversation, body, now, ClearDraft::Always)
++    }
++
++    /// The composer trims trailing whitespace before the D-Bus request.
++    /// Preserve any newer edits committed while the request was in flight.
++    pub fn insert_composed(&self, conversation: i64, body: &str) -> Result<i64> {
++        self.insert_text(conversation, body, now_ms(), ClearDraft::IfSubmitted)
++    }
++
++    /// A reply from a notification or another app owns no composer draft.
++    pub fn insert_reply(&self, conversation: i64, body: &str) -> Result<i64> {
++        self.insert_text(conversation, body, now_ms(), ClearDraft::Never)
++    }
++
++    fn insert_text(
++        &self,
++        conversation: i64,
++        body: &str,
++        now: i64,
++        clear: ClearDraft,
++    ) -> Result<i64> {
+         let tx = self.conn.unchecked_transaction()?;
+         tx.execute(
+             "INSERT INTO messages (conversation_id, direction, body, at, state, read)
+@@ -371,12 +398,48 @@
+             params![conversation, body, now],
+         )?;
+         let id = tx.last_insert_rowid();
++        let clear = match clear {
++            ClearDraft::Always => true,
++            ClearDraft::Never => false,
++            ClearDraft::IfSubmitted => {
++                let draft: String = tx.query_row(
++                    "SELECT draft FROM conversations WHERE id = ?1",
++                    [conversation],
++                    |row| row.get(0),
++                )?;
++                draft.trim_end() == body.trim_end()
++            }
++        };
+         tx.execute(
+-            "UPDATE conversations SET last_at = max(last_at, ?2), draft = '', draft_at = NULL WHERE id = ?1",
+-            params![conversation, now],
++            "UPDATE conversations SET last_at = max(last_at, ?2),
++                draft = CASE WHEN ?3 THEN '' ELSE draft END,
++                draft_at = CASE WHEN ?3 THEN NULL ELSE draft_at END WHERE id = ?1",
++            params![conversation, now, clear],
+         )?;
+         tx.commit()?;
+         Ok(id)
++    }
++
++    /// Only one concurrent retry can move a failed row back to sending.
++    pub fn begin_retry(&self, id: i64) -> Result<Option<i64>> {
++        Ok(self
++            .conn
++            .query_row(
++                "UPDATE messages SET state = 'sending', error = NULL
++             WHERE id = ?1 AND direction = 'out' AND state = 'failed'
++             RETURNING conversation_id",
++                [id],
++                |r| r.get(0),
++            )
++            .optional()?)
++    }
++
++    /// Keep an unsent inline reply only if there is no composer draft.
++    pub fn save_reply_if_empty(&self, conversation: i64, text: &str) -> Result<bool> {
++        Ok(self.conn.execute(
++            "UPDATE conversations SET draft = ?2, draft_at = ?3 WHERE id = ?1 AND draft = ''",
++            params![conversation, text, now_ms()],
++        )? == 1)
+     }
+ 
+     pub fn set_state(&self, id: i64, state: MessageState, error: Option<&str>) -> Result<()> {
+@@ -744,6 +807,24 @@
+         assert!(s.insert_incoming(&m).unwrap().is_none());
+         m.fallback_key = "/b";
+         assert!(s.insert_incoming(&m).unwrap().is_some());
++    }
++
++    #[test]
++    fn submitted_text_only_clears_its_own_draft() {
++        let s = MessageStore::open_in_memory().unwrap();
++        let c = s
++            .conversation_for("+12025550101", &["202-555-0101"])
++            .unwrap();
++        let draft = || s.conversation(c).unwrap().unwrap().draft;
++        let text = "  new draft\n  ";
++        assert!(s.save_reply_if_empty(c, text).unwrap());
++        assert!(!s.save_reply_if_empty(c, "other").unwrap());
++        s.insert_reply(c, text).unwrap();
++        assert_eq!(draft(), text);
++        s.insert_composed(c, "old draft").unwrap();
++        assert_eq!(draft(), text);
++        s.insert_composed(c, text.trim_end()).unwrap();
++        assert_eq!(draft(), "");
+     }
+ 
+     #[test]
+--- a/crates/omatel-mock/src/mm.rs
++++ b/crates/omatel-mock/src/mm.rs
+@@ -16,6 +16,7 @@
+ use std::sync::{Arc, Mutex};
+ use std::time::Duration;
+ 
++use tokio::sync::oneshot;
+ use zbus::fdo;
+ use zbus::object_server::SignalEmitter;
+ use zbus::zvariant::{ObjectPath, OwnedObjectPath, OwnedValue};
+@@ -60,11 +61,19 @@
+     hung_up: Vec<String>,
+     auto_answer: bool,
+     fail_sends: bool,
++    hold_creation: Option<oneshot::Receiver<()>>,
+     next_reference: u32,
+ }
+ 
+ type State = Arc<Mutex<Shared>>;
+ 
++async fn wait_for_release(state: &State) {
++    let hold = state.lock().unwrap().hold_creation.take();
++    if let Some(release) = hold {
++        let _ = release.await;
++    }
++}
++
+ /// A running mock ModemManager. Dropping it leaves the objects on the bus
+ /// until the connection closes.
+ #[derive(Clone)]
+@@ -200,7 +209,9 @@
+             .and_then(|v| String::try_from(v.clone()).ok())
+             .filter(|n| !n.trim().is_empty())
+             .ok_or_else(|| fdo::Error::InvalidArgs("Missing number".into()))?;
+-        Ok(new_call(&self.state, conn, server, &number, false).await?)
++        let path = new_call(&self.state, conn, server, &number, false).await?;
++        wait_for_release(&self.state).await;
++        Ok(path)
+     }
+ 
+     async fn delete_call(
+@@ -477,7 +488,9 @@
+             report,
+             shared: self.state.clone(),
+         };
+-        Ok(add_sms(&self.state, server, sms, false).await?)
++        let path = add_sms(&self.state, server, sms, false).await?;
++        wait_for_release(&self.state).await;
++        Ok(path)
+     }
+ 
+     async fn delete(
+@@ -687,6 +700,14 @@
+ 
+     pub fn connection(&self) -> &Connection {
+         &self.conn
++    }
++
++    /// Hold one outgoing Create or CreateCall reply after publishing its
++    /// object. The test can change registration before Start or Send.
++    pub fn hold_next_creation(&self) -> oneshot::Sender<()> {
++        let (release, hold) = oneshot::channel();
++        self.state.lock().unwrap().hold_creation = Some(hold);
++        release
+     }
+ 
+     /// Whether outgoing calls are answered by the far end (default yes).
+--- a/apps/omatel-agent/tests/agent.rs
++++ b/apps/omatel-agent/tests/agent.rs
+@@ -17,6 +17,8 @@
+ use omatel_mock::notifications::MockNotifications;
+ use omatel_store::{BlockList, CallLog, CallOutcome, MessageState, MessageStore};
+ 
++mod ims;
++
+ const FRIEND: &str = "+12025550100";
+ const STRANGER: &str = "+12025550150";
+ 
+@@ -51,6 +53,10 @@
+ }
+ 
+ async fn rig_with(locked: bool, inline_reply: bool) -> Rig {
++    rig_config(locked, inline_reply, false).await
++}
++
++async fn rig_config(locked: bool, inline_reply: bool, with_ims: bool) -> Rig {
+     let system = PrivateBus::start().unwrap();
+     let session = PrivateBus::start().unwrap();
+     let dir = tempfile::tempdir().unwrap();
+@@ -66,6 +72,9 @@
+     let modem = MockModem::start(system.connect().await.unwrap())
+         .await
+         .unwrap();
++    if with_ims {
++        ims::install(&modem).await;
++    }
+     let notes = MockNotifications::start(session.connect().await.unwrap(), inline_reply)
+         .await
+         .unwrap();
+--- /dev/null
++++ b/apps/omatel-agent/tests/ims/mod.rs
+@@ -0,0 +1,301 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++//! Only the private test buses. Packet registration remains up throughout.
++use super::*;
++use omatel_mock::mm::MODEM;
++use zbus::zvariant::OwnedObjectPath;
++
++const IMS: &str = "/org/omamobile/Ims1";
++const DRAFT: &str = "  keep\nmy draft  ";
++
++struct Services(bool, bool);
++
++#[zbus::interface(name = "org.omamobile.Ims1")]
++impl Services {
++    #[zbus(property)]
++    fn availability(&self) -> (OwnedObjectPath, bool, bool) {
++        (MODEM.try_into().unwrap(), self.0, self.1)
++    }
++}
++
++pub(super) async fn install(modem: &MockModem) {
++    modem
++        .connection()
++        .object_server()
++        .at(IMS, Services(true, true))
++        .await
++        .unwrap();
++}
++
++async fn setup() -> Rig {
++    rig_config(false, true, true).await
++}
++
++impl Rig {
++    async fn services(&self, voice: bool, sms: bool) {
++        let service = self
++            .modem
++            .connection()
++            .object_server()
++            .interface::<_, Services>(IMS)
++            .await
++            .unwrap();
++        *service.get_mut().await = Services(voice, sms);
++        service
++            .get()
++            .await
++            .availability_changed(service.signal_emitter())
++            .await
++            .unwrap();
++        let state = |v| if v { "ready" } else { "unregistered" };
++        eventually(|| async {
++            self.phone.modem_state().await.unwrap() == state(voice)
++                && self.messages.modem_state().await.unwrap() == state(sms)
++                && self.messages.ready().await.unwrap() == sms
++        })
++        .await;
++    }
++
++    async fn incoming(&self) -> (i64, u32) {
++        self.modem
++            .receive_sms(FRIEND, "A question", "")
++            .await
++            .unwrap();
++        eventually(|| async { self.notes.open().iter().any(|n| n.body == "A question") }).await;
++        let id = self
++            .notes
++            .open()
++            .iter()
++            .find(|n| n.body == "A question")
++            .unwrap()
++            .id;
++        (self.store().find_conversation(FRIEND).unwrap().unwrap(), id)
++    }
++
++    async fn missed(&self) -> u32 {
++        let path = self.modem.ring(STRANGER).await.unwrap();
++        eventually(|| async { self.phone.list_calls().await.unwrap().len() == 1 }).await;
++        self.modem.remote_hangup(&path).await.unwrap();
++        eventually(|| async { self.notes.open().iter().any(|n| n.summary == "Missed call") }).await;
++        self.notes
++            .open()
++            .iter()
++            .find(|n| n.summary == "Missed call")
++            .unwrap()
++            .id
++    }
++}
++
++#[tokio::test]
++async fn number_does_not_create_a_thread_while_sms_is_down() {
++    let r = setup().await;
++    r.services(true, false).await;
++    let result = r.messages.send(FRIEND, "blocked").await;
++    assert!(r.store().find_conversation(FRIEND).unwrap().is_none());
++    assert!(result.is_err());
++    r.services(true, true).await;
++    assert!(r.modem.sent().is_empty());
++}
++
++#[tokio::test]
++async fn blocked_composer_keeps_draft_until_explicit_resubmission() {
++    let r = setup().await;
++    let s = r.store();
++    let c = s.conversation_for(FRIEND, &[FRIEND]).unwrap();
++    s.set_draft(c, DRAFT).unwrap();
++    r.services(true, false).await;
++    let result = r.messages.send_to_conversation(c, DRAFT.trim_end()).await;
++    assert_eq!(s.conversation(c).unwrap().unwrap().draft, DRAFT);
++    assert!(s.messages(c, 10, None).unwrap().is_empty());
++    assert!(result.is_err());
++    r.services(false, true).await;
++    assert!(r.modem.sent().is_empty());
++    r.messages
++        .send_to_conversation(c, DRAFT.trim_end())
++        .await
++        .unwrap();
++    eventually(|| async { r.modem.sent().len() == 1 }).await;
++    assert_eq!(s.conversation(c).unwrap().unwrap().draft, "");
++    assert_eq!(s.messages(c, 10, None).unwrap().len(), 1);
++}
++
++#[tokio::test]
++async fn retry_requires_sms_and_only_one_request_claims_the_row() {
++    let r = setup().await;
++    let s = r.store();
++    let c = s.conversation_for(FRIEND, &[FRIEND]).unwrap();
++    let id = s.insert_outgoing(c, "retry me").unwrap();
++    s.set_state(id, MessageState::Failed, Some("old failure"))
++        .unwrap();
++    s.set_draft(c, DRAFT).unwrap();
++    r.services(true, false).await;
++    assert!(r.messages.retry(id).await.is_err());
++    let failed = s.message(id).unwrap().unwrap();
++    assert_eq!(failed.state, MessageState::Failed);
++    assert_eq!(failed.error.as_deref(), Some("old failure"));
++    r.services(false, true).await;
++    assert!(r.modem.sent().is_empty());
++    let (a, b) = tokio::join!(r.messages.retry(id), r.messages.retry(id));
++    assert_ne!(a.is_ok(), b.is_ok());
++    eventually(|| async { s.message(id).unwrap().unwrap().state == MessageState::Sent }).await;
++    assert_eq!(r.modem.sent().len(), 1);
++    assert_eq!(s.conversation(c).unwrap().unwrap().draft, DRAFT);
++}
++
++#[tokio::test]
++async fn no_voice_refuses_dial_but_keeps_incoming_controls() {
++    let r = setup().await;
++    r.services(false, true).await;
++    assert!(r.phone.dial(STRANGER).await.is_err());
++    assert!(r.modem.calls().is_empty());
++    assert!(r.log().recent(10).unwrap().is_empty());
++    let incoming = r.modem.ring(FRIEND).await.unwrap();
++    eventually(|| async { !r.phone.list_calls().await.unwrap().is_empty() }).await;
++    r.phone.answer(incoming.as_str()).await.unwrap();
++    eventually(|| async { !r.modem.accepted().is_empty() }).await;
++    r.phone.hangup(incoming.as_str()).await.unwrap();
++    eventually(|| async { r.modem.calls().is_empty() }).await;
++    r.services(true, false).await;
++    assert!(r.modem.calls().is_empty());
++    let id = r.phone.dial(STRANGER).await.unwrap();
++    r.phone.hangup(&id).await.unwrap();
++}
++
++#[tokio::test]
++async fn stale_callback_opens_history_instead_of_dialing() {
++    let r = setup().await;
++    let id = r.missed().await;
++    r.services(false, true).await;
++    r.notes.invoke(id, "call-back").await.unwrap();
++    eventually(|| async {
++        r.launched()
++            .iter()
++            .any(|a| a.iter().any(|s| s == "--recents" || s == "--in-call"))
++    })
++    .await;
++    assert!(r.modem.calls().is_empty());
++    assert!(r
++        .launched()
++        .iter()
++        .any(|a| a.iter().any(|s| s == "--recents")));
++    r.services(true, true).await;
++    assert_eq!(r.log().recent(10).unwrap().len(), 1);
++}
++
++#[tokio::test]
++async fn new_notifications_only_offer_registered_actions() {
++    let r = setup().await;
++    r.services(false, false).await;
++    let (_, sms) = r.incoming().await;
++    let call = r.missed().await;
++    let open = r.notes.open();
++    let n = open.iter().find(|n| n.id == sms).unwrap();
++    assert!(n.has_action("mark-read") && !n.has_action("inline-reply"));
++    let n = open.iter().find(|n| n.id == call).unwrap();
++    assert!(n.has_action("message") && !n.has_action("call-back"));
++}
++
++#[tokio::test]
++async fn stale_reply_keeps_the_original_unread_and_never_replays() {
++    for existing in [DRAFT, ""] {
++        let r = setup().await;
++        let (c, note) = r.incoming().await;
++        let s = r.store();
++        s.set_draft(c, existing).unwrap();
++        r.services(true, false).await;
++        r.notes.reply(note, "unsent reply").await.unwrap();
++        eventually(|| async {
++            r.notes
++                .shown()
++                .iter()
++                .any(|n| n.summary == "Reply not sent")
++                || !r.modem.sent().is_empty()
++        })
++        .await;
++        assert!(r.modem.sent().is_empty());
++        let conv = s.conversation(c).unwrap().unwrap();
++        assert_eq!(conv.unread, 1);
++        assert_eq!(
++            conv.draft,
++            if existing.is_empty() {
++                "unsent reply"
++            } else {
++                DRAFT
++            }
++        );
++        assert!(r
++            .notes
++            .shown()
++            .iter()
++            .filter(|n| n.summary == "Reply not sent")
++            .all(|n| !n.body.contains("unsent reply") && !n.body.contains(DRAFT)));
++        r.services(false, true).await;
++        assert_eq!(s.messages(c, 10, None).unwrap().len(), 1);
++        assert!(r.modem.sent().is_empty());
++    }
++}
++
++#[tokio::test]
++async fn quick_replies_never_consume_a_composer_draft() {
++    let r = setup().await;
++    let (c, note) = r.incoming().await;
++    let s = r.store();
++    s.set_draft(c, DRAFT).unwrap();
++    r.services(false, true).await;
++    r.notes.reply(note, "inline").await.unwrap();
++    eventually(|| async { !r.modem.sent().is_empty() }).await;
++    assert_eq!(s.conversation(c).unwrap().unwrap().draft, DRAFT);
++    r.messages.send(FRIEND, "quick reply").await.unwrap();
++    eventually(|| async { r.modem.sent().len() == 2 }).await;
++    assert_eq!(s.conversation(c).unwrap().unwrap().draft, DRAFT);
++}
++
++#[tokio::test]
++async fn delayed_sms_is_not_sent_on_a_later_registration() {
++    let r = setup().await;
++    let release = r.modem.hold_next_creation();
++    let (_, id) = r.messages.send(FRIEND, "pending").await.unwrap();
++    eventually(|| async { !r.modem.messages().is_empty() }).await;
++    r.services(true, false).await;
++    r.services(true, true).await;
++    release.send(()).unwrap();
++    eventually(|| async { r.store().message(id).unwrap().unwrap().state != MessageState::Sending })
++        .await;
++    assert!(r.modem.sent().is_empty());
++    assert!(r.modem.messages().is_empty());
++    assert_eq!(
++        r.store().message(id).unwrap().unwrap().state,
++        MessageState::Failed
++    );
++    // A voice-only outage must not interrupt a deliberate SMS retry.
++    let release = r.modem.hold_next_creation();
++    r.messages.retry(id).await.unwrap();
++    eventually(|| async { !r.modem.messages().is_empty() }).await;
++    r.services(false, true).await;
++    release.send(()).unwrap();
++    eventually(|| async { r.modem.sent().len() == 1 }).await;
++}
++
++#[tokio::test]
++async fn delayed_dial_is_not_started_on_a_later_registration() {
++    let r = setup().await;
++    for lost_voice in [true, false] {
++        let release = r.modem.hold_next_creation();
++        let p = r.phone.clone();
++        let waiting = tokio::spawn(async move { p.dial(FRIEND).await });
++        eventually(|| async { !r.modem.calls().is_empty() }).await;
++        r.services(!lost_voice, lost_voice).await;
++        r.services(true, true).await;
++        release.send(()).unwrap();
++        let result = waiting.await.unwrap();
++        if lost_voice {
++            assert!(result.is_err());
++        } else {
++            // SMS-only loss must not cancel a voice request.
++            r.phone.hangup(&result.unwrap()).await.unwrap();
++        }
++        eventually(|| async {
++            r.modem.calls().is_empty() && r.phone.list_calls().await.unwrap().is_empty()
++        })
++        .await;
++    }
++}
