@@ -145,6 +145,42 @@ grep qbt /proc/interrupts
 - Stop if: the regulator refuses (hand-off voltage outside 1.80-1.85 V: record it, don't widen further), or any oops. Rollback: reboot.
 - Risk: low to medium (a new rail on; stock keeps it always on).
 
+## 2b. F3 runbook: load qfs.app without storage (normal boot, no RPMB)
+
+The runner (`omamobile-fp-chroot`) starts storageproxyd at every stage, so
+F3 loads the TA by hand in a throwaway mount namespace instead. Nothing
+starts storageproxyd and `/dev/sg*` stays out of the chroot, so nothing can
+reach the RPMB. Stock loads `qfs.app` only after `fs_ready`; whether
+Trusty's app loader accepts it without storage (it may check a rollback
+version there) is what F3 finds out. Either answer is useful.
+
+**F3.0, Mac, offline.** `tools/extract-fingerprint-vendor -d komodo -o ~/komodo-work/fp-komodo <factory zip>` (from this branch). Then stream only the tree to RAM on the phone: `tar -C ~/komodo-work/fp-komodo -cf - root | tools/phone-ssh 'mkdir -p /run/fp-test && tar -C /run/fp-test -xf -'`.
+
+**F3.1, read-only, on a normal #11 boot (the AoC start loads Trusty).**
+```sh
+ls -l /dev/trusty-ipc-dev0 /dev/dma_heap/system   # modprobe system_heap if the heap is missing
+python3 - apploader qfs < omamobile-tipc-probe     # from the Mac: tools/phone-ssh 'python3 - apploader qfs' < packages/omamobile-fingerprint/lib/omamobile-tipc-probe
+```
+- Expect: `com.android.trusty.apploader: open`, `com.android.trusty.qfs:` an error (not loaded).
+
+**F3.2, load (reversible by reboot).** As root:
+```sh
+unshare -m sh -c '
+  R=/run/fp-test/root
+  mkdir -p $R/dev/dma_heap $R/proc
+  mount -t tmpfs dev $R/dev && mkdir -p $R/dev/dma_heap
+  for n in trusty-ipc-dev0 dma_heap/system null; do touch $R/dev/$n; mount --bind /dev/$n $R/dev/$n; done
+  mount -t proc proc $R/proc
+  env -i LD_LIBRARY_PATH=/vendor/lib64:/system/lib64 \
+    timeout 60 chroot $R /vendor/bin/trusty_apploader /vendor/firmware/qfs.app
+  echo rc=$?'
+dmesg | tail -20      # trusty-log lines from the TA or the loader
+```
+then the probe of F3.1 again.
+- Pass: `com.android.trusty.qfs: open`.
+- Useful fail: the loader's error and Trusty's log (for example a storage or rollback refusal: then the TA needs F4 first).
+- Stop if: a Trusty panic or an AoC crash in dmesg; do not retry in the same boot (a timed-out load may still finish: probe first). Rollback: reboot.
+
 ## 3. Risks
 
 - **RPMB (irreversible).** The first storageproxyd write moves Trusty's secure storage on from what stock Android on the other slot knows; stock may then lose its fingerprints/keys and need re-enrolment. Gate F4 only.
