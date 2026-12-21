@@ -217,6 +217,8 @@ python3 /usr/lib/omamobile-fp/omamobile-tipc-probe apploader qfs keymint gatekee
 
 **F4.2, next boot: KeyMint and Gatekeeper.** `start keys` the same way; pass: both HALs stay up and the probe opens `keymint` and `gatekeeper`.
 
+**F4.2 result, 2026-12-21: passed.** Next boot, stock #11: storage up again cleanly, qfs.app loaded, KeyMint (IKeyMintDevice, IRemotelyProvisionedComponent, ISecureClock, ISharedSecret; HAL 500) and Gatekeeper registered, "stage keys running" in about 3 s. No RPMB errors, panics or AoC crashes.
+
 ## 2d. F5a: first run of qfp-daemon (by hand, inside a running `keys` stage)
 
 The runner stops at `keys` on komodo; qfp-daemon is tried by hand first, to
