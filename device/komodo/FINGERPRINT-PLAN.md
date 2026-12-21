@@ -330,6 +330,17 @@ omamobile-fp-chroot run /omamobile/omamobile-fp-calib --code N --ext <descriptor
 ```
 Nothing on the sensor (no finger), screen on. Pass: "finished", then `vfs_calib.dat` (and BG-E files) appear in the Linux-owned `data/vendor/misc/qti_fp` or `persist-qti_fp`, and a fresh daemon start passes `qfp_init`. Stop on a TA error loop or a Trusty panic. Rollback: delete the new files.
 
+**F5e result, 2026-12-21.** `onPreEnroll` is transaction 7 (oneway); callback codes error 1, started 2, finished 3. It needs an open session first (without one: "no session, ignoring"). With a session: started, then finished with result 1 within about 0.5 s, and no file appeared. The calibration runs inside the TA, which still has no factory data: circular. `calibTest` and the other `IQfpExtended*` calls go through the same TA framework, so they are not tried.
+
+## 2k. F5g: Google's calibration file into /data (no NV write)
+
+What fits every finding: `mfg_data` holds nothing for the sensor, stock kept `vfs_calib.dat` in `/data`, and ABL knows a per-phone URL on Google's calibration bucket. So stock most likely downloaded the file into `/data` during setup. If so, it goes into the Linux-owned `data/vendor/misc/qti_fp` and nothing writes `mfg_data`.
+
+1. One bootloader visit, read-only commands only: `fastboot oem udfps status`, `fastboot oem udfps get-cal-url`, `fastboot oem udfps get-cal-url-chip`. Outputs stay on the Mac (they hold the phone's id).
+2. On the Mac: `curl -fo ~/komodo-work/private/udfps/cal.signed.cal '<url>'`. Report only size, sha256, the first 16 bytes in hex, the offsets of `CALB` (`grep -obUaP CALB`) and whether the end looks like a signature.
+3. On the phone, a 0600 copy as `/var/lib/omamobile-fp/data/vendor/misc/qti_fp/vfs_calib.dat`: the whole file if `CALB` is at 0, otherwise the bytes from `CALB`'s offset (try both if unsure, one per run). Then the F5a.1 run. Pass: no "magic code" error, `qfp_init` succeeds. Rollback: delete the file.
+4. Only if the daemon refuses every form: `oem udfps update-cal` writes `mfg_data`, which needs Mark's explicit yes and a fresh backup.
+
 ## 2j. F5f: calibration inside enrollment (Mark, 2026-12-21)
 
 Mark wants no separate step: the calibration runs on its own when a finger is added, as on stock. Once F5e shows the call works, it moves into the bridge: on `ENROLL`, before the session's enroll, the bridge calls `IFingerprintExt.onPreEnroll` and waits for its callback (finished: go on; error: `ERROR` to fprintd with the code, nothing enrolled). Stock calls it before every enrollment and lets the HAL decide whether work is needed, so the bridge does the same, per device (`--pre-enroll CODE` from the runner's komodo case; other phones don't pass it). fprintd and the lock screen see only a slightly longer first enrollment. `omamobile-fp-calib` stays as the diagnostic tool.
