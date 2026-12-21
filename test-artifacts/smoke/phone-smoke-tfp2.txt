@@ -1,0 +1,29 @@
+### phone-smoke: unknown
+
+Kernel `7.3.0-rc6-omamobile-komodo-tfp`, tools at `unknown`, 2026-12-21T19:51Z.
+
+| Check | Result | Detail |
+| --- | --- | --- |
+| boot (required) | ok | kernel 7.3.0-rc6-omamobile-komodo-tfp, slot b, up 1093s |
+| storage guard (required) | ok | 62 partitions; only userdata and slot b's boot images writable |
+| root (required) | ok | ext4 on userdata, 209G free |
+| kernel health (required) | ok | no oops or BUG; 0 WARN, 216 error lines in dmesg (0 known, 216 new) |
+| new dmesg errors | not ok | cpif: rx_demux: PCIE: ERR! N is not opened x72; cpif: pass_skb_to_demux: PCIE: N<N: ERR! N>recv_skb fail (N) x72; cpif: io_dev_recv_skb_single_from_link_dev: N<-PCIE: ERR! rx_demux fail (err N) x72 |
+| systemd units | not ok | failed: omamobile-sitd.service |
+| first boot units | skip | the first boot isn't in the journal (no omamobile-firstboot run found) |
+| USB gadget (required) | ok | bound to 11210000.usb |
+| display | ok | card0-DSI-1 connected, 1344x2992 |
+| GPU | ok | render node on panthor |
+| session (required) | ok | Hyprland and the Omarchy shell running |
+| lock | ok | PAM file present, the shell can lock (passwordPam true, locked true) |
+| touch | ok | Synaptics TouchComm Touchscreen |
+| buttons | ok | gpio-keys |
+| Wi-Fi | ok | wlp1s0 on brcmfmac, link up |
+| Bluetooth | ok | hci0, powered true |
+| battery | ok | 88% Charging, 33 °C |
+| sound cards | ok | googlekomodoaoc |
+| sensors | ok | Accelerometer AmbientLight Proximity |
+| cameras | ok | 4 listed by libcamera |
+| thermal | ok | hottest zone 42 °C |
+
+Packages: hyprland 0.57.0-3.7, libcamera 0.7.2-4.23, mesa 1:26.2.4-1.4, omacam 0.3.3-1, omamessages 0.2.2-1, omamobile-apps 0.2.4-1, omamobile-device-komodo 0.0.12-1, omamobile-fingerprint 0.1.23-1, omamobile-firstboot 0.1.9-1, omamobile-gnss 0.2.12-1, omamobile-install-link 0.1.1-1, omamobile-keyring 20261026-1, omamobile-mirror 0.1.2-1, omamobile-modem 0.1.29-1, omamobile-modem-sit 0.3.55-1, omamobile-omarchy 0.1.60-1, omamobile-owl-widgets 0.1.3-1, omamobile-sensors 0.2.3-1, omamobile-settings 0.1.6-1, omamobile-shell 0.2.177-1, omamobile-voice 0.1.1-1, omaphone 0.2.3-1, omarchy 4.5.0-3, omatel-agent 0.2.4-2, quickshell 0.3.2.r7.g2b4501a-15
