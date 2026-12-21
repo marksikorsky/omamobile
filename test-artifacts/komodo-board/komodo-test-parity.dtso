@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * TEST ONLY (bisect): put back on top of zumapro-komodo-test-wifi.dtb what
+ * the slot-B DTB enables and the board file leaves off, except cameras,
+ * sound, BT, GNSS and the modem node itself: the DSI host with the KM4
+ * (gs-dsim-cmd), komodo's DECON data, pcie_0 + PHY (modem disabled),
+ * far-alive and custom-alive pinctrl with the CP2AP pulls.
+ */
+/dts-v1/;
+/plugin/;
+
+&decon0 {
+	compatible = "google,zumapro-komodo-decon", "google,zumapro-decon";
+};
+
+&dsi0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	panel@0 {
+		compatible = "google,km4";
+		reg = <0>;
+	};
+};
+
+&pcie_0 {
+	ranges = <0x82000000 0x0 0x40000000 0x0 0x40000000 0x0 0xff0000>;
+	status = "okay";
+};
+
+&pcie_0_phy {
+	status = "okay";
+};
+
+&pinctrl_custom_alive {
+	status = "okay";
+};
+
+&pinctrl_far_alive {
+	pinctrl-0 = <&t_cp2ap_float>, <&t_cp2ap_wakeup_up>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	t_cp2ap_float: cp2ap-float-pins {
+		samsung,pins = "gpa5-0", "gpa5-2";
+		samsung,pin-pud = <0>;
+	};
+
+	t_cp2ap_wakeup_up: cp2ap-wakeup-up-pins {
+		samsung,pins = "gpa5-1";
+		samsung,pin-pud = <3>;
+	};
+};
+
+&gpa5 {
+	interrupt-controller;
+	#interrupt-cells = <2>;
+	interrupts = <0 60 4>, <0 61 4>, <0 62 4>, <0 63 4>,
+		     <0 64 4>, <0 65 4>, <0 66 4>, <0 67 4>;
+};
+
+&gpa7 {
+	interrupt-controller;
+	#interrupt-cells = <2>;
+	interrupts = <0 36 4>, <0 37 4>, <0 38 4>, <0 39 4>,
+		     <0 40 4>, <0 41 4>, <0 42 4>, <0 43 4>;
+};
