@@ -52,12 +52,12 @@ class AgainstModemManager(unittest.TestCase):
 
 class Tables(unittest.TestCase):
     def test_xml_parses_and_round_trips(self):
-        for name in mm_api.INTERFACES:
+        for name in mm_api.EXPORTED:
             xml = f'<node>{mm_api.introspection(name)}</node>'
             spec = parse_string(xml)[name]
-            self.assertEqual(spec['methods'], mm_api.INTERFACES[name]['methods'])
+            self.assertEqual(spec['methods'], mm_api.EXPORTED[name]['methods'])
             self.assertEqual({p: t for p, (t, _) in spec['properties'].items()},
-                             mm_api.INTERFACES[name]['properties'])
+                             mm_api.EXPORTED[name]['properties'])
 
     def test_actions_name_real_methods(self):
         for (interface, method), action in mm_api.ACTIONS.items():

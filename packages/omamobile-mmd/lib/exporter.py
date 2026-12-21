@@ -32,7 +32,7 @@ def default(signature):
         return {}
     if signature.startswith('a'):
         return []
-    return {'(uu)': (0, 0), '(ub)': (0, False), '(ss)': ('', ''),
+    return {'(uu)': (0, 0), '(ub)': (0, False), '(ss)': ('', ''), '(obb)': ('/', False, False),
             '(uv)': (0, GLib.Variant('u', 0)), '(ua{sv})': (0, {})}[signature]
 
 
@@ -62,7 +62,7 @@ class Exporter:
         self.connection = connection
         self.polkit = polkit
         self.infos = {name: Gio.DBusNodeInfo.new_for_xml(
-            f'<node>{mm_api.introspection(name)}</node>').interfaces[0] for name in mm_api.INTERFACES}
+            f'<node>{mm_api.introspection(name)}</node>').interfaces[0] for name in mm_api.EXPORTED}
         self.objects = {}        # path -> {'interfaces': {name: props}, 'ids': {}, 'handler', 'managed'}
         self.pending = {}        # (path, interface) -> {property: value}
         self.flush_source = None
@@ -115,7 +115,7 @@ class Exporter:
         return path in self.objects and (name is None or name in self.objects[path]['interfaces'])
 
     def _register(self, path, name, props):
-        spec = mm_api.INTERFACES[name]['properties']
+        spec = mm_api.EXPORTED[name]['properties']
         unknown = set(props) - set(spec)
         if unknown:
             raise KeyError(f'{name} has no properties {sorted(unknown)}')
@@ -128,7 +128,7 @@ class Exporter:
     # ---- properties --------------------------------------------------------
 
     def _variant(self, name, prop, value):
-        return GLib.Variant(mm_api.INTERFACES[name]['properties'][prop], value)
+        return GLib.Variant(mm_api.EXPORTED[name]['properties'][prop], value)
 
     def _props(self, path, name):
         return {p: self._variant(name, p, v) for p, v in self.objects[path]['interfaces'][name].items()}

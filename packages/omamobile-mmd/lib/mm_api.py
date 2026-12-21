@@ -20,6 +20,8 @@ from xml.sax.saxutils import quoteattr
 VERSION = '1.24.2'
 SERVICE = 'org.freedesktop.ModemManager1'
 PATH = '/org/freedesktop/ModemManager1'
+IMS_PATH = '/org/omamobile/Ims1'
+IMS = 'org.omamobile.Ims1'
 MM = 'org.freedesktop.ModemManager1'
 MODEM = MM + '.Modem'
 MODEM_3GPP = MODEM + '.Modem3gpp'
@@ -244,9 +246,15 @@ INTERFACES = {
 }
 
 
+# Keep the read-only extension off all MM objects. Generic MM clients
+# must never discover a foreign interface through GetManagedObjects.
+# Availability is one coherent snapshot (modem path, voice, SMS).
+EXPORTED = {**INTERFACES, IMS: dict(methods={}, signals={}, properties={'Availability': '(obb)'})}
+
+
 def introspection(name):
     """The interface as introspection XML (names and types only)."""
-    spec = INTERFACES[name]
+    spec = EXPORTED[name]
     out = [f'<interface name={quoteattr(name)}>']
     for method, (ins, outs) in spec['methods'].items():
         out.append(f'<method name={quoteattr(method)}>')
