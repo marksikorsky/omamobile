@@ -102,6 +102,45 @@ fingerprint {
 };
 ```
 
+## 2a. F2 runbook (kernel, kexec; Mark approved preparing it 2026-12-21, each phone step still needs his go)
+
+Kernel branch: marksikorsky/linux-omamobile `claude/project-thread-s6sojn`:
+`1a2969884`, `a9b79f9bd` (qcom-qbt driver), `58463bace` (S2MPG15 LDO22S),
+`87e99b585` (komodo DT, node `disabled`; the board commit under it is only
+a base). Overlay for the live tree: `device/komodo/overlays/fingerprint-f2.dtso`.
+`bin/omamobile kexec` takes `KEXEC_DTB=FILE`.
+
+**F2.0, Mac, offline.** In the worktree that built `#11`: cherry-pick `1a2969884 a9b79f9bd 58463bace` (the DT commit is for a flashed DTB later, not needed for kexec); `scripts/config -m QCOM_QBT`; build with `KERNEL_DIR=… KERNEL_OUT=… bin/omamobile kernel`. Check `make -s kernelrelease` equals the phone's `uname -r`, so the phone's installed modules (Trusty, touch) load. Copy `drivers/misc/qcom-qbt.ko` aside.
+- Stop if: the release differs (then the new boot has no modules: fix LOCALVERSION first).
+
+**F2.1, read-only on the phone.** `ls /proc/device-tree/__symbols__ | grep -E '^(acpm_ipc|pinctrl_alive|gpa7)$'` (all three must be there); then on the Mac:
+```sh
+tools/phone-ssh 'tar -C /proc -cf - device-tree' | tar -C /tmp/live -xf -
+dtc -q -I fs -O dtb -o /tmp/live.dtb /tmp/live/device-tree
+cpp -nostdinc -undef -D__DTS__ -x assembler-with-cpp -I $KERNEL_DIR/include \
+  device/komodo/overlays/fingerprint-f2.dtso | dtc -@ -q -I dts -O dtb -o /tmp/f2.dtbo -
+fdtoverlay -i /tmp/live.dtb -o /tmp/f2.dtb /tmp/f2.dtbo
+dtc -q -I dtb -O dts /tmp/f2.dtb | grep -A6 'fingerprint {'
+```
+- Stop if: a label is missing or fdtoverlay fails.
+
+**F2.2, kexec (changes the running kernel; Mark's go).** Log stream first (`tools/phone-ssh 'dmesg -w' > logs/komodo-f2-kmsg.log &`), `systemctl stop omamobile-modem` (about 40 s), then `KEXEC_DTB=/tmp/f2.dtb KERNEL_OUT=… bin/omamobile kexec`. The new boot has no modem, AoC or GPU session (kexec's masks); USB may not come back, so use Wi-Fi SSH.
+- Expect: the phone answers with a new boot id.
+- Stop if: no answer in 2 min: wait for the watchdog, then ask Mark for Power held ~30 s. Rollback: `systemctl reboot` (slot B is untouched).
+
+**F2.3, read-only checks, then one module.**
+```sh
+cat /sys/kernel/debug/regulator/regulator_summary | grep -i udfps   # udfps-1v85, 0 users, off or on
+ls -l /dev/trusty-ipc-dev0
+insmod /run/qcom-qbt.ko && dmesg | tail -5      # "IPC irq N, finger-detect no, intr2 no"; "touch from Synaptics TouchComm Touchscreen"
+ls -l /dev/qbt_fd /dev/qbt_ipc
+cat /sys/kernel/debug/regulator/regulator_summary | grep -i udfps   # 1 user, 1850 mV, on
+grep qbt /proc/interrupts
+```
+- Pass: both nodes, rail on at 1850 mV, the touchscreen connected, touch still works.
+- Stop if: the regulator refuses (voltage outside 1.85 V: the firmware's selector differs; record it, don't widen the range), or any oops. Rollback: reboot.
+- Risk: low to medium (a new rail on; stock keeps it always on).
+
 ## 3. Risks
 
 - **RPMB (irreversible).** The first storageproxyd write moves Trusty's secure storage on from what stock Android on the other slot knows; stock may then lose its fingerprints/keys and need re-enrolment. Gate F4 only.

@@ -93,6 +93,8 @@ Usage: [DEVICE=<codename>] omamobile <command>
                    without the AoC. From there the GPU doesn't start after the
                    jump, so there is no session, and there is no boot slot, so
                    reboot before a push
+                   KEXEC_DTB=FILE boots FILE as the device tree instead (made
+                   from the phone's live tree, e.g. with a test overlay)
   fastboot         Get the phone into fastboot without buttons (adb or reboot-to;
                    fallback behavior follows the device's boot method)
   flash            Flash the experiment images to slot B and boot them
@@ -1260,6 +1262,11 @@ kexec_installed_preflight() {
 cmd_kexec() {
   local boot="$KERNEL_OUT/arch/arm64/boot" stage="$KERNEL_OUT/initramfs" ssh="$ROOT/tools/phone-ssh"
   [[ -f "$boot/Image" && -f "$KERNEL_OUT/initramfs.cpio.lz4" ]] || die "build the kernel and initramfs first"
+  # KEXEC_DTB: a device tree to boot instead of the running one, made from
+  # the phone's own live tree so the bootloader's fixups stay (a test
+  # overlay laid over it with fdtoverlay)
+  local dtb=${KEXEC_DTB:-} dtb_arg=""
+  [[ -z $dtb || -f $dtb ]] || die "KEXEC_DTB: no such file: $dtb"
   "$ssh" true || die "phone not reachable at 172.16.42.1"
 
   # The staged kexec is Alpine's, linked against musl. The installed Arch root
@@ -1300,15 +1307,23 @@ cmd_kexec() {
     "$ssh" "cat > /run/kexec/lib/${f##*/}" < "$(readlink -f "$f")"
   done
   "$ssh" 'chmod 755 /run/kexec/kexec /run/kexec/lib/ld-musl-aarch64.so.1'
+  if [[ -n $dtb ]]; then
+    "$ssh" 'cat > /run/kexec/test.dtb' < "$dtb"
+    dtb_arg=" --dtb=test.dtb"
+  fi
 
   local run='cd /run/kexec && ./lib/ld-musl-aarch64.so.1 --library-path /run/kexec/lib ./kexec'
   say "Loading the kernel"
-  "$ssh" "$run -l Image --initrd=initramfs.cpio.lz4 --reuse-cmdline --append='$append'" \
+  "$ssh" "$run -l Image --initrd=initramfs.cpio.lz4$dtb_arg --reuse-cmdline --append='$append'" \
     || die "kexec could not load the kernel; the phone has not moved and still runs its own"
   local booted
   booted=$("$ssh" 'cat /proc/sys/kernel/random/boot_id') || die "cannot read the phone's boot id"
 
-  say "Jumping into the new kernel (keeps the bootloader's device tree and command line)"
+  if [[ -n $dtb ]]; then
+    say "Jumping into the new kernel (with ${dtb##*/} and the running command line)"
+  else
+    say "Jumping into the new kernel (keeps the bootloader's device tree and command line)"
+  fi
   "$ssh" "sync; (sleep 1; $run -e) </dev/null >/dev/null 2>&1 &" 2>/dev/null || true
   say "Waiting for the phone to come back"
   # The old kernel answers until the jump: only a new boot id counts
