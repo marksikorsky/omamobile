@@ -129,16 +129,18 @@ dtc -q -I dtb -O dts /tmp/f2.dtb | grep -A6 'fingerprint {'
 
 **F2 try 1 (2026-12-21, #12 by kexec):** LDO22S read failed with -EIO and took the whole `s2mpg15-regulator` probe down (cameras deferred, `qcom-qbt` without supply). Cause: the sub-PMIC's regmap in `sec-acpm.c` allowed registers only up to LDO15S; fixed in `08913cf11`. Also: `kexec_file_load` ignores `--dtb` silently, so `KEXEC_DTB` now uses `kexec -c`; read the live tree from `/sys/firmware/fdt` (a `tar` of `/proc/device-tree` after a removed test overlay oopsed); the Trusty modules don't load under kexec's masks, so `/dev/trusty-ipc-dev0` is absent in that boot (fine for F2).
 
+**F2 try 2 (#13):** LDO22S readable, but the firmware hands it over at **1.80 V** and the driver can't set its voltage, so stock's 1.85 V as min = max was refused (-EINVAL) and the S2MPG15 probe failed again. The DT and overlay now take 1.80-1.85 V (nothing changes the voltage); the sensor runs 50 mV under stock's Android setting [I: within its tolerance].
+
 **F2.3, read-only checks, then one module.** Copy the module after the jump (`/run` is new): `tools/phone-ssh 'cat > /run/qcom-qbt.ko' < qcom-qbt.ko`. As root on the phone:
 ```sh
-cat /sys/kernel/debug/regulator/regulator_summary | grep -i udfps   # udfps-1v85, 0 users, off or on
+cat /sys/kernel/debug/regulator/regulator_summary | grep -i udfps   # udfps-1v8, 0 users, off or on
 insmod /run/qcom-qbt.ko && dmesg | tail -5      # "IPC irq N, finger-detect no, intr2 no"; "touch from Synaptics TouchComm Touchscreen"
 ls -l /dev/qbt_fd /dev/qbt_ipc
-cat /sys/kernel/debug/regulator/regulator_summary | grep -i udfps   # 1 user, 1850 mV, on
+cat /sys/kernel/debug/regulator/regulator_summary | grep -i udfps   # 1 user, 1800 mV, on
 grep qbt /proc/interrupts
 ```
-- Pass: both nodes, rail on at 1850 mV, the touchscreen connected, touch still works.
-- Stop if: the regulator refuses (voltage outside 1.85 V: the firmware's selector differs; record it, don't widen the range), or any oops. Rollback: reboot.
+- Pass: both nodes, rail on at 1800 mV, the touchscreen connected, touch still works.
+- Stop if: the regulator refuses (hand-off voltage outside 1.80-1.85 V: record it, don't widen further), or any oops. Rollback: reboot.
 - Risk: low to medium (a new rail on; stock keeps it always on).
 
 ## 3. Risks

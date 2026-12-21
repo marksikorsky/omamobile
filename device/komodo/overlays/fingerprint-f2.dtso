@@ -31,9 +31,10 @@
 		compatible = "samsung,s2mpg15-pmic";
 
 		regulators {
+			/* handed over at 1.80 V; stock asks 1.85 V; firmware-owned */
 			udfps_1v85: ldo22s {
-				regulator-name = "udfps-1v85";
-				regulator-min-microvolt = <1850000>;
+				regulator-name = "udfps-1v8";
+				regulator-min-microvolt = <1800000>;
 				regulator-max-microvolt = <1850000>;
 			};
 		};
