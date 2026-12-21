@@ -161,15 +161,13 @@ case $DEVICE in
     # (qfs.app) owns the sensor's SPI bus; the AP side is our qcom-qbt
     # driver (/dev/qbt_fd, /dev/qbt_ipc) and the vendor service is
     # qfp-daemon. Trusty's stores as block devices, as on the 9a (same
-    # SoC). Only storage, apploader and keys for now: qfp-daemon in the
-    # chroot is the next step (device/komodo/FINGERPRINT-PLAN.md F5), and
-    # the panel values below are placeholders until then.
+    # SoC). The ultrasonic sensor needs no local high brightness mode.
     TA=qfs.app
     KEYMINT=/vendor/bin/hw/android.hardware.security.keymint-service.rust.trusty
-    PANEL=1344x2992 PANEL_HZ=120 PANEL_STATE="On: 1344x2992@120" LHBM_FIRST=1
-    PANEL_NAME=placeholder MAP_STORES=1
+    PANEL=1344x2992 PANEL_HZ=120 PANEL_STATE="On: 1344x2992@120" LHBM_FIRST=0
+    PANEL_NAME=google-km4.20a8a00a MAP_STORES=1
     HAL=/vendor/bin/hw/qfp-daemon
-    FP_NODES=(qbt_fd qbt_ipc) FP_MODULE=qcom_qbt TA_PORT=qfs LAST_STAGE=keys ;;
+    FP_NODES=(qbt_fd qbt_ipc) FP_MODULE=qcom_qbt TA_PORT=qfs LAST_STAGE=bridge ;;
   *) echo "omamobile-fp: unknown device '$DEVICE' (cheetah, tegu, stallion, panther, husky, komodo)" >&2; exit 1 ;;
 esac
 PANEL_NAME=${OMAMOBILE_FP_PANEL_NAME:-$PANEL_NAME}
@@ -836,7 +834,9 @@ start() {
   # order, so it reaches them on the same binder (vndbinder, through the
   # vendor libbinder) and vndservicemanager.
   if [[ $stage == bridge ]]; then
-    spawn bridge vendor /omamobile/omamobile-fp-bridge \
+    local -a bridge_args=()
+    if [[ $DEVICE == komodo ]]; then bridge_args=(--komodo 1); fi
+    spawn bridge vendor /omamobile/omamobile-fp-bridge "${bridge_args[@]}" \
       --socket /dev/socket/omamobile-fp/bridge.sock --touch /dev/input/touchscreen \
       --ui-state /dev/socket/omamobile-fp-ui/state.json \
       --inhibit /dev/socket/omamobile-fp-ui/inhibit --panel "$PANEL" \

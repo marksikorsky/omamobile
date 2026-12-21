@@ -28,7 +28,9 @@ ConditionPathExists=|/dev/qseecom
 # 30 s after boot) is harmless: the sensor rail stays off until the driver
 # switches it on (FINGERPRINT-PLAN F6).
 ExecStartPre=/usr/bin/modprobe sec_acpm
-ExecStartPre=/usr/bin/modprobe goodix_fp
+# the runner loads the phone's own sensor module (goodix_fp, qcom_qbt);
+# this stays for the Goodix phones and may fail elsewhere
+ExecStartPre=-/usr/bin/modprobe goodix_fp
 ExecStart=/usr/lib/omamobile-fp/omamobile-fp-chroot start bridge
 # TERM to the runner only: it stops the bridge and the HALs first and the
 # storage proxy last; whatever is left after the timeout gets KILL.
