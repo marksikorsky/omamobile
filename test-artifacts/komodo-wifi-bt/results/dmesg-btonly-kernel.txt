@@ -1,0 +1,789 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd801]
+[    0.000000] Linux version 7.3.0-rc6-omamobile-komodo+ (root@529f0ea5c583) (Android (15071444, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad), LLD 22.0.2 (/mnt/disks/build-disk/src/googleplex-android/llvm-r596125-release/out/llvm-project/llvm de03d430485c884861198b25459851f429cbdbad)) #11 SMP PREEMPT Wed Dec 16 22:15:41 UTC 2026
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: Google Pixel 9 Pro XL
+[    0.000000] efi: UEFI not found.
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000d0000000, size 64 MiB
+[    0.000000] OF: reserved mem: initialized node display-pool, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000d0000000..0x00000000d3ffffff (65536 KiB) map reusable display-pool
+[    0.000000] software IO TLB: Reserved memory: created restricted DMA pool at 0x00000000bf000000, size 16 MiB
+[    0.000000] OF: reserved mem: initialized node wifi-dma-pool, compatible id restricted-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000bf000000..0x00000000bfffffff (16384 KiB) map non-reusable wifi-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000017bb5000..0x0000000017bbffff (44 KiB) nomap non-reusable xhci-dma-buffer@17bb5000
+[    0.000000] OF: reserved mem: 0x0000000017bc0000..0x0000000017bfffff (256 KiB) nomap non-reusable xhci-dma@17bc0000
+[    0.000000] OF: reserved mem: 0x00000000197fd000..0x00000000197fffff (12 KiB) nomap non-reusable cp-aoc@197fd000
+[    0.000000] OF: reserved mem: 0x0000000090000000..0x000000009005ffff (384 KiB) nomap non-reusable ect@90000000
+[    0.000000] OF: reserved mem: 0x0000000090200000..0x00000000905fefff (4092 KiB) nomap non-reusable gsa@90200000
+[    0.000000] OF: reserved mem: 0x00000000905ff000..0x00000000905fffff (4 KiB) nomap non-reusable gsa-log@905ff000
+[    0.000000] OF: reserved mem: 0x0000000091300000..0x000000009135ffff (384 KiB) nomap non-reusable gxp-scratchpad@91300000
+[    0.000000] OF: reserved mem: 0x0000000091360000..0x000000009137ffff (128 KiB) nomap non-reusable iif-wait-table@91360000
+[    0.000000] OF: reserved mem: 0x0000000091380000..0x000000009139ffff (128 KiB) nomap non-reusable iif-signal-table@91380000
+[    0.000000] OF: reserved mem: 0x00000000913a0000..0x00000000913fffff (384 KiB) nomap non-reusable gxp-gap@913a0000
+[    0.000000] OF: reserved mem: 0x0000000091400000..0x0000000091cfffff (9216 KiB) nomap non-reusable gxp-secure-data@91400000
+[    0.000000] OF: reserved mem: 0x0000000091d00000..0x0000000091ffffff (3072 KiB) nomap non-reusable gxp-fw@91d00000
+[    0.000000] OF: reserved mem: 0x0000000092000000..0x00000000923fffff (4096 KiB) nomap non-reusable gxp-mcu-fw@92000000
+[    0.000000] OF: reserved mem: 0x0000000092e00000..0x0000000093ffffff (18432 KiB) nomap non-reusable tpu-fw@92e00000
+[    0.000000] OF: reserved mem: 0x0000000094000000..0x0000000096ffffff (49152 KiB) nomap non-reusable aoc@94000000
+[    0.000000] OF: reserved mem: 0x0000000097000000..0x00000000973fffff (4096 KiB) nomap non-reusable xhci-dma-dram@97000000
+[    0.000000] OF: reserved mem: 0x00000000c3000000..0x00000000c307ffff (512 KiB) nomap non-reusable seclog@c3000000
+[    0.000000] OF: reserved mem: 0x00000000d8100000..0x00000000d810ffff (64 KiB) nomap non-reusable dss-header@d8100000
+[    0.000000] OF: reserved mem: 0x00000000d8110000..0x00000000d880ffff (7168 KiB) nomap non-reusable dss-kevents@d8110000
+[    0.000000] OF: reserved mem: 0x00000000d8810000..0x00000000da00ffff (24576 KiB) nomap non-reusable dss-s2d@d8810000
+[    0.000000] OF: reserved mem: 0x00000000da010000..0x00000000daa0ffff (10240 KiB) nomap non-reusable dss-array-reset@da010000
+[    0.000000] OF: reserved mem: 0x00000000daa10000..0x00000000db40ffff (10240 KiB) nomap non-reusable dss-array-panic@daa10000
+[    0.000000] OF: reserved mem: 0x00000000db410000..0x00000000dc50ffff (17408 KiB) nomap non-reusable dss-slcdump@db410000
+[    0.000000] OF: reserved mem: 0x00000000dc510000..0x00000000dd60ffff (17408 KiB) nomap non-reusable dss-preslcdump@dc510000
+[    0.000000] OF: reserved mem: 0x00000000dd610000..0x00000000dda0ffff (4096 KiB) nomap non-reusable dss-bcm@dd610000
+[    0.000000] OF: reserved mem: 0x00000000dda10000..0x00000000dda1ffff (64 KiB) nomap non-reusable dss-itmon@dda10000
+[    0.000000] OF: reserved mem: 0x00000000dda20000..0x00000000de01ffff (6144 KiB) nomap non-reusable dss-s2d-extract@dda20000
+[    0.000000] OF: reserved mem: 0x00000000e8000000..0x00000000e9ffffff (32768 KiB) nomap non-reusable cp-extra@e8000000
+[    0.000000] OF: reserved mem: 0x00000000ea400000..0x00000000eaffffff (12288 KiB) nomap non-reusable cp@ea400000
+[    0.000000] OF: reserved mem: 0x00000000f6200000..0x00000000f6200fff (4 KiB) nomap non-reusable cp-msi@f6200000
+[    0.000000] OF: reserved mem: 0x00000000fd3f0000..0x00000000fd3fdfff (56 KiB) nomap non-reusable dss-log@fd3f0000
+[    0.000000] OF: reserved mem: 0x00000000fd3fe000..0x00000000fd3fefff (4 KiB) nomap non-reusable debug_kinfo_reserved@fd3fe000
+[    0.000000] OF: reserved mem: 0x00000000fd3ff000..0x00000000fd7fefff (4096 KiB) nomap non-reusable ramoops@fd3ff000
+[    0.000000] OF: reserved mem: 0x00000000fd7ff000..0x00000000fd7fffff (4 KiB) nomap non-reusable debug-tail@fd7ff000
+[    0.000000] OF: reserved mem: 0x00000000fd800000..0x00000000fd8fffff (1024 KiB) nomap non-reusable bldr-log@fd800000
+[    0.000000] OF: reserved mem: 0x00000000f8800000..0x00000000fa7fffff (32768 KiB) nomap non-reusable abl@f8800000
+[    0.000000] OF: reserved mem: 0x00000000fac00000..0x00000000fbb56fff (15708 KiB) nomap non-reusable splash@fac00000
+[    0.000000] NUMA: Faking a node at [mem 0x0000000080000000-0x0000000bffffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0xbfe029600-0xbfe02bdff]
+[    0.000000] cma: Reserved 384 MiB at 0x00000000a7000000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.2
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x0000000bffffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000008fffffff]
+[    0.000000]   node   0: [mem 0x0000000090000000-0x000000009005ffff]
+[    0.000000]   node   0: [mem 0x0000000090060000-0x00000000901fffff]
+[    0.000000]   node   0: [mem 0x0000000090200000-0x00000000905fffff]
+[    0.000000]   node   0: [mem 0x0000000090600000-0x00000000912fffff]
+[    0.000000]   node   0: [mem 0x0000000091300000-0x00000000923fffff]
+[    0.000000]   node   0: [mem 0x0000000092400000-0x0000000092dfffff]
+[    0.000000]   node   0: [mem 0x0000000092e00000-0x00000000973fffff]
+[    0.000000]   node   0: [mem 0x0000000097400000-0x00000000c2ffffff]
+[    0.000000]   node   0: [mem 0x00000000c3000000-0x00000000c307ffff]
+[    0.000000]   node   0: [mem 0x00000000c3080000-0x00000000d80fffff]
+[    0.000000]   node   0: [mem 0x00000000d8100000-0x00000000de01ffff]
+[    0.000000]   node   0: [mem 0x00000000de020000-0x00000000e7ffffff]
+[    0.000000]   node   0: [mem 0x00000000e8000000-0x00000000e9ffffff]
+[    0.000000]   node   0: [mem 0x00000000ea000000-0x00000000ea3fffff]
+[    0.000000]   node   0: [mem 0x00000000ea400000-0x00000000eaffffff]
+[    0.000000]   node   0: [mem 0x00000000eb000000-0x00000000f61fffff]
+[    0.000000]   node   0: [mem 0x00000000f6200000-0x00000000f6200fff]
+[    0.000000]   node   0: [mem 0x00000000f6201000-0x00000000f87fffff]
+[    0.000000]   node   0: [mem 0x00000000f8800000-0x00000000fa7fffff]
+[    0.000000]   node   0: [mem 0x00000000fa800000-0x00000000fabfffff]
+[    0.000000]   node   0: [mem 0x00000000fac00000-0x00000000fbb56fff]
+[    0.000000]   node   0: [mem 0x00000000fbb57000-0x00000000fd3effff]
+[    0.000000]   node   0: [mem 0x00000000fd3f0000-0x00000000fd8fffff]
+[    0.000000]   node   0: [mem 0x00000000fd900000-0x00000000ffffffff]
+[    0.000000]   node   0: [mem 0x0000000880000000-0x0000000bffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x0000000bffffffff]
+[    0.000000] Load bootconfig: <redacted line>
+[    0.000000] percpu: Embedded 36 pages/cpu s107160 r8192 d32104 u147456
+[    0.000000] pcpu-alloc: s107160 r8192 d32104 u147456 alloc=36*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: SYS_ID_AA64MMFR1_EL1[11:8]: forced to 0
+[    0.000000] CPU features: SYS_ID_AA64PFR1_EL1[11:8]: forced to 0
+[    0.000000] CPU features: detected: Address authentication (architected QARMA3 algorithm)
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: HCRX_EL2 register
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: ARM errata 2966298, 3117295
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: <redacted line>
+[    0.000000] random: crng init done
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000f2200000-0x00000000f6200000] (64MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 4194304
+[    0.000000] Policy zone: Normal
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] ftrace: allocating 70760 entries in 278 pages
+[    0.000000] ftrace: allocated 278 pages with 4 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] TRACE EVENT ERROR: Event mtu3_gadget_ep_enable has double dereference in TP_printk: &REC->gpd_ring->dma
+[    0.000000] ------------[ cut here ]------------
+[    0.000000] Event mtu3_gadget_ep_enable has double dereference in TP_printk: &REC->gpd_ring->dma
+[    0.000000] WARNING: kernel/trace/trace_events.c:421 at test_double_dereference+0x16c/0x178, CPU#0: swapper/0/0
+[    0.000000] Modules linked in:
+[    0.000000] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.3.0-rc6-omamobile-komodo+ #11 PREEMPT 
+[    0.000000] Hardware name: Google Pixel 9 Pro XL (DT)
+[    0.000000] pstate: 600000c5 (nZCv daIF -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    0.000000] pc : test_double_dereference+0x16c/0x178
+[    0.000000] lr : test_double_dereference+0x16c/0x178
+[    0.000000] sp : ffff8000829d3d60
+[    0.000000] x29: ffff8000829d3d60 x28: 00000000000000d3 x27: ffff800081d87b7c
+[    0.000000] x26: ffff800082f47075 x25: ffff800081d87b7c x24: ffff800082f4707a
+[    0.000000] x23: 0000000000000013 x22: ffff8000824bc507 x21: ffff800082f47150
+[    0.000000] x20: 0000000000000013 x19: ffff800082f47067 x18: 0000000000000136
+[    0.000000] x17: 6566657265642065 x16: 6c62756f64207361 x15: 0000000000000003
+[    0.000000] x14: ffff800082a17ea0 x13: 0000000000000fff x12: 0000000000000003
+[    0.000000] x11: 0000000000000003 x10: 0000000000000000 x9 : 0000000000000000
+[    0.000000] x8 : 0000000000000000 x7 : 6572656420656c62 x6 : 000000000000000a
+[    0.000000] x5 : ffff80008310c285 x4 : ffff800082483f92 x3 : 0000000000000000
+[    0.000000] x2 : 0000000000000000 x1 : ffff8000829d3a80 x0 : 0000000000000054
+[    0.000000] Call trace:
+[    0.000000]  test_double_dereference+0x16c/0x178 (P)
+[    0.000000]  trace_event_raw_init+0x1fc/0x528
+[    0.000000]  event_trace_enable+0xd8/0x190
+[    0.000000]  trace_event_init+0x14/0x28
+[    0.000000]  trace_init+0x10/0x30
+[    0.000000]  start_kernel+0x1b8/0x3d8
+[    0.000000]  __primary_switched+0x88/0x98
+[    0.000000] ---[ end trace 0000000000000000 ]---
+[    0.000000] TRACE EVENT ERROR: Event mtu3_gadget_ep_disable has double dereference in TP_printk: &REC->gpd_ring->dma
+[    0.000000] TRACE EVENT ERROR: Event mtu3_gadget_ep_set_halt has double dereference in TP_printk: &REC->gpd_ring->dma
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 960 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000010440000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 24.57MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5ab00a189, max_idle_ns: 440795202599 ns
+[    0.000001] sched_clock: 56 bits at 25MHz, resolution 40ns, wraps every 4398046511099ns
+[    0.002118] Console: colour dummy device 80x25
+[    0.002232] Calibrating delay loop (skipped), value calculated using timer frequency.. 49.15 BogoMIPS (lpj=98304)
+[    0.002243] pid_max: default: 32768 minimum: 301
+[    0.002515] landlock: Up and running.
+[    0.003000] LSM support for eBPF active
+[    0.003322] Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.003346] Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.003661] VFS: Finished mounting rootfs on nullfs
+[    0.005926] rcu: Hierarchical SRCU implementation.
+[    0.005932] rcu: 	Max phase no-delay instances is 1000.
+[    0.006140] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.010029] EFI services will not be available.
+[    0.010371] smp: Bringing up secondary CPUs ...
+[    0.011157] Detected PIPT I-cache on CPU1
+[    0.011206] GICv3: CPU1: found redistributor 100 region 0:0x0000000010460000
+[    0.011251] CPU1: Booted secondary processor 0x0000000100 [0x410fd801]
+[    0.012112] Detected PIPT I-cache on CPU2
+[    0.012171] GICv3: CPU2: found redistributor 200 region 0:0x0000000010480000
+[    0.012220] CPU2: Booted secondary processor 0x0000000200 [0x410fd801]
+[    0.013153] Detected PIPT I-cache on CPU3
+[    0.013196] GICv3: CPU3: found redistributor 300 region 0:0x00000000104a0000
+[    0.013234] CPU3: Booted secondary processor 0x0000000300 [0x410fd801]
+[    0.014046] CPU features: detected: Spectre-BHB
+[    0.014068] CPU features: detected: SSBS not fully self-synchronizing
+[    0.014074] Detected PIPT I-cache on CPU4
+[    0.014086] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU4: 0x1001111010312122
+[    0.014105] CPU features: Unsupported CPU feature variation detected.
+[    0.014157] GICv3: CPU4: found redistributor 400 region 0:0x00000000104c0000
+[    0.014206] CPU4: Booted secondary processor 0x0000000400 [0x410fd811]
+[    0.015042] Detected PIPT I-cache on CPU5
+[    0.015062] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU5: 0x1001111010312122
+[    0.015137] GICv3: CPU5: found redistributor 500 region 0:0x00000000104e0000
+[    0.015188] CPU5: Booted secondary processor 0x0000000500 [0x410fd811]
+[    0.016088] Detected PIPT I-cache on CPU6
+[    0.016109] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU6: 0x1001111010312122
+[    0.016189] GICv3: CPU6: found redistributor 600 region 0:0x0000000010500000
+[    0.016241] CPU6: Booted secondary processor 0x0000000600 [0x410fd811]
+[    0.017153] CPU features: detected: Broken broadcast TLBI completion
+[    0.017161] Detected PIPT I-cache on CPU7
+[    0.017167] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU7: 0x1001111010312122
+[    0.017219] GICv3: CPU7: found redistributor 700 region 0:0x0000000010520000
+[    0.017251] CPU7: Booted secondary processor 0x0000000700 [0x410fd821]
+[    0.017370] smp: Brought up 1 node, 8 CPUs
+[    0.017384] SMP: Total of 8 processors activated.
+[    0.017388] CPU: All CPU(s) started at EL2
+[    0.017407] CPU features: detected: Branch Target Identification
+[    0.017414] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.017418] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.017422] CPU features: detected: Common not Private translations
+[    0.017427] CPU features: detected: CRC32 instructions
+[    0.017431] CPU features: detected: Data independent timing control (DIT)
+[    0.017435] CPU features: detected: E0PD
+[    0.017439] CPU features: detected: Enhanced Counter Virtualization
+[    0.017442] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.017448] CPU features: detected: Enhanced Privileged Access Never
+[    0.017451] CPU features: detected: Enhanced Virtualization Traps
+[    0.017457] CPU features: detected: Fine Grained Traps
+[    0.017463] CPU features: detected: Generic authentication (architected QARMA3 algorithm)
+[    0.017471] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.017475] CPU features: detected: LSE atomic instructions
+[    0.017482] CPU features: detected: Privileged Access Never
+[    0.017486] CPU features: detected: PMUv3
+[    0.017490] CPU features: detected: RAS Extension Support
+[    0.017495] CPU features: detected: RASv1p1 Extension Support
+[    0.017498] CPU features: detected: Speculation barrier (SB)
+[    0.017502] CPU features: detected: Stage-2 Force Write-Back
+[    0.017506] CPU features: detected: TLB range maintenance instructions
+[    0.017510] CPU features: detected: WFx with timeout
+[    0.017513] CPU features: detected: XNX
+[    0.017519] CPU features: detected: Memory Partitioning And Monitoring
+[    0.017523] CPU features: detected: Memory Partitioning And Monitoring Virtualisation
+[    0.017529] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.017532] CPU features: detected: Scalable Vector Extension
+[    0.017646] alternatives: applying system-wide alternatives
+[    0.022909] CPU features: detected: Activity Monitors Unit (AMU) on CPU0-7
+[    0.022931] CPU features: detected: ICV_DIR_EL1 trapping
+[    0.022939] CPU features: detected: Hardware dirty bit management on CPU0-7
+[    0.022950] SVE: maximum available vector length 16 bytes per vector
+[    0.022954] SVE: default vector length 16 bytes per vector
+[    0.023970] Memory: 15559200K/16777216K available (22144K kernel code, 7310K rwdata, 16512K rodata, 4032K init, 1024K bss, 751360K reserved, 458752K cma-reserved)
+[    0.025151] devtmpfs: initialized
+[    0.041330] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.041418] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.043851] 19952 pages in range for non-PLT usage
+[    0.043858] 511472 pages in range for PLT usage
+[    0.048504] DMI: not present or invalid.
+[    0.052146] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.053249] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[    0.053526] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.053568] audit: initializing netlink subsys (disabled)
+[    0.053693] audit: type=2000 audit(0.048:1): state=initialized audit_enabled=0 res=1
+[    0.057055] thermal_sys: Registered thermal governor 'step_wise'
+[    0.057062] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.057199] cpuidle: using governor menu
+[    0.057641] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.057909] ASID allocator initialised with 65536 entries
+[    0.062783] Serial: <redacted line>
+[    0.064237] printk: legacy console [ramoops-1] enabled
+[    0.065514] pstore: Registered ramoops as persistent store backend
+[    0.065526] ramoops: using 0x400000@0xfd3ff000, ecc: 0
+[    0.071979] /soc/interrupt-controller@10400000: Fixed dependency cycle(s) with /soc/interrupt-controller@10400000
+[    0.076854] samsung-pinctrl 10840000.pinctrl: irq number not available
+[    0.083091] samsung-pinctrl 10c40000.pinctrl: irq number not available
+[    0.089933] samsung-pinctrl 12040000.pinctrl: irq number not available
+[    0.091496] samsung-pinctrl 13040000.pinctrl: irq number not available
+[    0.091922] samsung-pinctrl 13060000.pinctrl: irq number not available
+[    0.095090] samsung-pinctrl 154d0000.pinctrl: irq number not available
+[    0.099970] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.099979] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.099985] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.099989] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.099994] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.099998] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.100003] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.100007] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.101526] ACPI: Interpreter disabled.
+[    0.104768] iommu: Default domain type: Translated
+[    0.104782] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.107654] SCSI subsystem initialized
+[    0.107761] libata version 3.00 loaded.
+[    0.107876] usbcore: registered new interface driver usbfs
+[    0.107902] usbcore: registered new interface driver hub
+[    0.107921] usbcore: registered new device driver usb
+[    0.108680] pps_core: LinuxPPS API ver. 1 registered
+[    0.108685] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.108693] PTP clock support registered
+[    0.108782] EDAC MC: Ver: 3.0.0
+[    0.109063] scmi_core: SCMI protocol bus registered
+[    0.109846] FPGA manager framework
+[    0.110438] vgaarb: loaded
+[    0.110727] clocksource: Switched to clocksource arch_sys_counter
+[    0.110971] VFS: Disk quotas dquot_6.6.0
+[    0.110984] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.111365] netfs: FS-Cache loaded
+[    0.111448] pnp: PnP ACPI: disabled
+[    0.116158] NET: Registered PF_INET protocol family
+[    0.116317] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.123582] tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.123736] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.123749] TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.123972] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.126137] TCP: Hash tables configured (established 131072 bind 65536)
+[    0.126187] UDP hash table entries: 8192 (order: 7, 524288 bytes, linear)
+[    0.126640] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.126933] RPC: Registered named UNIX socket transport module.
+[    0.126938] RPC: Registered udp transport module.
+[    0.126943] RPC: Registered tcp transport module.
+[    0.126947] RPC: Registered tcp-with-tls transport module.
+[    0.126951] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.126961] PCI: CLS 0 bytes, default 64
+[    0.127118] Unpacking initramfs...
+[    0.132496] kvm [1]: nv: 571 coarse grained trap handlers
+[    0.132773] kvm [1]: nv: 710 fine grained trap handlers
+[    0.132976] kvm [1]: IPA Size Limit: 40 bits
+[    0.134347] kvm [1]: GICv3: no GICV resource entry
+[    0.134353] kvm [1]: disabling GICv2 emulation
+[    0.134400] kvm [1]: GIC system register CPU interface enabled
+[    0.134419] kvm [1]: vgic interrupt IRQ9
+[    0.134466] kvm [1]: Hyp nVHE mode initialized successfully
+[    0.135848] Initialise system trusted keyrings
+[    0.135972] workingset: timestamp_bits=42 (anon: 37) max_order=22 bucket_order=0 (anon: 0)
+[    0.136164] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.136346] NFS: Registering the id_resolver key type
+[    0.136360] Key type id_resolver registered
+[    0.136365] Key type id_legacy registered
+[    0.136381] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.136386] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.136617] Key type asymmetric registered
+[    0.136622] Asymmetric key parser 'x509' registered
+[    0.136643] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    0.136737] io scheduler mq-deadline registered
+[    0.136742] io scheduler kyber registered
+[    0.136759] io scheduler bfq registered
+[    0.150766] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.186046] Serial: <redacted line>
+[    0.188781] msm_serial: <redacted line>
+[    0.189411] 155d0000.serial: <redacted line>
+[    0.189572] serial serial0: <redacted line>
+[    0.189824] SuperH (H)SCI(F) driver initialized
+[    0.190022] STM32 USART driver initialized
+[    0.191069] Freeing initrd memory: 6492K
+[    0.193110] gs-decon 19470000.display-controller: stage 1, bootloader state:
+[    0.193121] gs-decon 19470000.display-controller: VERSION         = 0x07060000
+[    0.193131] gs-decon 19470000.display-controller: FRAME_COUNT     = 0x0000181f
+[    0.193140] gs-decon 19470000.display-controller: GLOBAL_CON      = 0x00000133
+[    0.193149] gs-decon 19470000.display-controller: TRIG_CON        = 0x00003061
+[    0.193158] gs-decon 19470000.display-controller: HW_TE_CNT       = 0x1f9f1f9f
+[    0.193166] gs-decon 19470000.display-controller: SHD_REG_UP_REQ  = 0x00000000
+[    0.193174] gs-decon 19470000.display-controller: INT_EN          = 0x00003001
+[    0.193182] gs-decon 19470000.display-controller: INT_EN_EXTRA    = 0x00000011
+[    0.193190] gs-decon 19470000.display-controller: INT_PEND        = 0x00003000
+[    0.193197] gs-decon 19470000.display-controller: INT_PEND_EXTRA  = 0x00000000
+[    0.193205] gs-decon 19470000.display-controller: BLD_BG_SIZE     = 0x0bb00540
+[    0.193213] gs-decon 19470000.display-controller: RDMA_ENABLE     = 0x40000000
+[    0.193220] gs-decon 19470000.display-controller: RDMA_IN_CTRL_0  = 0xff400400
+[    0.193229] gs-decon 19470000.display-controller: RDMA_SRC_SIZE   = 0x00000540
+[    0.193238] gs-decon 19470000.display-controller: RDMA_SRC_OFFSET = 0x00000000
+[    0.193245] gs-decon 19470000.display-controller: RDMA_IMG_SIZE   = 0x0bb00540
+[    0.193253] gs-decon 19470000.display-controller: RDMA_BASEADDR   = 0xfac00000
+[    0.193260] gs-decon 19470000.display-controller: RDMA_BASEADDR*  = 0xfac00000
+[    0.193267] gs-decon 19470000.display-controller: RDMA_STRIDE_1   = 0x00000000
+[    0.193274] gs-decon 19470000.display-controller: RDMA_SRC_HEIGHT = 0x00000bb0
+[    0.193287] gs-decon 19470000.display-controller: unexpected scanout size 1344x2992 (source 1344x2992)
+[    0.193785] [drm] Initialized simpledrm 1.0.0 for chosen:framebuffer on minor 0
+[    0.257398] Console: switching to colour frame buffer device 84x93
+[    0.332070] simple-framebuffer chosen:framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.339096] loop: module loaded
+[    0.341843] megasas: 07.734.00.00-rc1
+[    0.350045] spi spi0.0: feedback delay set to default (0)
+[    0.354473] tun: Universal TUN/TAP device driver, 1.6
+[    0.355509] VFIO - User Level meta-driver version: 0.3
+[    0.363267] usbcore: registered new interface driver usb-storage
+[    0.370664] i2c_dev: i2c /dev entries driver
+[    0.390780] s3c2410-wdt 10060000.watchdog: watchdog inactive, reset disabled, irq disabled
+[    0.391096] s3c2410-wdt 10070000.watchdog: watchdog inactive, reset disabled, irq disabled
+[    0.407609] exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    0.407637] exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: unable to find vcc-max-microamp
+[    0.407651] exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: Unable to find vccq-supply regulator, assuming enabled
+[    0.407664] exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+[    0.412474] scsi host0: ufshcd
+[    0.445016] exynos-ufshc 13200000.ufs: Power mode changed to : FAST series_B G_4 L_2
+[    0.445833] scsi <ipv6>49488: Well-known LUN    KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.447287] scsi <ipv6>49476: Well-known LUN    KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.448535] scsi <ipv6>49456: Well-known LUN    KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.449853] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.450038] scsi <ipv6>: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.451724] scsi <ipv6>: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.451728] sd <ipv6>: [sda] 62387200 4096-byte logical blocks: (256 GB/238 GiB)
+[    0.451808] sd <ipv6>: [sda] Write Protect is off
+[    0.451830] sd <ipv6>: [sda] Mode Sense: 00 32 00 10
+[    0.451930] sd <ipv6>: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    0.452000] sd <ipv6>: [sda] Preferred minimum I/O size 4096 bytes
+[    0.452014] sd <ipv6>: [sda] Optimal transfer size 524288 bytes
+[    0.452106] hid: raw HID events driver (C) Jiri Kosina
+[    0.452328] usbcore: registered new interface driver usbhid
+[    0.452340] usbhid: USB HID core driver
+[    0.453329] scsi <ipv6>: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.453592] sd <ipv6>: [sdb] 16384 4096-byte logical blocks: (67.1 MB/64.0 MiB)
+[    0.453669] sd <ipv6>: [sdb] Write Protect is off
+[    0.453683] sd <ipv6>: [sdb] Mode Sense: 00 32 00 10
+[    0.453784] sd <ipv6>: [sdb] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[    0.453844] sd <ipv6>: [sdb] Preferred minimum I/O size 4096 bytes
+[    0.453857] sd <ipv6>: [sdb] Optimal transfer size 524288 bytes
+[    0.454958] scsi <ipv6>: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.455178] sd <ipv6>: [sdc] 16384 4096-byte logical blocks: (67.1 MB/64.0 MiB)
+[    0.455260] sd <ipv6>: [sdc] Write Protect is off
+[    0.455275] sd <ipv6>: [sdc] Mode Sense: 00 32 00 10
+[    0.455393] sd <ipv6>: [sdc] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[    0.455472] sd <ipv6>: [sdc] Preferred minimum I/O size 4096 bytes
+[    0.455485] sd <ipv6>: [sdc] Optimal transfer size 524288 bytes
+[    0.456717] sd <ipv6>: [sdd] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+[    0.456799] sd <ipv6>: [sdd] Write Protect is off
+[    0.456813] sd <ipv6>: [sdd] Mode Sense: 00 32 00 10
+[    0.456923] sd <ipv6>: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    0.456990] sd <ipv6>: [sdd] Preferred minimum I/O size 4096 bytes
+[    0.457004] sd <ipv6>: [sdd] Optimal transfer size 524288 bytes
+[    0.470984] NET: Registered PF_INET6 protocol family
+[    0.471964] Segment Routing with IPv6
+[    0.471998] In-situ OAM (IOAM) with IPv6
+[    0.472081] NET: Registered PF_PACKET protocol family
+[    0.472160] Key type dns_resolver registered
+[    0.479865]  sdb: sdb1 sdb2 sdb3 sdb4 sdb5 sdb6 sdb7 sdb8 sdb9 sdb10 sdb11 sdb12
+[    0.481925] sd <ipv6>: [sdb] Attached SCSI disk
+[    0.483751]  sdc: sdc1 sdc2 sdc3 sdc4 sdc5 sdc6 sdc7 sdc8 sdc9 sdc10 sdc11 sdc12
+[    0.485771] sd <ipv6>: [sdc] Attached SCSI disk
+[    0.495977]  sdd: sdd1 sdd2 sdd3 sdd4
+[    0.496325]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19 sda20 sda21 sda22 sda23 sda24 sda25 sda26 sda27 sda28 sda29 sda30 sda31 sda32 sda33 sda34
+[    0.496801] sd <ipv6>: [sdd] Attached SCSI disk
+[    0.501361] sd <ipv6>: [sda] Attached SCSI disk
+[    0.502804] registered taskstats version 1
+[    0.503037] Loading compiled-in X.509 certificates
+[    0.512940] Demotion targets for Node 0: null
+[    0.532547] exynos-acpm-protocol firmware:power-management: 16 channels, 16 usable
+[    0.547258] s2mpg15-gpio: Failed to locate of_node [id: -1]
+[    0.551523] s5m-rtc s2mpg14-rtc: registered as rtc0
+[    0.553129] s5m-rtc s2mpg14-rtc: setting system clock to 2026-12-21T22:42:17 UTC (1797892937)
+[    0.553180] s2mpg14-gpio: Failed to locate of_node [id: -1]
+[    0.588882] synaptics-tcm spi0.0: feedback delay set to default (0)
+[    0.865986] synaptics-tcm spi0.0: S3908GA1B0-15.0, TouchComm v1, build 4432710, message CRC off
+[    0.894827] synaptics-tcm spi0.0: app fw 0x0001, config 18241104a003c0180000000000000000, 13440x29920, 10 objects, 128 byte report config
+[    0.895062] input: Synaptics TouchComm Touchscreen as /devices/platform/soc/111d00c0.usi/111d0000.spi/spi_master/spi0/spi0.0/input/input0
+[    0.897818] input: gpio-keys as /devices/platform/gpio-keys/input/input1
+[    0.898332] clk: Not disabling unused clocks
+[    0.898340] PM: genpd: Not disabling unused power domains
+[    0.898373] Warning: unable to open an initial console.
+[    0.903038] Freeing unused kernel memory: 4032K
+[    0.903175] Run /init as init process
+[    0.903181]   with arguments:
+[    0.903185]     /init
+[    0.903188]   with environment:
+[    0.903191]     HOME=/
+[    0.903193]     TERM=linux
+[    0.937305] omamobile: ufs-ro: running from slot b: its boot images are the allowlisted ones, the other slot stays read-only
+[    0.937357] omamobile: ufs-ro: allowlist: boot_b init_boot_b vendor_boot_b vendor_kernel_boot_b dtbo_b userdata
+[    0.942198] omamobile: ufs-ro: /dev/sda: whole-disk node removed (partitions guarded individually)
+[    0.947705] omamobile: ufs-ro: /dev/sdb set read-only
+[    0.953142] omamobile: ufs-ro: /dev/sdc set read-only
+[    0.958439] omamobile: ufs-ro: /dev/sdd set read-only
+[    0.963775] omamobile: ufs-ro: /dev/sda1 (persist) set read-only
+[    0.969067] omamobile: ufs-ro: /dev/sda10 (metadata) set read-only
+[    0.974203] omamobile: ufs-ro: /dev/sda11 (fips) set read-only
+[    0.979633] omamobile: ufs-ro: /dev/sda12 (ufs_internal) set read-only
+[    0.984926] omamobile: ufs-ro: /dev/sda13 (boot_a) set read-only
+[    0.990218] omamobile: ufs-ro: /dev/sda14 (init_boot_a) set read-only
+[    0.995705] omamobile: ufs-ro: /dev/sda15 (vendor_boot_a) set read-only
+[    1.001064] omamobile: ufs-ro: /dev/sda16 (vendor_kernel_boot_a) set read-only
+[    1.006245] omamobile: ufs-ro: /dev/sda17 (dtbo_a) set read-only
+[    1.011524] omamobile: ufs-ro: /dev/sda18 (vbmeta_a) set read-only
+[    1.016622] omamobile: ufs-ro: /dev/sda19 (vbmeta_system_a) set read-only
+[    1.021703] omamobile: ufs-ro: /dev/sda2 (klog) set read-only
+[    1.026897] omamobile: ufs-ro: /dev/sda20 (vbmeta_vendor_a) set read-only
+[    1.032162] omamobile: ufs-ro: /dev/sda21 (pvmfw_a) set read-only
+[    1.037238] omamobile: ufs-ro: /dev/sda22 (modem_a) set read-only
+[    1.040541] omamobile: ufs-ro: /dev/sda23 (boot_b) left writable (allowlist)
+[    1.043804] omamobile: ufs-ro: /dev/sda24 (init_boot_b) left writable (allowlist)
+[    1.047259] omamobile: ufs-ro: /dev/sda25 (vendor_boot_b) left writable (allowlist)
+[    1.050468] omamobile: ufs-ro: /dev/sda26 (vendor_kernel_boot_b) left writable (allowlist)
+[    1.053846] omamobile: ufs-ro: /dev/sda27 (dtbo_b) left writable (allowlist)
+[    1.059190] omamobile: ufs-ro: /dev/sda28 (vbmeta_b) set read-only
+[    1.064183] omamobile: ufs-ro: /dev/sda29 (vbmeta_system_b) set read-only
+[    1.069233] omamobile: ufs-ro: /dev/sda3 (misc) set read-only
+[    1.074478] omamobile: ufs-ro: /dev/sda30 (vbmeta_vendor_b) set read-only
+[    1.079473] omamobile: ufs-ro: /dev/sda31 (pvmfw_b) set read-only
+[    1.084366] omamobile: ufs-ro: /dev/sda32 (modem_b) set read-only
+[    1.089443] omamobile: ufs-ro: /dev/sda33 (super) set read-only
+[    1.092849] omamobile: ufs-ro: /dev/sda34 (userdata) left writable (allowlist)
+[    1.097683] omamobile: ufs-ro: /dev/sda4 (frp) set read-only
+[    1.103058] omamobile: ufs-ro: /dev/sda5 (efs) set read-only
+[    1.108096] omamobile: ufs-ro: /dev/sda6 (efs_backup) set read-only
+[    1.113337] omamobile: ufs-ro: /dev/sda7 (modem_userdata) set read-only
+[    1.118427] omamobile: ufs-ro: /dev/sda8 (trusty_persist) set read-only
+[    1.123331] omamobile: ufs-ro: /dev/sda9 (trusty_userdata) set read-only
+[    1.128525] omamobile: ufs-ro: /dev/sdb1 (bl1_a) set read-only
+[    1.133600] omamobile: ufs-ro: /dev/sdb10 (ldfw_a) set read-only
+[    1.138352] omamobile: ufs-ro: /dev/sdb11 (dpm_a) set read-only
+[    1.144335] omamobile: ufs-ro: /dev/sdb12 (gcf_a) set read-only
+[    1.149216] omamobile: ufs-ro: /dev/sdb2 (pbl_a) set read-only
+[    1.154958] omamobile: ufs-ro: /dev/sdb3 (bl2_a) set read-only
+[    1.160197] omamobile: ufs-ro: /dev/sdb4 (dram_train_a) set read-only
+[    1.165334] omamobile: ufs-ro: /dev/sdb5 (abl_a) set read-only
+[    1.169980] omamobile: ufs-ro: /dev/sdb6 (bl31_a) set read-only
+[    1.176067] omamobile: ufs-ro: /dev/sdb7 (tzsw_a) set read-only
+[    1.180843] omamobile: ufs-ro: /dev/sdb8 (gsa_a) set read-only
+[    1.186209] omamobile: ufs-ro: /dev/sdb9 (gsa_bl1_a) set read-only
+[    1.191657] omamobile: ufs-ro: /dev/sdc1 (bl1_b) set read-only
+[    1.196745] omamobile: ufs-ro: /dev/sdc10 (ldfw_b) set read-only
+[    1.201353] omamobile: ufs-ro: /dev/sdc11 (dpm_b) set read-only
+[    1.207289] omamobile: ufs-ro: /dev/sdc12 (gcf_b) set read-only
+[    1.212045] omamobile: ufs-ro: /dev/sdc2 (pbl_b) set read-only
+[    1.217559] omamobile: ufs-ro: /dev/sdc3 (bl2_b) set read-only
+[    1.222988] omamobile: ufs-ro: /dev/sdc4 (dram_train_b) set read-only
+[    1.228090] omamobile: ufs-ro: /dev/sdc5 (abl_b) set read-only
+[    1.233359] omamobile: ufs-ro: /dev/sdc6 (bl31_b) set read-only
+[    1.237899] omamobile: ufs-ro: /dev/sdc7 (tzsw_b) set read-only
+[    1.243928] omamobile: ufs-ro: /dev/sdc8 (gsa_b) set read-only
+[    1.248739] omamobile: ufs-ro: /dev/sdc9 (gsa_bl1_b) set read-only
+[    1.254571] omamobile: ufs-ro: /dev/sdd1 (devinfo) set read-only
+[    1.260778] omamobile: ufs-ro: /dev/sdd2 (pinfo) set read-only
+[    1.265534] omamobile: ufs-ro: /dev/sdd3 (blenv) set read-only
+[    1.271823] omamobile: ufs-ro: /dev/sdd4 (mfg_data) set read-only
+[    1.272235] omamobile: ufs-ro: guard running (pid 322)
+[    1.288032] omamobile: first light on 7.3.0-rc6-omamobile-komodo+
+[    1.304820] configfs-gadget.g1 gadget.0: HOST MAC <mac>
+[    1.304844] configfs-gadget.g1 gadget.0: MAC <mac>
+[    1.332051] omamobile: USB gadget up on 11210000.usb
+[    1.355133] omamobile: ssh: root@172.16.42.1
+[    1.359683] omamobile: ready
+[    1.511789] EXT4-fs (sda34): mounted filesystem 6577f3d8-cfba-43a3-a7d2-e83ea991c5aa r/w with ordered data mode. Quota mode: none.
+[    1.552001] omamobile: arch: switching to Arch Linux on /dev/sda34
+[    2.729311] systemd[1]: systemd 262.2-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+[    2.729388] systemd[1]: Detected architecture arm64.
+[    2.731419] systemd[1]: Hostname set to <<host>>.
+[    2.871908] systemd[1]: bpf-restrict-fs: Failed to load BPF object: No such process
+[    2.872133] systemd[1]: Using hardware watchdog /dev/watchdog0: 'S3C2410 Watchdog', version 0.
+[    2.872153] systemd[1]: Watchdog running with a hardware timeout of 20s.
+[    2.977632] zram: Added device: zram0
+[    2.990299] (generato[451]: '/usr/lib/systemd/system-generators/systemd-gpt-auto-generator' failed with exit status 1.
+[    3.187624] systemd[1]: Queued start job for default target Graphical Interface.
+[    3.206372] systemd[1]: Created slice CUPS Slice.
+[    3.207363] systemd[1]: Created slice Slice /system/dirmngr.
+[    3.208230] systemd[1]: Created slice Slice /system/getty.
+[    3.209046] systemd[1]: Created slice Slice /system/gpg-agent.
+[    3.209913] systemd[1]: Created slice Slice /system/gpg-agent-browser.
+[    3.210778] systemd[1]: Created slice Slice /system/gpg-agent-extra.
+[    3.211645] systemd[1]: Created slice Slice /system/gpg-agent-ssh.
+[    3.212505] systemd[1]: Created slice Slice /system/keyboxd.
+[    3.213354] systemd[1]: Created slice Slice /system/modprobe.
+[    3.214163] systemd[1]: Created slice Slice /system/systemd-zram-setup.
+[    3.214734] systemd[1]: Created slice User and Session Slice.
+[    3.214847] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[    3.215146] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[    3.215193] systemd[1]: Expecting device /dev/zram0...
+[    3.215224] systemd[1]: Reached target Local dm-clone Devices.
+[    3.215270] systemd[1]: Reached target Login Prompts.
+[    3.215298] systemd[1]: Reached target Image Downloads.
+[    3.215323] systemd[1]: Reached target Local Integrity Protected Volumes.
+[    3.215384] systemd[1]: Reached target Remote Encrypted Volumes.
+[    3.215415] systemd[1]: Reached target Remote File Systems.
+[    3.215440] systemd[1]: Reached target Remote Integrity Protected Volumes.
+[    3.215463] systemd[1]: Reached target Remote Verity Protected Volumes.
+[    3.215492] systemd[1]: Reached target Slice Units.
+[    3.215574] systemd[1]: Reached target Local Verity Protected Volumes.
+[    3.215752] systemd[1]: Listening on Device-mapper event daemon FIFOs.
+[    3.217198] systemd[1]: Listening on Query the User Interactively for a Password.
+[    3.218975] systemd[1]: Listening on Process Core Dump Socket.
+[    3.219952] systemd[1]: Listening on Credential Encryption/Decryption.
+[    3.220923] systemd[1]: Listening on Disk Encryption Enrollment Service Socket.
+[    3.222145] systemd[1]: Listening on Factory Reset Management.
+[    3.222268] systemd[1]: Listening on Hostname Service Socket.
+[    3.224551] systemd[1]: Listening on Journal Audit Socket.
+[    3.224720] systemd[1]: Listening on Journal Socket (/dev/log).
+[    3.224867] systemd[1]: Listening on Journal Sockets.
+[    3.225032] systemd[1]: Listening on DDI File System Mounter Socket.
+[    3.226558] systemd[1]: Listening on Console Output Muting Service Socket.
+[    3.226835] systemd[1]: Listening on Network Management Metrics Varlink Socket.
+[    3.227103] systemd[1]: Listening on Network Management Varlink Socket.
+[    3.227302] systemd[1]: Listening on Network Management Netlink Socket.
+[    3.227459] systemd[1]: Listening on Namespace Resource Manager Socket.
+[    3.227655] systemd[1]: Listening on Userspace Out-Of-Memory (OOM) Killer Socket.
+[    3.227757] systemd[1]: TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+[    3.227787] systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.228881] systemd[1]: Listening on Disk Repartitioning Service Socket.
+[    3.230687] systemd[1]: Listening on Report System Basic Metrics Socket.
+[    3.232498] systemd[1]: Listening on CGroup Report Varlink Socket.
+[    3.233642] systemd[1]: Listening on Report Files Metrics Socket.
+[    3.235956] systemd[1]: Listening on Report Signing Socket (Local Software Key).
+[    3.235999] systemd[1]: Report Signing Socket (TPM2) skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.236030] systemd[1]: Report Signing Socket (configfs-tsm) skipped, unmet condition check ConditionSecurity=cvm
+[    3.236916] systemd[1]: Listening on System Report Socket.
+[    3.237073] systemd[1]: Listening on Resolve Monitor Varlink Socket.
+[    3.237187] systemd[1]: Listening on Resolve Service Varlink Socket.
+[    3.238417] systemd[1]: Listening on Simple Block Device Backed Storage Provider.
+[    3.239652] systemd[1]: Listening on Simple File System Backed Storage Provider.
+[    3.240631] systemd[1]: Listening on System Install Tool.
+[    3.240683] systemd[1]: Recompute TPM PCR Policy on Completed System Update skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.242207] systemd[1]: Listening on System Updates.
+[    3.242301] systemd[1]: Listening on udev Kernel Socket.
+[    3.242449] systemd[1]: Listening on udev Varlink Socket.
+[    3.242578] systemd[1]: Listening on User Database Manager Socket.
+[    3.244765] systemd[1]: Mounting Huge Pages File System...
+[    3.246170] systemd[1]: Mounting POSIX Message Queue File System...
+[    3.247541] systemd[1]: Mounting Arbitrary Executable File Formats File System...
+[    3.248882] systemd[1]: Mounting Kernel Debug File System...
+[    3.250252] systemd[1]: Mounting Kernel Trace File System...
+[    3.252187] systemd[1]: Starting Create List of Static Device Nodes...
+[    3.252283] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    3.252349] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    3.252405] systemd[1]: Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[    3.254066] systemd[1]: Starting Load Kernel Module fuse...
+[    3.254290] systemd[1]: Clear SysFail Entry If The Boot Is Successful skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/LoaderEntrySysFail-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+[    3.254379] systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    3.259343] systemd[1]: Starting Journal Service...
+[    3.282616] systemd[1]: Starting Load Kernel Modules...
+[    3.291088] systemd[1]: <redacted line>
+[    3.291321] systemd[1]: TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    3.291456] systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[    3.299061] systemd[1]: Starting Remount Root and Kernel File Systems...
+[    3.299401] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[    3.299510] systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[    3.299604] systemd[1]: TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    3.311065] systemd[1]: Starting Load udev Rules from Credentials...
+[    3.317130] fuse: init (API version 7.46)
+[    3.317833] systemd[1]: Starting Coldplug All udev Devices...
+[    3.323040] systemd[1]: Starting Virtual Console Setup...
+[    3.334574] systemd[1]: Mounted Huge Pages File System.
+[    3.334902] systemd[1]: Mounted POSIX Message Queue File System.
+[    3.335066] systemd[1]: Mounted Arbitrary Executable File Formats File System.
+[    3.335231] systemd[1]: Mounted Kernel Debug File System.
+[    3.335378] systemd[1]: Mounted Kernel Trace File System.
+[    3.335950] systemd[1]: Finished Create List of Static Device Nodes.
+[    3.336476] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    3.336807] systemd[1]: Finished Load Kernel Module fuse.
+[    3.337343] systemd[1]: Finished Load Kernel Modules.
+[    3.338098] systemd[1]: <redacted line>
+[    3.339412] systemd[1]: Finished Remount Root and Kernel File Systems.
+[    3.340084] systemd[1]: Finished Load udev Rules from Credentials.
+[    3.341036] systemd[1]: Reached target Preparation for Network.
+[    3.341379] systemd[1]: Listening on Network Management Resolve Hook Socket.
+[    3.343202] systemd[1]: Mounting FUSE Control File System...
+[    3.343625] systemd[1]: Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[    3.345455] systemd[1]: Starting Platform Persistent Storage Archival...
+[    3.347207] systemd[1]: Starting Load/Save OS Random Seed...
+[    3.349695] systemd[1]: Starting Apply Kernel Variables...
+[    3.352222] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+[    3.352267] systemd[1]: TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[    3.372381] systemd-journald[488]: Collecting audit messages is enabled.
+[    3.390546] systemd[1]: Mounted FUSE Control File System.
+[    3.392293] systemd[1]: Finished Platform Persistent Storage Archival.
+[    3.392491] audit: type=1130 audit(1797892940.336:2): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-pstore comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    3.393809] systemd[1]: Finished Load/Save OS Random Seed.
+[    3.393983] audit: type=1130 audit(1797892940.336:3): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-random-seed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    3.395992] systemd[1]: First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[    3.401408] audit: type=1334 audit(1797892940.344:4): prog-id=20 op=LOAD
+[    3.401823] audit: type=1334 audit(1797892940.344:5): prog-id=21 op=LOAD
+[    3.402127] audit: type=1334 audit(1797892940.344:6): prog-id=22 op=LOAD
+[    3.404382] systemd[1]: Starting User Database Manager...
+[    3.411737] systemd[1]: Finished Apply Kernel Variables.
+[    3.411947] audit: type=1130 audit(1797892940.356:7): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-sysctl comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    3.414949] systemd[1]: Started Journal Service.
+[    3.415242] audit: type=1130 audit(1797892940.360:8): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    3.417433] audit: type=1130 audit(1797892940.360:9): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    3.541802] systemd-journald[488]: Received client request to flush runtime journal.
+[    3.569318] audit: type=1130 audit(1797892940.512:10): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-userdbd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    4.529177] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    4.537041] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    4.537431] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    4.832634] zram0: detected capacity change from 0 to 16035840
+[    5.582668] Adding 8017916k swap on /dev/zram0.  Priority:100 extents:1 across:8017916k SSDsc
+[    5.602181] kauditd_printk_skb: 91 callbacks suppressed
+[    5.602195] audit: type=1334 audit(1797892942.544:58): prog-id=31 op=LOAD
+[    5.602328] audit: type=1334 audit(1797892942.544:59): prog-id=32 op=LOAD
+[    5.602472] audit: type=1334 audit(1797892942.544:60): prog-id=33 op=LOAD
+[    5.773322] cpu cpu0: EM: invalid perf. state: -22
+[    5.803254] s2mpg13-gpio s2mpg15-gpio: error -ENODEV: no device tree node
+[    5.811431] cpu cpu4: EM: invalid perf. state: -22
+[    5.815787] s2mpg13-gpio s2mpg14-gpio: error -ENODEV: no device tree node
+[    5.851254] cpu cpu7: EM: invalid perf. state: -22
+[    5.860322] max77779_charger: loading out-of-tree module taints kernel.
+[    5.862674] gs101-acpm-tmu firmware:power-management:thermal-sensor: 4 thermal zones
+[    5.869299] audit: type=1334 audit(1797892942.812:61): prog-id=34 op=LOAD
+[    5.869823] audit: type=1334 audit(1797892942.812:62): prog-id=35 op=LOAD
+[    5.870582] audit: type=1334 audit(1797892942.812:63): prog-id=36 op=LOAD
+[    5.882901] audit: type=1130 audit(1797892942.828:64): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-oomd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.886090] lm3644 0-0063: LM3644 (ID 0x02)
+[    5.893460] audit: type=1130 audit(1797892942.836:65): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-read-write comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.899442] lm3644 0-0063: torch: 53 steps, 977-73777 uA per channel
+[    5.909045] cs40l26-vibra 2-0043: supply vdd-a not found, using dummy regulator
+[    5.912379] audit: type=1130 audit(1797892942.856:66): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-userdb-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.926023] cs40l26-vibra 2-0043: supply vdd-p not found, using dummy regulator
+[    5.937434] cs40l26-vibra 2-0043: Cirrus Logic CS40L26 ID 0x40a260, revision 0xa1
+[    5.937770] cs40l26-vibra 2-0043: No cs40l26.bin, continuing without RAM waveforms
+[    5.939147] cs40l26-vibra 2-0043: DSP1: cs40l26.wmfw: format 3 timestamp 0x665f047f
+[    5.939153] cs40l26-vibra 2-0043: DSP1: cs40l26.wmfw: Tue 04 Jun 2024 12:11:43 GMT Daylight Time
+[    5.939204] audit: type=1131 audit(1797892942.884:67): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.946873] maxtcpc 1-0025: dummy supplies not allowed for exclusive requests (id=vbus)
+[    5.946893] maxtcpc 1-0025: Failed to get vbus regulator handle
+[    5.952624] dwc3 11210000.usb: remote wakeup not configured
+[    5.955165] maxtcpc 1-0025: dummy supplies not allowed for exclusive requests (id=vbus)
+[    5.955170] maxtcpc 1-0025: Failed to get vbus regulator handle
+[    5.959616] max77779-charger 1-0069: charge voltage 4350000 uV as found, JEITA on
+[    5.965750] Bluetooth: Core ver 2.22
+[    5.965804] NET: Registered PF_BLUETOOTH protocol family
+[    5.965806] Bluetooth: HCI device and connection manager initialized
+[    5.965813] Bluetooth: HCI socket layer initialized
+[    5.965817] Bluetooth: L2CAP socket layer initialized
+[    5.965822] Bluetooth: SCO socket layer initialized
+[    5.969774] Bluetooth: HCI UART driver ver 2.3
+[    5.969780] Bluetooth: HCI UART protocol H4 registered
+[    5.969818] Bluetooth: HCI UART protocol LL registered
+[    5.970035] Bluetooth: HCI UART protocol Broadcom registered
+[    5.970045] Bluetooth: HCI UART protocol QCA registered
+[    5.970054] Bluetooth: HCI UART protocol Marvell registered
+[    5.970833] hci_uart_bcm serial0-0: <redacted line>
+[    5.970906] hci_uart_bcm serial0-0: <redacted line>
+[    5.973491] max77779-battery 1-0036: Fuel gauge; temperature reported
+[    6.135925] cs40l26-vibra 2-0043: DSP1: Firmware: 1800d4 vendor: 0x2 v7.2.81, 13 algorithms
+[    6.271423] maxtcpc 1-0025: dummy supplies not allowed for exclusive requests (id=vbus)
+[    6.271431] maxtcpc 1-0025: Failed to get vbus regulator handle
+[    6.345510] cs40l26-vibra 2-0043: Firmware 0x1800d4 rev 7.2.81 running
+[    6.345627] input: cs40l26_vibra as /devices/platform/soc/10c900c0.usi/10c90000.i2c/i2c-2/2-0043/input/input2
+[    6.397322] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[    6.397352] Bluetooth: BNEP filters: protocol multicast
+[    6.397366] Bluetooth: BNEP socket layer initialized
+[    8.322792] Bluetooth: hci0: command 0xfc18 tx timeout
+[    8.322885] Bluetooth: hci0: BCM: baud rate change timed out, retrying after reset
+[   10.338784] Bluetooth: hci0: command 0xfc18 tx timeout
+[   10.338865] Bluetooth: hci0: BCM: failed to write update baudrate (-110)
+[   10.338884] Bluetooth: hci0: Failed to set baudrate
+[   11.364027] kauditd_printk_skb: 55 callbacks suppressed
+[   11.364045] audit: type=1131 audit(1797892948.308:119): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-rfkill comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   11.580575] audit: type=1334 audit(1797892948.524:120): prog-id=50 op=LOAD
+[   11.580635] audit: type=1334 audit(1797892948.524:121): prog-id=51 op=LOAD
+[   11.799929] audit: type=1130 audit(1797892948.744:122): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rtkit-daemon comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   11.909868] audit: type=1130 audit(1797892948.852:123): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=upower comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   12.184479] audit: type=1101 audit(1797892949.128:124): pid=1316 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   12.186243] audit: type=1103 audit(1797892949.128:125): pid=1316 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   12.186295] audit: type=1006 audit(1797892949.128:126): pid=1316 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=3 res=1
+[   12.186305] audit: type=1300 audit(1797892949.128:126): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffc353b9e0 a2=1 a3=0 items=0 ppid=764 pid=1316 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=3 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[   12.186316] audit: type=1327 audit(1797892949.128:126): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[   12.354842] Bluetooth: hci0: command 0xfc18 tx timeout
+[   12.354896] Bluetooth: hci0: BCM: Reset failed (-110)
+[   16.103617] max77779-charger 1-0069: battery at 33.6 C, 4347 mV: charge current 4000000 uA
+[   16.104484] max77779-charger 1-0069: battery at 33.6 C: charge voltage 4480000 uV
+[   16.468266] kauditd_printk_skb: 116 callbacks suppressed
+[   16.468272] audit: type=1131 audit(1797892953.412:179): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=NetworkManager-dispatcher comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   19.187848] audit: type=1101 audit(1797892956.132:180): pid=2720 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   19.189920] audit: type=1103 audit(1797892956.132:181): pid=2720 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   19.190073] audit: type=1006 audit(1797892956.132:182): pid=2720 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=6 res=1
+[   19.190089] audit: type=1300 audit(1797892956.132:182): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffd72b6380 a2=1 a3=0 items=0 ppid=764 pid=2720 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=6 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[   19.190103] audit: type=1327 audit(1797892956.132:182): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[   19.224808] audit: type=1105 audit(1797892956.168:183): pid=2720 uid=0 auid=0 ses=6 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   19.228177] audit: type=1103 audit(1797892956.172:184): pid=2723 uid=0 auid=0 ses=6 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   19.233790] audit: type=1103 audit(1797892956.176:185): pid=2724 uid=0 auid=0 ses=6 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   26.343874] max77779-charger 1-0069: battery at 33.6 C, 4452 mV: charge current 2466450 uA
+[   31.718850] sensor-3v3: disabling
+[   31.718994] sensor-1v8: disabling
+[   36.436798] audit: type=1131 audit(1797892973.380:186): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   36.506966] audit: type=1334 audit(1797892973.452:187): prog-id=43 op=UNLOAD
+[   41.303105] audit: type=1106 audit(1797892978.248:188): pid=2720 uid=0 auid=0 ses=6 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   41.303586] audit: type=1104 audit(1797892978.248:189): pid=2720 uid=0 auid=0 ses=6 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   44.443560] audit: type=1101 audit(1797892981.388:190): pid=2829 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   44.445288] audit: type=1103 audit(1797892981.388:191): pid=2829 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   44.445421] audit: type=1006 audit(1797892981.388:192): pid=2829 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=7 res=1
+[   44.445439] audit: type=1300 audit(1797892981.388:192): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffc61134f0 a2=1 a3=0 items=0 ppid=764 pid=2829 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=7 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[   44.445452] audit: type=1327 audit(1797892981.388:192): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[   44.502126] audit: type=1105 audit(1797892981.444:193): pid=2829 uid=0 auid=0 ses=7 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   44.504592] audit: type=1103 audit(1797892981.448:194): pid=2832 uid=0 auid=0 ses=7 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   44.510905] audit: type=1103 audit(1797892981.456:195): pid=2833 uid=0 auid=0 ses=7 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   44.556453] audit: type=1106 audit(1797892981.500:196): pid=2829 uid=0 auid=0 ses=7 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   44.556642] audit: type=1104 audit(1797892981.500:197): pid=2829 uid=0 auid=0 ses=7 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   52.445481] audit: type=1101 audit(1797892989.388:198): pid=2845 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   52.447744] audit: type=1103 audit(1797892989.392:199): pid=2845 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   52.447925] audit: type=1006 audit(1797892989.392:200): pid=2845 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=8 res=1
+[   52.447951] audit: type=1300 audit(1797892989.392:200): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffdf847950 a2=1 a3=0 items=0 ppid=764 pid=2845 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=8 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[   52.447962] audit: type=1327 audit(1797892989.392:200): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[   52.514068] audit: type=1105 audit(1797892989.456:201): pid=2845 uid=0 auid=0 ses=8 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   52.516895] audit: type=1103 audit(1797892989.460:202): pid=2848 uid=0 auid=0 ses=8 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'
+[   52.520149] audit: type=1103 audit(1797892989.464:203): pid=2849 uid=0 auid=0 ses=8 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ipv6>%usb0 addr=<ipv6> terminal=ssh res=success'

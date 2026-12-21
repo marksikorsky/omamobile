@@ -1,0 +1,597 @@
+Dec 21 19:34:17.316355 <host> kernel: Booting Linux on physical CPU 0x0000000000 [0x410fd801]
+Dec 21 19:34:17.316604 <host> kernel: Linux version 7.3.0-rc6-omamobile-komodo+ (root@529f0ea5c583) (Android (15071444, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad), LLD 22.0.2 (/mnt/disks/build-disk/src/googleplex-android/llvm-r596125-release/out/llvm-project/llvm de03d430485c884861198b25459851f429cbdbad)) #11 SMP PREEMPT Wed Dec 16 22:15:41 UTC 2026
+Dec 21 19:34:17.316685 <host> kernel: KASLR disabled due to lack of seed
+Dec 21 19:34:17.316752 <host> kernel: Machine model: Google Pixel 9 Pro XL
+Dec 21 19:34:17.316807 <host> kernel: efi: UEFI not found.
+Dec 21 19:34:17.316867 <host> kernel: Reserved memory: created CMA memory pool at 0x00000000d0000000, size 64 MiB
+Dec 21 19:34:17.316927 <host> kernel: OF: reserved mem: initialized node display-pool, compatible id shared-dma-pool
+Dec 21 19:34:17.316980 <host> kernel: OF: reserved mem: 0x00000000d0000000..0x00000000d3ffffff (65536 KiB) map reusable display-pool
+Dec 21 19:34:17.317033 <host> kernel: software IO TLB: Reserved memory: created restricted DMA pool at 0x00000000bf000000, size 16 MiB
+Dec 21 19:34:17.317078 <host> kernel: OF: reserved mem: initialized node wifi-dma-pool, compatible id restricted-dma-pool
+Dec 21 19:34:17.317129 <host> kernel: OF: reserved mem: 0x00000000bf000000..0x00000000bfffffff (16384 KiB) map non-reusable wifi-dma-pool
+Dec 21 19:34:17.317180 <host> kernel: OF: reserved mem: 0x0000000017bb5000..0x0000000017bbffff (44 KiB) nomap non-reusable xhci-dma-buffer@17bb5000
+Dec 21 19:34:17.317233 <host> kernel: OF: reserved mem: 0x0000000017bc0000..0x0000000017bfffff (256 KiB) nomap non-reusable xhci-dma@17bc0000
+Dec 21 19:34:17.317286 <host> kernel: OF: reserved mem: 0x00000000197fd000..0x00000000197fffff (12 KiB) nomap non-reusable cp-aoc@197fd000
+Dec 21 19:34:17.317350 <host> kernel: OF: reserved mem: 0x0000000090000000..0x000000009005ffff (384 KiB) nomap non-reusable ect@90000000
+Dec 21 19:34:17.317401 <host> kernel: OF: reserved mem: 0x0000000090200000..0x00000000905fefff (4092 KiB) nomap non-reusable gsa@90200000
+Dec 21 19:34:17.317443 <host> kernel: OF: reserved mem: 0x00000000905ff000..0x00000000905fffff (4 KiB) nomap non-reusable gsa-log@905ff000
+Dec 21 19:34:17.317494 <host> kernel: OF: reserved mem: 0x0000000091300000..0x000000009135ffff (384 KiB) nomap non-reusable gxp-scratchpad@91300000
+Dec 21 19:34:17.317537 <host> kernel: OF: reserved mem: 0x0000000091360000..0x000000009137ffff (128 KiB) nomap non-reusable iif-wait-table@91360000
+Dec 21 19:34:17.317587 <host> kernel: OF: reserved mem: 0x0000000091380000..0x000000009139ffff (128 KiB) nomap non-reusable iif-signal-table@91380000
+Dec 21 19:34:17.317639 <host> kernel: OF: reserved mem: 0x00000000913a0000..0x00000000913fffff (384 KiB) nomap non-reusable gxp-gap@913a0000
+Dec 21 19:34:17.317689 <host> kernel: OF: reserved mem: 0x0000000091400000..0x0000000091cfffff (9216 KiB) nomap non-reusable gxp-secure-data@91400000
+Dec 21 19:34:17.317740 <host> kernel: OF: reserved mem: 0x0000000091d00000..0x0000000091ffffff (3072 KiB) nomap non-reusable gxp-fw@91d00000
+Dec 21 19:34:17.317791 <host> kernel: OF: reserved mem: 0x0000000092000000..0x00000000923fffff (4096 KiB) nomap non-reusable gxp-mcu-fw@92000000
+Dec 21 19:34:17.317842 <host> kernel: OF: reserved mem: 0x0000000092e00000..0x0000000093ffffff (18432 KiB) nomap non-reusable tpu-fw@92e00000
+Dec 21 19:34:17.317894 <host> kernel: OF: reserved mem: 0x0000000094000000..0x0000000096ffffff (49152 KiB) nomap non-reusable aoc@94000000
+Dec 21 19:34:17.317950 <host> kernel: OF: reserved mem: 0x0000000097000000..0x00000000973fffff (4096 KiB) nomap non-reusable xhci-dma-dram@97000000
+Dec 21 19:34:17.318001 <host> kernel: OF: reserved mem: 0x00000000c3000000..0x00000000c307ffff (512 KiB) nomap non-reusable seclog@c3000000
+Dec 21 19:34:17.318053 <host> kernel: OF: reserved mem: 0x00000000d8100000..0x00000000d810ffff (64 KiB) nomap non-reusable dss-header@d8100000
+Dec 21 19:34:17.318103 <host> kernel: OF: reserved mem: 0x00000000d8110000..0x00000000d880ffff (7168 KiB) nomap non-reusable dss-kevents@d8110000
+Dec 21 19:34:17.318153 <host> kernel: OF: reserved mem: 0x00000000d8810000..0x00000000da00ffff (24576 KiB) nomap non-reusable dss-s2d@d8810000
+Dec 21 19:34:17.318204 <host> kernel: OF: reserved mem: 0x00000000da010000..0x00000000daa0ffff (10240 KiB) nomap non-reusable dss-array-reset@da010000
+Dec 21 19:34:17.318254 <host> kernel: OF: reserved mem: 0x00000000daa10000..0x00000000db40ffff (10240 KiB) nomap non-reusable dss-array-panic@daa10000
+Dec 21 19:34:17.318305 <host> kernel: OF: reserved mem: 0x00000000db410000..0x00000000dc50ffff (17408 KiB) nomap non-reusable dss-slcdump@db410000
+Dec 21 19:34:17.318356 <host> kernel: OF: reserved mem: 0x00000000dc510000..0x00000000dd60ffff (17408 KiB) nomap non-reusable dss-preslcdump@dc510000
+Dec 21 19:34:17.318407 <host> kernel: OF: reserved mem: 0x00000000dd610000..0x00000000dda0ffff (4096 KiB) nomap non-reusable dss-bcm@dd610000
+Dec 21 19:34:17.318457 <host> kernel: OF: reserved mem: 0x00000000dda10000..0x00000000dda1ffff (64 KiB) nomap non-reusable dss-itmon@dda10000
+Dec 21 19:34:17.318508 <host> kernel: OF: reserved mem: 0x00000000dda20000..0x00000000de01ffff (6144 KiB) nomap non-reusable dss-s2d-extract@dda20000
+Dec 21 19:34:17.318557 <host> kernel: OF: reserved mem: 0x00000000e8000000..0x00000000e9ffffff (32768 KiB) nomap non-reusable cp-extra@e8000000
+Dec 21 19:34:17.318608 <host> kernel: OF: reserved mem: 0x00000000ea400000..0x00000000eaffffff (12288 KiB) nomap non-reusable cp@ea400000
+Dec 21 19:34:17.318674 <host> kernel: OF: reserved mem: 0x00000000f6200000..0x00000000f6200fff (4 KiB) nomap non-reusable cp-msi@f6200000
+Dec 21 19:34:17.318725 <host> kernel: OF: reserved mem: 0x00000000fd3f0000..0x00000000fd3fdfff (56 KiB) nomap non-reusable dss-log@fd3f0000
+Dec 21 19:34:17.318782 <host> kernel: OF: reserved mem: 0x00000000fd3fe000..0x00000000fd3fefff (4 KiB) nomap non-reusable debug_kinfo_reserved@fd3fe000
+Dec 21 19:34:17.318833 <host> kernel: OF: reserved mem: 0x00000000fd3ff000..0x00000000fd7fefff (4096 KiB) nomap non-reusable ramoops@fd3ff000
+Dec 21 19:34:17.318883 <host> kernel: OF: reserved mem: 0x00000000fd7ff000..0x00000000fd7fffff (4 KiB) nomap non-reusable debug-tail@fd7ff000
+Dec 21 19:34:17.318933 <host> kernel: OF: reserved mem: 0x00000000fd800000..0x00000000fd8fffff (1024 KiB) nomap non-reusable bldr-log@fd800000
+Dec 21 19:34:17.318983 <host> kernel: OF: reserved mem: 0x00000000f8800000..0x00000000fa7fffff (32768 KiB) nomap non-reusable abl@f8800000
+Dec 21 19:34:17.319035 <host> kernel: OF: reserved mem: 0x00000000fac00000..0x00000000fbb56fff (15708 KiB) nomap non-reusable splash@fac00000
+Dec 21 19:34:17.319083 <host> kernel: NUMA: Faking a node at [mem 0x0000000080000000-0x0000000bffffffff]
+Dec 21 19:34:17.319134 <host> kernel: NODE_DATA(0) allocated [mem 0xbfe029600-0xbfe02bdff]
+Dec 21 19:34:17.319221 <host> kernel: cma: Reserved 384 MiB at 0x00000000a7000000
+Dec 21 19:34:17.319273 <host> kernel: psci: probing for conduit method from DT.
+Dec 21 19:34:17.319323 <host> kernel: psci: PSCIv1.1 detected in firmware.
+Dec 21 19:34:17.319362 <host> kernel: psci: Using standard PSCI v0.2 function IDs
+Dec 21 19:34:17.319412 <host> kernel: psci: MIGRATE_INFO_TYPE not supported.
+Dec 21 19:34:17.319461 <host> kernel: psci: SMC Calling Convention v1.2
+Dec 21 19:34:17.319515 <host> kernel: Zone ranges:
+Dec 21 19:34:17.319565 <host> kernel:   DMA      [mem 0x0000000080000000-0x00000000ffffffff]
+Dec 21 19:34:17.319613 <host> kernel:   DMA32    empty
+Dec 21 19:34:17.319664 <host> kernel:   Normal   [mem 0x0000000100000000-0x0000000bffffffff]
+Dec 21 19:34:17.319713 <host> kernel: Movable zone start for each node
+Dec 21 19:34:17.319760 <host> kernel: Early memory node ranges
+Dec 21 19:34:17.319810 <host> kernel:   node   0: [mem 0x0000000080000000-0x000000008fffffff]
+Dec 21 19:34:17.319875 <host> kernel:   node   0: [mem 0x0000000090000000-0x000000009005ffff]
+Dec 21 19:34:17.319926 <host> kernel:   node   0: [mem 0x0000000090060000-0x00000000901fffff]
+Dec 21 19:34:17.319974 <host> kernel:   node   0: [mem 0x0000000090200000-0x00000000905fffff]
+Dec 21 19:34:17.320023 <host> kernel:   node   0: [mem 0x0000000090600000-0x00000000912fffff]
+Dec 21 19:34:17.320071 <host> kernel:   node   0: [mem 0x0000000091300000-0x00000000923fffff]
+Dec 21 19:34:17.320119 <host> kernel:   node   0: [mem 0x0000000092400000-0x0000000092dfffff]
+Dec 21 19:34:17.320168 <host> kernel:   node   0: [mem 0x0000000092e00000-0x00000000973fffff]
+Dec 21 19:34:17.320216 <host> kernel:   node   0: [mem 0x0000000097400000-0x00000000c2ffffff]
+Dec 21 19:34:17.320264 <host> kernel:   node   0: [mem 0x00000000c3000000-0x00000000c307ffff]
+Dec 21 19:34:17.320313 <host> kernel:   node   0: [mem 0x00000000c3080000-0x00000000d80fffff]
+Dec 21 19:34:17.320368 <host> kernel:   node   0: [mem 0x00000000d8100000-0x00000000de01ffff]
+Dec 21 19:34:17.320416 <host> kernel:   node   0: [mem 0x00000000de020000-0x00000000e7ffffff]
+Dec 21 19:34:17.320466 <host> kernel:   node   0: [mem 0x00000000e8000000-0x00000000e9ffffff]
+Dec 21 19:34:17.320515 <host> kernel:   node   0: [mem 0x00000000ea000000-0x00000000ea3fffff]
+Dec 21 19:34:17.320562 <host> kernel:   node   0: [mem 0x00000000ea400000-0x00000000eaffffff]
+Dec 21 19:34:17.320602 <host> kernel:   node   0: [mem 0x00000000eb000000-0x00000000f61fffff]
+Dec 21 19:34:17.320649 <host> kernel:   node   0: [mem 0x00000000f6200000-0x00000000f6200fff]
+Dec 21 19:34:17.320698 <host> kernel:   node   0: [mem 0x00000000f6201000-0x00000000f87fffff]
+Dec 21 19:34:17.320746 <host> kernel:   node   0: [mem 0x00000000f8800000-0x00000000fa7fffff]
+Dec 21 19:34:17.320793 <host> kernel:   node   0: [mem 0x00000000fa800000-0x00000000fabfffff]
+Dec 21 19:34:17.320834 <host> kernel:   node   0: [mem 0x00000000fac00000-0x00000000fbb56fff]
+Dec 21 19:34:17.320883 <host> kernel:   node   0: [mem 0x00000000fbb57000-0x00000000fd3effff]
+Dec 21 19:34:17.320931 <host> kernel:   node   0: [mem 0x00000000fd3f0000-0x00000000fd8fffff]
+Dec 21 19:34:17.320979 <host> kernel:   node   0: [mem 0x00000000fd900000-0x00000000ffffffff]
+Dec 21 19:34:17.321027 <host> kernel:   node   0: [mem 0x0000000880000000-0x0000000bffffffff]
+Dec 21 19:34:17.321077 <host> kernel: Initmem setup node 0 [mem 0x0000000080000000-0x0000000bffffffff]
+Dec 21 19: <redacted line>
+Dec 21 19:34:17.321180 <host> kernel: percpu: Embedded 36 pages/cpu s107160 r8192 d32104 u147456
+Dec 21 19:34:17.321229 <host> kernel: pcpu-alloc: s107160 r8192 d32104 u147456 alloc=36*4096
+Dec 21 19:34:17.321290 <host> kernel: pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+Dec 21 19:34:17.321341 <host> kernel: Detected PIPT I-cache on CPU0
+Dec 21 19:34:17.321390 <host> kernel: CPU features: SYS_ID_AA64MMFR1_EL1[11:8]: forced to 0
+Dec 21 19:34:17.321440 <host> kernel: CPU features: SYS_ID_AA64PFR1_EL1[11:8]: forced to 0
+Dec 21 19:34:17.321490 <host> kernel: CPU features: detected: Address authentication (architected QARMA3 algorithm)
+Dec 21 19:34:17.321540 <host> kernel: CPU features: detected: GICv3 CPU interface
+Dec 21 19:34:17.321580 <host> kernel: CPU features: detected: HCRX_EL2 register
+Dec 21 19:34:17.321628 <host> kernel: CPU features: detected: Spectre-v4
+Dec 21 19:34:17.321678 <host> kernel: CPU features: detected: ARM errata 2966298, 3117295
+Dec 21 19:34:17.321726 <host> kernel: alternatives: applying boot alternatives
+Dec 21 19: <redacted line>
+Dec 21 19:34:17.322687 <host> kernel: random: crng init done
+Dec 21 19:34:17.322728 <host> kernel: printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+Dec 21 19:34:17.322755 <host> kernel: Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+Dec 21 19:34:17.322778 <host> kernel: Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+Dec 21 19:34:17.322803 <host> kernel: software IO TLB: area num 8.
+Dec 21 19:34:17.322825 <host> kernel: software IO TLB: mapped [mem 0x00000000f2200000-0x00000000f6200000] (64MB)
+Dec 21 19:34:17.322847 <host> kernel: Fallback order for Node 0: 0 
+Dec 21 19:34:17.322867 <host> kernel: Built 1 zonelists, mobility grouping on.  Total pages: 4194304
+Dec 21 19:34:17.322887 <host> kernel: Policy zone: Normal
+Dec 21 19:34:17.322908 <host> kernel: mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+Dec 21 19:34:17.322928 <host> kernel: SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+Dec 21 19:34:17.322948 <host> kernel: ftrace: allocating 70760 entries in 278 pages
+Dec 21 19:34:17.322968 <host> kernel: ftrace: allocated 278 pages with 4 groups
+Dec 21 19:34:17.322990 <host> kernel: rcu: Preemptible hierarchical RCU implementation.
+Dec 21 19:34:17.323012 <host> kernel: rcu:         RCU event tracing is enabled.
+Dec 21 19:34:17.323044 <host> kernel: rcu:         RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+Dec 21 19:34:17.323067 <host> kernel:         Trampoline variant of Tasks RCU enabled.
+Dec 21 19:34:17.323083 <host> kernel:         Rude variant of Tasks RCU enabled.
+Dec 21 19:34:17.323103 <host> kernel:         Tracing variant of Tasks RCU enabled.
+Dec 21 19:34:17.323124 <host> kernel: rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+Dec 21 19:34:17.323140 <host> kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+Dec 21 19:34:17.323160 <host> kernel: RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+Dec 21 19:34:17.323209 <host> kernel: RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+Dec 21 19:34:17.323231 <host> kernel: TRACE EVENT ERROR: Event mtu3_gadget_ep_enable has double dereference in TP_printk: &REC->gpd_ring->dma
+Dec 21 19:34:17.323248 <host> kernel: ------------[ cut here ]------------
+Dec 21 19:34:17.323273 <host> kernel: Event mtu3_gadget_ep_enable has double dereference in TP_printk: &REC->gpd_ring->dma
+Dec 21 19:34:17.323295 <host> kernel: WARNING: kernel/trace/trace_events.c:421 at test_double_dereference+0x16c/0x178, CPU#0: swapper/0/0
+Dec 21 19:34:17.323315 <host> kernel: Modules linked in:
+Dec 21 19:34:17.323336 <host> kernel: CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.3.0-rc6-omamobile-komodo+ #11 PREEMPT 
+Dec 21 19:34:17.323353 <host> kernel: Hardware name: Google Pixel 9 Pro XL (DT)
+Dec 21 19:34:17.323373 <host> kernel: pstate: 600000c5 (nZCv daIF -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+Dec 21 19:34:17.323393 <host> kernel: pc : test_double_dereference+0x16c/0x178
+Dec 21 19:34:17.323413 <host> kernel: lr : test_double_dereference+0x16c/0x178
+Dec 21 19:34:17.323433 <host> kernel: sp : ffff8000829d3d60
+Dec 21 19:34:17.323450 <host> kernel: x29: ffff8000829d3d60 x28: 00000000000000d3 x27: ffff800081d87b7c
+Dec 21 19:34:17.323471 <host> kernel: x26: ffff800082f47075 x25: ffff800081d87b7c x24: ffff800082f4707a
+Dec 21 19:34:17.323491 <host> kernel: x23: 0000000000000013 x22: ffff8000824bc507 x21: ffff800082f47150
+Dec 21 19:34:17.323511 <host> kernel: x20: 0000000000000013 x19: ffff800082f47067 x18: 0000000000000136
+Dec 21 19:34:17.323531 <host> kernel: x17: 6566657265642065 x16: 6c62756f64207361 x15: 0000000000000003
+Dec 21 19:34:17.323559 <host> kernel: x14: ffff800082a17ea0 x13: 0000000000000fff x12: 0000000000000003
+Dec 21 19:34:17.323582 <host> kernel: x11: 0000000000000003 x10: 0000000000000000 x9 : 0000000000000000
+Dec 21 19:34:17.323598 <host> kernel: x8 : 0000000000000000 x7 : 6572656420656c62 x6 : 000000000000000a
+Dec 21 19:34:17.323619 <host> kernel: x5 : ffff80008310c285 x4 : ffff800082483f92 x3 : 0000000000000000
+Dec 21 19:34:17.323635 <host> kernel: x2 : 0000000000000000 x1 : ffff8000829d3a80 x0 : 0000000000000054
+Dec 21 19:34:17.323655 <host> kernel: Call trace:
+Dec 21 19:34:17.323671 <host> kernel:  test_double_dereference+0x16c/0x178 (P)
+Dec 21 19:34:17.323691 <host> kernel:  trace_event_raw_init+0x1fc/0x528
+Dec 21 19:34:17.323711 <host> kernel:  event_trace_enable+0xd8/0x190
+Dec 21 19:34:17.323731 <host> kernel:  trace_event_init+0x14/0x28
+Dec 21 19:34:17.323751 <host> kernel:  trace_init+0x10/0x30
+Dec 21 19:34:17.323768 <host> kernel:  start_kernel+0x1b8/0x3d8
+Dec 21 19:34:17.323787 <host> kernel:  __primary_switched+0x88/0x98
+Dec 21 19:34:17.323807 <host> kernel: ---[ end trace 0000000000000000 ]---
+Dec 21 19:34:17.323828 <host> kernel: TRACE EVENT ERROR: Event mtu3_gadget_ep_disable has double dereference in TP_printk: &REC->gpd_ring->dma
+Dec 21 19:34:17.323844 <host> kernel: TRACE EVENT ERROR: Event mtu3_gadget_ep_set_halt has double dereference in TP_printk: &REC->gpd_ring->dma
+Dec 21 19:34:17.323865 <host> kernel: NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+Dec 21 19:34:17.323885 <host> kernel: GICv3: GIC: Using split EOI/Deactivate mode
+Dec 21 19:34:17.323907 <host> kernel: GICv3: 960 SPIs implemented
+Dec 21 19:34:17.323924 <host> kernel: GICv3: 0 Extended SPIs implemented
+Dec 21 19:34:17.323944 <host> kernel: Root IRQ handler: gic_handle_irq
+Dec 21 19:34:17.323964 <host> kernel: GICv3: GICv3 features: 16 PPIs
+Dec 21 19:34:17.323980 <host> kernel: GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+Dec 21 19:34:17.323996 <host> kernel: GICv3: CPU0: found redistributor 0 region 0:0x0000000010440000
+Dec 21 19:34:17.324016 <host> kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+Dec 21 19:34:17.324036 <host> kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+Dec 21 19:34:17.324057 <host> kernel: arch_timer: cp15 timer running at 24.57MHz (phys).
+Dec 21 19:34:17.324077 <host> kernel: clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5ab00a189, max_idle_ns: 440795202599 ns
+Dec 21 19:34:17.324097 <host> kernel: sched_clock: 56 bits at 25MHz, resolution 40ns, wraps every 4398046511099ns
+Dec 21 19:34:17.324125 <host> kernel: Console: colour dummy device 80x25
+Dec 21 19:34:17.324156 <host> kernel: Calibrating delay loop (skipped), value calculated using timer frequency.. 49.15 BogoMIPS (lpj=98304)
+Dec 21 19:34:17.324189 <host> kernel: pid_max: default: 32768 minimum: 301
+Dec 21 19:34:17.324218 <host> kernel: landlock: Up and running.
+Dec 21 19:34:17.324247 <host> kernel: LSM support for eBPF active
+Dec 21 19:34:17.324273 <host> kernel: Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+Dec 21 19:34:17.324299 <host> kernel: Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+Dec 21 19:34:17.324328 <host> kernel: VFS: Finished mounting rootfs on nullfs
+Dec 21 19:34:17.324357 <host> kernel: rcu: Hierarchical SRCU implementation.
+Dec 21 19:34:17.324386 <host> kernel: rcu:         Max phase no-delay instances is 1000.
+Dec 21 19:34:17.324415 <host> kernel: Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+Dec 21 19:34:17.324441 <host> kernel: EFI services will not be available.
+Dec 21 19:34:17.324461 <host> kernel: smp: Bringing up secondary CPUs ...
+Dec 21 19:34:17.324484 <host> kernel: Detected PIPT I-cache on CPU1
+Dec 21 19:34:17.324510 <host> kernel: GICv3: CPU1: found redistributor 100 region 0:0x0000000010460000
+Dec 21 19:34:17.324532 <host> kernel: CPU1: Booted secondary processor 0x0000000100 [0x410fd801]
+Dec 21 19:34:17.324557 <host> kernel: Detected PIPT I-cache on CPU2
+Dec 21 19:34:17.324582 <host> kernel: GICv3: CPU2: found redistributor 200 region 0:0x0000000010480000
+Dec 21 19:34:17.324611 <host> kernel: CPU2: Booted secondary processor 0x0000000200 [0x410fd801]
+Dec 21 19:34:17.324637 <host> kernel: Detected PIPT I-cache on CPU3
+Dec 21 19:34:17.324662 <host> kernel: GICv3: CPU3: found redistributor 300 region 0:0x00000000104a0000
+Dec 21 19:34:17.324686 <host> kernel: CPU3: Booted secondary processor 0x0000000300 [0x410fd801]
+Dec 21 19:34:17.324714 <host> kernel: CPU features: detected: Spectre-BHB
+Dec 21 19:34:17.324743 <host> kernel: CPU features: detected: SSBS not fully self-synchronizing
+Dec 21 19:34:17.324772 <host> kernel: Detected PIPT I-cache on CPU4
+Dec 21 19:34:17.324799 <host> kernel: CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU4: 0x1001111010312122
+Dec 21 19:34:17.324825 <host> kernel: CPU features: Unsupported CPU feature variation detected.
+Dec 21 19:34:17.324847 <host> kernel: GICv3: CPU4: found redistributor 400 region 0:0x00000000104c0000
+Dec 21 19:34:17.324871 <host> kernel: CPU4: Booted secondary processor 0x0000000400 [0x410fd811]
+Dec 21 19:34:17.324903 <host> kernel: Detected PIPT I-cache on CPU5
+Dec 21 19:34:17.324929 <host> kernel: CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU5: 0x1001111010312122
+Dec 21 19:34:17.324968 <host> kernel: GICv3: CPU5: found redistributor 500 region 0:0x00000000104e0000
+Dec 21 19:34:17.324994 <host> kernel: CPU5: Booted secondary processor 0x0000000500 [0x410fd811]
+Dec 21 19:34:17.325019 <host> kernel: Detected PIPT I-cache on CPU6
+Dec 21 19:34:17.325041 <host> kernel: CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU6: 0x1001111010312122
+Dec 21 19:34:17.325063 <host> kernel: GICv3: CPU6: found redistributor 600 region 0:0x0000000010500000
+Dec 21 19:34:17.325092 <host> kernel: CPU6: Booted secondary processor 0x0000000600 [0x410fd811]
+Dec 21 19:34:17.325114 <host> kernel: CPU features: detected: Broken broadcast TLBI completion
+Dec 21 19:34:17.325145 <host> kernel: Detected PIPT I-cache on CPU7
+Dec 21 19:34:17.325175 <host> kernel: CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU7: 0x1001111010312122
+Dec 21 19:34:17.325202 <host> kernel: GICv3: CPU7: found redistributor 700 region 0:0x0000000010520000
+Dec 21 19:34:17.325227 <host> kernel: CPU7: Booted secondary processor 0x0000000700 [0x410fd821]
+Dec 21 19:34:17.325256 <host> kernel: smp: Brought up 1 node, 8 CPUs
+Dec 21 19:34:17.325281 <host> kernel: SMP: Total of 8 processors activated.
+Dec 21 19:34:17.325306 <host> kernel: CPU: All CPU(s) started at EL2
+Dec 21 19:34:17.325324 <host> kernel: CPU features: detected: Branch Target Identification
+Dec 21 19:34:17.325352 <host> kernel: CPU features: detected: ARMv8.4 Translation Table Level
+Dec 21 19:34:17.325378 <host> kernel: CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+Dec 21 19:34:17.325395 <host> kernel: CPU features: detected: Common not Private translations
+Dec 21 19:34:17.325417 <host> kernel: CPU features: detected: CRC32 instructions
+Dec 21 19:34:17.325434 <host> kernel: CPU features: detected: Data independent timing control (DIT)
+Dec 21 19:34:17.325461 <host> kernel: CPU features: detected: E0PD
+Dec 21 19:34:17.325486 <host> kernel: CPU features: detected: Enhanced Counter Virtualization
+Dec 21 19:34:17.325508 <host> kernel: CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+Dec 21 19:34:17.325529 <host> kernel: CPU features: detected: Enhanced Privileged Access Never
+Dec 21 19:34:17.325558 <host> kernel: CPU features: detected: Enhanced Virtualization Traps
+Dec 21 19:34:17.325579 <host> kernel: CPU features: detected: Fine Grained Traps
+Dec 21 19:34:17.325605 <host> kernel: CPU features: detected: Generic authentication (architected QARMA3 algorithm)
+Dec 21 19:34:17.325631 <host> kernel: CPU features: detected: RCpc load-acquire (LDAPR)
+Dec 21 19:34:17.325656 <host> kernel: CPU features: detected: LSE atomic instructions
+Dec 21 19:34:17.325681 <host> kernel: CPU features: detected: Privileged Access Never
+Dec 21 19:34:17.325703 <host> kernel: CPU features: detected: PMUv3
+Dec 21 19:34:17.325729 <host> kernel: CPU features: detected: RAS Extension Support
+Dec 21 19:34:17.325755 <host> kernel: CPU features: detected: RASv1p1 Extension Support
+Dec 21 19:34:17.325779 <host> kernel: CPU features: detected: Speculation barrier (SB)
+Dec 21 19:34:17.325796 <host> kernel: CPU features: detected: Stage-2 Force Write-Back
+Dec 21 19:34:17.325821 <host> kernel: CPU features: detected: TLB range maintenance instructions
+Dec 21 19:34:17.325843 <host> kernel: CPU features: detected: WFx with timeout
+Dec 21 19:34:17.325872 <host> kernel: CPU features: detected: XNX
+Dec 21 19:34:17.325898 <host> kernel: CPU features: detected: Memory Partitioning And Monitoring
+Dec 21 19:34:17.325919 <host> kernel: CPU features: detected: Memory Partitioning And Monitoring Virtualisation
+Dec 21 19:34:17.325949 <host> kernel: CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+Dec 21 19:34:17.325979 <host> kernel: CPU features: detected: Scalable Vector Extension
+Dec 21 19:34:17.326009 <host> kernel: alternatives: applying system-wide alternatives
+Dec 21 19:34:17.326038 <host> kernel: CPU features: detected: Activity Monitors Unit (AMU) on CPU0-7
+Dec 21 19:34:17.326060 <host> kernel: CPU features: detected: ICV_DIR_EL1 trapping
+Dec 21 19:34:17.326081 <host> kernel: CPU features: detected: Hardware dirty bit management on CPU0-7
+Dec 21 19:34:17.326111 <host> kernel: SVE: maximum available vector length 16 bytes per vector
+Dec 21 19:34:17.326136 <host> kernel: SVE: default vector length 16 bytes per vector
+Dec 21 19:34:17.326159 <host> kernel: Memory: 15559200K/16777216K available (22144K kernel code, 7310K rwdata, 16512K rodata, 4032K init, 1024K bss, 751360K reserved, 458752K cma-reserved)
+Dec 21 19:34:17.326189 <host> kernel: devtmpfs: initialized
+Dec 21 19:34:17.326217 <host> kernel: posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+Dec 21 19:34:17.326243 <host> kernel: futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+Dec 21 19:34:17.326266 <host> kernel: 19952 pages in range for non-PLT usage
+Dec 21 19:34:17.326291 <host> kernel: 511472 pages in range for PLT usage
+Dec 21 19:34:17.326320 <host> kernel: DMI: not present or invalid.
+Dec 21 19:34:17.326350 <host> kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+Dec 21 19:34:17.326376 <host> kernel: DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+Dec 21 19:34:17.326394 <host> kernel: DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+Dec 21 19:34:17.326411 <host> kernel: audit: initializing netlink subsys (disabled)
+Dec 21 19:34:17.326436 <host> kernel: audit: type=2000 audit(0.048:1): state=initialized audit_enabled=0 res=1
+Dec 21 19:34:17.326466 <host> kernel: thermal_sys: Registered thermal governor 'step_wise'
+Dec 21 19:34:17.326492 <host> kernel: thermal_sys: Registered thermal governor 'power_allocator'
+Dec 21 19:34:17.326522 <host> kernel: cpuidle: using governor menu
+Dec 21 19:34:17.326552 <host> kernel: hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+Dec 21 19:34:17.326577 <host> kernel: ASID allocator initialised with 65536 entries
+Dec 21 19: <redacted line>
+Dec 21 19:34:17.326622 <host> kernel: printk: legacy console [ramoops-1] enabled
+Dec 21 19:34:17.326649 <host> kernel: pstore: Registered ramoops as persistent store backend
+Dec 21 19:34:17.326677 <host> kernel: ramoops: using 0x400000@0xfd3ff000, ecc: 0
+Dec 21 19:34:17.326704 <host> kernel: /soc/interrupt-controller@10400000: Fixed dependency cycle(s) with /soc/interrupt-controller@10400000
+Dec 21 19:34:17.327164 <host> kernel: samsung-pinctrl 10840000.pinctrl: irq number not available
+Dec 21 19:34:17.327498 <host> kernel: samsung-pinctrl 10c40000.pinctrl: irq number not available
+Dec 21 19:34:17.327790 <host> kernel: samsung-pinctrl 12040000.pinctrl: irq number not available
+Dec 21 19:34:17.328055 <host> kernel: samsung-pinctrl 13040000.pinctrl: irq number not available
+Dec 21 19:34:17.328329 <host> kernel: samsung-pinctrl 13060000.pinctrl: irq number not available
+Dec 21 19:34:17.328367 <host> kernel: /soc/pcie@13120000: Fixed dependency cycle(s) with /soc/pcie@13120000/legacy-interrupt-controller
+Dec 21 19:34:17.328640 <host> kernel: samsung-pinctrl 154d0000.pinctrl: irq number not available
+Dec 21 19:34:17.328684 <host> kernel: HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+Dec 21 19:34:17.328711 <host> kernel: HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+Dec 21 19:34:17.328729 <host> kernel: HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+Dec 21 19:34:17.328755 <host> kernel: HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+Dec 21 19:34:17.328776 <host> kernel: HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+Dec 21 19:34:17.328798 <host> kernel: HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+Dec 21 19:34:17.328816 <host> kernel: HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+Dec 21 19:34:17.328833 <host> kernel: HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+Dec 21 19:34:17.328855 <host> kernel: ACPI: Interpreter disabled.
+Dec 21 19:34:17.328874 <host> kernel: iommu: Default domain type: Translated
+Dec 21 19:34:17.328896 <host> kernel: iommu: DMA domain TLB invalidation policy: strict mode
+Dec 21 19:34:17.328918 <host> kernel: SCSI subsystem initialized
+Dec 21 19:34:17.328946 <host> kernel: libata version 3.00 loaded.
+Dec 21 19:34:17.328966 <host> kernel: usbcore: registered new interface driver usbfs
+Dec 21 19:34:17.328983 <host> kernel: usbcore: registered new interface driver hub
+Dec 21 19:34:17.329006 <host> kernel: usbcore: registered new device driver usb
+Dec 21 19:34:17.329031 <host> kernel: pps_core: LinuxPPS API ver. 1 registered
+Dec 21 19:34:17.329050 <host> kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+Dec 21 19:34:17.329073 <host> kernel: PTP clock support registered
+Dec 21 19:34:17.329104 <host> kernel: EDAC MC: Ver: 3.0.0
+Dec 21 19:34:17.329122 <host> kernel: scmi_core: SCMI protocol bus registered
+Dec 21 19:34:17.329149 <host> kernel: FPGA manager framework
+Dec 21 19:34:17.329178 <host> kernel: vgaarb: loaded
+Dec 21 19:34:17.329196 <host> kernel: clocksource: Switched to clocksource arch_sys_counter
+Dec 21 19:34:17.329226 <host> kernel: VFS: Disk quotas dquot_6.6.0
+Dec 21 19:34:17.329248 <host> kernel: VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+Dec 21 19:34:17.329270 <host> kernel: netfs: FS-Cache loaded
+Dec 21 19:34:17.329292 <host> kernel: pnp: PnP ACPI: disabled
+Dec 21 19:34:17.329314 <host> kernel: NET: Registered PF_INET protocol family
+Dec 21 19:34:17.329345 <host> kernel: IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+Dec 21 19:34:17.329368 <host> kernel: tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+Dec 21 19:34:17.329396 <host> kernel: Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+Dec 21 19:34:17.329418 <host> kernel: TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+Dec 21 19:34:17.329441 <host> kernel: TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+Dec 21 19:34:17.329467 <host> kernel: TCP: Hash tables configured (established 131072 bind 65536)
+Dec 21 19:34:17.329489 <host> kernel: UDP hash table entries: 8192 (order: 7, 524288 bytes, linear)
+Dec 21 19:34:17.329506 <host> kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+Dec 21 19:34:17.329528 <host> kernel: RPC: Registered named UNIX socket transport module.
+Dec 21 19:34:17.329550 <host> kernel: RPC: Registered udp transport module.
+Dec 21 19:34:17.329574 <host> kernel: RPC: Registered tcp transport module.
+Dec 21 19:34:17.329605 <host> kernel: RPC: Registered tcp-with-tls transport module.
+Dec 21 19:34:17.329626 <host> kernel: RPC: Registered tcp NFSv4.1 backchannel transport module.
+Dec 21 19:34:17.329646 <host> kernel: PCI: CLS 0 bytes, default 64
+Dec 21 19:34:17.329672 <host> kernel: Unpacking initramfs...
+Dec 21 19:34:17.329690 <host> kernel: kvm [1]: nv: 571 coarse grained trap handlers
+Dec 21 19:34:17.329707 <host> kernel: kvm [1]: nv: 710 fine grained trap handlers
+Dec 21 19:34:17.329725 <host> kernel: kvm [1]: IPA Size Limit: 40 bits
+Dec 21 19:34:17.329743 <host> kernel: kvm [1]: GICv3: no GICV resource entry
+Dec 21 19:34:17.329771 <host> kernel: kvm [1]: disabling GICv2 emulation
+Dec 21 19:34:17.329798 <host> kernel: kvm [1]: GIC system register CPU interface enabled
+Dec 21 19:34:17.329815 <host> kernel: kvm [1]: vgic interrupt IRQ9
+Dec 21 19:34:17.329837 <host> kernel: kvm [1]: Hyp nVHE mode initialized successfully
+Dec 21 19:34:17.329863 <host> kernel: Initialise system trusted keyrings
+Dec 21 19:34:17.329886 <host> kernel: workingset: timestamp_bits=42 (anon: 37) max_order=22 bucket_order=0 (anon: 0)
+Dec 21 19:34:17.329908 <host> kernel: squashfs: version 4.0 (2009/01/31) Phillip Lougher
+Dec 21 19:34:17.329935 <host> kernel: NFS: Registering the id_resolver key type
+Dec 21 19:34:17.329961 <host> kernel: Key type id_resolver registered
+Dec 21 19:34:17.329985 <host> kernel: Key type id_legacy registered
+Dec 21 19:34:17.330012 <host> kernel: nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+Dec 21 19:34:17.330034 <host> kernel: nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+Dec 21 19:34:17.330057 <host> kernel: Key type asymmetric registered
+Dec 21 19:34:17.330086 <host> kernel: Asymmetric key parser 'x509' registered
+Dec 21 19:34:17.330117 <host> kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+Dec 21 19:34:17.330139 <host> kernel: io scheduler mq-deadline registered
+Dec 21 19:34:17.330156 <host> kernel: io scheduler kyber registered
+Dec 21 19:34:17.330181 <host> kernel: io scheduler bfq registered
+Dec 21 19:34:17.330206 <host> kernel: ledtrig-cpu: registered to indicate activity on CPUs
+Dec 21 19: <redacted line>
+Dec 21 19: <redacted line>
+Dec 21 19: <redacted line>
+Dec 21 19: <redacted line>
+Dec 21 19:34:17.330709 <host> kernel: SuperH (H)SCI(F) driver initialized
+Dec 21 19:34:17.330727 <host> kernel: STM32 USART driver initialized
+Dec 21 19:34:17.330767 <host> kernel: Freeing initrd memory: 6492K
+Dec 21 19:34:17.331052 <host> kernel: gs-decon 19470000.display-controller: stage 1, bootloader state:
+Dec 21 19:34:17.331600 <host> kernel: gs-decon 19470000.display-controller: VERSION         = 0x07060000
+Dec 21 19:34:17.331845 <host> kernel: gs-decon 19470000.display-controller: FRAME_COUNT     = 0x00001b68
+Dec 21 19:34:17.332093 <host> kernel: gs-decon 19470000.display-controller: GLOBAL_CON      = 0x00000133
+Dec 21 19:34:17.332334 <host> kernel: gs-decon 19470000.display-controller: TRIG_CON        = 0x00003061
+Dec 21 19:34:17.332573 <host> kernel: gs-decon 19470000.display-controller: HW_TE_CNT       = 0x22fa22fa
+Dec 21 19:34:17.332810 <host> kernel: gs-decon 19470000.display-controller: SHD_REG_UP_REQ  = 0x00000000
+Dec 21 19:34:17.333055 <host> kernel: gs-decon 19470000.display-controller: INT_EN          = 0x00003001
+Dec 21 19:34:17.333287 <host> kernel: gs-decon 19470000.display-controller: INT_EN_EXTRA    = 0x00000011
+Dec 21 19:34:17.333534 <host> kernel: gs-decon 19470000.display-controller: INT_PEND        = 0x00003000
+Dec 21 19:34:17.333791 <host> kernel: gs-decon 19470000.display-controller: INT_PEND_EXTRA  = 0x00000000
+Dec 21 19:34:17.334042 <host> kernel: gs-decon 19470000.display-controller: BLD_BG_SIZE     = 0x0bb00540
+Dec 21 19:34:17.334277 <host> kernel: gs-decon 19470000.display-controller: RDMA_ENABLE     = 0x40000000
+Dec 21 19:34:17.334517 <host> kernel: gs-decon 19470000.display-controller: RDMA_IN_CTRL_0  = 0xff400400
+Dec 21 19:34:17.334755 <host> kernel: gs-decon 19470000.display-controller: RDMA_SRC_SIZE   = 0x00000540
+Dec 21 19:34:17.334993 <host> kernel: gs-decon 19470000.display-controller: RDMA_SRC_OFFSET = 0x00000000
+Dec 21 19:34:17.335248 <host> kernel: gs-decon 19470000.display-controller: RDMA_IMG_SIZE   = 0x0bb00540
+Dec 21 19:34:17.335488 <host> kernel: gs-decon 19470000.display-controller: RDMA_BASEADDR   = 0xfac00000
+Dec 21 19:34:17.335720 <host> kernel: gs-decon 19470000.display-controller: RDMA_BASEADDR*  = 0xfac00000
+Dec 21 19:34:17.335967 <host> kernel: gs-decon 19470000.display-controller: RDMA_STRIDE_1   = 0x00000000
+Dec 21 19:34:17.336216 <host> kernel: gs-decon 19470000.display-controller: RDMA_SRC_HEIGHT = 0x00000bb0
+Dec 21 19:34:17.336462 <host> kernel: gs-decon 19470000.display-controller: unexpected scanout size 1344x2992 (source 1344x2992)
+Dec 21 19:34:17.336485 <host> kernel: [drm] Initialized simpledrm 1.0.0 for chosen:framebuffer on minor 0
+Dec 21 19:34:17.336509 <host> kernel: Console: switching to colour frame buffer device 84x93
+Dec 21 19:34:17.336784 <host> kernel: simple-framebuffer chosen:framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+Dec 21 19:34:17.336817 <host> kernel: loop: module loaded
+Dec 21 19:34:17.336835 <host> kernel: megasas: 07.734.00.00-rc1
+Dec 21 19:34:17.337186 <host> kernel: spi spi0.0: feedback delay set to default (0)
+Dec 21 19:34:17.337216 <host> kernel: tun: Universal TUN/TAP device driver, 1.6
+Dec 21 19:34:17.337234 <host> kernel: VFIO - User Level meta-driver version: 0.3
+Dec 21 19:34:17.337261 <host> kernel: usbcore: registered new interface driver usb-storage
+Dec 21 19:34:17.337287 <host> kernel: i2c_dev: i2c /dev entries driver
+Dec 21 19:34:17.337555 <host> kernel: s3c2410-wdt 10060000.watchdog: watchdog inactive, reset disabled, irq disabled
+Dec 21 19:34:17.337828 <host> kernel: s3c2410-wdt 10070000.watchdog: watchdog inactive, reset disabled, irq disabled
+Dec 21 19:34:17.338112 <host> kernel: exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+Dec 21 19:34:17.338349 <host> kernel: exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: unable to find vcc-max-microamp
+Dec 21 19:34:17.338590 <host> kernel: exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: Unable to find vccq-supply regulator, assuming enabled
+Dec 21 19:34:17.338825 <host> kernel: exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+Dec 21 19:34:17.339094 <host> kernel: scsi host0: ufshcd
+Dec 21 19:34:17.339354 <host> kernel: exynos-ufshc 13200000.ufs: Power mode changed to : FAST series_B G_4 L_2
+Dec 21 19:34:17.339645 <host> kernel: scsi <ipv6>49488: Well-known LUN    KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+Dec 21 19:34:17.339928 <host> kernel: scsi <ipv6>49476: Well-known LUN    KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+Dec 21 19:34:17.340206 <host> kernel: scsi <ipv6>49456: Well-known LUN    KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+Dec 21 19:34:17.340236 <host> kernel: SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+Dec 21 19:34:17.340535 <host> kernel: scsi <ipv6>: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+Dec 21 19:34:17.340824 <host> kernel: scsi <ipv6>: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+Dec 21 19:34:17.341099 <host> kernel: sd <ipv6>: [sda] 62387200 4096-byte logical blocks: (256 GB/238 GiB)
+Dec 21 19:34:17.341369 <host> kernel: sd <ipv6>: [sda] Write Protect is off
+Dec 21 19:34:17.341628 <host> kernel: sd <ipv6>: [sda] Mode Sense: 00 32 00 10
+Dec 21 19:34:17.341650 <host> kernel: hid: raw HID events driver (C) Jiri Kosina
+Dec 21 19:34:17.341909 <host> kernel: sd <ipv6>: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+Dec 21 19:34:17.342174 <host> kernel: sd <ipv6>: [sda] Preferred minimum I/O size 4096 bytes
+Dec 21 19:34:17.342436 <host> kernel: sd <ipv6>: [sda] Optimal transfer size 524288 bytes
+Dec 21 19:34:17.342462 <host> kernel: usbcore: registered new interface driver usbhid
+Dec 21 19:34:17.342483 <host> kernel: usbhid: USB HID core driver
+Dec 21 19:34:17.342754 <host> kernel: scsi <ipv6>: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+Dec 21 19:34:17.343024 <host> kernel: sd <ipv6>: [sdb] 16384 4096-byte logical blocks: (67.1 MB/64.0 MiB)
+Dec 21 19:34:17.343336 <host> kernel: sd <ipv6>: [sdb] Write Protect is off
+Dec 21 19:34:17.343596 <host> kernel: sd <ipv6>: [sdb] Mode Sense: 00 32 00 10
+Dec 21 19:34:17.343854 <host> kernel: sd <ipv6>: [sdb] Write cache: disabled, read cache: enabled, supports DPO and FUA
+Dec 21 19:34:17.344137 <host> kernel: sd <ipv6>: [sdb] Preferred minimum I/O size 4096 bytes
+Dec 21 19:34:17.344411 <host> kernel: sd <ipv6>: [sdb] Optimal transfer size 524288 bytes
+Dec 21 19:34:17.344693 <host> kernel: scsi <ipv6>: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+Dec 21 19:34:17.344961 <host> kernel: sd <ipv6>: [sdc] 16384 4096-byte logical blocks: (67.1 MB/64.0 MiB)
+Dec 21 19:34:17.345225 <host> kernel: sd <ipv6>: [sdc] Write Protect is off
+Dec 21 19:34:17.345493 <host> kernel: sd <ipv6>: [sdc] Mode Sense: 00 32 00 10
+Dec 21 19:34:17.345763 <host> kernel: sd <ipv6>: [sdc] Write cache: disabled, read cache: enabled, supports DPO and FUA
+Dec 21 19:34:17.346018 <host> kernel: sd <ipv6>: [sdc] Preferred minimum I/O size 4096 bytes
+Dec 21 19:34:17.346289 <host> kernel: sd <ipv6>: [sdc] Optimal transfer size 524288 bytes
+Dec 21 19:34:17.346550 <host> kernel: sd <ipv6>: [sdd] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+Dec 21 19:34:17.346805 <host> kernel: sd <ipv6>: [sdd] Write Protect is off
+Dec 21 19:34:17.347077 <host> kernel: sd <ipv6>: [sdd] Mode Sense: 00 32 00 10
+Dec 21 19:34:17.347858 <host> kernel: sd <ipv6>: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+Dec 21 19:34:17.348118 <host> kernel: sd <ipv6>: [sdd] Preferred minimum I/O size 4096 bytes
+Dec 21 19:34:17.348382 <host> kernel: sd <ipv6>: [sdd] Optimal transfer size 524288 bytes
+Dec 21 19:34:17.348405 <host> kernel: NET: Registered PF_INET6 protocol family
+Dec 21 19:34:17.348423 <host> kernel: Segment Routing with IPv6
+Dec 21 19:34:17.348446 <host> kernel: In-situ OAM (IOAM) with IPv6
+Dec 21 19:34:17.348467 <host> kernel: NET: Registered PF_PACKET protocol family
+Dec 21 19:34:17.348484 <host> kernel: Key type dns_resolver registered
+Dec 21 19:34:17.348502 <host> kernel:  sdc: sdc1 sdc2 sdc3 sdc4 sdc5 sdc6 sdc7 sdc8 sdc9 sdc10 sdc11 sdc12
+Dec 21 19:34:17.348525 <host> kernel:  sdd: sdd1 sdd2 sdd3 sdd4
+Dec 21 19:34:17.348544 <host> kernel:  sdb: sdb1 sdb2 sdb3 sdb4 sdb5 sdb6 sdb7 sdb8 sdb9 sdb10 sdb11 sdb12
+Dec 21 19:34:17.348563 <host> kernel:  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19 sda20 sda21 sda22 sda23 sda24 sda25 sda26 sda27 sda28 sda29 sda30 sda31 sda32 sda33 sda34
+Dec 21 19:34:17.348816 <host> kernel: sd <ipv6>: [sdd] Attached SCSI disk
+Dec 21 19:34:17.349073 <host> kernel: sd <ipv6>: [sdc] Attached SCSI disk
+Dec 21 19:34:17.349335 <host> kernel: sd <ipv6>: [sdb] Attached SCSI disk
+Dec 21 19:34:17.349594 <host> kernel: sd <ipv6>: [sda] Attached SCSI disk
+Dec 21 19:34:17.349622 <host> kernel: registered taskstats version 1
+Dec 21 19:34:17.349640 <host> kernel: Loading compiled-in X.509 certificates
+Dec 21 19:34:17.349663 <host> kernel: Demotion targets for Node 0: null
+Dec 21 19:34:17.349925 <host> kernel: exynos-acpm-protocol firmware:power-management: 16 channels, 16 usable
+Dec 21 19:34:17.349961 <host> kernel: s2mpg15-gpio: Failed to locate of_node [id: -1]
+Dec 21 19:34:17.350228 <host> kernel: s5m-rtc s2mpg14-rtc: registered as rtc0
+Dec 21 19:34:17.350480 <host> kernel: s5m-rtc s2mpg14-rtc: setting system clock to 2026-12-21T22:34:14 UTC (1797892454)
+Dec 21 19:34:17.350503 <host> kernel: s2mpg14-gpio: Failed to locate of_node [id: -1]
+Dec 21 19:34:17.350808 <host> kernel: synaptics-tcm spi0.0: feedback delay set to default (0)
+Dec 21 19:34:17.351109 <host> kernel: synaptics-tcm spi0.0: S3908GA1B0-15.0, TouchComm v1, build 4432710, message CRC off
+Dec 21 19:34:17.351415 <host> kernel: synaptics-tcm spi0.0: app fw 0x0001, config 18241104a003c0180000000000000000, 13440x29920, 10 objects, 128 byte report config
+Dec 21 19:34:17.351439 <host> kernel: input: Synaptics TouchComm Touchscreen as /devices/platform/soc/111d00c0.usi/111d0000.spi/spi_master/spi0/spi0.0/input/input0
+Dec 21 19:34:17.351462 <host> kernel: input: gpio-keys as /devices/platform/gpio-keys/input/input1
+Dec 21 19:34:17.351485 <host> kernel: clk: Not disabling unused clocks
+Dec 21 19:34:17.351503 <host> kernel: PM: genpd: Not disabling unused power domains
+Dec 21 19:34:17.351526 <host> kernel: Warning: unable to open an initial console.
+Dec 21 19:34:17.351551 <host> kernel: Freeing unused kernel memory: 4032K
+Dec 21 19:34:17.351569 <host> kernel: Run /init as init process
+Dec 21 19:34:17.351596 <host> kernel:   with arguments:
+Dec 21 19:34:17.351618 <host> kernel:     /init
+Dec 21 19:34:17.351636 <host> kernel:   with environment:
+Dec 21 19:34:17.351663 <host> kernel:     HOME=/
+Dec 21 19:34:17.351685 <host> kernel:     TERM=linux
+Dec 21 19:34:17.353390 <host> kernel: configfs-gadget.g1 gadget.0: HOST MAC <mac>
+Dec 21 19:34:17.353619 <host> kernel: configfs-gadget.g1 gadget.0: MAC <mac>
+Dec 21 19:34:17.353704 <host> kernel: EXT4-fs (sda34): mounted filesystem 6577f3d8-cfba-43a3-a7d2-e83ea991c5aa r/w with ordered data mode. Quota mode: none.
+Dec 21 19:34:17.353911 <host> kernel: zram: Added device: zram0
+Dec 21 19:34:17.355969 <host> kernel: fuse: init (API version 7.46)
+Dec 21 19:34:17.356585 <host> kernel: audit: type=1130 audit(1797892457.324:2): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-pstore comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 19:34:17.356637 <host> kernel: audit: type=1130 audit(1797892457.328:3): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-random-seed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 19:34:17.356681 <host> kernel: audit: type=1334 audit(1797892457.336:4): prog-id=20 op=LOAD
+Dec 21 19:34:17.356699 <host> kernel: audit: type=1334 audit(1797892457.336:5): prog-id=21 op=LOAD
+Dec 21 19:34:17.356724 <host> kernel: audit: type=1334 audit(1797892457.336:6): prog-id=22 op=LOAD
+Dec 21 19:34:17.356783 <host> kernel: audit: type=1130 audit(1797892457.340:7): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-sysctl comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 19:34:17.356858 <host> kernel: audit: type=1130 audit(1797892457.348:8): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 19:34:17.360280 <host> kernel: audit: type=1130 audit(1797892457.352:9): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 19:34:17.608582 <host> kernel: audit: type=1325 audit(1797892457.464:10): table=filter:2 family=2 entries=40 op=nft_register_chain pid=535 comm="iptables-restor"
+Dec 21 19:34:18.455302 <host> kernel: cfg80211: Loading compiled-in X.509 certificates for regulatory database
+Dec 21 19:34:18.475261 <host> kernel: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+Dec 21 19:34:18.475599 <host> kernel: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+Dec 21 19:34:18.740665 <host> kernel: zram0: detected capacity change from 0 to 16035840
+Dec 21 19:34:19.244286 <host> kernel: Adding 8017916k swap on /dev/zram0.  Priority:100 extents:1 across:8017916k SSDsc
+Dec 21 19:34:19.475555 <host> kernel: kauditd_printk_skb: 91 callbacks suppressed
+Dec 21 19:34:19.475670 <host> kernel: audit: type=1334 audit(1797892459.468:58): prog-id=31 op=LOAD
+Dec 21 19:34:19.475743 <host> kernel: audit: type=1334 audit(1797892459.468:59): prog-id=32 op=LOAD
+Dec 21 19:34:19.475907 <host> kernel: audit: type=1334 audit(1797892459.468:60): prog-id=33 op=LOAD
+Dec 21 19:34:19.587635 <host> kernel: audit: type=1334 audit(1797892459.576:61): prog-id=34 op=LOAD
+Dec 21 19:34:19.587764 <host> kernel: audit: type=1334 audit(1797892459.576:62): prog-id=35 op=LOAD
+Dec 21 19:34:19.587836 <host> kernel: audit: type=1334 audit(1797892459.576:63): prog-id=36 op=LOAD
+Dec 21 19:34:19.607701 <host> kernel: audit: type=1130 audit(1797892459.600:64): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-userdb-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 19:34:19.611223 <host> kernel: audit: type=1130 audit(1797892459.604:65): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-oomd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 19:34:19.615359 <host> kernel: audit: type=1130 audit(1797892459.608:66): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-read-write comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 19:34:19.715316 <host> kernel: s2mpg13-gpio s2mpg15-gpio: error -ENODEV: no device tree node
+Dec 21 19:34:19.768963 <host> kernel: s2mpg13-gpio s2mpg14-gpio: error -ENODEV: no device tree node
+Dec 21 19:34:19.835456 <host> kernel: cpu cpu0: EM: invalid perf. state: -22
+Dec 21 19:34:19.931235 <host> kernel: audit: type=1130 audit(1797892459.924:67): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-tmpfiles-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 21 19:34:19.971221 <host> kernel: gs101-acpm-tmu firmware:power-management:thermal-sensor: 4 thermal zones
+Dec 21 19:34:19.987303 <host> kernel: max77779_battery: loading out-of-tree module taints kernel.
+Dec 21 19:34:19.999382 <host> kernel: cpu cpu4: EM: invalid perf. state: -22
+Dec 21 19:34:20.013030 <host> kernel: cpu cpu7: EM: invalid perf. state: -22
+Dec 21 19:34:20.022830 <host> kernel: lm3644 0-0063: LM3644 (ID 0x02)
+Dec 21 19:34:20.032434 <host> kernel: lm3644 0-0063: torch: 53 steps, 977-73777 uA per channel
+Dec 21 19:34:20.042798 <host> kernel: gs201-pcie 13120000.pcie: stage 0/5: resources (stop_after=5, trace=0, use_ia=1, cmu_acg_off=0)
+Dec 21 19:34:20.050685 <host> kernel: gs201-pcie 13120000.pcie: host bridge /soc/pcie@13120000 ranges:
+Dec 21 19:34:20.062249 <host> kernel: gs201-pcie 13120000.pcie:      MEM 0x0060000000..0x0060feffff -> 0x0060000000
+Dec 21 19:34:20.073947 <host> kernel: gs201-pcie 13120000.pcie: stage 1/5: clocks
+Dec 21 19:34:20.079455 <host> kernel: gs201-pcie 13120000.pcie: stage 1 done
+Dec 21 19:34:20.088633 <host> kernel: gs201-pcie 13120000.pcie: stage 2/5: PHY isolation off, first PHY/ELBI access
+Dec 21 19:34:20.092102 <host> kernel: zuma-pcie-phy 13160000.phy: PMU PHY control 0x401
+Dec 21 19:34:20.092692 <host> kernel: gs201-pcie 13120000.pcie: ELBI QCH_SEL 0x0 SOFT_RESET 0xf DEVICE_TYPE 0x4
+Dec 21 19:34:20.094591 <host> kernel: gs201-pcie 13120000.pcie: stage 2 done
+Dec 21 19:34:20.094717 <host> kernel: gs201-pcie 13120000.pcie: stage 5/5: link
+Dec 21 19:34:20.094832 <host> kernel: cs40l26-vibra 2-0043: supply vdd-a not found, using dummy regulator
+Dec 21 19:34:20.094989 <host> kernel: cs40l26-vibra 2-0043: supply vdd-p not found, using dummy regulator
+Dec 21 19:34:20.095080 <host> kernel: cs40l26-vibra 2-0043: Cirrus Logic CS40L26 ID 0x40a260, revision 0xa1
+Dec 21 19:34:20.095160 <host> kernel: cs40l26-vibra 2-0043: No cs40l26.bin, continuing without RAM waveforms
+Dec 21 19:34:20.095255 <host> kernel: cs40l26-vibra 2-0043: DSP1: cs40l26.wmfw: format 3 timestamp 0x665f047f
+Dec 21 19:34:20.095335 <host> kernel: cs40l26-vibra 2-0043: DSP1: cs40l26.wmfw: Tue 04 Jun 2024 12:11:43 GMT Daylight Time
+Dec 21 19:34:20.099604 <host> kernel: maxtcpc 1-0025: dummy supplies not allowed for exclusive requests (id=vbus)
+Dec 21 19:34:20.099808 <host> kernel: maxtcpc 1-0025: Failed to get vbus regulator handle
+Dec 21 19:34:20.103650 <host> kernel: dwc3 11210000.usb: remote wakeup not configured
+Dec 21 19:34:20.107188 <host> kernel: maxtcpc 1-0025: dummy supplies not allowed for exclusive requests (id=vbus)
+Dec 21 19:34:20.107355 <host> kernel: maxtcpc 1-0025: Failed to get vbus regulator handle
+Dec 21 19:34:20.115193 <host> kernel: Bluetooth: Core ver 2.22
+Dec 21 19:34:20.115299 <host> kernel: NET: Registered PF_BLUETOOTH protocol family
+Dec 21 19:34:20.115336 <host> kernel: Bluetooth: HCI device and connection manager initialized
+Dec 21 19:34:20.115378 <host> kernel: Bluetooth: HCI socket layer initialized
+Dec 21 19:34:20.115411 <host> kernel: Bluetooth: L2CAP socket layer initialized
+Dec 21 19:34:20.115447 <host> kernel: Bluetooth: SCO socket layer initialized
+Dec 21 19:34:20.119219 <host> kernel: Bluetooth: HCI UART driver ver 2.3
+Dec 21 19:34:20.119293 <host> kernel: Bluetooth: HCI UART protocol H4 registered
+Dec 21 19:34:20.119343 <host> kernel: Bluetooth: HCI UART protocol LL registered
+Dec 21 19:34:20.119387 <host> kernel: Bluetooth: HCI UART protocol Broadcom registered
+Dec 21 19:34:20.119427 <host> kernel: Bluetooth: HCI UART protocol QCA registered
+Dec 21 19:34:20.119512 <host> kernel: Bluetooth: HCI UART protocol Marvell registered
+Dec 21 19: <redacted line>
+Dec 21 19: <redacted line>
+Dec 21 19:34:20.255285 <host> kernel: zuma-pcie-phy 13160000.phy: external PLL lock 1, PLL lock 1, CDR lock 1, OC done 1
+Dec 21 19:34:20.259226 <host> kernel: cs40l26-vibra 2-0043: DSP1: Firmware: 1800d4 vendor: 0x2 v7.2.81, 13 algorithms
+Dec 21 19:34:20.283196 <host> kernel: gs201-pcie 13120000.pcie: DBI ID 0xa5a5144d, DWC version 0x3531302a
+Dec 21 19:34:20.283827 <host> kernel: gs201-pcie 13120000.pcie: D-state 0, LTSSM 0x0
+Dec 21 19:34:20.284200 <host> kernel: gs201-pcie 13120000.pcie: iATU: unroll T, 3 ob, 5 ib, align 4K, limit 4G
+Dec 21 19:34:20.284571 <host> kernel: gs201-pcie 13120000.pcie: link up on try 1
+Dec 21 19:34:20.387218 <host> kernel: gs201-pcie 13120000.pcie: PCIe Gen.3 x1 link up
+Dec 21 19:34:20.387624 <host> kernel: gs201-pcie 13120000.pcie: PCI host bridge to bus 0000:00
+Dec 21 19:34:20.387959 <host> kernel: pci_bus 0000:00: root bus resource [bus 00-ff]
+Dec 21 19:34:20.388535 <host> kernel: pci_bus 0000:00: root bus resource [mem 0x60000000-0x60feffff]
+Dec 21 19:34:20.388926 <host> kernel: pci 0000:00:00.0: [144d:eced] type 01 class 0x060400 PCIe Root Port
+Dec 21 19:34:20.389281 <host> kernel: pci 0000:00:00.0: BAR 0 [mem 0x00000000-0x000fffff]
+Dec 21 19:34:20.389487 <host> kernel: pci 0000:00:00.0: ROM [mem 0x00000000-0x0000ffff pref]
+Dec 21 19:34:20.389678 <host> kernel: pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+Dec 21 19:34:20.389994 <host> kernel: pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+Dec 21 19:34:20.390213 <host> kernel: pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+Dec 21 19:34:20.390409 <host> kernel: pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+Dec 21 19:34:20.390602 <host> kernel: pci 0000:00:00.0: PME# supported from D0 D3hot D3cold
+Dec 21 19:34:20.390916 <host> kernel: pci 0000:01:00.0: [14e4:4438] type 00 class 0x028000 PCIe Endpoint
+Dec 21 19:34:20.391520 <host> kernel: pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x0000ffff 64bit]
+Dec 21 19:34:20.392065 <host> kernel: pci 0000:01:00.0: BAR 2 [mem 0x00000000-0x003fffff 64bit]
+Dec 21 19:34:20.392573 <host> kernel: pci 0000:01:00.0: BAR 4 [mem 0x00000000-0x000fffff 64bit pref]
+Dec 21 19:34:20.393090 <host> kernel: pci 0000:01:00.0: supports D1 D2
+Dec 21 19:34:20.393435 <host> kernel: pci 0000:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+Dec 21 19:34:20.393599 <host> kernel: pci 0000:01:00.0: assigned reserved memory node wifi-dma-pool
+Dec 21 19:34:20.396687 <host> kernel: pci 0000:00:00.0: bridge window [mem 0x60000000-0x604fffff]: assigned
+Dec 21 19:34:20.404514 <host> kernel: pci 0000:00:00.0: BAR 0 [mem 0x60500000-0x605fffff]: assigned
+Dec 21 19:34:20.405746 <host> kernel: pci 0000:00:00.0: bridge window [mem 0x60600000-0x606fffff 64bit pref]: assigned
+Dec 21 19:34:20.406258 <host> kernel: pci 0000:00:00.0: ROM [mem 0x60700000-0x6070ffff pref]: assigned
+Dec 21 19:34:20.406739 <host> kernel: pci 0000:01:00.0: BAR 2 [mem 0x60000000-0x603fffff 64bit]: assigned
+Dec 21 19:34:20.407294 <host> kernel: pci 0000:01:00.0: BAR 4 [mem 0x60600000-0x606fffff 64bit pref]: assigned
+Dec 21 19:34:20.407855 <host> kernel: pci 0000:01:00.0: BAR 0 [mem 0x60400000-0x6040ffff 64bit]: assigned
+Dec 21 19:34:20.408345 <host> kernel: pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+Dec 21 19:34:20.408815 <host> kernel: pci 0000:00:00.0:   bridge window [mem 0x60000000-0x604fffff]
+Dec 21 19:34:20.409286 <host> kernel: pci 0000:00:00.0:   bridge window [mem 0x60600000-0x606fffff 64bit pref]
+Dec 21 19:34:20.409745 <host> kernel: pci_bus 0000:00: resource 4 [mem 0x60000000-0x60feffff]
+Dec 21 19:34:20.410148 <host> kernel: pci_bus 0000:01: resource 1 [mem 0x60000000-0x604fffff]
+Dec 21 19:34:20.410574 <host> kernel: pci_bus 0000:01: resource 2 [mem 0x60600000-0x606fffff 64bit pref]
+Dec 21 19:34:20.410967 <host> kernel: pcieport 0000:00:00.0: PME: Signaling with IRQ 54
+Dec 21 19:34:20.411491 <host> kernel: pcieport 0000:00:00.0: AER: enabled with IRQ 54
+Dec 21 19:34:20.411972 <host> kernel: max77779-charger 1-0069: charge voltage 4350000 uV as found, JEITA on
+Dec 21 19:34:20.415215 <host> kernel: max77779-battery 1-0036: Fuel gauge; temperature reported
+Dec 21 19:34:20.455194 <host> kernel: maxtcpc 1-0025: dummy supplies not allowed for exclusive requests (id=vbus)
+Dec 21 19:34:20.455889 <host> kernel: maxtcpc 1-0025: Failed to get vbus regulator handle
+Dec 21 19:34:20.467229 <host> kernel: cs40l26-vibra 2-0043: Firmware 0x1800d4 rev 7.2.81 running
+Dec 21 19:34:20.468227 <host> kernel: input: cs40l26_vibra as /devices/platform/soc/10c900c0.usi/10c90000.i2c/i2c-2/2-0043/input/input2
+Dec 21 19:34:20.468283 <host> kernel: panthor 1f000000.gpu: [drm] clock rate = 150000000
+Dec 21 19:34:20.468577 <host> kernel: panthor 1f000000.gpu: error -ENODEV: _opp_set_regulators: no regulator (mali) found
+Dec 21 19:34:20.468738 <host> kernel: panthor 1f000000.gpu: [drm] Mali-G715 id 0xb8a2 major 0x1 minor 0x3 status 0x0
+Dec 21 19:34:20.468878 <host> kernel: panthor 1f000000.gpu: [drm] Features: L2:0x8140306 Tiler:0x809 Mem:0x301 MMU:0x2830 AS:0xff
+Dec 21 19:34:20.469014 <host> kernel: panthor 1f000000.gpu: [drm] shader_present=0x1110055 l2_present=0x1 tiler_present=0x1
+Dec 21 19:34:20.471207 <host> kernel: panthor 1f000000.gpu: [drm] Firmware protected mode entry is not supported, ignoring
+Dec 21 19:34:20.471377 <host> kernel: panthor 1f000000.gpu: [drm] Firmware git sha: 95a25d71030715381f33105394285e1dcc860a65 
+Dec 21 19:34:20.471548 <host> kernel: brcmfmac 0000:01:00.0: assigned reserved memory node wifi-dma-pool
+Dec 21 19:34:20.472455 <host> kernel: brcmfmac 0000:01:00.0: enabling device (0000 -> 0002)
+Dec 21 19:34:20.472678 <host> kernel: brcmfmac 0000:01:00.0: BCM4390 rev 5: PFM kickstart set (ssctrl was 0x00080080)
+Dec 21 19:34:20.472795 <host> kernel: panthor 1f000000.gpu: [drm] CSF FW using interface v2.8.0, Features 0x0 Instrumentation features 0x71
+Dec 21 19:34:20.473590 <host> kernel: panthor 1f000000.gpu: [drm] Using Transparent Hugepage
+Dec 21 19:34:20.479249 <host> kernel: [drm] Initialized panthor 1.9.0 for 1f000000.gpu on minor 1
