@@ -1,11 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Fingerprint plan (komodo / zumapro): Qualcomm ultrasonic sensor
 
-Status (2026-12-21): **research and plan, nothing run on the phone for
-fingerprint.** A draft AP-side kernel driver (`qcom,qbt-handler`) builds
-`W=1 -Werror` clean and passes `checkpatch --strict`, on the fork's
-linux-omamobile branch `claude/project-thread-s6sojn`; it is untested on
-hardware. `[V]` is verified from a source named in the row, `[I]` is an
+Status (2026-12-21): **research and plan; F0 (read-only) done on
+`7.3.0-rc6-omamobile-komodo+ #11`, nothing else run on the phone for
+fingerprint.** A draft AP-side kernel driver (`qcom,qbt-handler`), checked
+against Google's GPL driver, builds `W=1 -Werror` clean and passes
+`checkpatch --strict`, on the fork's linux-omamobile branch
+`claude/project-thread-s6sojn`; it is untested on hardware. `[V]` is verified from a source named in the row, `[I]` is an
 inference still to test.
 
 The Pixel 9 Pro XL is **not** a Goodix phone. The Pixel 9a (`tegu`) stack
@@ -42,18 +43,21 @@ From Google's `qbt_handler.{c,h}` (android-gs-akita-android16):
 - ioctls are plain numbers 100-112 (`IS_WUHB_CONNECTED`, `SEND_KEY_EVENT`, `ENABLE/DISABLE_IPC`, `ENABLE/DISABLE_FD`, `CONFIGURE_TOUCH_FD` (refused), wakelock, `GET_TOUCH_FD_VERSION` (3), `CONFIGURE_TOUCH_FD_V2`, `INTR2_TEST`, `CONFIGURE_TOUCH_FD_V3`) and 1000 (`LPTW_TOUCH`).
 - Touch: a generic `input_handler` on any `EV_ABS` device whose `uniq` starts with `google_touchscreen` (not GTI; GTI only feeds the lock-screen tap path). X and Y are both scaled by `(left + right) / (ABS_MT_POSITION_X max + 1)`; down needs the area, up is leaving the area grown by a quarter on each side.
 
-Our draft driver (`drivers/misc/qcom-qbt.c`) implements this, with a
+- Finger-detect line (absent here) events go to `qbt_fd` with `touch_valid = false`; each node opens once (`-EBUSY`); a close drops the wakelock; a successful read returns **0**, not the byte count; the V2/V3 configure size follows the config's `version` field.
+
+Our draft driver (`drivers/misc/qcom-qbt.c`) implements this, checked line
+by line against the GPL source on 2026-12-21, with these differences: a
 `touchscreen` phandle (or the first direct MT device) instead of the `uniq`
-match, and `ipc-gpios`/`finger-detect-gpios`/`intr2-gpios`/`vdd-supply`.
-The summary above was read through a fetch service that would not show the
-file whole; **check the driver against the GPL source before testing**
-(android.googlesource.com is not reachable from the cloud session yet).
+match (our touchscreen's `uniq` is empty, F0), no workqueue (touches handled
+in the input callback), the large area for V2 configs too, and
+`ipc-gpios`/`finger-detect-gpios`/`intr2-gpios`/`vdd-supply` bindings.
 
 ### 1.3 What already exists
 
 | Piece | State |
 |---|---|
 | Trusty driver (`drivers/trusty`) and the disabled `trusty` node in `zumapro.dtsi` | in our kernel, used by tegu [V] |
+| Trusty on Mark's komodo kernel (#11) | **already up**: `trusty/status = okay`, `/dev/trusty-ipc-dev0` exists, `CONFIG_TRUSTY=m`, `TRUSTY_VIRTIO_IPC=m`, `GOOGLE_GSA_TRUSTY=y` (the AoC needs it) [V, F0] |
 | Komodo board DTS | upstream PR linux-omamobile#276 (others', open): has touch (`syna,s3908`), no trusty `okay`, no fingerprint, no S2MPG15 LDO22S [V] |
 | Trusty on komodo under mainline | third-party notes report `/dev/trusty-ipc-dev0` and a KeyMint round trip on komodo (their kernel; ours untested) [I] |
 | Chroot + bridge + `omamobile_udfps` + PAM | works on tegu; Goodix-specific bits: `TA`, HAL name, `/dev/goodix_fp`, panel/LHBM (`omamobile-fp-chroot`, `extract-fingerprint-vendor`) [V] |
@@ -62,7 +66,7 @@ file whole; **check the driver against the GPL source before testing**
 
 1. What `qfp-daemon` needs besides `/dev/qbt_*` and Trusty: binder services, properties, the "suez" feature, a display or touch HAL [U]. Biggest unknown.
 2. Whether `qfs.app` is loaded by `trusty_apploader` from the vendor image (as `g7a.app`) or is built into Trusty [I: apploader, per third-party notes].
-3. Whether LDO22S is on at hand-off, and whether the AoC clock knob matters.
+3. Whether LDO22S is on at hand-off (it is not described in our DT: F0 shows no S2MPG15 regulator at all), and whether the AoC clock knob matters (no `udfps_set_clock_source` on our kernel).
 4. Komodo-specific overrides of the shared udfps dtsi (finger-detect or intr2 lines).
 
 ## 2. Plan (gates)
@@ -70,9 +74,9 @@ file whole; **check the driver against the GPL source before testing**
 Same rules as tegu: nothing on the phone without Mark; no RPMB write without
 his explicit go and a fresh NV backup.
 
-- **F0, read-only on the phone.** Kernel config and DT (`trusty`, `qbt`), `/dev/trusty*`, `/dev/sg*`, touchscreen `name`/`uniq`/ABS ranges, LDO22S state, `gpa7-6` pin state, partitions `ro`. Command list: section 4.
+- **F0, read-only on the phone. Done 2026-12-21** (section 4 commands): Trusty up (above); no `qbt`/`odm` node, no `CONFIG_QCOM_QBT`; `sg` built as a module, not loaded; touchscreen `Synaptics TouchComm Touchscreen` on `spi0.0` (`111d0000.spi`), full MT (slot, tracking id, X/Y), `uniq` empty; no S2MPG15 regulators in `regulator_summary`; `persist`, `trusty_persist`, `trusty_userdata`, `mfg_data` present; factory image on the Mac is `CP4A.261105.040.A1`.
 - **F1, offline on the Mac.** From the komodo factory image matching the phone's last stock build: `qfp-daemon`, `libqfp*`, its init `.rc` and VINTF fragment, `qfs.app`, Rust Trusty KeyMint/Gatekeeper, `storageproxyd` (and its `-r/-p/-t` args in the rc), `trusty_apploader`. Read the rc and strings for the device nodes, props and services (unknown 1). Add a `komodo` case to `tools/extract-fingerprint-vendor`. Check `qcom-qbt.c` against the GPL driver.
-- **F2, kernel, reversible (kexec or RAM boot).** On top of #276: `&trusty { status = "okay"; }`, LDO22S 1.85 V always-on, the sensor node; `CONFIG_TRUSTY*`, `CONFIG_QCOM_QBT=m`, `CONFIG_CHR_DEV_SG=m`, `CONFIG_DMABUF_HEAPS_SYSTEM=y`. Pass: `/dev/trusty-ipc-dev0`, `/dev/qbt_ipc`, `/dev/qbt_fd`, no Trusty panic; keep CPU hotplug off (tegu's rule).
+- **F2, kernel, reversible (kexec or RAM boot).** On top of the phone's tree (Trusty already on): the S2MPG15 LDO22S 1.85 V always-on, the sensor node; `CONFIG_TRUSTY*`, `CONFIG_QCOM_QBT=m`, `CONFIG_CHR_DEV_SG=m`, `CONFIG_DMABUF_HEAPS_SYSTEM=y`. Pass: `/dev/trusty-ipc-dev0`, `/dev/qbt_ipc`, `/dev/qbt_fd`, no Trusty panic; keep CPU hotplug off (tegu's rule).
 - **F3, chroot stages without storage.** `omamobile-tipc-probe`; `apploader` with `qfs.app`. Pass: TA loads, `com.android.trusty.qfs` connects.
 - **F4, IRREVERSIBLE: first storageproxyd/RPMB write.** Only after an NV backup taken after the last stock boot and Mark's explicit yes. Same as tegu F4.
 - **F5, service and unlock.** `qfp-daemon` in the chroot with `/dev/qbt_*`, bridge, `fprintd-enroll`, `fprintd-verify`, lock screen. Userspace changes: a `komodo` case in `omamobile-fp-chroot` (TA `qfs.app`, HAL `qfp-daemon`, bind `/dev/qbt_*`, no panel/LHBM settings), `props-komodo.conf`.
