@@ -301,6 +301,15 @@ strings -n 6 vendor/lib64/libqfp-service.so | grep -i -E 'calib|CALB|vfs_|downlo
 ```
 If `CALB` sits in `mfg_data` (or a `udfps` area that ABL fills): copy those bytes into `vfs_calib.dat` in the Linux-owned `data/vendor/misc/qti_fp` and rerun F5a. If ABL has `oem udfps get-cal-url` on komodo too: that URL names this phone's signed calibration file (its serial goes in it, so it is private), and `fastboot oem udfps update-cal` would write it into `mfg_data`, a write to an NV partition: Mark's explicit yes first, after a fresh backup.
 
+**F5c result, 2026-12-21.** No `CALB` or `vfs_calib` in any backup (today's 10 NV images, the pre-Linux 12-13 set of about 60 partitions without userdata). Komodo's ABL has the 9a's calibration commands: `oem udfps status`, `get-cal-url`, `get-cal-url-chip`, `update-cal`, "udfps data is not valid", `udfps_init`, `init_udfps_display_type`, an `@QFSP` magic and the `hardware-mfg-data-ext-sacal/%s.signed.cal` URL. libqfp-service has its own BG-E calibration (`QfpCalibTest::calibrationBge`, `QFP_CMD_FULL_CALIBRATION`, `updateTovfs`), so the file may also be made on the phone.
+
+## 2h. F5d: what ABL knows, then self-calibration
+
+1. Read-only, no reboot: `cat /proc/bootconfig /proc/cmdline | tr ' ' '\n' | grep -i -E 'udfps|qfp|qfs|fingerprint'`; `find /proc/device-tree/chosen -iname '*udfps*' -o -iname '*fp*'`. ABL's `init_udfps_display_type` may hand something to the kernel. On the Mac: `grep -c -a QFSP` over the mfg_data copies (ABL's magic, maybe the calibration's header in `mfg_data`).
+2. Read-only, next bootloader visit (one reboot): `fastboot oem udfps status`. It says whether ABL finds valid calibration data and where. No `update-cal`.
+3. If there is no data: self-calibration. The daemon's BG-E calibration is a factory/debug call (`IQfpExtendedFingerprint` or `IFingerprintDebug`), so it needs a binder client in the chroot. First list the methods: `strings vendor/lib64/vendor.qti.hardware.fingerprint.aidl-V1-ndk.so com.google.hardware.biometrics.fingerprint.fingerprint-ext-V3-ndk.so | grep -E '^[a-z][A-Za-z]+$|vendor\.qti|Calib|Bge|calib'` and the same for the debug AIDL inside qfp-daemon. Then a small client for that one call (built like the bridge).
+4. Only if 1-3 fail: `get-cal-url` + download + `update-cal` writes `mfg_data` (an NV partition): Mark's explicit yes first, after a fresh backup.
+
 ## 3. Risks
 
 - **RPMB (irreversible).** The first storageproxyd write moves Trusty's secure storage on from what stock Android on the other slot knows; stock may then lose its fingerprints/keys and need re-enrolment. Gate F4 only.
