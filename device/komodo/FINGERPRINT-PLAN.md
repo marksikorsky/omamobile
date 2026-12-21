@@ -64,10 +64,17 @@ in the input callback), the large area for V2 configs too, and
 
 ### 1.4 Open unknowns
 
-1. What `qfp-daemon` needs besides `/dev/qbt_*` and Trusty: binder services, properties, the "suez" feature, a display or touch HAL [U]. Biggest unknown.
-2. Whether `qfs.app` is loaded by `trusty_apploader` from the vendor image (as `g7a.app`) or is built into Trusty [I: apploader, per third-party notes].
+1. What `qfp-daemon` needs besides `/dev/qbt_*` and Trusty [U]. F1 shows it links `libqfpsuez.so`, `libsensorsuez.so` and `libsueznanoappclients.so`: "suez" looks like a client of a sensor nanoapp on the AoC, so it may need the AoC sensor stack (which runs on komodo through USF) [I]. Biggest unknown.
+2. ~~Whether `qfs.app` is loaded by apploader~~: yes, `trusty_apploader /vendor/firmware/qfs.app`, on `ro.vendor.trusty.storage.fs_ready=1`, i.e. stock loads it only after storageproxyd is up [V, F1]. Whether the TA works, or even loads, without storage is untested.
 3. Whether LDO22S is on at hand-off (it is not described in our DT: F0 shows no S2MPG15 regulator at all), and whether the AoC clock knob matters (no `udfps_set_clock_source` on our kernel).
 4. Komodo-specific overrides of the shared udfps dtsi (finger-detect or intr2 lines).
+
+### 1.5 Stock vendor files (F1, `CP4A.261105.040.A1`, vendor ext4)
+
+- `bin/hw/qfp-daemon`: AIDL `IFingerprint/default`, `vendor.qti.hardware.fingerprint.IQfpExtendedFingerprint/default`, `com.google...IFingerprintDebug/default`; `user system`, groups `system drmrpc input wakelock`, `BLOCK_SUSPEND WAKE_ALARM`.
+- Libraries: `libqfp-service.so`, `libqfpsuez.so`, `libqfputils.so`, `libqfstrusty_intf.so`, `libsensorsuez.so`, `libsueznanoappclients.so`, `aconfig_ultrasonic_udfps_flags_c_lib.so`, fingerprint AIDL V3 and the Google `fingerprint-ext-V3` and QTI AIDL NDK libs.
+- `firmware/qfs.app`; Rust Trusty KeyMint, Trusty Gatekeeper, `storageproxyd`, `trusty_apploader`, `vndservicemanager` as on tegu (plus a Citadel KeyMint, not needed).
+- rc: `/dev/qbt_fd`, `/dev/qbt_ipc` owned by `system`, 0660; data in `/data/vendor/misc/qti_fp` and **`/mnt/vendor/persist/qti_fp`** (per-phone sensor calibration on `persist`: read-only copy only, like cheetah's `persist:/ss`); `persist.vendor.qfp.enable_pv "12 0 0"`; factory builds poke the touchscreen's `int2` sysfs (INTR2 goes through the touch IC, not a qbt GPIO).
 
 ## 2. Plan (gates)
 
@@ -77,7 +84,7 @@ his explicit go and a fresh NV backup.
 - **F0, read-only on the phone. Done 2026-12-21** (section 4 commands): Trusty up (above); no `qbt`/`odm` node, no `CONFIG_QCOM_QBT`; `sg` built as a module, not loaded; touchscreen `Synaptics TouchComm Touchscreen` on `spi0.0` (`111d0000.spi`), full MT (slot, tracking id, X/Y), `uniq` empty; no S2MPG15 regulators in `regulator_summary`; `persist`, `trusty_persist`, `trusty_userdata`, `mfg_data` present; factory image on the Mac is `CP4A.261105.040.A1`.
 - **F1, offline on the Mac.** From the komodo factory image matching the phone's last stock build: `qfp-daemon`, `libqfp*`, its init `.rc` and VINTF fragment, `qfs.app`, Rust Trusty KeyMint/Gatekeeper, `storageproxyd` (and its `-r/-p/-t` args in the rc), `trusty_apploader`. Read the rc and strings for the device nodes, props and services (unknown 1). Add a `komodo` case to `tools/extract-fingerprint-vendor`. Check `qcom-qbt.c` against the GPL driver.
 - **F2, kernel, reversible (kexec or RAM boot).** On top of the phone's tree (Trusty already on): the S2MPG15 LDO22S 1.85 V always-on, the sensor node; `CONFIG_TRUSTY*`, `CONFIG_QCOM_QBT=m`, `CONFIG_CHR_DEV_SG=m`, `CONFIG_DMABUF_HEAPS_SYSTEM=y`. Pass: `/dev/trusty-ipc-dev0`, `/dev/qbt_ipc`, `/dev/qbt_fd`, no Trusty panic; keep CPU hotplug off (tegu's rule).
-- **F3, chroot stages without storage.** `omamobile-tipc-probe`; `apploader` with `qfs.app`. Pass: TA loads, `com.android.trusty.qfs` connects.
+- **F3, chroot stages without RPMB.** `omamobile-tipc-probe`; then, with Mark's yes (no RPMB write, but it is a Trusty step), `trusty_apploader qfs.app` before any storageproxyd. Pass: TA loads and `com.android.trusty.qfs` connects. If it refuses without storage, F4 comes first. Also copy `persist:/qti_fp` read-only (debugfs, `persist` never mounted) into the chroot state.
 - **F4, IRREVERSIBLE: first storageproxyd/RPMB write.** Only after an NV backup taken after the last stock boot and Mark's explicit yes. Same as tegu F4.
 - **F5, service and unlock.** `qfp-daemon` in the chroot with `/dev/qbt_*`, bridge, `fprintd-enroll`, `fprintd-verify`, lock screen. Userspace changes: a `komodo` case in `omamobile-fp-chroot` (TA `qfs.app`, HAL `qfp-daemon`, bind `/dev/qbt_*`, no panel/LHBM settings), `props-komodo.conf`.
 
