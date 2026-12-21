@@ -355,7 +355,7 @@ Run (slot B #13, `start keys`, qfp-daemon by hand, no finger on the sensor, scre
 
 **Never used** (OTP, fuse, sensor memory or unknown writes; irreversible): 55 setOTPFormat, 58 phoneCalibrationSC, 61 memoryTest, 12 calibrationWrite, 44 BgeDeleteAll, 86 forceResetRecovery, 16, 26, 43, 62, 64, 67, 72, 74, 77, 78, 999, 1101, 1106.
 
-Run 1 (read-only): `open`, then 0, 34, 46, 357, 29, 22, 11, 1. Run 2, after the input struct of 20 is known: 38, then 20.
+Run 1 (read-only): `open`, then 0, 34, 46, 357, 29, 22, 11, 1. Run 2 (approved 2026-12-21, after run 1 shows the session works): 0, 38 (scanBgImages, no input, TA only), 20 (calibrationPsf: the client's input after the command is ignored; the daemon loops on TA progress and, with VFS on, writes the result to file id 6 through `updateFromvfs`), 22, 1; `wait 60` after 20. Check every VFS path afterwards: `data/vendor/misc/qti_fp/{vfs_calib.dat,debuglite,tmplt_update_log.dat}`, `persist-qti_fp/vfs_bge.dat`, `data/vendor_de/0/fpdata/`. Then a fresh daemon start: pass is `qfp_init` without -402. Userspace for 20 and 38 writes no OTP (only 55 does); what qfs.app does inside is unknown, the accepted risk.
 
 ## 2j. F5f: calibration inside enrollment (Mark, 2026-12-21)
 

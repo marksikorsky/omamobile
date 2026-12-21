@@ -668,7 +668,8 @@ setup_data() {
   # calibration dir as a Linux-owned directory (never persist itself; F5b
   # fills it from a read-only copy once the daemon is known to want it)
   if [[ $DEVICE == komodo ]]; then
-    mkdir -p "$STATE/data/vendor/misc/qti_fp" "$STATE/persist-qti_fp"
+    mkdir -p "$STATE/data/vendor/misc/qti_fp/debuglite" "$STATE/data/vendor/misc/qti_fp/template" \
+      "$STATE/persist-qti_fp"
     chmod 0700 "$STATE/persist-qti_fp"
     bind "$STATE/persist-qti_fp" "$ROOT/mnt/vendor/persist/qti_fp"
   fi
