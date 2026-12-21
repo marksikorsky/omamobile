@@ -84,9 +84,9 @@ his explicit go and a fresh NV backup.
 - **F0, read-only on the phone. Done 2026-12-21** (section 4 commands): Trusty up (above); no `qbt`/`odm` node, no `CONFIG_QCOM_QBT`; `sg` built as a module, not loaded; touchscreen `Synaptics TouchComm Touchscreen` on `spi0.0` (`111d0000.spi`), full MT (slot, tracking id, X/Y), `uniq` empty; no S2MPG15 regulators in `regulator_summary`; `persist`, `trusty_persist`, `trusty_userdata`, `mfg_data` present; factory image on the Mac is `CP4A.261105.040.A1`.
 - **F1, offline on the Mac.** From the komodo factory image matching the phone's last stock build: `qfp-daemon`, `libqfp*`, its init `.rc` and VINTF fragment, `qfs.app`, Rust Trusty KeyMint/Gatekeeper, `storageproxyd` (and its `-r/-p/-t` args in the rc), `trusty_apploader`. Read the rc and strings for the device nodes, props and services (unknown 1). Add a `komodo` case to `tools/extract-fingerprint-vendor`. Check `qcom-qbt.c` against the GPL driver.
 - **F2, kernel, reversible (kexec or RAM boot).** On top of the phone's tree (Trusty already on): the S2MPG15 LDO22S 1.85 V always-on, the sensor node; `CONFIG_TRUSTY*`, `CONFIG_QCOM_QBT=m`, `CONFIG_CHR_DEV_SG=m`, `CONFIG_DMABUF_HEAPS_SYSTEM=y`. Pass: `/dev/trusty-ipc-dev0`, `/dev/qbt_ipc`, `/dev/qbt_fd`, no Trusty panic; keep CPU hotplug off (tegu's rule).
-- **F3, chroot stages without RPMB.** `omamobile-tipc-probe`; then, with Mark's yes (no RPMB write, but it is a Trusty step), `trusty_apploader qfs.app` before any storageproxyd. Pass: TA loads and `com.android.trusty.qfs` connects. If it refuses without storage, F4 comes first. Also copy `persist:/qti_fp` read-only (debugfs, `persist` never mounted) into the chroot state.
-- **F4, IRREVERSIBLE: first storageproxyd/RPMB write.** Only after an NV backup taken after the last stock boot and Mark's explicit yes. Same as tegu F4.
-- **F5, service and unlock.** `qfp-daemon` in the chroot with `/dev/qbt_*`, bridge, `fprintd-enroll`, `fprintd-verify`, lock screen. Userspace changes: a `komodo` case in `omamobile-fp-chroot` (TA `qfs.app`, HAL `qfp-daemon`, bind `/dev/qbt_*`, no panel/LHBM settings), `props-komodo.conf`.
+- **F3, chroot stages without RPMB. Done 2026-12-21: no.** `trusty_apploader qfs.app` with no storageproxyd printed only the linkerconfig warning and hung until `timeout` killed it (rc 124); afterwards the apploader port answered ETIMEDOUT and `qfs` ENOTCONN. No Trusty log, no panic, AoC alive; reboot restored it. The loader needs secure storage, as stock's `fs_ready` gate says: F4 comes first.
+- **F4, IRREVERSIBLE: first storageproxyd/RPMB write. Mark chose it 2026-12-21 05:16 ("Сразу настоящий RPMB", as on the 9a; he accepts that stock on slot A may lose its fingerprints and keys).** Through the runner's komodo case (section 2c), never by hand: fresh NV backup first, Linux-owned TD/TDP images, one storage proxy per boot.
+- **F5, service and unlock.** `qfp-daemon` in the chroot with `/dev/qbt_*`, bridge, `fprintd-enroll`, `fprintd-verify`, lock screen. The runner's `komodo` case (TA `qfs.app`, HAL `qfp-daemon`, `/dev/qbt_*`, module `qcom_qbt`, `props-komodo.conf`) exists, capped at the `keys` stage; F5 lifts the cap once qfp-daemon's props, the `persist:/qti_fp` copy and the panel values are in.
 
 Sensor DT for F2, in the board file, `disabled` and turned on by an overlay (S2MPG15 node as in #276's PMIC layout):
 
@@ -180,6 +180,40 @@ then the probe of F3.1 again.
 - Pass: `com.android.trusty.qfs: open`.
 - Useful fail: the loader's error and Trusty's log (for example a storage or rollback refusal: then the TA needs F4 first).
 - Stop if: a Trusty panic or an AoC crash in dmesg; do not retry in the same boot (a timed-out load may still finish: probe first). Rollback: reboot.
+
+## 2c. F4 runbook: secure storage through the runner (IRREVERSIBLE)
+
+Approved by Mark 2026-12-21 05:16. Everything below runs on a normal #11
+boot with the F2 kernel bits (the AoC start loads Trusty; the qbt driver is
+not needed before F5). One storage proxy per boot: if a step fails after
+storageproxyd started, collect the logs and reboot, never start again in the
+same boot.
+
+**F4.0, before anything (stop if one fails).**
+1. Fresh NV backup, taken after the last stock boot: `tools/nv-backup -d komodo ~/komodo-work/nv-<date>` from a tree that has `device/komodo/device.conf`, then `tools/nv-backup -d komodo --check` against it. Also a read-only `dd` of `trusty_persist` and `trusty_userdata` (found by `PARTNAME` in `/sys/class/block/*/uevent`, ro=1) to the Mac, hashed on both sides. These two are stock's Trusty stores: the only way back for stock on slot A.
+2. The package: `omamobile-fingerprint` from the repo (shim, bridge, unit), then `systemctl mask omamobile-fp` so nothing starts at boot, then this branch's `omamobile-fp-chroot` and `props-komodo.conf` over the installed ones. Google's tree from F3.0 under `/usr/lib/omamobile-fp/root` (`MANIFEST`, `SOURCE` beside it).
+3. The store images, as tegu F4b, in `/var/lib/omamobile-fp` (0700, never copied off the phone):
+   ```sh
+   install -d -m 0700 /var/lib/omamobile-fp
+   truncate -s 128M /var/lib/omamobile-fp/td.img && chmod 600 /var/lib/omamobile-fp/td.img
+   dd if=/dev/<trusty_persist node> of=/var/lib/omamobile-fp/tdp.img bs=1M && chmod 600 /var/lib/omamobile-fp/tdp.img
+   ```
+   `tdp.img` is the same size as the partition. Never map the real partitions.
+4. Check the stock rc's storageproxyd line in the extracted tree (`grep -r storageproxyd /usr/lib/omamobile-fp/root/vendor/etc/init`): expect `-r` an sg node, `-p /data/vendor/ss -t ufs`, `-f 0:` trusty_userdata and `-f persist/0:` trusty_persist, as on the 9a. Stop if it differs (the runner copies the 9a's mapping).
+5. `omamobile-fp-chroot check`: RPMB found (`modprobe sg` first), no missing image.
+
+**F4.1, the write (once, this boot).**
+```sh
+systemd-run --unit=omamobile-fp-stage -p KillMode=mixed \
+  /usr/lib/omamobile-fp/omamobile-fp-chroot start apploader
+journalctl -u omamobile-fp-stage -f    # until "stage apploader running" or an error
+python3 /usr/lib/omamobile-fp/omamobile-tipc-probe apploader qfs keymint gatekeeper
+```
+- Pass: "secure storage ready", "qfs.app loaded", `com.android.trusty.qfs: open`.
+- Stop on: RPMB authentication/MAC/counter errors, no `fs_ready` in 60 s, a Trusty panic, an AoC crash. No retry loop; save `journalctl -u omamobile-fp-stage`, `dmesg`, `/dev/trusty-log0` if present.
+- After: `systemctl stop omamobile-fp-stage` (storageproxyd stops last). Rollback: the RPMB can't be rolled back; for Linux, reboot and delete the two images.
+
+**F4.2, next boot: KeyMint and Gatekeeper.** `start keys` the same way; pass: both HALs stay up and the probe opens `keymint` and `gatekeeper`.
 
 ## 3. Risks
 
