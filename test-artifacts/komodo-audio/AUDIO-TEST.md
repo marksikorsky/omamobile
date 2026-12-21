@@ -186,3 +186,36 @@ amixer -c $C cget name='Bottom Analog PCM Volume'              # back to 6 when 
 ```
 A DSP that misbehaves resets with the rollback (DSP bypassed again); if an amp
 errors persist, reboot (Mark's yes).
+
+## 8. Factory calibration (prep for louder than media; no level change)
+
+Package 0.0.12 (branch `claude/project-thread-iyg7qu`, 23900b6a = 0.0.11 NFC +
+calibration) adds `omamobile-komodo-speaker-cal`: the Pixel 8 Pro script
+(ran there 2026-11-27/29) renamed. It reads `persist:/audio/speaker.cal` with
+`dump.f2fs` only while persist is read-only and unmounted (never writes it,
+never changes the ro flag), checks both records, and writes CAL_* into the
+driver's cache; the DSPs take it at their next start. Values are never logged:
+do not print them.
+
+Needs: `f2fs-tools` installed (`command -v dump.f2fs`), step 2 done, no speaker stream.
+WirePlumber keeps the speaker PCM open, so stop the user's audio first:
+```sh
+# as the desktop user
+systemctl --user stop wireplumber pipewire-pulse pipewire pipewire.socket pipewire-pulse.socket
+# root
+blockdev --getro /dev/$(basename $(dirname $(grep -l '^PARTNAME=persist$' /sys/class/block/*/uevent)))   # must print 1
+omamobile-komodo-speaker-cal; echo rc=$?       # expect "factory calibration handed to both DSPs", rc 0
+# as the user
+systemctl --user start pipewire.socket pipewire-pulse.socket wireplumber
+pw-play /tmp/t1k.wav &                          # a stream starts the DSPs
+sleep 1; omamobile-komodo-speaker-cal check     # expect CAL_SET_STATUS 2 on Top and Bottom
+```
+Pass: check reports 2 on both; dmesg clean; Mark: same sound as before (the
+calibration alone changes nothing audible at these levels).
+Then CSPL coil temperature during 30 s of music at the step-4c levels (read only):
+`amixer -c $C controls | grep -i -E 'TEMP|CSPL_STATE'` and cget those for Top/Bottom.
+Report the names and values (temperatures are not private).
+Stop/rollback: the script undoes its own partial writes; a reboot clears all
+CAL_* writes. Do NOT enable the unit yet; I decide that from the result.
+Note: record 0 is assumed Top (as on the 8 Pro). A swap would show as the two
+temperature estimates sitting several degrees apart at rest; report both.
