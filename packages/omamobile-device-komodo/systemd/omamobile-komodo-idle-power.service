@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 [Unit]
-Description=Pixel 9 Pro XL idle power: slow memory while the panel is off, ASPM L1 on the Wi-Fi link
+Description=Pixel 9 Pro XL idle power for display, memory and Wi-Fi
 After=systemd-modules-load.service
 ConditionPathExists=/sys/module/clk_acpm
 

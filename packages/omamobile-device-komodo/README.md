@@ -24,7 +24,32 @@ contains no firmware, raw captures, phone identifiers, or per-device data.
 evidence and remaining work. The descriptor's NV partitions are for read-only
 backup/check tooling; they are never placed on Linux's write allow-list.
 
-Build and run the offline package checks with:
+## Idle power
+
+The idle power service sets `gs_decon.screen_off=1` when the built-in
+display driver exposes the parameter and its current value is zero.
+On the next DPMS off the controller stops sending black frames. DPMS on
+restarts them. This leaves the panel initialized, the modem online and
+Wi-Fi connected. It does not enable system suspend.
+
+To opt out, set `OMAMOBILE_KOMODO_STOP_FRAMES=0` in
+`/etc/omamobile/komodo-idle-power.conf` and restart
+`omamobile-komodo-idle-power.service`. Stopping the service restores the
+default if the service changed it. The setting applies on the next blank.
+
+## Haptics
+
+The udev rule marks the `cs40l26_vibra` input event device for feedbackd
+and gives the active seat access. It only takes effect when the kernel
+registers that device. The board description and the `cs40l26.wmfw` DSP
+firmware are separate prerequisites.
+
+The current driver holds the DSP awake while bound. The package blocks
+automatic module loading through udev pending idle power tests. For an
+explicit load during bring-up, the module option caps each hardware
+effect at 100 ms in case the stop event is lost.
+
+## Offline package checks
 
 ```sh
 ./test/all
