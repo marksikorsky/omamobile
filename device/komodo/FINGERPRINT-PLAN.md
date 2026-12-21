@@ -2,8 +2,8 @@
 # Fingerprint plan (komodo / zumapro): Qualcomm ultrasonic sensor
 
 Status (2026-12-21): **research and plan; F0 (read-only) done on
-`7.3.0-rc6-omamobile-komodo+ #11`, nothing else run on the phone for
-fingerprint.** A draft AP-side kernel driver (`qcom,qbt-handler`), checked
+`7.3.0-rc6-omamobile-komodo+ #11`; F2 (kernel side) passed by kexec on #13: the sensor's
+rail, IPC interrupt and `/dev/qbt_*` work.** A draft AP-side kernel driver (`qcom,qbt-handler`), checked
 against Google's GPL driver, builds `W=1 -Werror` clean and passes
 `checkpatch --strict`, on the fork's linux-omamobile branch
 `claude/project-thread-s6sojn`; it is untested on hardware. `[V]` is verified from a source named in the row, `[I]` is an
@@ -130,6 +130,8 @@ dtc -q -I dtb -O dts /tmp/f2.dtb | grep -A6 'fingerprint {'
 **F2 try 1 (2026-12-21, #12 by kexec):** LDO22S read failed with -EIO and took the whole `s2mpg15-regulator` probe down (cameras deferred, `qcom-qbt` without supply). Cause: the sub-PMIC's regmap in `sec-acpm.c` allowed registers only up to LDO15S; fixed in `08913cf11`. Also: `kexec_file_load` ignores `--dtb` silently, so `KEXEC_DTB` now uses `kexec -c`; read the live tree from `/sys/firmware/fdt` (a `tar` of `/proc/device-tree` after a removed test overlay oopsed); the Trusty modules don't load under kexec's masks, so `/dev/trusty-ipc-dev0` is absent in that boot (fine for F2).
 
 **F2 try 2 (#13):** LDO22S readable, but the firmware hands it over at **1.80 V** and the driver can't set its voltage, so stock's 1.85 V as min = max was refused (-EINVAL) and the S2MPG15 probe failed again. The DT and overlay now take 1.80-1.85 V (nothing changes the voltage); the sensor runs 50 mV under stock's Android setting [I: within its tolerance].
+
+**F2 try 3 (#13 + overlay 4b2d153): passed, 2026-12-21.** No S2MPG15 errors; `udfps-1v8` 1800 mV, 0 users before the module; `insmod qcom-qbt`: `touch from Synaptics TouchComm Touchscreen (width 13440)`, `IPC irq 89, finger-detect no, intr2 no`, `qbt_key_input`; `/dev/qbt_fd` (503,0) and `/dev/qbt_ipc` (503,1); rail on, 1 user (`fingerprint-vdd`), 1800000 uV; `89: gpa7 6 Edge qbt-ipc` 0; cameras probe (no deferred devices); no oops. Note for F3: under kexec's masks the Trusty modules don't load (komodo's audio modprobe config blacklists them; only the AoC start loads them), so F3 needs a normal boot or a manual `modprobe` of the Trusty modules.
 
 **F2.3, read-only checks, then one module.** Copy the module after the jump (`/run` is new): `tools/phone-ssh 'cat > /run/qcom-qbt.ko' < qcom-qbt.ko`. As root on the phone:
 ```sh
