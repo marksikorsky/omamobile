@@ -285,6 +285,22 @@ Run as F5a.1 (slot B #13, `start keys`), with:
 
 Read: the ioctls on `/dev/qbt_ipc` (102 ENABLE_IPC?) and whether a `read` on it ever returns; the IPC IRQ count; the TA call that returns -110. If the IRQ count stays 0 while the daemon waits, the IPC line is the fault (next: polarity/edge, or the line in the stock DT). If it fires, the fault is further up.
 
+**F5b' result, 2026-12-21.** IPC IRQ 0 → 1 (fires once, after the last TA call); ioctls on `qbt_fd` all return 0 (ENABLE_IPC, wakelocks, GET_TOUCH_FD_VERSION, CONFIGURE_TOUCH_FD_V3, IS_WUHB_CONNECTED); `read` on `qbt_ipc` returns 0, which matches Google's `qbt_handler.c` (it returns `copy_to_user`'s remainder), so not a driver bug. `openFrameworkVer` -402 comes back in 0.2 ms and `loadBGEBinsVer` -110 in 1.3 ms with no IRQ pending: the TA refuses at once, it is not waiting for the sensor. The cause is `vfs_calib.dat`: "Error data magic code 0/0, expect 424c4143" (bytes `CALB`). Nothing was written.
+
+## 2g. F5c: find the CALB calibration (offline, read-only)
+
+The TA wants a `vfs_calib.dat` that starts with `CALB`. Stock kept it in `/data/vendor/misc/qti_fp` (wiped with stock userdata), so stock must be able to rebuild it after a factory reset from something that survives one. Candidates: `mfg_data`, `persist`, Trusty's stores (stock `trusty_persist`/`trusty_userdata`, RPMB), a download (the 9a's ABL carries a `storage.googleapis.com/hardware-mfg-data-ext-sacal/%s.signed.cal` template with `oem udfps get-cal-url`/`update-cal`).
+
+On the Mac, on copies of the backups (nothing on the phone):
+```sh
+for f in <NV images> mfg_data.img trusty_persist.img trusty_userdata.img persist.img; do
+  printf '%s ' "$f"; grep -c -a -e CALB -e BLAC "$f"; done
+LC_ALL=C grep -obUaP 'CALB' mfg_data.img | head      # offsets, if any
+strings -n 6 <factory abl.img> | grep -i -E 'udfps|qfp|qfs|cal-url|update-cal|sacal|signed.cal'
+strings -n 6 vendor/lib64/libqfp-service.so | grep -i -E 'calib|CALB|vfs_|download|url|mfg' 
+```
+If `CALB` sits in `mfg_data` (or a `udfps` area that ABL fills): copy those bytes into `vfs_calib.dat` in the Linux-owned `data/vendor/misc/qti_fp` and rerun F5a. If ABL has `oem udfps get-cal-url` on komodo too: that URL names this phone's signed calibration file (its serial goes in it, so it is private), and `fastboot oem udfps update-cal` would write it into `mfg_data`, a write to an NV partition: Mark's explicit yes first, after a fresh backup.
+
 ## 3. Risks
 
 - **RPMB (irreversible).** The first storageproxyd write moves Trusty's secure storage on from what stock Android on the other slot knows; stock may then lose its fingerprints/keys and need re-enrolment. Gate F4 only.
