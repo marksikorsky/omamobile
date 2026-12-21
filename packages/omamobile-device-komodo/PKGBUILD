@@ -6,7 +6,7 @@ pkgdesc="Experimental Pixel 9 Pro XL first-light support"
 arch=(aarch64)
 url="https://github.com/derekross/omarchy-mobile"
 license=(MIT)
-depends=(bash iproute2 kmod pciutils systemd)
+depends=(bash iproute2 kmod pciutils systemd alsa-utils f2fs-tools)
 provides=(omamobile-device)
 conflicts=(omamobile-device)
 backup=(etc/pacman.d/omamobile-mirrorlist)
@@ -83,6 +83,16 @@ package() {
     "$pkgdir/usr/share/alsa/ucm2/conf.d/aoc-snd-card/google,komodo-aoc-snd-card.conf"
   install -Dm644 "$startdir/vendor/wireplumber/wireplumber.conf.d/55-komodo-aoc.conf" \
     "$pkgdir/usr/share/wireplumber/wireplumber.conf.d/55-komodo-aoc.conf"
+  # The speakers' factory calibration (installed, not enabled: enable it
+  # after an attended run has passed "omamobile-komodo-speaker-cal check").
+  install -Dm755 "$startdir/bin/omamobile-komodo-speaker-cal" \
+    "$pkgdir/usr/bin/omamobile-komodo-speaker-cal"
+  install -Dm755 "$startdir/bin/omamobile-komodo-speaker-cal-wait" \
+    "$pkgdir/usr/bin/omamobile-komodo-speaker-cal-wait"
+  install -Dm644 "$startdir/vendor/systemd/system/omamobile-komodo-speaker-cal.service" \
+    "$pkgdir/usr/lib/systemd/system/omamobile-komodo-speaker-cal.service"
+  install -Dm644 "$startdir/vendor/systemd/user/wireplumber.service.d/50-omamobile-komodo-speaker-cal.conf" \
+    "$pkgdir/usr/lib/systemd/user/wireplumber.service.d/50-omamobile-komodo-speaker-cal.conf"
   install -d "$pkgdir/usr/lib/systemd/system/multi-user.target.wants"
   ln -s ../omamobile-komodo-root-ready.service \
     "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-root-ready.service"

@@ -58,6 +58,10 @@ for path in \
   usr/share/alsa/ucm2/Google/komodo/HiFi.conf \
   usr/share/alsa/ucm2/conf.d/aoc-snd-card/google,komodo-aoc-snd-card.conf \
   usr/share/wireplumber/wireplumber.conf.d/55-komodo-aoc.conf \
+  usr/bin/omamobile-komodo-speaker-cal \
+  usr/bin/omamobile-komodo-speaker-cal-wait \
+  usr/lib/systemd/system/omamobile-komodo-speaker-cal.service \
+  usr/lib/systemd/user/wireplumber.service.d/50-omamobile-komodo-speaker-cal.conf \
   usr/lib/udev/rules.d/20-omamobile-torch.rules \
   usr/lib/udev/rules.d/72-omamobile-feedbackd.rules \
   usr/lib/modprobe.d/omamobile-komodo-haptics.conf \
@@ -152,3 +156,21 @@ pass "idle power stops black frames only when supported and enabled"
 
 [[ -x $tmp/pkg/usr/lib/systemd/system-sleep/omamobile-komodo-nfc ]] || fail "the NFC sleep hook is executable"
 test/nfc-sleep
+
+# --- the speaker calibration: installed, not enabled, after the AoC; WirePlumber waits for it ---
+bash -n bin/omamobile-komodo-speaker-cal bin/omamobile-komodo-speaker-cal-wait test/speaker-cal test/speaker-cal-wait || fail "the speaker calibration scripts parse"
+[[ -z $(find "$tmp/pkg" -path '*.wants/*' -name 'omamobile-komodo-speaker-cal.service') ]] \
+  || fail "the speaker calibration is not enabled by the package"
+spkunit=vendor/systemd/system/omamobile-komodo-speaker-cal.service
+grep -qx 'Requires=omamobile-aoc.service' "$spkunit" || fail "the speaker calibration needs the AoC start"
+grep -qE '^After=(.* )?omamobile-aoc\.service( |$)' "$spkunit" || fail "the speaker calibration runs after the AoC start"
+grep -qx 'ExecStopPost=/usr/bin/omamobile-komodo-speaker-cal --stop-post' "$spkunit" || fail "a killed run's writes are put back"
+grep -qx 'ConditionPathExists=/sys/bus/platform/devices/154b0000.aoc' "$spkunit" || fail "the speaker calibration needs the AoC node"
+! grep -q '^Before=' "$spkunit" || fail "the speaker calibration is off the login path"
+grep -qx 'ExecStartPre=-/usr/bin/omamobile-komodo-speaker-cal-wait' vendor/systemd/user/wireplumber.service.d/50-omamobile-komodo-speaker-cal.conf \
+  || fail "WirePlumber waits for the calibration and cannot fail on it"
+grep -qx 'export LC_ALL=C' bin/omamobile-komodo-speaker-cal || fail "the speaker calibration matches amixer's text under LC_ALL=C"
+grep -qE "^depends=\(.*\bf2fs-tools\b" PKGBUILD || fail "the speaker calibration needs dump.f2fs (f2fs-tools)"
+test/speaker-cal >/dev/null || fail "test/speaker-cal"
+test/speaker-cal-wait >/dev/null || fail "test/speaker-cal-wait"
+pass "the speaker calibration: installed, not enabled, after the AoC; WirePlumber waits; its tests pass"

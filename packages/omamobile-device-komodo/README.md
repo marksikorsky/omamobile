@@ -72,3 +72,16 @@ tried on this phone yet.
 ```
 
 The test does not access a phone or load a driver.
+
+## Speakers
+
+The HiFi profile (0.0.10) runs both CS35L41 amplifiers through Cirrus'
+protection firmware from the owner's own vendor image (not shipped:
+`cirrus/cs35l41-dsp1-spk-prot-komodo{.wmfw,-top.bin,-bottom.bin}`) at the
+media stage, digital 737 and analog 10 bottom / 8 top. Since 0.0.12
+`omamobile-komodo-speaker-cal` (the Pixel 8 Pro's script, with the same
+guards) hands the DSPs this phone's factory calibration from
+`persist:/audio/speaker.cal`, read with `dump.f2fs` only while the storage
+guard holds `persist` read-only; the user's WirePlumber waits for it. The
+unit is installed but not enabled: enable it only after an attended run has
+passed `omamobile-komodo-speaker-cal check` (CAL_SET_STATUS 2 on both).
