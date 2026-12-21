@@ -38,6 +38,8 @@ package() {
     "$pkgdir/usr/lib/modprobe.d/omamobile-komodo-gpu.conf"
   install -Dm644 "$startdir/vendor/modprobe.d/omamobile-komodo-clk-acpm.conf" \
     "$pkgdir/usr/lib/modprobe.d/omamobile-komodo-clk-acpm.conf"
+  install -Dm644 "$startdir/vendor/modprobe.d/omamobile-komodo-haptics.conf" \
+    "$pkgdir/usr/lib/modprobe.d/omamobile-komodo-haptics.conf"
   install -Dm644 "$startdir/vendor/systemd/network/20-usb-gadget.network" \
     "$pkgdir/usr/lib/systemd/network/20-usb-gadget.network"
   install -Dm644 "$startdir/vendor/NetworkManager/conf.d/10-omamobile-usb.conf" \
@@ -46,6 +48,8 @@ package() {
     "$pkgdir/usr/lib/udev/rules.d/10-omamobile-storage.rules"
   install -Dm644 "$startdir/vendor/udev/rules.d/20-omamobile-torch.rules" \
     "$pkgdir/usr/lib/udev/rules.d/20-omamobile-torch.rules"
+  install -Dm644 "$startdir/vendor/udev/rules.d/72-omamobile-feedbackd.rules" \
+    "$pkgdir/usr/lib/udev/rules.d/72-omamobile-feedbackd.rules"
   install -Dm644 "$startdir/vendor/systemd/system.conf.d/10-komodo-watchdog.conf" \
     "$pkgdir/usr/lib/systemd/system.conf.d/10-komodo-watchdog.conf"
   # The modem, the AoC sound card and the GPU clock: bring-up files that

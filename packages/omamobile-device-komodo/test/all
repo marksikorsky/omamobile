@@ -59,6 +59,8 @@ for path in \
   usr/share/alsa/ucm2/conf.d/aoc-snd-card/google,komodo-aoc-snd-card.conf \
   usr/share/wireplumber/wireplumber.conf.d/55-komodo-aoc.conf \
   usr/lib/udev/rules.d/20-omamobile-torch.rules \
+  usr/lib/udev/rules.d/72-omamobile-feedbackd.rules \
+  usr/lib/modprobe.d/omamobile-komodo-haptics.conf \
   usr/lib/systemd/system.conf.d/10-komodo-watchdog.conf \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-root-ready.service \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-gpu.service \
@@ -70,6 +72,18 @@ for path in \
   [[ -e "$tmp/pkg/$path" ]] || fail "package installs $path"
 done
 pass "package() stages every declared runtime file"
+
+feedback_rule="$tmp/pkg/usr/lib/udev/rules.d/72-omamobile-feedbackd.rules"
+[[ $(grep -Ec 'TAG[+]=|FEEDBACKD_TYPE' "$feedback_rule") == 1 ]] || fail "one haptics access rule"
+grep -Fxq 'SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT}=="1", SUBSYSTEMS=="input", ATTRS{name}=="cs40l26_vibra", TAG+="uaccess", ENV{FEEDBACKD_TYPE}="vibra"' \
+  "$feedback_rule" || fail "feedbackd is limited to the CS40L26 input device"
+if command -v udevadm >/dev/null && udevadm --help | grep -q '  verify '; then
+  udevadm verify "$feedback_rule" || fail "udev accepts the haptics rule"
+fi
+haptics_conf="$tmp/pkg/usr/lib/modprobe.d/omamobile-komodo-haptics.conf"
+grep -Fxq 'blacklist cs40l26_vibra' "$haptics_conf" || fail "CS40L26 requires an explicit load"
+grep -Fxq 'options cs40l26_vibra max_buzz_ms=100' "$haptics_conf" || fail "each haptic effect is bounded"
+pass "CS40L26 haptics require an explicit load and have a dedicated feedbackd rule"
 
 grep -q 'KERNEL=="sda", MODE="0000"' \
   "$tmp/pkg/usr/lib/udev/rules.d/10-omamobile-storage.rules" || fail "main UFS disk node stays inaccessible"
@@ -110,6 +124,7 @@ idle=$tmp/idle; mkdir -p "$idle/acpm" "$idle/drm/card0-DSI-1" "$idle/net/wlp1s0"
 ln -s "$idle/pci/0000:00:00.0/0000:01:00.0" "$idle/net/wlp1s0/device"
 printf '#!/bin/bash\necho "$*" >> "%s/setpci.log"\n[[ $3 == *=* ]] || echo 0040\n' "$idle" > "$idle/setpci"; chmod +x "$idle/setpci"
 idle_run() { OMAMOBILE_KOMODO_ACPM=$idle/acpm OMAMOBILE_KOMODO_DRM=$idle/drm OMAMOBILE_KOMODO_NET=$idle/net \
+  OMAMOBILE_KOMODO_SCREEN_OFF_PATH=$idle/screen_off \
   OMAMOBILE_KOMODO_SETPCI=$idle/setpci OMAMOBILE_KOMODO_IDLE_CONF=$idle/conf XDG_RUNTIME_DIR=$idle \
   OMAMOBILE_KOMODO_IDLE_ONCE=1 bin/omamobile-komodo-idle-power >/dev/null; }
 echo 2028000 > "$idle/acpm/mif_khz"; echo Off > "$idle/drm/card0-DSI-1/dpms"; idle_run
@@ -123,3 +138,13 @@ echo On > "$idle/drm/card0-DSI-1/dpms"; idle_run
 rm -r "$idle/drm/card0-DSI-1"; echo 2028000 > "$idle/acpm/mif_khz"; idle_run
 [[ $(<"$idle/acpm/mif_khz") == 2028000 ]] || fail "no panel to read keeps the memory fast"
 pass "idle power follows the panels and sets ASPM L1 upstream first"
+
+[[ ! -e $idle/screen_off ]] || fail "no display parameter on older kernels"
+echo 0 > "$idle/screen_off"; idle_run
+[[ $(<"$idle/screen_off") == 1 ]] || fail "DPMS off stops black frames"
+echo 2 > "$idle/screen_off"; idle_run
+[[ $(<"$idle/screen_off") == 2 ]] || fail "an existing panel sleep policy is preserved"
+echo OMAMOBILE_KOMODO_STOP_FRAMES=0 >> "$idle/conf"
+echo 0 > "$idle/screen_off"; idle_run
+[[ $(<"$idle/screen_off") == 0 ]] || fail "frame stopping can be disabled"
+pass "idle power stops black frames only when supported and enabled"

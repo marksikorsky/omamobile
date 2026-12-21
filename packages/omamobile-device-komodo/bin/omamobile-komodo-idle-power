@@ -1,9 +1,8 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
-# Pixel 9 Pro XL: two things this kernel leaves at full power while the phone
-# idles, until it has its own policy for them (measured 2026-12-14 on the
-# battery, panel off, one-minute means of the gauge's current: 495 mA before,
-# about 410 mA with both; the modem up or not made no difference).
+# Pixel 9 Pro XL idle power. With the panel off, the first two changes
+# together reduced the one-minute mean from 495 mA to about 410 mA
+# on battery on 2026-12-14.
 #
 # - The memory interface (MIF) stays at the bootloader's 2028 MHz: stock's
 #   devfreq lowers it between requests and nothing here asks. While every
@@ -14,8 +13,11 @@
 #   of that link (about 25 mA less, twice each way; SSH over it kept working).
 #   OMAMOBILE_KOMODO_WIFI_L1=0 in /etc/omamobile/komodo-idle-power.conf
 #   leaves the link as it is.
+# - The built-in gs_decon can stop sending black frames on DPMS off.
+#   Mode 1 masks the frame trigger. The panel stays initialized.
 set -u
 acpm=${OMAMOBILE_KOMODO_ACPM:-/sys/module/clk_acpm/parameters}
+screen_off=${OMAMOBILE_KOMODO_SCREEN_OFF_PATH:-/sys/module/gs_decon/parameters/screen_off}
 drm=${OMAMOBILE_KOMODO_DRM:-/sys/class/drm}
 net=${OMAMOBILE_KOMODO_NET:-/sys/class/net}
 conf=${OMAMOBILE_KOMODO_IDLE_CONF:-/etc/omamobile/komodo-idle-power.conf}
@@ -24,6 +26,7 @@ low=421000
 say() { echo "omamobile-komodo-idle-power: $*"; }
 
 OMAMOBILE_KOMODO_WIFI_L1=1
+OMAMOBILE_KOMODO_STOP_FRAMES=1
 # shellcheck disable=SC1090
 [[ -r $conf ]] && . "$conf"
 
@@ -69,8 +72,24 @@ fi
 # A wait that forks nothing: a read with a timeout on a FIFO nobody writes.
 fifo=$(mktemp -u "${XDG_RUNTIME_DIR:-/run}/komodo-idle.XXXXXX") && mkfifo -m 600 "$fifo" && exec 3<> "$fifo" && rm -f "$fifo" \
   || { say "cannot make the wait FIFO"; exit 1; }
-restore() { [[ -n $acpm ]] && echo "$high" > "$acpm/mif_khz"; exit 0; }
+changed_frames=0
+restore() {
+  [[ -n $acpm ]] && echo "$high" > "$acpm/mif_khz"
+  if (( changed_frames )) && [[ -w $screen_off && $(<"$screen_off") == 1 ]]; then
+    echo 0 > "$screen_off"
+  fi
+  exit 0
+}
 trap restore TERM INT
+
+# The parameter takes effect at the next DPMS off. Leave an explicit
+# panel-sleep policy (mode 2) and kernels without this knob alone.
+if [[ $OMAMOBILE_KOMODO_STOP_FRAMES == 1 && -w $screen_off && $(<"$screen_off") == 0 ]]; then
+  if echo 1 > "$screen_off"; then
+    changed_frames=1
+    say "stop black frames on DPMS off"
+  fi
+fi
 
 now='' tick=0
 while :; do
