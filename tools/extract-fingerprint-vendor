@@ -129,6 +129,9 @@ case $DEVICE in
       bin/vndservicemanager
     )
     VENDOR_FILES=(firmware/qfs.app build.prop)
+    # the init scripts: storageproxyd's mapping (init.zumapro.board.rc) and
+    # qfp-daemon's service and props, read when checking the runner (F4, F5)
+    VENDOR_DIRS+=(etc/init)
     ;;
   *) die "unknown device '$DEVICE' (cheetah, panther, husky, tegu, stallion, komodo)" ;;
 esac

@@ -213,7 +213,36 @@ python3 /usr/lib/omamobile-fp/omamobile-tipc-probe apploader qfs keymint gatekee
 - Stop on: RPMB authentication/MAC/counter errors, no `fs_ready` in 60 s, a Trusty panic, an AoC crash. No retry loop; save `journalctl -u omamobile-fp-stage`, `dmesg`, `/dev/trusty-log0` if present.
 - After: `systemctl stop omamobile-fp-stage` (storageproxyd stops last). Rollback: the RPMB can't be rolled back; for Linux, reboot and delete the two images.
 
+**F4.1 result, 2026-12-21: passed.** NV backup of 10 partitions checked SAME; stock `trusty_persist`/`trusty_userdata` copied to the Mac with hashes. Stock's line (`init.zumapro.board.rc`) is the 9a's: `-r /dev/sg1 -p /data/vendor/ss -t ufs -f 0:trusty_userdata -f persist/0:trusty_persist -m trusty_userdata`. Log: one UNIT ATTENTION on the first RPMB access, backing files `ss-td`/`ss-tdp` found, `fs_ready`, "qfs.app loaded"; probe: apploader, qfs, keymaster, gatekeeper all open. No RPMB errors, panics or AoC crashes. The extractor now also takes `vendor/etc/init` for komodo.
+
 **F4.2, next boot: KeyMint and Gatekeeper.** `start keys` the same way; pass: both HALs stay up and the probe opens `keymint` and `gatekeeper`.
+
+## 2d. F5a: first run of qfp-daemon (by hand, inside a running `keys` stage)
+
+The runner stops at `keys` on komodo; qfp-daemon is tried by hand first, to
+learn what it needs, before it becomes the `hal` stage.
+
+**F5a.0, Mac, offline (read-only).** In the extracted tree (`~/komodo-work/fp-komodo/root`, re-extracted with `vendor/etc/init`):
+```sh
+cd ~/komodo-work/fp-komodo/root/vendor
+cat etc/init/qfp-daemon.rc; grep -rn -i 'qfp\|qbt\|udfps\|fingerprint\|suez' etc/init/ | grep -v '^etc/init/qfp-daemon.rc'
+for f in bin/hw/qfp-daemon lib64/libqfp-service.so lib64/libqfputils.so lib64/libqfstrusty_intf.so \
+         lib64/libqfpsuez.so lib64/libsensorsuez.so lib64/libsueznanoappclients.so; do
+  echo "== $f"; strings -n 6 "$f" | grep -E '^/(dev|data|mnt|sys|vendor|proc)/|persist\.|vendor\.qfp|ro\.|qbt|suez|chre|aoc|socket|\.so$' | sort -u
+done
+```
+Save the output to `/mnt/project-files/komodo-fingerprint/F5-strings.txt`. Nothing here touches the phone.
+
+**F5a.1, phone, one boot, after F4.2 passed.** A boot that has both the sensor node (F2's kernel bits, the overlay or a DTB with `fingerprint` okay) and Trusty loaded. Then:
+```sh
+modprobe qcom_qbt && ls -l /dev/qbt_fd /dev/qbt_ipc    # before the stage, so the runner binds them
+systemd-run --unit=omamobile-fp-stage -p KillMode=mixed /usr/lib/omamobile-fp/omamobile-fp-chroot start keys
+# once "stage keys running":
+timeout 30 /usr/lib/omamobile-fp/omamobile-fp-chroot run /vendor/bin/hw/qfp-daemon 2>&1 | tee /var/lib/omamobile-fp-f5a.log
+```
+- Expect a failure with a reason (a missing prop, file, service or the AoC "suez" link): that is the point. Pass would be qfp-daemon registering `IFingerprint/default`.
+- Stop on a Trusty panic or an AoC crash. Calibration (`persist:/qti_fp`) is not given yet: never mount `persist`; a read-only copy comes in F5b once we know the daemon wants it.
+- After: `systemctl stop omamobile-fp-stage`; reboot before the next storage start.
 
 ## 3. Risks
 
