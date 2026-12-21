@@ -1309,7 +1309,8 @@ cmd_kexec() {
   "$ssh" 'chmod 755 /run/kexec/kexec /run/kexec/lib/ld-musl-aarch64.so.1'
   if [[ -n $dtb ]]; then
     "$ssh" 'cat > /run/kexec/test.dtb' < "$dtb"
-    dtb_arg=" --dtb=test.dtb"
+    # kexec_file_load ignores --dtb without a word: use kexec_load (-c)
+    dtb_arg=" -c --dtb=test.dtb"
   fi
 
   local run='cd /run/kexec && ./lib/ld-musl-aarch64.so.1 --library-path /run/kexec/lib ./kexec'
