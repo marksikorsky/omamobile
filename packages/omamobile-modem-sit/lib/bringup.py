@@ -29,8 +29,8 @@ owner. This order registered on LTE with IMS voice and SMS on this phone:
      reports mobile data unavailable;
   5. IMS: stack start, then ADD_PDN_INFO for the modem's attach bearer when
      one with a P-CSCF is listed (no IMS setup of our own, as stock); else
-     the IMS bearer (CID 2; IPv6, or the IMS profile's
-     home IP type, as stock takes it from the IMS APN), the hidden menu and
+     the IMS bearer (CID 2, the profile's home or roaming IP type,
+     otherwise [network] ims_fallback_ip, default IPv6), the hidden menu and
      the OMA-DM menu, ADD_PDN_INFO (its P-CSCF from the bearer's PCO, else
      from the ISIM's EF_PCSCF with [network] ims_pcscf_from_isim = yes, a
      name resolved over the IMS bearer, the internet bearer's DNS or the
@@ -56,25 +56,29 @@ from radio_settings import SAVED_NR, nr_mode
 from sit import ModemError
 
 
-def ims_ip_type(profiles, ims_apn):
-    """The IMS bearer's PDP type: the home protocol of the [profiles] entry
-    with the ims type for ims_apn, as stock takes it from the IMS APN
-    (Verizon's IMS APN is IPv4v6 at home), else IPv6 (unchanged from 0.3.19)."""
-    for profile in profiles:
-        if profile.types & APN_TYPES['ims'] and profile.apn.lower() == ims_apn.lower():
-            return profile.ip
-    return 'ipv6'
+def attach_profile(profiles, apn, *, ims):
+    """Only an unambiguous IA entry for the selected APN and role supplies attach protocols."""
+    matches = [p for p in profiles if p.types & APN_TYPES['ia'] and p.apn.lower() == apn.lower()]
+    if len(matches) != 1:
+        return None
+    profile = matches[0]
+    if bool(profile.types & APN_TYPES['ims']) != ims or (ims and profile.types & APN_TYPES['default']):
+        return None
+    return profile
 
 
-def ims_apn_types(profiles, ims_apn):
-    """The IMS setup's APN-type bitmask (request offset 0xf1): the whole
-    bitmask of the [profiles] entry with the ims type for ims_apn, as stock's
-    builder copies the APN's supported types (Verizon's IMS APN: ims|ia,
-    0x140), else None (IMS alone, 0x40, unchanged from 0.3.22)."""
+def ims_setup(profiles, ims_apn, *, fallback_ip='ipv6'):
+    """Keep both protocols and the full APN bitmap from the same profile.
+    Registration can still change before activate() sends SETUP_DATA_CALL."""
     for profile in profiles:
         if profile.types & APN_TYPES['ims'] and profile.apn.lower() == ims_apn.lower():
-            return profile.types
-    return None
+            return dict(ip_type=profile.ip, roaming_ip=profile.roaming_ip, apn_types=profile.types)
+    # An IMS APN can have a protocol without a persistent modem profile.
+    # Only SETUP_DATA_CALL needs that protocol. Never invent a profile ID.
+    protocol = fallback_ip.strip().lower()
+    if protocol not in data_call.IP_TYPES:
+        raise ValueError('[network] ims_fallback_ip must be ipv4, ipv6 or ipv4v6')
+    return dict(ip_type=protocol)
 
 
 def resolve_default_network(name):
@@ -338,6 +342,7 @@ def wait_for(service, predicate, seconds, stopped):
 
 def start(service, settings, stopped=lambda: False):
     client = service.client
+    service.ims_setup_status = None
     net = settings['network']
     ip_type = net.get('ip_type', 'ipv4v6')
     # A bad [profiles] line stops here, before the SIM and the radio; the
@@ -425,7 +430,13 @@ def start(service, settings, stopped=lambda: False):
         if attach_apn != apn:
             print('initial attach on attach_apn, not the internet APN'
                   + (' (the IMS APN: P-CSCF requested)' if ims_attach else ''), flush=True)
-        initial_attach(client, attach_apn, ip_type, ims=ims_attach)
+        # Attach precedes packet registration. Send both protocols, leaving
+        # the internet bearer's ip_type and the choice of APN unchanged.
+        ia = attach_profile(profiles, attach_apn, ims=ims_attach)
+        if ia is None:
+            initial_attach(client, attach_apn, ip_type, ims=ims_attach)
+        else:
+            initial_attach(client, attach_apn, ia.ip, ims=ims_attach, roaming_ip=ia.roaming_ip)
     if profiles and profiles[0].ident == 0 and profiles[0].apn != apn:
         print('data profile 0 from the profile lines, with another APN than the internet APN '
               '(the internet bearer uses the internet APN)', flush=True)
@@ -585,17 +596,15 @@ def start(service, settings, stopped=lambda: False):
         # With the modem's attach bearer, no IMS setup of our own: it carries
         # IMS. Otherwise sitd's own IMS bearer on CID 2, as before.
         if attach is None:
-            ims_ip = ims_ip_type(profiles, ims_apn)
-            print('IMS bearer PDP type', ims_ip, '(from the IMS profile)' if ims_ip != 'ipv6' else '', flush=True)
-            activate(client, ims_apn, ims=True, ip_type=ims_ip,
-                     apn_types=ims_apn_types(profiles, ims_apn), on_event=service.event)
+            setup = ims_setup(profiles, ims_apn, fallback_ip=net.get('ims_fallback_ip', 'ipv6'))
+            activate(client, ims_apn, ims=True, on_event=service.event, **setup)
         if attach is None and net.getboolean('ims_pcscf_from_isim', True):
             # The ISIM's EF_PCSCF when the PCO has none (one read-only file).
             def fallback(bearer):
                 return ipv6_pcscf(client, client.request(0x0200), bearer,
                                   resolve_host=resolve_default_network)
         register(client, pcscf_required=net.getboolean('ims_pcscf_required', True),
-                 pcscf_fallback=fallback, attach=attach)
+                 pcscf_fallback=fallback, attach=attach, on_bearer=service.track_ims_bearer)
         internet()
         print('Startup: waiting for IMS voice and SMS registration', flush=True)
         wait_for(service, lambda: service.registration().get('state') == 2 and
@@ -612,6 +621,8 @@ def start(service, settings, stopped=lambda: False):
         # twice); a registration the modem completes later still shows up
         # through its indication. ims_required = yes keeps the old rule.
         service.ims_state = 'failed'
+        if isinstance(error, data_call.SetupRejected) and error.cid == data_call.IMS_CID:
+            service.ims_setup_status = error.status
         if net.getboolean('ims_required', False):
             raise
         print('Startup: IMS did not register (' + type(error).__name__ + ': ' + str(error) +

@@ -49,12 +49,12 @@ def radio(enabled):
         os.close(fd)
 
 
-def radio_state():
+def radio_state(*, timeout=10):
     """AT+CFUN?: the functionality level (0 minimum, 1 full, 4 flight), or
     None when the answer can't be read. Read-only."""
     fd = open_channel(ROUTER)
     try:
-        response = exchange(fd, COMMANDS['radio-state'], 10)
+        response = exchange(fd, COMMANDS['radio-state'], timeout)
     finally:
         os.close(fd)
     found = re.search(r'\+CFUN:\s*(\d+)', response)

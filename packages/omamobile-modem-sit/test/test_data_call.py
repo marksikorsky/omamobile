@@ -70,12 +70,34 @@ class LifecycleTests(unittest.TestCase):
 
     def test_rejected_setup_leaves_no_ownership(self):
         modem = Modem(status=36)
-        with self.assertRaises(RuntimeError):
+        with self.assertRaises(data_call.SetupRejected) as rejected:
             data_call.activate(modem, APN)
+        self.assertEqual((rejected.exception.cid, rejected.exception.status), (1, 36))
+        self.assertNotIn(APN, str(rejected.exception))
         self.assertEqual(modem.sent[-1][0], 0x0600)
         self.assertFalse({0x061a, 0x061b} & {i for i, _ in modem.sent})
         self.assertFalse(self.state.exists())
         self.assertFalse(self.response.exists())
+
+    def test_ambiguous_setup_is_not_a_confirmed_refusal(self):
+        for status, cid, active in ((2253, 1, 0), (2253, 2, 1), (0, 2, 0)):
+            with self.subTest(status=status, cid=cid, active=active):
+                modem = Modem()
+                request = modem.request
+
+                def respond(ident, payload=b'', **kwargs):
+                    result = request(ident, payload, **kwargs)
+                    if ident == 0x0600:
+                        struct.pack_into('<HBBB', result, 0, status, cid, active, 0)
+                    return result
+
+                modem.request = respond
+                with patch.object(data_call, 'listen_after_failure'), self.assertRaises(RuntimeError) as raised:
+                    data_call.activate(modem, 'ims', ims=True)
+                self.assertNotIsInstance(raised.exception, data_call.SetupRejected)
+                state, _ = data_call.paths(2)
+                self.assertEqual(state.exists(), cid != 2 or active != 0)
+                state.unlink(missing_ok=True)
 
     def test_rejected_setup_keeps_the_record_and_listens(self):
         # The refused record goes to a private file, and the modem's next
@@ -141,6 +163,25 @@ class LifecycleTests(unittest.TestCase):
         idents = [i for i, _ in modem.sent]
         self.assertLess(idents.index(0x0710), idents.index(0x0600))
         self.assertEqual(idents.count(0x0701), 2)
+
+    def test_ims_protocol_tracks_registration_after_data_permission(self):
+        for before, after, expected in ((1, 5, 2), (5, 1, 3)):
+            with self.subTest(before=before, after=after):
+                modem = Modem()
+                request = modem.request
+                states = iter((before, after))
+
+                def respond(ident, payload=b'', **kwargs):
+                    if ident == 0x0701:
+                        return bytes((next(states), 0, 0, 14))
+                    return request(ident, payload, **kwargs)
+
+                modem.request = respond
+                data_call.activate(modem, 'ims', ims=True, ip_type='ipv4v6', roaming_ip='ipv6')
+                setups = [p for ident, p in modem.sent if ident == 0x0600]
+                self.assertEqual([p[0xda - 12:0xdc - 12] for p in setups], [bytes([expected, expected])])
+                for path in data_call.paths(2):
+                    path.unlink()
 
     def test_indications_during_the_wait_reach_the_service(self):
         # An SMS that arrives while the setup waits (or after a refusal) is
@@ -339,6 +380,15 @@ class LifecycleTests(unittest.TestCase):
         for bad in ('', 'a b', 'x' * 100, 'apn;rm', '.lead'):
             with self.assertRaises(ValueError):
                 data_call.setup_payload(1, 14, 3, bad)
+
+    def test_initial_attach_encodes_both_protocols_before_registration(self):
+        for ims in (False, True):
+            modem = Modem()
+            data_call.initial_attach(modem, 'ims' if ims else APN, 'ipv6', ims=ims, roaming_ip='ipv4')
+            (command, body), = modem.sent
+            self.assertEqual((command, len(body)), (0x0603, 239))
+            self.assertEqual(body[0xda - 12:0xdc - 12], bytes([2, 2 if ims else 0]))
+            self.assertEqual(body[0xf8 - 12:0xfa - 12], bytes([1, 1 if ims else 0]))
 
     def test_call_list_rejects_truncation_and_duplicate_cids(self):
         with self.assertRaises(RuntimeError):

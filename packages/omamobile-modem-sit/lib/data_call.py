@@ -45,6 +45,15 @@ IMS_CID = 2
 INTERNET_CID = 1
 
 
+class SetupRejected(RuntimeError):
+    """The requested CID was returned inactive with a nonzero SIT status."""
+
+    def __init__(self, cid, status):
+        super().__init__(f'data call did not become active (CID {cid}, status {status})')
+        self.cid = cid
+        self.status = status
+
+
 def paths(cid):
     """The ownership record and setup response of a sitd-owned bearer: CID 2
     is IMS, any other valid CID is the internet bearer (so a process without
@@ -164,12 +173,29 @@ def record_modem_owned(cids):
             print(f'data bearer CID {cid} recorded as modem-owned (never released by sitd)', flush=True)
 
 
-def ims_capable(item):
-    """An active IPv6 or IPv4v6 bearer with its IPv6 address and at least one
-    P-CSCF address: what stock's IMS service announced from the attach bearer."""
+def active_addresses(item):
+    """IPv4 and IPv6 bytes for the active PDP families. Empty means absent."""
+    if len(item) < 132:
+        return b'', b''
     status, _, active, pdp = struct.unpack_from('<HBBB', item)
-    return (not status and active in (1, 2) and pdp in (2, 3) and any(item[9:25])
-            and any(pcscf_addresses(item)))
+    if status or active not in (1, 2):
+        return b'', b''
+    v4 = bytes(item[5:9]) if pdp in (1, 3) and any(item[5:9]) else b''
+    v6 = bytes(item[9:25]) if pdp in (2, 3) and any(item[9:25]) else b''
+    return v4, v6
+
+
+def usable_pcscf(item, addresses):
+    """Only proxies in a family the bearer can actually announce to IMS."""
+    v4, v6 = pcscf_addresses(item)
+    return (v4 if addresses[0] else [], v6 if addresses[1] else [])
+
+
+def ims_capable(item):
+    """Stock's attach path needs an IPv6 address and a usable P-CSCF.
+    On dual stack the proxy may be IPv4 if the bearer has IPv4 too."""
+    addresses = active_addresses(item)
+    return bool(addresses[1]) and any(usable_pcscf(item, addresses))
 
 
 def attach_bearer(items, owned=None):
@@ -252,7 +278,7 @@ def setup_payload(cid, radio_technology, pdu_session, apn, *, ims=False, ip_type
 PCSCF_REQUEST = {'ipv4': 1, 'ipv6': 2, 'ipv4v6': 3}
 
 
-def initial_attach(client, apn, ip_type='ipv4v6', *, ims=False):
+def initial_attach(client, apn, ip_type='ipv4v6', *, ims=False, roaming_ip=None):
     """SET_INITIAL_ATTACH_APN (251 bytes). Without it, setup requests on this
     phone returned status 36 and no bearer.
 
@@ -261,14 +287,17 @@ def initial_attach(client, apn, ip_type='ipv4v6', *, ims=False):
     at 0xdb (home) and 0xf9 (roaming) with GetPcscfReqType, so the network
     returns its P-CSCF addresses in the attach bearer's PCO; without the
     request, IMS on that bearer has none."""
+    if roaming_ip is None:
+        roaming_ip = ip_type
     attach = bytearray(251)
     attach[12:245] = setup_payload(1, 14, 0, apn, ip_type=ip_type)[:233]
     # Stock's attach builder leaves 0xf1-0xf4 zero: no APN-type bitmap here.
     attach[0xf1:0xf5] = bytes(4)
-    attach[0xf8] = IP_TYPES[ip_type]  # the roaming PDP type (the home type is 0xda)
+    attach[0xf8] = IP_TYPES[roaming_ip]  # the roaming PDP type (the home type is 0xda)
     if ims:
         attach[0x0f] = 1  # IMS APN type, as in the IMS setup request
-        attach[0xdb] = attach[0xf9] = PCSCF_REQUEST[ip_type]
+        attach[0xdb] = PCSCF_REQUEST[ip_type]
+        attach[0xf9] = PCSCF_REQUEST[roaming_ip]
     client.request(0x0603, bytes(attach[12:]), timeout=30)
 
 
@@ -501,7 +530,8 @@ def listen_after_failure(client, seconds=5, on_event=None):
             on_event(packet)
     print(f'after the failure: {seen} indication(s) in {seconds} s', flush=True)
 
-def activate(client, apn, *, ims=False, ip_type=None, apn_types=None, lte_access=False, on_event=None):
+def activate(client, apn, *, ims=False, ip_type=None, roaming_ip=None, apn_types=None,
+             lte_access=False, on_event=None):
     requested_cid = IMS_CID if ims else INTERNET_CID
     state_path, response_path = paths(requested_cid)
     state = client.request(0x0701)
@@ -528,6 +558,12 @@ def activate(client, apn, *, ims=False, ip_type=None, apn_types=None, lte_access
     else:
         raise RuntimeError('PS network is not registered after allowing data')
     print('registration before the setup: PS state, reject, RAT', (state[0], state[1], state[3]), flush=True)
+    # Stock PsSetupDataCallHandler selects the roaming protocol here.
+    # setup_payload derives both PDP type and the P-CSCF request from it.
+    if state[0] == 5 and roaming_ip is not None:
+        ip_type = roaming_ip
+    if ims:
+        print('IMS bearer PDP type', ip_type or 'ipv6', flush=True)
     # No ALLOC_PDU_SESSION on cellular (module docstring): session 0.
     session = 0
     # Persist ownership before setup. A timeout has an unknown outcome: the
@@ -555,6 +591,8 @@ def activate(client, apn, *, ims=False, ip_type=None, apn_types=None, lte_access
             private_write(failed_path, result)
             print(f'failed setup response kept privately: {len(result)} bytes', flush=True)
             listen_after_failure(client, on_event=on_event)
+            if released and status:
+                raise SetupRejected(cid, status)
             raise RuntimeError('data call did not become active')
         private_write(response_path, result)
         print('owned data bearer active; private IP configuration retained in RAM', flush=True)

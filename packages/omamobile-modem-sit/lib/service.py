@@ -41,6 +41,7 @@ import subprocess
 import time
 from pathlib import Path
 
+import at
 import cp
 import paths
 from at import radio
@@ -324,6 +325,7 @@ class Service:
         self.indication_counts = {}
         self.net = dict(reg='unknown', rat='', operator='', plmn='')
         self.last_registration = None
+        self.last_power_check = None
         self.signal = 0
         # The carrier profile: the configured manifest ID ('' off), whether
         # the one reply went out, and the modem's 0x4601 (status, cause).
@@ -334,6 +336,12 @@ class Service:
         # The payload of the latest IND_DATA_CALL_LIST_CHANGED (the modem's
         # own attach bearer shows up there); read by start-up, never logged raw.
         self.data_call_list = None
+        # The registration file survives a service exit to prevent a second
+        # ADD_PDN. Only this run's indication can authorize voice or SMS.
+        self.ims_cid = None
+        self.ims_addresses = (b'', b'')
+        self.ims_missing = False
+        self.ims_report = None
         # The internet bearer's setup as start-up made it (apn, ip_type), for
         # setting it up again when the modem drops it; None before start-up
         # or without an internet bearer. A reconnect is due at reconnect_at
@@ -348,6 +356,7 @@ class Service:
         self.current_stage = 'starting'
         # IMS as start-up left it: unknown (no start-up), off, pending, failed, registered.
         self.ims_state = 'unknown'
+        self.ims_setup_status = None
         # The internet APN start-up used and where it came from (manual,
         # override, carrier-database or none), and the attach APN (attach;
         # attach_source "same" when it is the internet APN). Empty before
@@ -363,10 +372,51 @@ class Service:
         self.publish()
 
     def registration(self):
-        try:
-            return json.loads(REGISTRATION.read_text())
-        except (OSError, ValueError):
+        if self.ims_report is None:
             return {}
+        try:
+            current = json.loads(REGISTRATION.read_text())
+        except (OSError, ValueError):
+            current = None
+        if current != self.ims_report:
+            self.ims_report = None
+        return self.ims_report or {}
+
+    def track_ims_bearer(self, cid, addresses):
+        """Remember the PDN being announced, including across an ADD_PDN timeout."""
+        self.ims_cid = cid
+        self.ims_addresses = addresses  # memory only, never published
+        self.ims_missing = False
+        self.ims_report = None
+
+    def check_ims_bearer(self, items):
+        if self.ims_cid is None:
+            return
+        # Dormant (1) is still connected. A CID can be reused even when
+        # the modem never sent an intermediate list showing its removal.
+        item = next((i for i in items if i[2] == self.ims_cid), None)
+        self.ims_missing = item is None or item[3] not in (1, 2) or item[:2] != b'\0\0'
+        if self.ims_missing:
+            self.ims_addresses = (b'', b'')
+        else:
+            current = data_call.active_addresses(item)
+            previous = self.ims_addresses
+            # A partial list may omit an address or add a second family.
+            # Only two known, different addresses prove a change.
+            if not any(old and new and old != new for old, new in zip(previous, current)):
+                self.ims_addresses = tuple(new or old for old, new in zip(previous, current))
+                return
+            self.ims_addresses = current
+        # A list alone cannot restore readiness. Wait for a fresh IMS report.
+        if self.ims_report is not None:
+            self.ims_report = None
+            self.publish()
+
+    def radio_state(self, value):
+        self.radio = RADIO.get(value, 'unknown')
+        if self.radio in ('off', 'unavailable'):
+            self.ims_addresses = (b'', b'')
+            self.ims_report = None
 
     def ready(self, feature):
         reg = self.registration()
@@ -475,12 +525,16 @@ class Service:
                 self.ingest(path)
             self.publish()
         elif ident == 0x0d05:
-            record_registration(packet)
+            self.ims_report = None
+            state, features, mask, status = record_registration(packet)
+            if self.ims_cid is not None and not self.ims_missing and REGISTRATION.exists() \
+                    and self.radio not in ('off', 'unavailable'):
+                self.ims_report = dict(state=state, features=features, feature_mask=mask, status=status)
             self.publish()
         elif ident == 0x0802:
             # IND_RADIO_STATE_CHANGED: u32 at 0x08. Re-read the network too.
             if len(packet) >= 12:
-                self.radio = RADIO.get(struct.unpack_from('<I', packet, 8)[0], 'unknown')
+                self.radio_state(struct.unpack_from('<I', packet, 8)[0])
             self.next_poll = 0
             self.publish()
         elif ident == 0x0804:
@@ -520,6 +574,12 @@ class Service:
             # modem's attach bearer (bringup.find_attach_bearer), and logged
             # against the bearer the data service runs on.
             self.data_call_list = bytes(packet[8:])
+            try:
+                items = data_call.entries(self.data_call_list)
+            except RuntimeError:
+                pass  # Unknown framing is not evidence of a lost bearer.
+            else:
+                self.check_ims_bearer(items)
             try:
                 print(data_call_change(self.data_call_list), flush=True)
             except Exception as error:   # a log line must never stop sitd
@@ -630,6 +690,7 @@ class Service:
                 self.reconnect_at = time.monotonic() + 30
                 return
             items = data_call.entries(self.client.request(0x0602, timeout=10))
+            self.check_ims_bearer(items)
             listed = next((i for i in items if i[2] == cid), None)
             if listed is not None and response_path.exists():
                 print('Internet bearer listed again by the modem; no setup needed', flush=True)
@@ -648,6 +709,7 @@ class Service:
                 # IMS bearer together with this one (#1170), and the check
                 # below must see that, not the list from before.
                 items = data_call.entries(self.client.request(0x0602, timeout=10))
+                self.check_ims_bearer(items)
             else:
                 state_path.unlink(missing_ok=True)
                 response_path.unlink(missing_ok=True)
@@ -683,25 +745,57 @@ class Service:
             subprocess.run(['systemctl', 'start', 'omamobile-sit-data.service'], check=False)
         self.publish()
 
+    def confirm_power(self, value, registered):
+        # Komodo can report SIT OFF while registered with AT+CFUN=1.
+        # Check the same router used by start-up. This never changes power
+        # and cannot create a voice/SMS registration.
+        level = None
+        if registered:
+            try:
+                level = at.radio_state(timeout=0.5)
+            except (OSError, RuntimeError, ValueError):
+                pass
+        if level == 1:
+            self.radio = 'on'
+        else:
+            self.radio_state(value)
+        check = value, registered, level if level in (0, 1, 4) else None
+        if check != self.last_power_check:
+            self.last_power_check = check
+            print('Radio power check: SIT', value, 'registered', registered,
+                  'CFUN', check[2], flush=True)
+
     def poll(self):
         """Read-only network status every 30 s (and at once after a change)."""
         if time.monotonic() < self.next_poll:
             return
         self.next_poll = time.monotonic() + 30
         # GET_SIM_STATUS and GET_RADIO_POWER: the probe's read-only requests.
+        ready = False
+        pending_off = None
         try:
             self.sim = sim_status(self.client.request(0x0200, timeout=5))
+            ready = self.sim['state'] == 'ready'
         except (ModemError, TimeoutError, ValueError) as error:
             print('SIM status poll failed:', type(error).__name__, flush=True)
+        epoch = self.indication_counts.get('0802')
         try:
             value = self.client.request(0x0801, timeout=5)
-            if len(value) >= 4:
-                self.radio = RADIO.get(struct.unpack_from('<I', value)[0], 'unknown')
+            if len(value) >= 4 and epoch == self.indication_counts.get('0802'):
+                power = struct.unpack_from('<I', value)[0]
+                if ready and RADIO.get(power) == 'off' and \
+                        self.settings['control'].get('confirm_radio_off', '').strip().lower() == 'yes':
+                    pending_off = power
+                else:
+                    self.last_power_check = None
+                    self.radio_state(power)
         except (ModemError, TimeoutError) as error:
             print('Radio state poll failed:', type(error).__name__, flush=True)
+        registered = False
         try:
             ps = self.client.request(0x0701, timeout=5)
             if len(ps) >= 4:
+                registered = ps[0] in (1, 5)
                 self.net['reg'] = {0: 'not-registered', 1: 'home', 2: 'searching', 3: 'denied',
                                    5: 'roaming'}.get(ps[0], 'unknown')
                 self.net['rat'] = RATS.get(ps[3], str(ps[3]))
@@ -717,6 +811,8 @@ class Service:
                 self.net.update(operator='', plmn='')
         except (ModemError, TimeoutError, ValueError) as error:
             print('Status poll failed:', type(error).__name__, flush=True)
+        if pending_off is not None and epoch == self.indication_counts.get('0802'):
+            self.confirm_power(pending_off, registered)
         self.publish()
 
     def pump(self):
@@ -782,6 +878,7 @@ class Service:
         reg = self.registration()
         voice = reg.get('state') == 2 and reg.get('features', 0) & 1 != 0
         sms = reg.get('state') == 2 and reg.get('features', 0) & 2 != 0
+        ims = 'unregistered' if self.ims_state == 'registered' else self.ims_state
         data = bearer_paths(data_call.INTERNET_CID)[0].exists()
         modem = dict(present=True, stage=self.current_stage, ready=voice,
                      state='registered' if self.net['reg'] in ('home', 'roaming') else 'searching',
@@ -791,10 +888,14 @@ class Service:
                      voice=voice, sms=sms, data=data,
                      signal=self.signal if self.net['reg'] in ('home', 'roaming') else 0, audio=True,
                      radio=self.radio, sim=dict(self.sim),
-                     ims='registered' if voice or sms else self.ims_state,
+                     ims='registered' if voice or sms else ims,
                      apn=dict(self.apn), data_available=self.apn.get('source') != 'none',
                      emergency_numbers=list(EMERGENCY + (EMERGENCY_NO_SIM if self.sim['state'] == 'absent' else ())),
                      network_time=self.network_time)
+        # Only a confirmed refusal. Never copy exception text or a raw
+        # response to the public state, or report it after late registration.
+        if modem['ims'] == 'failed' and self.ims_setup_status is not None:
+            modem['ims_setup_status'] = self.ims_setup_status
         calls = [{k: v for k, v in c.items() if k != 'modem_id'} for c in self.calls.values()]
         if public:
             # No numbers in the world-readable copy.

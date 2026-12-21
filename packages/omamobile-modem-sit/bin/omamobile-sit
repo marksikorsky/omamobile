@@ -80,6 +80,8 @@ def show(status):
     print(f"network: {m.get('registration')} {m.get('tech')} {m.get('operator')}".rstrip())
     print(f"IMS voice: {'yes' if m.get('voice') else 'no'}, SMS: {'yes' if m.get('sms') else 'no'}, "
           f"data bearer: {'up' if m.get('data') else 'down'} (IMS {m.get('ims', 'unknown')})")
+    if 'ims_setup_status' in m:
+        print(f"IMS bearer setup rejected (SIT status {m['ims_setup_status']})")
     for call in status.get('calls', []):
         print(f"call {call.get('id', '')}: {call['direction']} {call['state']}")
 

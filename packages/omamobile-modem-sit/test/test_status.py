@@ -90,6 +90,68 @@ class StatusAndSubscriptionTests(unittest.TestCase):
         self.assertEqual((modem['sim']['state'], modem['radio']), ('ready', 'on'))
         self.assertEqual(modem['emergency_numbers'], ['112', '911'])
 
+    def test_confirm_conflicting_power_only_with_fresh_registration(self):
+        ready = sim_payload(1, [(2, 5, 3, 10)])
+        self.service.settings['control']['confirm_radio_off'] = 'yes'
+        with patch('at.radio_state', return_value=1) as query:
+            for state in (1, 5):
+                for power in (0, 1, 3):
+                    with self.subTest(state=state, power=power):
+                        query.reset_mock()
+                        self.poll_with(ready, power, bytes([state, 0, 0, 14]))
+                        self.assertEqual(self.service.status(public=True)['modem']['radio'], 'on')
+                        query.assert_called_once_with(timeout=0.5)
+            self.assertFalse(self.service.status(public=True)['modem']['voice'])
+            self.assertFalse(self.service.status(public=True)['modem']['sms'])
+            # A stale successful poll is insufficient.
+            query.reset_mock()
+            self.poll_with(ready, 0, bytes([2, 0, 0, 14]))
+            self.assertEqual(self.service.radio, 'off')
+            self.poll_with(ready, 3, b'')
+            self.poll_with(bytes(3), 3, bytes([5, 0, 0, 14]))
+            self.assertEqual(self.service.radio, 'off')
+            self.poll_with(ready, 4, bytes([5, 0, 0, 14]))
+            self.assertEqual(self.service.radio, 'unavailable')
+            query.assert_not_called()
+
+    def test_conflicting_power_needs_explicit_confirmation(self):
+        ready = sim_payload(1, [(2, 5, 3, 10)])
+        registered = bytes([5, 0, 0, 14])
+        with patch('at.radio_state', return_value=1) as query:
+            self.poll_with(ready, 0, registered)
+            self.assertEqual(self.service.radio, 'off')
+            query.assert_not_called()
+            self.service.settings['control']['confirm_radio_off'] = 'yes'
+            for level in (0, 4, None, TimeoutError(), OSError(), RuntimeError()):
+                query.side_effect = [level]
+                self.poll_with(ready, 0, registered)
+                self.assertEqual(self.service.radio, 'off')
+
+    def test_new_indication_supersedes_power_poll(self):
+        self.service.settings['control']['confirm_radio_off'] = 'yes'
+        def reply(ident, **kwargs):
+            if ident == 0x0701:
+                self.service.event(struct.pack('<HHII', 0, 0x0802, 0, 4))
+                return bytes([1, 0, 0, 14])
+            return {0x0200: sim_payload(1, [(2, 5, 3, 10)]), 0x0801: bytes(4),
+                    0x0702: bytes(0x77 - 12)}[ident]
+        self.client.request.side_effect = reply
+        with patch('at.radio_state', return_value=1) as query:
+            self.service.poll()
+            query.assert_not_called()
+            self.assertEqual(self.service.radio, 'unavailable')
+
+    def test_late_registration_hides_ims_setup_refusal(self):
+        self.service.ims_state = 'failed'
+        self.service.ims_setup_status = 2253
+        with patch.object(self.service, 'registration', return_value={}) as registration:
+            self.assertEqual(self.service.status(public=True)['modem']['ims_setup_status'], 2253)
+            registration.return_value = dict(state=2, features=3)
+            for public in (True, False):
+                modem = self.service.status(public=public)['modem']
+                self.assertEqual(modem['ims'], 'registered')
+                self.assertNotIn('ims_setup_status', modem)
+
     def test_failed_polls_keep_the_service_running(self):
         self.client.request.side_effect = TimeoutError()
         self.service.next_poll = 0

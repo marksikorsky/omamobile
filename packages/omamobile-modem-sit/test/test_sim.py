@@ -313,6 +313,69 @@ class SimulatorTests(unittest.TestCase):
         self.assertNotIn(0x0d08, ids)
         self.assertFalse([e for e in self.transcript_entries() if 'violation' in e])
 
+    def test_ims_setup_uses_the_provisioned_roaming_protocol(self):
+        conf = self.dir / 'modem-sit.conf'
+        conf.write_text(conf.read_text() +
+                        '[profiles]\n2 = IMS; types=ims,ia; ip=ipv4v6; roaming_ip=ipv6\n')
+        self.start('--roaming')
+        self.wait_ready()
+        entries = self.transcript_entries()
+        profiles = [e for e in entries if e.get('event') == 'data_profile']
+        self.assertEqual([(p['profile'], p['ip'], p['roaming_ip']) for p in profiles],
+                         [(0, 3, 3), (2, 3, 2)])
+        setups = [e for e in entries if e.get('event') == 'setup_data_call']
+        self.assertEqual([(e['cid'], e['ip'], e['pcscf'], e['types']) for e in setups],
+                         [(1, 3, 0, 1), (2, 2, 2, 0x140)])
+        self.assertFalse([e for e in entries if 'violation' in e])
+
+    def test_ims_initial_attach_uses_both_protocols_from_ia(self):
+        conf = self.dir / 'modem-sit.conf'
+        conf.write_text(conf.read_text().replace('[network]', '[network]\nattach_apn = ims') +
+                        '[profiles]\n2 = IMS; types=ia,ims; ip=ipv4; roaming_ip=ipv6\n')
+        self.start('--roaming')
+        self.wait_ready()
+        entries = self.transcript_entries()
+        attach, = [e for e in entries if e.get('event') == 'initial_attach']
+        self.assertEqual((attach['apn'], attach['ip'], attach['pcscf'], attach['roaming_ip'],
+                          attach['roaming_pcscf']), ('ims', 1, 1, 2, 2))
+        internet, = [e for e in entries if e.get('event') == 'setup_data_call' and e['cid'] == 1]
+        self.assertEqual((internet['ip'], internet['pcscf']), (3, 0))
+        self.assertFalse([e for e in entries if 'violation' in e])
+
+    def test_ims_fallback_ip_does_not_provision_an_ims_profile(self):
+        conf = self.dir / 'modem-sit.conf'
+        conf.write_text(conf.read_text().replace('[network]', '[network]\nims_fallback_ip = ipv4v6'))
+        self.start('--roaming')
+        self.wait_ready()
+        entries = self.transcript_entries()
+        self.assertEqual([e['profile'] for e in entries if e.get('event') == 'data_profile'], [0])
+        setups = [e for e in entries if e.get('event') == 'setup_data_call']
+        self.assertEqual([(e['cid'], e['ip'], e['pcscf'], e['types']) for e in setups],
+                         [(1, 3, 0, 1), (2, 3, 3, 0x40)])
+        pdn, = [e for e in entries if e.get('event') == 'add_pdn_info']
+        self.assertEqual((pdn['ip'], pdn['pcscf4'], pdn['pcscf6']), (3, 1, 1))
+        modem = json.loads(self.cli('status', '--json'))['modem']
+        self.assertTrue(modem['voice'] and modem['sms'] and modem['data'])
+        self.assertFalse([e for e in entries if 'violation' in e])
+
+    def test_ims_bearer_refusal_reports_status_and_keeps_internet(self):
+        self.start('--roaming', '--reject-ims-setup', '2253')
+        self.wait_ready()
+        modem = json.loads(self.cli('status', '--json'))['modem']
+        self.assertEqual((modem['stage'], modem['ims'], modem['data'], modem['voice'], modem['sms']),
+                         ('running', 'failed', True, False, False))
+        self.assertEqual(modem['ims_setup_status'], 2253)
+        self.assertIn('IMS bearer setup rejected (SIT status 2253)', self.cli('status'))
+        entries = self.transcript_entries()
+        # No IMS profile in the database. The fallback remains IPv6 in roaming.
+        self.assertEqual([e['profile'] for e in entries if e.get('event') == 'data_profile'], [0])
+        setups = [e for e in entries if e.get('event') == 'setup_data_call']
+        self.assertEqual([(e['cid'], e['ip'], e['pcscf'], e['types']) for e in setups],
+                         [(1, 3, 0, 1), (2, 2, 2, 0x40)])
+        self.assertFalse([e for e in entries if 'violation' in e or e.get('id') == 0x0d08])
+        self.assertTrue((self.dir / 'run' / 'data-session.json').exists())
+        self.assertFalse((self.dir / 'run' / 'ims-session.json').exists())
+
     def test_ims_failure_keeps_data_without_sms_or_calls(self):
         (self.dir / 'modem-sit.conf').write_text(
             '[network]\napn = internet.example\nsim_timeout = 20\nregister_timeout = 30\nims_timeout = 2\n'
@@ -323,6 +386,7 @@ class SimulatorTests(unittest.TestCase):
         self.assertEqual((modem['stage'], modem['ims'], modem['data'], modem['voice'], modem['sms']),
                          ('running', 'failed', True, False, False))
         self.assertIn('IMS failed', self.cli('status'))
+        self.assertNotIn('ims_setup_status', modem)
         refused = subprocess.run([sys.executable, str(BIN / 'omamobile-sit'), 'sms', 'send', '+12025550199', 'x'],
                                  cwd=self.dir, env=self.env, capture_output=True, text=True, timeout=60)
         self.assertNotEqual(refused.returncode, 0)

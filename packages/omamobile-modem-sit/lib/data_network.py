@@ -114,6 +114,8 @@ def guarded(step):
 def answers(dev):
     """Whether the bearer carries anything: a ping out through its device."""
     for target in ('1.1.1.1', '8.8.8.8'):
+        if roaming_blocked():
+            return False
         p = subprocess.run(['ping', '-n', '-q', '-c', '1', '-W', '3', '-I', dev, target],
                            capture_output=True, timeout=10)
         if p.returncode == 0:
@@ -233,6 +235,15 @@ def clear_stale():
     INTERFACE.unlink(missing_ok=True)
 
 
+class RoamingBlocked(InterruptedError):
+    """The owner disabled data roaming while we were finding the link."""
+
+
+def check_roaming():
+    if roaming_blocked():
+        raise RoamingBlocked()
+
+
 def find_device(address, cid, probe=None, stopped=lambda: False):
     """Bring each unused candidate up with the bearer's /32 and the metric-700
     default route until one carries it (ping -I binds to the device, so the
@@ -245,17 +256,23 @@ def find_device(address, cid, probe=None, stopped=lambda: False):
     for dev in candidates(cid):
         if stopped():
             break
+        check_roaming()
         if not unused(dev):
             continue
         paths.run_dir()
         INTERFACE.write_text(dev + '\n')
         kept = False
         try:
+            check_roaming()
             run('ip', 'link', 'set', 'dev', dev, 'up')
             run('ip', 'addr', 'add', address + '/32', 'dev', dev)
+            check_roaming()
             run('ip', 'route', 'add', 'default', 'dev', dev, 'src', address, 'metric', '700')
             try:
-                kept = probe(dev) and not stopped()
+                check_roaming()
+                answered = probe(dev)
+                check_roaming()
+                kept = answered and not stopped()
             except subprocess.SubprocessError:
                 kept = False
         except RuntimeError:
@@ -270,6 +287,26 @@ def find_device(address, cid, probe=None, stopped=lambda: False):
     if stopped():
         raise InterruptedError('Stopped while looking for the bearer device')
     raise RuntimeError('No rmnet device carries the internet bearer (no ping answered)')
+
+
+def wait_for_device(stopped):
+    """Wait without a route or ping. Read the bearer again after a settings change."""
+    waiting = False
+    while not stopped():
+        try:
+            check_roaming()
+            data = RESPONSE.read_bytes()
+            address, dns = configuration(data)
+            dev = find_device(address, data[2], stopped=stopped)
+            return dev, address, dns
+        except RoamingBlocked:
+            if not waiting:
+                print('Data roaming off, waiting before probing any cellular link', flush=True)
+                waiting = True
+            if not RESPONSE.exists() or not cp.online():
+                raise InterruptedError('Bearer went away while waiting for permission')
+            time.sleep(.5)
+    raise InterruptedError('Stopped before configuring a cellular link')
 
 
 def wait_for_bearer(seconds):
@@ -410,8 +447,6 @@ def main():
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     clear_stale()
     wait_for_bearer(60)
-    data = RESPONSE.read_bytes()
-    address, dns = configuration(data)
     stopping = False
     addressed = False
     dev = None
@@ -424,7 +459,7 @@ def main():
     resolver = None
     sleeps = None
     try:
-        dev = find_device(address, data[2], stopped=lambda: stopping)
+        dev, address, dns = wait_for_device(lambda: stopping)
         addressed = True
         resolver = resolver_for(dns, dev)
         if roaming_blocked():
