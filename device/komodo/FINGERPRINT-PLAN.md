@@ -351,6 +351,12 @@ Reversing on the Mac (2026-12-21): `qfp_init` sends the four VFS files to the TA
 
 Run (slot B #13, `start keys`, qfp-daemon by hand, no finger on the sensor, screen on), each step watching the daemon's log and Trusty's: `omamobile-fp-qfp open`; then the read-only tests first (`calib32 <otp>`, `calib32 <asic>`), then `calib32 <psf> wait 60`. Pass: `calibrationPsf` finishes and `vfs_calib.dat` (CALB) appears in the Linux-owned `qti_fp` dir; then a new daemon start passes `qfp_init`. Stop on a TA error loop, a Trusty panic or anything that looks like a write outside our dirs.
 
+**calibTest commands (R6, 2026-12-21).** Input: int32 command, then a per-command struct; output: int32 status, then a struct. Read-only service and tests: 0 testInit, 1 testDeinit, 3 testParamGet, 21 testFieldMfgGet, 30 readInfoTest, 34 testReadVersionFormat, 46 readAsicType, 59 supportedTemplates, 32/33 ping, 144 checkAsicStatus, 357 checkAsicStatusVer, 29 readOtpValue, 75 checkOTPDefect, 22 BgeStatus, 11 calibrationGet. Calibration: 20 calibrationPsf, 35 calibratePsfSettings, 37 psfCalSelection, 41 psfPhaseEstimation, 23 psfVerification, 38 scanBgImages, 39 scanFgImages.
+
+**Never used** (OTP, fuse, sensor memory or unknown writes; irreversible): 55 setOTPFormat, 58 phoneCalibrationSC, 61 memoryTest, 12 calibrationWrite, 44 BgeDeleteAll, 86 forceResetRecovery, 16, 26, 43, 62, 64, 67, 72, 74, 77, 78, 999, 1101, 1106.
+
+Run 1 (read-only): `open`, then 0, 34, 46, 357, 29, 22, 11, 1. Run 2, after the input struct of 20 is known: 38, then 20.
+
 ## 2j. F5f: calibration inside enrollment (Mark, 2026-12-21)
 
 Mark wants no separate step: the calibration runs on its own when a finger is added, as on stock. Once F5e shows the call works, it moves into the bridge: on `ENROLL`, before the session's enroll, the bridge calls `IFingerprintExt.onPreEnroll` and waits for its callback (finished: go on; error: `ERROR` to fprintd with the code, nothing enrolled). Stock calls it before every enrollment and lets the HAL decide whether work is needed, so the bridge does the same, per device (`--pre-enroll CODE` from the runner's komodo case; other phones don't pass it). fprintd and the lock screen see only a slightly longer first enrollment. `omamobile-fp-calib` stays as the diagnostic tool.
