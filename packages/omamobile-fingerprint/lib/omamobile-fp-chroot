@@ -694,6 +694,7 @@ setup() {
   bind "$SHIM" "$ROOT/omamobile/omamobile-fp-shim.so" ro
   [[ -x $BRIDGE ]] && bind "$BRIDGE" "$ROOT/omamobile/omamobile-fp-bridge" ro
   [[ -x $CALIB ]] && bind "$CALIB" "$ROOT/omamobile/omamobile-fp-calib" ro
+  [[ -x ${CALIB%/*}/omamobile-fp-qfp ]] && bind "${CALIB%/*}/omamobile-fp-qfp" "$ROOT/omamobile/omamobile-fp-qfp" ro
   setup_dev "$sg"
   setup_sys
   setup_data

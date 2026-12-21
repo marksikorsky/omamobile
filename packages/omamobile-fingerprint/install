@@ -31,6 +31,9 @@ install -Dm755 prebuilt/omamobile-fp-bridge "$l/omamobile-fp-bridge"
 if [[ -f prebuilt/omamobile-fp-calib ]]; then
   install -Dm755 prebuilt/omamobile-fp-calib "$l/omamobile-fp-calib"
 fi
+if [[ -f prebuilt/omamobile-fp-qfp ]]; then
+  install -Dm755 prebuilt/omamobile-fp-qfp "$l/omamobile-fp-qfp"
+fi
 # r8q (Samsung Galaxy S20 FE) prebuilts: built by the owner from their own
 # vendor image via fingerprint/Makefile.r8q, never committed; staged only when
 # present in prebuilt/.
