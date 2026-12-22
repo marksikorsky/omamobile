@@ -1,0 +1,153 @@
+[   43.213131] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x18001fe0, 10240 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   44.092301] s5kgn1 4-003d: streaming 8160x6144: mode_select 1, frame_count 255 -> 1 in 100 ms, mclk 24576000 Hz; frame_length 6326, exposure 6310, analogue gain 0x20
+[   44.517739] gs201-csis 1c040000.csis: stopped: FS 11 FE 10 link errors 21 (last 0x00000008), WDMA done 11 errors 0 (last 0x00000000), dropped 0, missed frame ends 0
+[   47.634728] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x18001fe0, 10240 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   48.516276] s5kgn1 4-003d: streaming 8160x6144: mode_select 1, frame_count 255 -> 1 in 100 ms, mclk 24576000 Hz; frame_length 6326, exposure 6310, analogue gain 0x20
+[   48.941092] gs201-csis 1c040000.csis: stopped: FS 11 FE 10 link errors 21 (last 0x00000008), WDMA done 11 errors 0 (last 0x00000000), dropped 0, missed frame ends 0
+[   52.052766] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x18001fe0, 10240 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   52.936252] s5kgn1 4-003d: streaming 8160x6144: mode_select 1, frame_count 255 -> 1 in 100 ms, mclk 24576000 Hz; frame_length 6326, exposure 6310, analogue gain 0x20
+[   53.358886] gs201-csis 1c040000.csis: stopped: FS 11 FE 10 link errors 21 (last 0x00000008), WDMA done 11 errors 0 (last 0x00000000), dropped 0, missed frame ends 0
+[   60.940480] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   61.735999] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11270, exposure 11254, analogue gain 0x20
+[   64.797722] gs201-csis 1c040000.csis: stopped: FS 93 FE 93 link errors 186 (last 0x00000008), WDMA done 92 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[   64.904698] gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   65.100524] imx386 1-001a: streaming 2016x1512: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 7274, exposure 7264, analogue gain 0, digital gain 0x100, test pattern 0
+[   67.798802] gs201-csis 1c050000.csis: stopped: FS 83 FE 83 link errors 166 (last 0x00000008), WDMA done 81 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[   67.955823] gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   68.192647] imx386 1-001a: streaming 4032x3024: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+[   68.444685] gs201-csis 1c050000.csis: stopped: FS 10 FE 9 link errors 19 (last 0x00000008), WDMA done 8 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[   68.517120] gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   68.748714] imx386 1-001a: streaming 2016x1512: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 7275, exposure 7256, analogue gain 480, digital gain 0x100, test pattern 0
+[   71.808843] gs201-csis 1c050000.csis: stopped: FS 93 FE 93 link errors 186 (last 0x00000008), WDMA done 91 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[   71.911847] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   72.828458] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11270, exposure 11254, analogue gain 0x200
+[   75.796576] gs201-csis 1c040000.csis: stopped: FS 91 FE 91 link errors 182 (last 0x00000008), WDMA done 90 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[   75.930118] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   76.844278] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[   77.332868] gs201-csis 1c040000.csis: stopped: FS 16 FE 16 link errors 32 (last 0x00000008), WDMA done 15 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[   77.406513] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   78.312322] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11271, exposure 11254, analogue gain 0x200
+[   79.803927] gs201-csis 1c040000.csis: stopped: FS 46 FE 46 link errors 92 (last 0x00000008), WDMA done 45 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[   80.033800] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   80.956240] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[   83.915901] gs201-csis 1c040000.csis: stopped: FS 90 FE 90 link errors 180 (last 0x00000008), WDMA done 62 errors 0 (last 0x00000000), dropped 29, missed frame ends 0
+[   84.286605] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x18001fe0, 10240 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   85.224235] s5kgn1 4-003d: streaming 8160x6144: mode_select 1, frame_count 255 -> 1 in 100 ms, mclk 24576000 Hz; frame_length 6326, exposure 5054, analogue gain 0x200
+[   85.667482] gs201-csis 1c040000.csis: stopped: FS 12 FE 11 link errors 23 (last 0x00000008), WDMA done 3 errors 0 (last 0x00000000), dropped 10, missed frame ends 0
+[   85.797344] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   86.620006] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[   91.971174] gs201-csis 1c040000.csis: stopped: FS 162 FE 162 link errors 324 (last 0x00000008), WDMA done 109 errors 0 (last 0x00000000), dropped 54, missed frame ends 0
+[   92.338335] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x18001fe0, 10240 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   93.268243] s5kgn1 4-003d: streaming 8160x6144: mode_select 1, frame_count 255 -> 1 in 100 ms, mclk 24576000 Hz; frame_length 6326, exposure 5054, analogue gain 0x200
+[   93.711261] gs201-csis 1c040000.csis: stopped: FS 12 FE 11 link errors 23 (last 0x00000008), WDMA done 3 errors 0 (last 0x00000000), dropped 10, missed frame ends 0
+[   93.841432] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   94.728304] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[   95.981284] gs201-csis 1c040000.csis: stopped: FS 39 FE 39 link errors 78 (last 0x00000008), WDMA done 26 errors 0 (last 0x00000000), dropped 14, missed frame ends 0
+[   96.071862] gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[   96.228175] imx386 0-0033: streaming 2016x1512: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 7274, exposure 7264, analogue gain 0, digital gain 0x100, test pattern 0
+[   99.861915] gs201-csis 1c060000.csis: stopped: FS 111 FE 110 link errors 221 (last 0x00000008), WDMA done 109 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[   99.980323] gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  100.135977] imx386 0-0033: streaming 4032x3024: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+[  100.391913] gs201-csis 1c060000.csis: stopped: FS 10 FE 9 link errors 19 (last 0x00000008), WDMA done 8 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  100.486202] gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  100.640107] imx386 0-0033: streaming 2016x1512: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 7275, exposure 7256, analogue gain 480, digital gain 0x100, test pattern 0
+[  103.863451] gs201-csis 1c060000.csis: stopped: FS 98 FE 98 link errors 196 (last 0x00000008), WDMA done 96 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  104.038333] gs201-csis 1c0a0000.csis: LoCH 0 on: link 6, CTL 0x06000200 RESOL 0x0ab00f00, 4800 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  104.220693] imx386 2-001a: streaming 3840x2736: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 0, digital gain 0x100, test pattern 0
+[  116.961425] gs201-csis 1c0a0000.csis: stopped: FS 380 FE 380 link errors 760 (last 0x00000008), WDMA done 305 errors 0 (last 0x00000000), dropped 76, missed frame ends 0
+[  117.568086] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  118.424092] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11270, exposure 11254, analogue gain 0x200
+[  121.449123] gs201-csis 1c040000.csis: stopped: FS 92 FE 92 link errors 184 (last 0x00000008), WDMA done 91 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  121.530765] gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  121.772455] imx386 1-001a: streaming 2016x1512: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 7274, exposure 7264, analogue gain 480, digital gain 0x100, test pattern 0
+[  124.437278] gs201-csis 1c050000.csis: stopped: FS 82 FE 82 link errors 164 (last 0x00000008), WDMA done 80 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  124.579546] gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  124.812474] imx386 1-001a: streaming 4032x3024: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+[  125.130802] gs201-csis 1c050000.csis: stopped: FS 12 FE 11 link errors 23 (last 0x00000008), WDMA done 9 errors 0 (last 0x00000000), dropped 4, missed frame ends 0
+[  125.252755] gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  125.496617] imx386 1-001a: streaming 2016x1512: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 7275, exposure 7256, analogue gain 480, digital gain 0x100, test pattern 0
+[  128.437945] gs201-csis 1c050000.csis: stopped: FS 90 FE 90 link errors 180 (last 0x00000008), WDMA done 88 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  128.517374] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  129.404247] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11270, exposure 11254, analogue gain 0x200
+[  132.437790] gs201-csis 1c040000.csis: stopped: FS 93 FE 93 link errors 186 (last 0x00000008), WDMA done 92 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  132.597503] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  133.500233] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[  134.193367] gs201-csis 1c040000.csis: stopped: FS 22 FE 22 link errors 44 (last 0x00000008), WDMA done 21 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  134.298564] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  135.192220] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11271, exposure 11254, analogue gain 0x200
+[  136.450708] gs201-csis 1c040000.csis: stopped: FS 39 FE 39 link errors 78 (last 0x00000008), WDMA done 38 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  136.628923] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  137.524251] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[  140.516271] gs201-csis 1c040000.csis: stopped: FS 91 FE 91 link errors 182 (last 0x00000008), WDMA done 62 errors 0 (last 0x00000000), dropped 30, missed frame ends 0
+[  140.810434] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x18001fe0, 10240 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  141.712200] s5kgn1 4-003d: streaming 8160x6144: mode_select 1, frame_count 255 -> 1 in 100 ms, mclk 24576000 Hz; frame_length 6326, exposure 5054, analogue gain 0x200
+[  142.132546] gs201-csis 1c040000.csis: stopped: FS 11 FE 10 link errors 21 (last 0x00000008), WDMA done 3 errors 0 (last 0x00000000), dropped 9, missed frame ends 0
+[  142.234449] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  143.035973] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[  148.525927] gs201-csis 1c040000.csis: stopped: FS 166 FE 166 link errors 332 (last 0x00000008), WDMA done 113 errors 0 (last 0x00000000), dropped 54, missed frame ends 0
+[  148.825772] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x18001fe0, 10240 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  149.736168] s5kgn1 4-003d: streaming 8160x6144: mode_select 1, frame_count 255 -> 1 in 100 ms, mclk 24576000 Hz; frame_length 6326, exposure 5054, analogue gain 0x200
+[  150.158360] gs201-csis 1c040000.csis: stopped: FS 11 FE 10 link errors 21 (last 0x00000008), WDMA done 3 errors 0 (last 0x00000000), dropped 9, missed frame ends 0
+[  150.296551] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  151.165108] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[  152.562035] gs201-csis 1c040000.csis: stopped: FS 43 FE 43 link errors 86 (last 0x00000008), WDMA done 29 errors 0 (last 0x00000000), dropped 15, missed frame ends 0
+[  152.705281] gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  152.864087] imx386 0-0033: streaming 2016x1512: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 7274, exposure 7264, analogue gain 480, digital gain 0x100, test pattern 0
+[  156.455921] gs201-csis 1c060000.csis: stopped: FS 109 FE 109 link errors 218 (last 0x00000008), WDMA done 107 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  156.531086] gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  156.687928] imx386 0-0033: streaming 4032x3024: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+[  156.936176] gs201-csis 1c060000.csis: stopped: FS 10 FE 9 link errors 19 (last 0x00000008), WDMA done 8 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  157.040022] gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  157.196031] imx386 0-0033: streaming 2016x1512: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 7275, exposure 7256, analogue gain 480, digital gain 0x100, test pattern 0
+[  160.450524] gs201-csis 1c060000.csis: stopped: FS 99 FE 99 link errors 198 (last 0x00000008), WDMA done 97 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  160.648665] gs201-csis 1c0a0000.csis: LoCH 0 on: link 6, CTL 0x06000200 RESOL 0x0ab00f00, 4800 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  160.828554] imx386 2-001a: streaming 3840x2736: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+[  173.532667] gs201-csis 1c0a0000.csis: stopped: FS 379 FE 379 link errors 758 (last 0x00000008), WDMA done 305 errors 0 (last 0x00000000), dropped 75, missed frame ends 0
+[  174.136696] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  174.968113] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11270, exposure 11254, analogue gain 0x200
+[  178.003989] gs201-csis 1c040000.csis: stopped: FS 93 FE 93 link errors 186 (last 0x00000008), WDMA done 92 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  178.114136] gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  178.348468] imx386 1-001a: streaming 2016x1512: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 7274, exposure 7264, analogue gain 480, digital gain 0x100, test pattern 0
+[  181.003737] gs201-csis 1c050000.csis: stopped: FS 81 FE 81 link errors 162 (last 0x00000008), WDMA done 79 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  181.100630] gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  181.336474] imx386 1-001a: streaming 4032x3024: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+[  181.596009] gs201-csis 1c050000.csis: stopped: FS 10 FE 9 link errors 19 (last 0x00000008), WDMA done 8 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  181.680662] gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  181.920566] imx386 1-001a: streaming 2016x1512: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 7275, exposure 7256, analogue gain 480, digital gain 0x100, test pattern 0
+[  185.013567] gs201-csis 1c050000.csis: stopped: FS 94 FE 94 link errors 188 (last 0x00000008), WDMA done 93 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  185.111330] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  185.948236] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11270, exposure 11254, analogue gain 0x200
+[  189.009467] gs201-csis 1c040000.csis: stopped: FS 93 FE 93 link errors 186 (last 0x00000008), WDMA done 92 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  189.173375] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  190.024203] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[  190.609373] gs201-csis 1c040000.csis: stopped: FS 19 FE 19 link errors 38 (last 0x00000008), WDMA done 18 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  190.681244] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  191.532553] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11271, exposure 11254, analogue gain 0x200
+[  193.025165] gs201-csis 1c040000.csis: stopped: FS 46 FE 46 link errors 92 (last 0x00000008), WDMA done 45 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  193.196633] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  194.032277] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[  197.143015] gs201-csis 1c040000.csis: stopped: FS 95 FE 95 link errors 190 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 32, missed frame ends 0
+[  197.440770] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x18001fe0, 10240 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  198.276066] s5kgn1 4-003d: streaming 8160x6144: mode_select 1, frame_count 255 -> 1 in 100 ms, mclk 24576000 Hz; frame_length 6326, exposure 5054, analogue gain 0x200
+[  198.704872] gs201-csis 1c040000.csis: stopped: FS 12 FE 11 link errors 23 (last 0x00000008), WDMA done 3 errors 0 (last 0x00000000), dropped 9, missed frame ends 0
+[  199.000721] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  199.760035] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[  205.166187] gs201-csis 1c040000.csis: stopped: FS 164 FE 163 link errors 327 (last 0x00000008), WDMA done 109 errors 0 (last 0x00000000), dropped 55, missed frame ends 0
+[  205.481013] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x18001fe0, 10240 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  206.348224] s5kgn1 4-003d: streaming 8160x6144: mode_select 1, frame_count 255 -> 1 in 100 ms, mclk 24576000 Hz; frame_length 6326, exposure 5054, analogue gain 0x200
+[  206.766634] gs201-csis 1c040000.csis: stopped: FS 11 FE 11 link errors 22 (last 0x00000008), WDMA done 3 errors 0 (last 0x00000000), dropped 9, missed frame ends 0
+[  206.910184] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  207.696339] s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 10586, exposure 10569, analogue gain 0x200
+[  209.146054] gs201-csis 1c040000.csis: stopped: FS 45 FE 45 link errors 90 (last 0x00000008), WDMA done 30 errors 0 (last 0x00000000), dropped 16, missed frame ends 0
+[  209.290102] gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  209.448134] imx386 0-0033: streaming 2016x1512: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 7274, exposure 7264, analogue gain 480, digital gain 0x100, test pattern 0
+[  213.024453] gs201-csis 1c060000.csis: stopped: FS 109 FE 109 link errors 218 (last 0x00000008), WDMA done 108 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  213.154217] gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  213.312063] imx386 0-0033: streaming 4032x3024: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+[  213.562590] gs201-csis 1c060000.csis: stopped: FS 10 FE 9 link errors 19 (last 0x00000008), WDMA done 8 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  213.652162] gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x05e807e0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  213.812073] imx386 0-0033: streaming 2016x1512: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 7275, exposure 7256, analogue gain 480, digital gain 0x100, test pattern 0
+[  217.035386] gs201-csis 1c060000.csis: stopped: FS 98 FE 98 link errors 196 (last 0x00000008), WDMA done 96 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  217.192772] gs201-csis 1c0a0000.csis: LoCH 0 on: link 6, CTL 0x06000200 RESOL 0x0ab00f00, 4800 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  217.372724] imx386 2-001a: streaming 3840x2736: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+[  230.121803] gs201-csis 1c0a0000.csis: stopped: FS 381 FE 380 link errors 761 (last 0x00000008), WDMA done 305 errors 0 (last 0x00000000), dropped 77, missed frame ends 0
