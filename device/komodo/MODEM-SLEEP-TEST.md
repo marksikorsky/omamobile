@@ -179,6 +179,13 @@ roaming, Wi-Fi off. Logs are the attended runs' own (not in the tree).
   brcmfmac logged four query timeouts; the next line was `PM: suspend
   entry (s2idle)` and the boot ended there. The phone restarted by itself
   68 s later (no oops, no pstore). Not seen in S2's 44 sleeps or B's 28.
-  Suspects, unproven: brcmfmac's suspend against a Wi-Fi chip that had
-  stopped answering, or risk 1's link power-on hang. The gauge has no
+  Reading (2026-12-22, not proven): the Wi-Fi stall WIFI-SLEEP.md describes.
+  A sleep at 17:46:29 was refused at once (the modem's wake line), so
+  brcmfmac went to D3 and took its hot resume; from 2 s later every query
+  to the chip timed out, as in that incident, and the next sleep, with the
+  driver still bound to a chip that no longer answered, never woke. The
+  modem's link came up and went down cleanly in between. Turning the radio
+  off doesn't unbind brcmfmac. The opt-in hook `bringup/komodo-wifi-sleep`
+  (detach the Wi-Fi PCIe host before a sleep, bind it after) avoids that
+  path; with sleep on in daily use it belongs on the phone. The gauge has no
   `charge_counter` (modem-sleep-power.sh's "charge used" stays empty).
