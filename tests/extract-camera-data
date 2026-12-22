@@ -419,6 +419,52 @@ check("descriptor width checked", lambda: refuses(lambda: transaction(0x58, widt
 check("descriptor block checked", lambda: refuses(lambda: transaction(0x58, block=2)), True)
 
 
+# The Pixel 9 Pro XL's main camera: a size listed again at a link rate the
+# output PLL doesn't give is left out, not fatal, and the full quad Bayer
+# array is written only on request. Synthetic 16-bit timing: 6400 x 4096
+# at 30 fps, a 983.04 MHz output PLL on three trios.
+def gnk_mode(size, tput=round(1966080000 * 3 * 16 / 70), fps=30):
+    w, h = size
+    addr = len(records)
+    rec = bytearray(1432)
+    struct.pack_into("<ffII", rec, 0, 10, fps, w, h)
+    struct.pack_into("<I4xI", rec, 0x150, 786432000, tput)
+    records.extend(rec)
+    regs = {0x034C: w, 0x034E: h, 0x0340: 4096, 0x0342: 6400,
+            0x030E: 1, 0x0310: 40, 0x0312: 1, 0x0900: 0x0122}
+    part = dict(tool.SAMSUNG_PARTS["s5kgnk"], rec=(1432, 0x150))
+    return tool.samsung_mode_info(image, [], addr, [(r, v, 0) for r, v in regs.items()], part)
+
+
+check("S5KGNK part: model, file, GRBG",
+      lambda: [tool.SAMSUNG_PARTS["s5kgnk"][k] for k in ("chip", "out", "bayer")],
+      [0x08EF, "s5kgnk-main.bin", 1])
+check("S5KGNK mode: size, rate and link from the record and the PLL",
+      lambda: [gnk_mode((4080, 3072))[k] for k in ("width", "height", "pixel_rate", "rate_hz")],
+      [4080, 3072, 786432000, 1966080000])
+check("S5KGNK mode at a link the PLL doesn't give is left out",
+      lambda: gnk_mode((4080, 3072), tput=round(1600000000 * 3 * 16 / 70)), None)
+check("S5KGNK frame rate 2 % off the record's is accepted",
+      lambda: gnk_mode((4080, 3072), fps=30.6) is not None, True)
+check("S5KGNK frame rate 5 % off the record's is refused",
+      lambda: refuses(lambda: gnk_mode((4080, 3072), fps=31.5)), True)
+check("another part still refuses a link the PLL doesn't give",
+      lambda: refuses(lambda: tool.samsung_mode_info(
+          image, [], 0, [(r, v, 0) for r, v in {
+              0x034C: 4032, 0x034E: 3024, 0x0340: 4096, 0x0342: 6400,
+              0x030E: 1, 0x0310: 33, 0x0312: 1}.items()],
+          dict(tool.SAMSUNG_PARTS["s5kgn8"], rec=(1432, 0x150), link_rec=0x158))), True)
+quad = [({"width": w, "height": h},) for w, h in
+        ((4080, 3072), (8160, 4576), (2032, 1536), (8160, 6144))]
+sizes = lambda modes: [(m[0]["width"], m[0]["height"]) for m in modes]
+check("quad Bayer modes are left out by default",
+      lambda: sizes(tool.samsung_quad_bayer(quad, 8000, False)),
+      [(4080, 3072), (2032, 1536)])
+check("--quad-bayer adds the full array alone, last",
+      lambda: sizes(tool.samsung_quad_bayer(quad, 8000, True)),
+      [(4080, 3072), (2032, 1536), (8160, 6144)])
+
+
 # These synthetic C-PHY operations have one lane. The renamed calls should
 # produce the same operations as the original layout, with no mixed layouts.
 def phy_layout(write, update):

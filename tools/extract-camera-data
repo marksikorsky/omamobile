@@ -50,6 +50,7 @@ Usage:
   tools/extract-camera-data --hal ... --sensor imx386|s5kgn1|s5k3j1|s5kgm5|imx712|s5kgn8|none [-o OUT]
       [--phy-output OUT | --no-phy] [--with-pd] [--list]
   tools/extract-camera-data --hal ... --sensor imx858-uw|imx858-front|imx858-tele [-d DIR]
+  tools/extract-camera-data --hal ... --sensor s5kgnk [--quad-bayer] [-d DIR]
 The Pixel 9a's ultrawide, a Sony IMX712 (imx712-uw.bin), is found the same
 way as the Samsung parts (its driver's virtual table) and written as data
 file version 1; give it with --sensor imx712 --no-phy. Its main camera, a
@@ -61,6 +62,14 @@ On Pixel 9 Pro XL, name each IMX858 separately. The two rear IMX858
 entries have identical mode lists in the checked HAL. The front sensor
 has its own initialization and crops. Only the ultrawide's Bayer order
 has been checked on hardware. Extracting data does not enable a camera.
+
+Its main camera, a Samsung S5KGNK (s5kgnk-main.bin, data file version 2),
+is found as the S5KGN8 is: --sensor s5kgnk --no-phy. The HAL's 50 MP
+modes read out the quad Bayer array as it is, 2x2 blocks of one colour,
+which whatever reads the frames has to remosaic; the file has only the
+binned modes unless --quad-bayer adds the full array (8160x6144). Checked
+against the camera HAL of CP4A.261105.040.A1 (liblyric_hwl.so sha256
+c44fc085...): four files and the PHY file.
 
 Without --sensor it writes all four sensors' files and the PHY file into
 DIR; install them in /usr/lib/firmware/omamobile/camera/.
@@ -707,6 +716,21 @@ SAMSUNG_PARTS = {
                    out="s5kgn8-main.bin",
                    reset=[(0xFCFC, 0x4000), (0x6010, 0x0001)],
                    rec=(1264, 0x148), link_rec=0x150, trios=3),
+    # The Pixel 9 Pro XL's main camera (stock sensor-boitata), model 0x08EF.
+    # Its settings object is built away from the driver, next to those of
+    # other cameras that the driver's selectors don't fit ("built"); its
+    # own has the most modes. The records are November's 1432 bytes with
+    # the link's raw10 throughput at 0x158. The HAL lists some sizes again
+    # at a lower link rate that the output PLL registers of the list don't
+    # give: those are left out ("link_optional"), and one of them names 60
+    # fps for 61.2 ("fps_tolerance"). The 8160-wide modes read out the
+    # 2x2 colour blocks of the quad Bayer array, which needs a remosaic:
+    # they are left out unless --quad-bayer asks for the full array.
+    # GRBG [V: the colour bars on the Pixel 9 Pro XL]
+    "s5kgnk": dict(chip=0x08EF, bayer=1, again=(0x20, 0x200), margin=16,
+                   out="s5kgnk-main.bin", reset=[], built=True,
+                   link_rec=0x158, trios=3, link_optional=True,
+                   fps_tolerance=40, quad_bayer_width=8000),
 }
 SAMSUNG_THIS_SIZE = 0x4000
 SAMSUNG_PAGE = 0xFCFC           # direct-access page; 0x4000 holds the CCS registers
@@ -741,7 +765,7 @@ def samsung_delegate(emu, fn):
     return ((w[1] >> 10) & 0xFFF) * 8, ((w[3] >> 10) & 0xFFF) * 8
 
 
-def samsung_providers(emu, near, holder_off):
+def samsung_providers(emu, near, holder_off, built=False):
     """Virtual tables of the settings objects handed to the driver's
     constructor: the constructor stores its argument at holder_off, and its
     callers allocate the 8-byte object just before ('mov w0, #8; bl
@@ -780,8 +804,8 @@ def samsung_providers(emu, near, holder_off):
                 continue
             page = adrp_page(words[j], text + 4 * j)
             found.append(page + ((add[0] >> 10) & 0xFFF) + 0x10)
-    if not found:
-        found = _samsung_providers_built(emu, words, text, ctors)
+    if not found or built:
+        found += _samsung_providers_built(emu, words, text, ctors)
     return sorted(set(found))
 
 
@@ -925,7 +949,7 @@ def samsung_ccs(regs, page=SAMSUNG_CCS_PAGE):
     return view, page
 
 
-def samsung_candidates(emu, chip, rec_size=SAMSUNG_REC_SIZE, name=None):
+def samsung_candidates(emu, chip, rec_size=SAMSUNG_REC_SIZE, name=None, built=False):
     """(init, [(record address, mode list)], stride) per driver variant."""
     fn = samsung_model_fn(emu, chip)
     tables = gn1_vtables(emu, fn)
@@ -940,7 +964,7 @@ def samsung_candidates(emu, chip, rec_size=SAMSUNG_REC_SIZE, name=None):
         calls, out = [], []
         if di and dm and di[0] == dm[0]:
             if di[0] not in providers:
-                providers[di[0]] = samsung_providers(emu, fn, di[0])
+                providers[di[0]] = samsung_providers(emu, fn, di[0], built)
             for pvt in providers[di[0]]:
                 obj = emu._alloc(64)
                 emu.uc.mem_write(obj, struct.pack("<Q", pvt))
@@ -996,7 +1020,7 @@ def samsung_mode_info(emu, init, rec, regs, part=None):
         return None
     pixel_rate = struct.unpack("<I", emu.read(rec + pr_off, 4))[0]
     fps = pixel_rate / (fll * llp)
-    if not 5 <= fps <= 480:
+    if not 5 <= fps <= 500:
         die(f"mode {w}x{h}: pixel rate {pixel_rate} gives {fps:.1f} fps: "
             "unknown HAL version")
     rate_hz = EXCK_HZ * mult // pre // post
@@ -1004,7 +1028,8 @@ def samsung_mode_info(emu, init, rec, regs, part=None):
         # the record's first words: its minimum and maximum frame rate
         # (floats) and its output size [HAL layout]
         _, max_fps, rw, rh = struct.unpack("<ffII", emu.read(rec, 16))
-        if (rw, rh) != (w, h) or not abs(max_fps - fps) <= fps / 200:
+        if (rw, rh) != (w, h) or \
+                not abs(max_fps - fps) <= fps / p.get("fps_tolerance", 200):
             die(f"mode {w}x{h}: the record says {rw}x{rh} at {max_fps:.2f} fps, "
                 f"the registers {fps:.2f}: unknown HAL version")
     if "link_rec" in p:
@@ -1015,6 +1040,10 @@ def samsung_mode_info(emu, init, rec, regs, part=None):
                 rate_hz *= k
                 break
         else:
+            if p.get("link_optional"):
+                print(f"  left out: {w}x{h} at {fps:.1f} fps, whose record's link "
+                      f"({sym / 1e6:.1f} Msps a trio) the output PLL doesn't give")
+                return None
             die(f"mode {w}x{h}: the record's link ({sym / 1e6:.1f} Msps a trio) "
                 f"doesn't match the output PLL ({rate_hz / 1e6:.1f} MHz): "
                 "unknown HAL version")
@@ -1026,7 +1055,7 @@ def build_samsung(hal, part):
     p = SAMSUNG_PARTS[part]
     emu = Emu(hal)
     cands = samsung_candidates(emu, p["chip"], p.get("rec", (SAMSUNG_REC_SIZE,))[0],
-                               part.upper())
+                               part.upper(), p.get("built", False))
     cands = [c for c in cands if len(c[0]) >= 100]
     if not cands:
         die(f"{part}: init and mode lists not found")
@@ -1951,10 +1980,23 @@ def run_s5kgn1(hal, args, out):
         print(f"wrote {out}: install as {FW_DIR}/s5kgn1-main.bin")
 
 
+def samsung_quad_bayer(modes, width, full):
+    """Without full, the modes narrower than width (the binned ones). With
+    it, also the largest of the others: the whole array, read out as 2x2
+    blocks of one colour."""
+    binned = [m for m in modes if m[0]["width"] < width]
+    rest = [m for m in modes if m[0]["width"] >= width]
+    if not full or not rest:
+        return binned
+    return binned + [max(rest, key=lambda m: m[0]["width"] * m[0]["height"])]
+
+
 def run_samsung(hal, args, out, part):
     p = SAMSUNG_PARTS[part]
     init, modes, _, _ = build_samsung(hal, part)
     modes = samsung_dedupe(modes)
+    if "quad_bayer_width" in p:
+        modes = samsung_quad_bayer(modes, p["quad_bayer_width"], args.quad_bayer)
     print(f"{part.upper()} init: {len(init)} register writes")
     for info, regs, _ in modes:
         # [I] D-PHY: the output PLL is the lane bit rate; C-PHY: the trio
@@ -2065,6 +2107,7 @@ SENSORS = {
     "s5k3j1": ("s5k3j1-front.bin", lambda h, a, o: run_samsung(h, a, o, "s5k3j1")),
     "s5kgm5": ("s5kgm5-tele.bin", lambda h, a, o: run_samsung(h, a, o, "s5kgm5")),
     "s5kgn8": ("s5kgn8-main.bin", lambda h, a, o: run_samsung(h, a, o, "s5kgn8")),
+    "s5kgnk": ("s5kgnk-main.bin", lambda h, a, o: run_samsung(h, a, o, "s5kgnk")),
 
     "imx712": ("imx712-uw.bin", run_imx712),
     "lynx-imx712": ("lynx-imx712.bin", run_lynx),
@@ -2090,7 +2133,8 @@ def main():
                     "Pro); imx712 and s5kgn8 are the Pixel 9a ultrawide and "
                     "main cameras; lynx-imx712 and lynx-imx787 are the Pixel 7a "
                     "front/ultrawide and main cameras; imx858-uw, imx858-front "
-                    "and imx858-tele are for Pixel 9 Pro XL; none writes only "
+                    "and imx858-tele are for Pixel 9 Pro XL, and s5kgnk is its "
+                    "main camera; none writes only "
                     "the DC-PHY file")
     ap.add_argument("-o", "--output", help="the sensor's data file (one sensor only)")
     ap.add_argument("-d", "--dir", default=".",
@@ -2108,6 +2152,10 @@ def main():
                     "the APEX with --apex)")
     ap.add_argument("--with-pd", action="store_true",
                     help="imx386: the init settings with phase detection on (default off)")
+    ap.add_argument("--quad-bayer", action="store_true",
+                    help="s5kgnk: also the 50 MP full-array mode, which reads out "
+                    "2x2 blocks of one colour and needs a remosaic (default: "
+                    "the binned modes only)")
     ap.add_argument("--list", action="store_true", help="only print what was found")
     args = ap.parse_args()
     os.makedirs(args.dir, exist_ok=True)
