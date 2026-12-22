@@ -1,0 +1,1 @@
+Dec 22 15:21:54 marcus-phone omamobile-komodo-modem-up[835]: omamobile-komodo-modem-up: sleep with the modem up allowed by the sleep policy (attended test): no inhibitor this boot

@@ -1,0 +1,11 @@
+2026-12-22T15:24:54-03:00 runner start CAP=bash /root/modem-sleep-capture.sh SLEEPTOG=1
+2026-12-22T15:25:09-03:00 wifi off rc=0
+2026-12-22T15:25:10-03:00 data after 1 tries: dev=rmnet0
+2026-12-22T15:25:10-03:00 defaults: dev rmnet0 dev usb0 
+2026-12-22T15:25:10-03:00 sleep toggle on
+ok
+{"locked":true,"requested":true,"pending":false,"sessionLocked":true,"secure":true,"realScreens":1,"passwordPam":true,"fingerprint":true,"fingerprintUnavailable":false,"authenticating":false,"lastEvent":"secure=true","lastEventAt":"2026-12-22T18:22:17.387Z"}
+2026-12-22T15:25:11-03:00 capture started rc=0
+2026-12-22T16:05:41-03:00 capture active=active suspend_success=44
+2026-12-22T16:05:41-03:00 sleep toggle off
+2026-12-22T16:05:41-03:00 wifi on rc=0

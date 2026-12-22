@@ -1,0 +1,5143 @@
+start 2026-12-22T15:25:11-03:00 kernel 7.3.0-rc6-omamobile-komodo-tfp wakes=10 sleep=60s max=2700s iface=rmnet0 ufs=0 d0=0
+policy: omamobile-modem: the phone may sleep with the modem up (the device declares it verified, MODEM-PLAN M6; the kernel refuses a sleep early while the link is up)
+params: keep_link_up=0 elbi_order=2 wdt_keep_in_suspend=N mem_sleep=[s2idle] deep
+--- baseline 2026-12-22T15:25:11-03:00
+suspend_stats success=0 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3168 tail:3168 size:4096 skbs:0, rx head:2488 tail:2488 size:4096 skbs:0
+NORM_RAW: tx head:50096 tail:50096 size:2084864 skbs:0, rx head:1219152 tail:1219152 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:5/6/6
+  pass:6 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum6
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:28/28
+  pass:25
+  fail: buff_full:0 inactive:0
+  total:28
+[irqs]
+89: 0 gs201-pcie-cp
+94: 158 cp2ap_wakeup
+99: 0 bwctrl
+100: 2884 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 6
+tx packets 28 dropped 0
+[route] defaults: dev rmnet0 metric 700 ; dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+check ping=3 received
+--- baseline after ping 2026-12-22T15:25:14-03:00
+suspend_stats success=0 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3168 tail:3168 size:4096 skbs:0, rx head:2488 tail:2488 size:4096 skbs:0
+NORM_RAW: tx head:50096 tail:50096 size:2084864 skbs:0, rx head:1219152 tail:1219152 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:8/9/9
+  pass:9 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum9
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:31/31
+  pass:28
+  fail: buff_full:0 inactive:0
+  total:31
+[irqs]
+89: 0 gs201-pcie-cp
+94: 158 cp2ap_wakeup
+99: 0 bwctrl
+100: 2884 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 9
+tx packets 31 dropped 0
+[route] defaults: dev rmnet0 metric 700 ; dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 1 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:26:15-03:00
+suspend_stats success=1 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3360 tail:3360 size:4096 skbs:0, rx head:488 tail:488 size:4096 skbs:0
+NORM_RAW: tx head:50144 tail:50144 size:2084864 skbs:0, rx head:1219232 tail:1219232 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:8/9/9
+  pass:9 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum9
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:32/32
+  pass:29
+  fail: buff_full:0 inactive:0
+  total:32
+[irqs]
+89: 0 gs201-pcie-cp
+94: 167 cp2ap_wakeup
+99: 0 bwctrl
+100: 2895 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 9
+tx packets 32 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:25:17.242530 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:25:21.856494 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:25:21.910732 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:25:21.912588 cpif: ipc_open: umts_router (opened 1) by python3
+15:25:21.918287 cpif: ipc_release: umts_router (opened 0) by python3
+15:25:22.022471 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:25:26.230400 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:25:26.283222 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:25:27.838465 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:25:33.645196 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:25:33.746460 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:26:15.306720 cpif: s5100_pm_notifier: Suspend prepare
+15:26:15.342240 cpif: s5100_pm_notifier: Resume done
+15:26:15.356881 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:26:15.407670 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:26:15.424680 cpif: ipc_open: umts_router (opened 1) by python3
+15:26:15.438306 cpif: ipc_release: umts_router (opened 0) by python3
+15:26:15.550559 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 4  power-ons(cpbc): 4  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:26:18-03:00
+suspend_stats success=1 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3360 tail:3360 size:4096 skbs:0, rx head:488 tail:488 size:4096 skbs:0
+NORM_RAW: tx head:50144 tail:50144 size:2084864 skbs:0, rx head:1219232 tail:1219232 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:11/12/12
+  pass:12 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum12
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:35/35
+  pass:32
+  fail: buff_full:0 inactive:0
+  total:35
+[irqs]
+89: 0 gs201-pcie-cp
+94: 168 cp2ap_wakeup
+99: 0 bwctrl
+100: 2895 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 12
+tx packets 35 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 2 (cp2ap_wakeup, irq 94, alarm due -52 s ago) 2026-12-22T15:26:27-03:00
+suspend_stats success=2 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3360 tail:3360 size:4096 skbs:0, rx head:760 tail:760 size:4096 skbs:0
+NORM_RAW: tx head:51808 tail:51808 size:2084864 skbs:0, rx head:1321872 tail:1321872 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:11/12/12
+  pass:12 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum12
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:35/35
+  pass:32
+  fail: buff_full:0 inactive:0
+  total:35
+[irqs]
+89: 0 gs201-pcie-cp
+94: 171 cp2ap_wakeup
+99: 0 bwctrl
+100: 2949 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 12
+tx packets 35 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:26:15.306720 cpif: s5100_pm_notifier: Suspend prepare
+15:26:15.342240 cpif: s5100_pm_notifier: Resume done
+15:26:15.356881 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:26:15.407670 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:26:15.424680 cpif: ipc_open: umts_router (opened 1) by python3
+15:26:15.438306 cpif: ipc_release: umts_router (opened 0) by python3
+15:26:15.550559 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:26:16.514420 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:26:16.563259 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:26:20.398504 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:26:26.895314 cpif: s5100_pm_notifier: Suspend prepare
+15:26:26.900812 cpif: ap_wakeup_handler: cp2ap_wakeup work pending. gpio_val : 1
+15:26:26.935582 cpif: s5100_pm_notifier: Resume done
+15:26:26.935688 cpif: s5100_pm_notifier: cp2ap_wakeup work resume. gpio_val : 1
+15:26:26.983758 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:26:27.246561 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:26:30-03:00
+suspend_stats success=2 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3360 tail:3360 size:4096 skbs:0, rx head:760 tail:760 size:4096 skbs:0
+NORM_RAW: tx head:51808 tail:51808 size:2084864 skbs:0, rx head:1321872 tail:1321872 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:14/15/15
+  pass:15 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum15
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:38/38
+  pass:35
+  fail: buff_full:0 inactive:0
+  total:38
+[irqs]
+89: 0 gs201-pcie-cp
+94: 172 cp2ap_wakeup
+99: 0 bwctrl
+100: 2949 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 15
+tx packets 38 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 3 (5-0025, irq 70, alarm due -47 s ago) 2026-12-22T15:26:43-03:00
+suspend_stats success=3 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3360 tail:3360 size:4096 skbs:0, rx head:760 tail:760 size:4096 skbs:0
+NORM_RAW: tx head:51808 tail:51808 size:2084864 skbs:0, rx head:1321872 tail:1321872 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:14/15/15
+  pass:15 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum15
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:38/38
+  pass:35
+  fail: buff_full:0 inactive:0
+  total:38
+[irqs]
+89: 0 gs201-pcie-cp
+94: 173 cp2ap_wakeup
+99: 0 bwctrl
+100: 2949 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 15
+tx packets 38 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:26:27.246561 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:26:27.862283 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:26:27.906697 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:26:31.646410 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:26:42.931724 cpif: s5100_pm_notifier: Suspend prepare
+15:26:42.966755 cpif: s5100_pm_notifier: Resume done
+link-ups: 1  power-ons(cpbc): 1  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:26:46-03:00
+suspend_stats success=3 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3456 tail:3456 size:4096 skbs:0, rx head:1192 tail:1192 size:4096 skbs:0
+NORM_RAW: tx head:51832 tail:51832 size:2084864 skbs:0, rx head:1321912 tail:1321912 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:17/18/18
+  pass:18 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum18
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:41/41
+  pass:38
+  fail: buff_full:0 inactive:0
+  total:41
+[irqs]
+89: 0 gs201-pcie-cp
+94: 174 cp2ap_wakeup
+99: 0 bwctrl
+100: 2954 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 18
+tx packets 41 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 4 (cp2ap_wakeup, irq 94, alarm due -23 s ago) 2026-12-22T15:27:23-03:00
+suspend_stats success=4 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3552 tail:3552 size:4096 skbs:0, rx head:3312 tail:3312 size:4096 skbs:0
+NORM_RAW: tx head:51856 tail:51856 size:2084864 skbs:0, rx head:1321952 tail:1321952 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:17/18/18
+  pass:18 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum18
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:42/42
+  pass:39
+  fail: buff_full:0 inactive:0
+  total:42
+[irqs]
+89: 0 gs201-pcie-cp
+94: 176 cp2ap_wakeup
+99: 0 bwctrl
+100: 2960 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 18
+tx packets 42 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:26:43.846271 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:26:43.890869 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:26:45.390240 cpif: ipc_open: umts_router (opened 1) by python3
+15:26:45.392031 cpif: ipc_release: umts_router (opened 0) by python3
+15:26:47.654481 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:27:23.088424 cpif: s5100_pm_notifier: Suspend prepare
+15:27:23.107424 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:27:23.108146 cpif: ap_wakeup_handler: cp2ap_wakeup work pending. gpio_val : 1
+15:27:23.131269 cpif: s5100_pm_notifier: Resume done
+15:27:23.131550 cpif: s5100_pm_notifier: cp2ap_wakeup work resume. gpio_val : 1
+15:27:23.184253 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:27:23.226425 cpif: ipc_open: umts_router (opened 1) by python3
+15:27:23.226866 cpif: ipc_release: umts_router (opened 0) by python3
+link-ups: 2  power-ons(cpbc): 2  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:27:26-03:00
+suspend_stats success=4 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3552 tail:3552 size:4096 skbs:0, rx head:3312 tail:3312 size:4096 skbs:0
+NORM_RAW: tx head:51856 tail:51856 size:2084864 skbs:0, rx head:1321952 tail:1321952 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:20/21/21
+  pass:21 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum21
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:45/45
+  pass:42
+  fail: buff_full:0 inactive:0
+  total:45
+[irqs]
+89: 0 gs201-pcie-cp
+94: 176 cp2ap_wakeup
+99: 0 bwctrl
+100: 2960 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 21
+tx packets 45 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 5 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:28:27-03:00
+suspend_stats success=5 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3648 tail:3648 size:4096 skbs:0, rx head:3744 tail:3744 size:4096 skbs:0
+NORM_RAW: tx head:51880 tail:51880 size:2084864 skbs:0, rx head:1321992 tail:1321992 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:20/21/21
+  pass:21 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum21
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:45/45
+  pass:42
+  fail: buff_full:0 inactive:0
+  total:45
+[irqs]
+89: 0 gs201-pcie-cp
+94: 179 cp2ap_wakeup
+99: 0 bwctrl
+100: 2965 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 21
+tx packets 45 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:27:23.088424 cpif: s5100_pm_notifier: Suspend prepare
+15:27:23.107424 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:27:23.108146 cpif: ap_wakeup_handler: cp2ap_wakeup work pending. gpio_val : 1
+15:27:23.131269 cpif: s5100_pm_notifier: Resume done
+15:27:23.131550 cpif: s5100_pm_notifier: cp2ap_wakeup work resume. gpio_val : 1
+15:27:23.184253 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:27:23.226425 cpif: ipc_open: umts_router (opened 1) by python3
+15:27:23.226866 cpif: ipc_release: umts_router (opened 0) by python3
+15:27:27.898557 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:28:27.303870 cpif: s5100_pm_notifier: Suspend prepare
+15:28:27.342540 cpif: s5100_pm_notifier: Resume done
+15:28:27.398944 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:28:27.455001 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:28:27.486251 cpif: ipc_open: umts_router (opened 1) by python3
+15:28:27.490284 cpif: ipc_release: umts_router (opened 0) by python3
+15:28:27.594665 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 2  power-ons(cpbc): 2  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:28:30-03:00
+suspend_stats success=5 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3648 tail:3648 size:4096 skbs:0, rx head:4008 tail:4008 size:4096 skbs:0
+NORM_RAW: tx head:53544 tail:53544 size:2084864 skbs:0, rx head:1424632 tail:1424632 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:23/24/24
+  pass:24 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum24
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:48/48
+  pass:45
+  fail: buff_full:0 inactive:0
+  total:48
+[irqs]
+89: 0 gs201-pcie-cp
+94: 180 cp2ap_wakeup
+99: 0 bwctrl
+100: 3019 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 24
+tx packets 48 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 6 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:29:31-03:00
+suspend_stats success=6 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3744 tail:3744 size:4096 skbs:0, rx head:344 tail:344 size:4096 skbs:0
+NORM_RAW: tx head:53568 tail:53568 size:2084864 skbs:0, rx head:1424672 tail:1424672 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:23/24/24
+  pass:24 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum24
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:48/48
+  pass:45
+  fail: buff_full:0 inactive:0
+  total:48
+[irqs]
+89: 0 gs201-pcie-cp
+94: 183 cp2ap_wakeup
+99: 0 bwctrl
+100: 3024 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 24
+tx packets 48 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:28:27.303870 cpif: s5100_pm_notifier: Suspend prepare
+15:28:27.342540 cpif: s5100_pm_notifier: Resume done
+15:28:27.398944 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:28:27.455001 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:28:27.486251 cpif: ipc_open: umts_router (opened 1) by python3
+15:28:27.490284 cpif: ipc_release: umts_router (opened 0) by python3
+15:28:27.594665 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:28:28.346345 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:28:28.399130 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:28:32.130623 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:29:31.300035 cpif: s5100_pm_notifier: Suspend prepare
+15:29:31.354450 cpif: s5100_pm_notifier: Resume done
+15:29:31.398633 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:29:31.464996 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:29:31.465310 cpif: ipc_open: umts_router (opened 1) by python3
+15:29:31.465339 cpif: ipc_release: umts_router (opened 0) by python3
+15:29:31.570913 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:29:34-03:00
+suspend_stats success=6 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3744 tail:3744 size:4096 skbs:0, rx head:1928 tail:1928 size:4096 skbs:0
+NORM_RAW: tx head:53568 tail:53568 size:2084864 skbs:0, rx head:1424672 tail:1424672 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:26/27/27
+  pass:27 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum27
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:51/51
+  pass:48
+  fail: buff_full:0 inactive:0
+  total:51
+[irqs]
+89: 0 gs201-pcie-cp
+94: 184 cp2ap_wakeup
+99: 0 bwctrl
+100: 3025 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 27
+tx packets 51 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 7 (5-0025, irq 70, alarm due -38 s ago) 2026-12-22T15:29:56-03:00
+suspend_stats success=7 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3744 tail:3744 size:4096 skbs:0, rx head:1928 tail:1928 size:4096 skbs:0
+NORM_RAW: tx head:53568 tail:53568 size:2084864 skbs:0, rx head:1424672 tail:1424672 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:26/27/27
+  pass:27 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum27
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:51/51
+  pass:48
+  fail: buff_full:0 inactive:0
+  total:51
+[irqs]
+89: 0 gs201-pcie-cp
+94: 185 cp2ap_wakeup
+99: 0 bwctrl
+100: 3025 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 27
+tx packets 51 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:29:31.300035 cpif: s5100_pm_notifier: Suspend prepare
+15:29:31.354450 cpif: s5100_pm_notifier: Resume done
+15:29:31.398633 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:29:31.464996 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:29:31.465310 cpif: ipc_open: umts_router (opened 1) by python3
+15:29:31.465339 cpif: ipc_release: umts_router (opened 0) by python3
+15:29:31.570913 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:29:32.310404 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:29:32.363234 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:29:36.106438 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:29:39.154555 cpif: s5100_pm_notifier: Suspend prepare
+15:29:55.966262 cpif: s5100_pm_notifier: Resume done
+link-ups: 2  power-ons(cpbc): 2  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:29:59-03:00
+suspend_stats success=7 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3744 tail:3744 size:4096 skbs:0, rx head:1928 tail:1928 size:4096 skbs:0
+NORM_RAW: tx head:53568 tail:53568 size:2084864 skbs:0, rx head:1424672 tail:1424672 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:29/30/30
+  pass:30 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum30
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:54/54
+  pass:51
+  fail: buff_full:0 inactive:0
+  total:54
+[irqs]
+89: 0 gs201-pcie-cp
+94: 186 cp2ap_wakeup
+99: 0 bwctrl
+100: 3025 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 30
+tx packets 54 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 8 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:31:00-03:00
+suspend_stats success=8 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3936 tail:3936 size:4096 skbs:0, rx head:2792 tail:2792 size:4096 skbs:0
+NORM_RAW: tx head:53616 tail:53616 size:2084864 skbs:0, rx head:1424752 tail:1424752 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:29/30/30
+  pass:30 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum30
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:54/54
+  pass:51
+  fail: buff_full:0 inactive:0
+  total:54
+[irqs]
+89: 0 gs201-pcie-cp
+94: 191 cp2ap_wakeup
+99: 0 bwctrl
+100: 3035 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 30
+tx packets 54 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:29:57.014368 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:29:57.063406 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:30:00.794488 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:30:01.462299 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:30:01.511735 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:30:01.522283 cpif: ipc_open: umts_router (opened 1) by python3
+15:30:01.526270 cpif: ipc_release: umts_router (opened 0) by python3
+15:30:03.086740 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:30:03.658294 cpif: s5100_pm_notifier: Suspend prepare
+15:31:00.342249 cpif: s5100_pm_notifier: Resume done
+15:31:00.398708 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:31:00.450742 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:31:00.455381 cpif: ipc_open: umts_router (opened 1) by python3
+15:31:00.461446 cpif: ipc_release: umts_router (opened 0) by python3
+15:31:00.566545 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:31:03-03:00
+suspend_stats success=8 fail=0 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3936 tail:3936 size:4096 skbs:0, rx head:2792 tail:2792 size:4096 skbs:0
+NORM_RAW: tx head:53616 tail:53616 size:2084864 skbs:0, rx head:1424752 tail:1424752 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:32/33/33
+  pass:33 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum33
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:57/57
+  pass:54
+  fail: buff_full:0 inactive:0
+  total:57
+[irqs]
+89: 0 gs201-pcie-cp
+94: 192 cp2ap_wakeup
+99: 0 bwctrl
+100: 3035 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 33
+tx packets 57 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 9 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:32:04-03:00
+suspend_stats success=9 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:32 tail:32 size:4096 skbs:0, rx head:728 tail:728 size:4096 skbs:0
+NORM_RAW: tx head:53664 tail:53664 size:2084864 skbs:0, rx head:1424832 tail:1424832 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:32/33/33
+  pass:33 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum33
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:58/58
+  pass:55
+  fail: buff_full:0 inactive:0
+  total:58
+[irqs]
+89: 0 gs201-pcie-cp
+94: 199 cp2ap_wakeup
+99: 0 bwctrl
+100: 3046 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 33
+tx packets 58 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:31:00.342249 cpif: s5100_pm_notifier: Resume done
+15:31:00.398708 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:31:00.450742 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:31:00.455381 cpif: ipc_open: umts_router (opened 1) by python3
+15:31:00.461446 cpif: ipc_release: umts_router (opened 0) by python3
+15:31:00.566545 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:31:01.350438 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:31:01.403247 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:31:08.188312 gs201-pcie-cp 12100000.pcie: sleep refused before the freeze: link up, PHY out of isolation
+15:31:08.234075 gs201-pcie-cp 12100000.pcie: sleep refused before the freeze: link up, PHY out of isolation
+15:31:08.603326 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:31:12.338499 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:31:12.391176 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:31:13.950547 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:31:30.418389 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:31:30.471452 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:31:30.478322 cpif: ipc_open: umts_router (opened 1) by python3
+15:31:30.482303 cpif: ipc_release: umts_router (opened 0) by python3
+15:31:30.598664 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:32:04.302698 cpif: s5100_pm_notifier: Suspend prepare
+15:32:04.338562 cpif: s5100_pm_notifier: Resume done
+15:32:04.354335 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:32:04.405216 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:32:04.414248 cpif: ipc_open: umts_router (opened 1) by python3
+15:32:04.418398 cpif: ipc_release: umts_router (opened 0) by python3
+15:32:04.526845 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 5  power-ons(cpbc): 5  early refusals: 2  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:32:07-03:00
+suspend_stats success=9 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:32 tail:32 size:4096 skbs:0, rx head:728 tail:728 size:4096 skbs:0
+NORM_RAW: tx head:53664 tail:53664 size:2084864 skbs:0, rx head:1424832 tail:1424832 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:35/36/36
+  pass:36 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum36
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:61/61
+  pass:58
+  fail: buff_full:0 inactive:0
+  total:61
+[irqs]
+89: 0 gs201-pcie-cp
+94: 200 cp2ap_wakeup
+99: 0 bwctrl
+100: 3046 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 36
+tx packets 61 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 10 (5-0025, irq 70, alarm due -31 s ago) 2026-12-22T15:32:36-03:00
+suspend_stats success=10 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:128 tail:128 size:4096 skbs:0, rx head:2568 tail:2568 size:4096 skbs:0
+NORM_RAW: tx head:53688 tail:53688 size:2084864 skbs:0, rx head:1424872 tail:1424872 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:1 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:35/36/36
+  pass:36 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum36
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:61/61
+  pass:58
+  fail: buff_full:0 inactive:0
+  total:61
+[irqs]
+89: 0 gs201-pcie-cp
+94: 205 cp2ap_wakeup
+99: 0 bwctrl
+100: 3052 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 36
+tx packets 61 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:32:04.302698 cpif: s5100_pm_notifier: Suspend prepare
+15:32:04.338562 cpif: s5100_pm_notifier: Resume done
+15:32:04.354335 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:32:04.405216 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:32:04.414248 cpif: ipc_open: umts_router (opened 1) by python3
+15:32:04.418398 cpif: ipc_release: umts_router (opened 0) by python3
+15:32:04.526845 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:32:05.358727 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:32:05.411192 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:32:09.146534 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:32:35.926288 cpif: s5100_pm_notifier: Suspend prepare
+15:32:35.966311 cpif: s5100_pm_notifier: Resume done
+15:32:36.034307 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:32:36.087681 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:32:36.102254 cpif: ipc_open: umts_router (opened 1) by python3
+15:32:36.106306 cpif: ipc_release: umts_router (opened 0) by python3
+15:32:36.210446 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:32:36.496176 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:32:36.603051 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 4  power-ons(cpbc): 4  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:32:39-03:00
+suspend_stats success=10 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:128 tail:128 size:4096 skbs:0, rx head:2568 tail:2568 size:4096 skbs:0
+NORM_RAW: tx head:53688 tail:53688 size:2084864 skbs:0, rx head:1424872 tail:1424872 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:38/39/39
+  pass:39 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum39
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:64/64
+  pass:61
+  fail: buff_full:0 inactive:0
+  total:64
+[irqs]
+89: 0 gs201-pcie-cp
+94: 206 cp2ap_wakeup
+99: 0 bwctrl
+100: 3052 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 39
+tx packets 64 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 11 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:33:40-03:00
+suspend_stats success=11 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:224 tail:224 size:4096 skbs:0, rx head:3000 tail:3000 size:4096 skbs:0
+NORM_RAW: tx head:53712 tail:53712 size:2084864 skbs:0, rx head:1424912 tail:1424912 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:38/39/39
+  pass:39 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum39
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:64/64
+  pass:61
+  fail: buff_full:0 inactive:0
+  total:64
+[irqs]
+89: 0 gs201-pcie-cp
+94: 209 cp2ap_wakeup
+99: 0 bwctrl
+100: 3057 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 39
+tx packets 64 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:32:36.034307 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:32:36.087681 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:32:36.102254 cpif: ipc_open: umts_router (opened 1) by python3
+15:32:36.106306 cpif: ipc_release: umts_router (opened 0) by python3
+15:32:36.210446 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:32:36.496176 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:32:36.603051 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:32:36.946390 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:32:36.999228 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:32:40.858571 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:33:40.303233 cpif: s5100_pm_notifier: Suspend prepare
+15:33:40.346261 cpif: s5100_pm_notifier: Resume done
+15:33:40.398382 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:33:40.446943 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:33:40.462427 cpif: ipc_open: umts_router (opened 1) by python3
+15:33:40.466829 cpif: ipc_release: umts_router (opened 0) by python3
+15:33:40.575252 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 4  power-ons(cpbc): 4  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:33:43-03:00
+suspend_stats success=11 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:224 tail:224 size:4096 skbs:0, rx head:3264 tail:3264 size:4096 skbs:0
+NORM_RAW: tx head:55376 tail:55376 size:2084864 skbs:0, rx head:1527552 tail:1527552 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:41/42/42
+  pass:42 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum42
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:67/67
+  pass:64
+  fail: buff_full:0 inactive:0
+  total:67
+[irqs]
+89: 0 gs201-pcie-cp
+94: 210 cp2ap_wakeup
+99: 0 bwctrl
+100: 3111 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 42
+tx packets 67 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 12 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:34:45-03:00
+suspend_stats success=12 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:320 tail:320 size:4096 skbs:0, rx head:3696 tail:3696 size:4096 skbs:0
+NORM_RAW: tx head:55400 tail:55400 size:2084864 skbs:0, rx head:1527592 tail:1527592 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:41/42/42
+  pass:42 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum42
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:67/67
+  pass:64
+  fail: buff_full:0 inactive:0
+  total:67
+[irqs]
+89: 0 gs201-pcie-cp
+94: 213 cp2ap_wakeup
+99: 0 bwctrl
+100: 3116 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 42
+tx packets 67 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:33:40.303233 cpif: s5100_pm_notifier: Suspend prepare
+15:33:40.346261 cpif: s5100_pm_notifier: Resume done
+15:33:40.398382 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:33:40.446943 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:33:40.462427 cpif: ipc_open: umts_router (opened 1) by python3
+15:33:40.466829 cpif: ipc_release: umts_router (opened 0) by python3
+15:33:40.575252 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:33:41.334736 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:33:41.386792 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:33:45.202508 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:33:48.150267 cpif: s5100_pm_notifier: Suspend prepare
+15:34:45.166252 cpif: s5100_pm_notifier: Resume done
+15:34:45.218244 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:34:45.271922 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:34:45.286507 cpif: ipc_open: umts_router (opened 1) by python3
+15:34:45.287073 cpif: ipc_release: umts_router (opened 0) by python3
+15:34:45.399391 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:34:48-03:00
+suspend_stats success=12 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:320 tail:320 size:4096 skbs:0, rx head:1216 tail:1216 size:4096 skbs:0
+NORM_RAW: tx head:55400 tail:55400 size:2084864 skbs:0, rx head:1527592 tail:1527592 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:44/45/45
+  pass:45 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum45
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:70/70
+  pass:67
+  fail: buff_full:0 inactive:0
+  total:70
+[irqs]
+89: 0 gs201-pcie-cp
+94: 214 cp2ap_wakeup
+99: 0 bwctrl
+100: 3117 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 45
+tx packets 70 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 13 (5-0025, irq 70, alarm due -21 s ago) 2026-12-22T15:35:27-03:00
+suspend_stats success=13 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:416 tail:416 size:4096 skbs:0, rx head:1648 tail:1648 size:4096 skbs:0
+NORM_RAW: tx head:55424 tail:55424 size:2084864 skbs:0, rx head:1527632 tail:1527632 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:44/45/45
+  pass:45 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum45
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:70/70
+  pass:67
+  fail: buff_full:0 inactive:0
+  total:70
+[irqs]
+89: 0 gs201-pcie-cp
+94: 217 cp2ap_wakeup
+99: 0 bwctrl
+100: 3122 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 45
+tx packets 70 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:34:45.166252 cpif: s5100_pm_notifier: Resume done
+15:34:45.218244 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:34:45.271922 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:34:45.286507 cpif: ipc_open: umts_router (opened 1) by python3
+15:34:45.287073 cpif: ipc_release: umts_router (opened 0) by python3
+15:34:45.399391 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:34:46.118409 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:34:46.171210 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:34:49.906562 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:34:52.934473 cpif: s5100_pm_notifier: Suspend prepare
+15:35:26.966254 cpif: s5100_pm_notifier: Resume done
+15:35:27.015623 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:35:27.076929 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:35:27.086269 cpif: ipc_open: umts_router (opened 1) by python3
+15:35:27.086414 cpif: ipc_release: umts_router (opened 0) by python3
+15:35:27.194463 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:35:30-03:00
+suspend_stats success=13 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:416 tail:416 size:4096 skbs:0, rx head:1648 tail:1648 size:4096 skbs:0
+NORM_RAW: tx head:55424 tail:55424 size:2084864 skbs:0, rx head:1527632 tail:1527632 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:47/48/48
+  pass:48 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum48
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:73/73
+  pass:70
+  fail: buff_full:0 inactive:0
+  total:73
+[irqs]
+89: 0 gs201-pcie-cp
+94: 218 cp2ap_wakeup
+99: 0 bwctrl
+100: 3122 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 48
+tx packets 73 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 14 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:36:31-03:00
+suspend_stats success=14 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:512 tail:512 size:4096 skbs:0, rx head:2080 tail:2080 size:4096 skbs:0
+NORM_RAW: tx head:55448 tail:55448 size:2084864 skbs:0, rx head:1527672 tail:1527672 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:47/48/48
+  pass:48 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum48
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:73/73
+  pass:70
+  fail: buff_full:0 inactive:0
+  total:73
+[irqs]
+89: 0 gs201-pcie-cp
+94: 221 cp2ap_wakeup
+99: 0 bwctrl
+100: 3127 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 48
+tx packets 73 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:35:27.015623 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:35:27.076929 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:35:27.086269 cpif: ipc_open: umts_router (opened 1) by python3
+15:35:27.086414 cpif: ipc_release: umts_router (opened 0) by python3
+15:35:27.194463 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:35:27.910344 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:35:27.959213 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:35:33.890976 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:36:31.119308 cpif: s5100_pm_notifier: Suspend prepare
+15:36:31.159193 cpif: s5100_pm_notifier: Resume done
+15:36:31.206289 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:36:31.259561 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:36:31.278258 cpif: ipc_open: umts_router (opened 1) by python3
+15:36:31.282249 cpif: ipc_release: umts_router (opened 0) by python3
+15:36:31.387070 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:36:31.959430 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+link-ups: 4  power-ons(cpbc): 4  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:36:34-03:00
+suspend_stats success=14 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:512 tail:512 size:4096 skbs:0, rx head:3368 tail:3368 size:4096 skbs:0
+NORM_RAW: tx head:55448 tail:55448 size:2084864 skbs:0, rx head:1527672 tail:1527672 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:50/51/51
+  pass:51 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum51
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:76/76
+  pass:73
+  fail: buff_full:0 inactive:0
+  total:76
+[irqs]
+89: 0 gs201-pcie-cp
+94: 224 cp2ap_wakeup
+99: 0 bwctrl
+100: 3128 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 51
+tx packets 76 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 15 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:37:35-03:00
+suspend_stats success=15 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:608 tail:608 size:4096 skbs:0, rx head:3800 tail:3800 size:4096 skbs:0
+NORM_RAW: tx head:55472 tail:55472 size:2084864 skbs:0, rx head:1527712 tail:1527712 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:50/51/51
+  pass:51 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum51
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:76/76
+  pass:73
+  fail: buff_full:0 inactive:0
+  total:76
+[irqs]
+89: 0 gs201-pcie-cp
+94: 227 cp2ap_wakeup
+99: 0 bwctrl
+100: 3133 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 51
+tx packets 76 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:36:31.119308 cpif: s5100_pm_notifier: Suspend prepare
+15:36:31.159193 cpif: s5100_pm_notifier: Resume done
+15:36:31.206289 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:36:31.259561 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:36:31.278258 cpif: ipc_open: umts_router (opened 1) by python3
+15:36:31.282249 cpif: ipc_release: umts_router (opened 0) by python3
+15:36:31.387070 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:36:31.959430 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:36:32.066848 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:36:32.106289 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:36:32.159577 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:36:35.898500 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:37:35.115777 cpif: s5100_pm_notifier: Suspend prepare
+15:37:35.160208 cpif: s5100_pm_notifier: Resume done
+15:37:35.218600 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:37:35.275345 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:37:35.299708 cpif: ipc_open: umts_router (opened 1) by python3
+15:37:35.299812 cpif: ipc_release: umts_router (opened 0) by python3
+15:37:35.411289 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 4  power-ons(cpbc): 4  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:37:38-03:00
+suspend_stats success=15 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:608 tail:608 size:4096 skbs:0, rx head:3800 tail:3800 size:4096 skbs:0
+NORM_RAW: tx head:55472 tail:55472 size:2084864 skbs:0, rx head:1527712 tail:1527712 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:53/54/54
+  pass:54 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum54
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:79/79
+  pass:76
+  fail: buff_full:0 inactive:0
+  total:79
+[irqs]
+89: 0 gs201-pcie-cp
+94: 228 cp2ap_wakeup
+99: 0 bwctrl
+100: 3133 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 54
+tx packets 79 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 16 (5-0025, irq 70, alarm due -6 s ago) 2026-12-22T15:38:32-03:00
+suspend_stats success=16 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:704 tail:704 size:4096 skbs:0, rx head:136 tail:136 size:4096 skbs:0
+NORM_RAW: tx head:55496 tail:55496 size:2084864 skbs:0, rx head:1527752 tail:1527752 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:53/54/54
+  pass:54 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum54
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:79/79
+  pass:76
+  fail: buff_full:0 inactive:0
+  total:79
+[irqs]
+89: 0 gs201-pcie-cp
+94: 231 cp2ap_wakeup
+99: 0 bwctrl
+100: 3138 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 54
+tx packets 79 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:37:35.115777 cpif: s5100_pm_notifier: Suspend prepare
+15:37:35.160208 cpif: s5100_pm_notifier: Resume done
+15:37:35.218600 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:37:35.275345 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:37:35.299708 cpif: ipc_open: umts_router (opened 1) by python3
+15:37:35.299812 cpif: ipc_release: umts_router (opened 0) by python3
+15:37:35.411289 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:37:36.186356 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:37:36.239409 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:37:39.994585 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:38:31.922700 cpif: s5100_pm_notifier: Suspend prepare
+15:38:31.958297 cpif: s5100_pm_notifier: Resume done
+15:38:32.014282 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:38:32.063274 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:38:32.078361 cpif: ipc_open: umts_router (opened 1) by python3
+15:38:32.082310 cpif: ipc_release: umts_router (opened 0) by python3
+15:38:32.186323 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:38:35-03:00
+suspend_stats success=16 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:704 tail:704 size:4096 skbs:0, rx head:1536 tail:1536 size:4096 skbs:0
+NORM_RAW: tx head:55496 tail:55496 size:2084864 skbs:0, rx head:1527752 tail:1527752 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:56/57/57
+  pass:57 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum57
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:83/83
+  pass:80
+  fail: buff_full:0 inactive:0
+  total:83
+[irqs]
+89: 0 gs201-pcie-cp
+94: 232 cp2ap_wakeup
+99: 0 bwctrl
+100: 3139 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 57
+tx packets 83 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 17 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:39:36-03:00
+suspend_stats success=17 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:800 tail:800 size:4096 skbs:0, rx head:1968 tail:1968 size:4096 skbs:0
+NORM_RAW: tx head:55520 tail:55520 size:2084864 skbs:0, rx head:1527792 tail:1527792 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:56/57/57
+  pass:57 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum57
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:83/83
+  pass:80
+  fail: buff_full:0 inactive:0
+  total:83
+[irqs]
+89: 0 gs201-pcie-cp
+94: 235 cp2ap_wakeup
+99: 0 bwctrl
+100: 3144 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 57
+tx packets 83 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:38:32.014282 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:38:32.063274 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:38:32.078361 cpif: ipc_open: umts_router (opened 1) by python3
+15:38:32.082310 cpif: ipc_release: umts_router (opened 0) by python3
+15:38:32.186323 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:38:32.923572 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:38:38.830841 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:39:36.119344 cpif: s5100_pm_notifier: Suspend prepare
+15:39:36.158244 cpif: s5100_pm_notifier: Resume done
+15:39:36.222245 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:39:36.273049 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:39:36.282308 cpif: ipc_open: umts_router (opened 1) by python3
+15:39:36.287946 cpif: ipc_release: umts_router (opened 0) by python3
+15:39:36.394601 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:39:39-03:00
+suspend_stats success=17 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:800 tail:800 size:4096 skbs:0, rx head:1968 tail:1968 size:4096 skbs:0
+NORM_RAW: tx head:55520 tail:55520 size:2084864 skbs:0, rx head:1527792 tail:1527792 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:59/60/60
+  pass:60 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum60
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:86/86
+  pass:83
+  fail: buff_full:0 inactive:0
+  total:86
+[irqs]
+89: 0 gs201-pcie-cp
+94: 236 cp2ap_wakeup
+99: 0 bwctrl
+100: 3144 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 60
+tx packets 86 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 18 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:40:40-03:00
+suspend_stats success=18 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:896 tail:896 size:4096 skbs:0, rx head:2400 tail:2400 size:4096 skbs:0
+NORM_RAW: tx head:55544 tail:55544 size:2084864 skbs:0, rx head:1527832 tail:1527832 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:59/60/60
+  pass:60 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum60
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:86/86
+  pass:83
+  fail: buff_full:0 inactive:0
+  total:86
+[irqs]
+89: 0 gs201-pcie-cp
+94: 239 cp2ap_wakeup
+99: 0 bwctrl
+100: 3149 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 60
+tx packets 86 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:39:36.119344 cpif: s5100_pm_notifier: Suspend prepare
+15:39:36.158244 cpif: s5100_pm_notifier: Resume done
+15:39:36.222245 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:39:36.273049 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:39:36.282308 cpif: ipc_open: umts_router (opened 1) by python3
+15:39:36.287946 cpif: ipc_release: umts_router (opened 0) by python3
+15:39:36.394601 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:39:37.162310 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:39:37.214777 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:39:40.954498 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:40:40.140421 cpif: s5100_pm_notifier: Suspend prepare
+15:40:40.156123 cpif: s5100_pm_notifier: Resume done
+15:40:40.225338 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:40:40.331902 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:40:40.333250 cpif: ipc_open: umts_router (opened 1) by python3
+15:40:40.333740 cpif: ipc_release: umts_router (opened 0) by python3
+15:40:40.388562 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:40:43-03:00
+suspend_stats success=18 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:896 tail:896 size:4096 skbs:0, rx head:3856 tail:3856 size:4096 skbs:0
+NORM_RAW: tx head:55544 tail:55544 size:2084864 skbs:0, rx head:1527832 tail:1527832 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:62/63/63
+  pass:63 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum63
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:89/89
+  pass:86
+  fail: buff_full:0 inactive:0
+  total:89
+[irqs]
+89: 0 gs201-pcie-cp
+94: 240 cp2ap_wakeup
+99: 0 bwctrl
+100: 3150 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 63
+tx packets 89 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 19 (5-0025, irq 70, alarm due -41 s ago) 2026-12-22T15:41:02-03:00
+suspend_stats success=19 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:896 tail:896 size:4096 skbs:0, rx head:3856 tail:3856 size:4096 skbs:0
+NORM_RAW: tx head:55544 tail:55544 size:2084864 skbs:0, rx head:1527832 tail:1527832 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:62/63/63
+  pass:63 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum63
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:89/89
+  pass:86
+  fail: buff_full:0 inactive:0
+  total:89
+[irqs]
+89: 0 gs201-pcie-cp
+94: 241 cp2ap_wakeup
+99: 0 bwctrl
+100: 3150 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 63
+tx packets 89 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:40:40.140421 cpif: s5100_pm_notifier: Suspend prepare
+15:40:40.156123 cpif: s5100_pm_notifier: Resume done
+15:40:40.225338 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:40:40.331902 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:40:40.333250 cpif: ipc_open: umts_router (opened 1) by python3
+15:40:40.333740 cpif: ipc_release: umts_router (opened 0) by python3
+15:40:40.388562 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:40:41.250386 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:40:41.303316 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:40:45.038467 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:41:01.935595 cpif: s5100_pm_notifier: Suspend prepare
+15:41:01.959064 cpif: s5100_pm_notifier: Resume done
+link-ups: 2  power-ons(cpbc): 2  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:41:05-03:00
+suspend_stats success=19 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:896 tail:896 size:4096 skbs:0, rx head:3856 tail:3856 size:4096 skbs:0
+NORM_RAW: tx head:55544 tail:55544 size:2084864 skbs:0, rx head:1527832 tail:1527832 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:65/66/66
+  pass:66 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum66
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:92/92
+  pass:89
+  fail: buff_full:0 inactive:0
+  total:92
+[irqs]
+89: 0 gs201-pcie-cp
+94: 242 cp2ap_wakeup
+99: 0 bwctrl
+100: 3150 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 66
+tx packets 92 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 20 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:42:06-03:00
+suspend_stats success=20 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:992 tail:992 size:4096 skbs:0, rx head:192 tail:192 size:4096 skbs:0
+NORM_RAW: tx head:55568 tail:55568 size:2084864 skbs:0, rx head:1527872 tail:1527872 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:65/66/66
+  pass:66 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum66
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:92/92
+  pass:89
+  fail: buff_full:0 inactive:0
+  total:92
+[irqs]
+89: 0 gs201-pcie-cp
+94: 245 cp2ap_wakeup
+99: 0 bwctrl
+100: 3155 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 66
+tx packets 92 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:41:02.894348 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:41:02.947295 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:41:06.694791 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:42:06.120087 cpif: s5100_pm_notifier: Suspend prepare
+15:42:06.159390 cpif: s5100_pm_notifier: Resume done
+15:42:06.210263 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:42:06.267899 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:42:06.283340 cpif: ipc_open: umts_router (opened 1) by python3
+15:42:06.283933 cpif: ipc_release: umts_router (opened 0) by python3
+15:42:06.390613 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 2  power-ons(cpbc): 2  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:42:09-03:00
+suspend_stats success=20 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:992 tail:992 size:4096 skbs:0, rx head:192 tail:192 size:4096 skbs:0
+NORM_RAW: tx head:55568 tail:55568 size:2084864 skbs:0, rx head:1527872 tail:1527872 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:68/69/69
+  pass:69 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum69
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:95/95
+  pass:92
+  fail: buff_full:0 inactive:0
+  total:95
+[irqs]
+89: 0 gs201-pcie-cp
+94: 246 cp2ap_wakeup
+99: 0 bwctrl
+100: 3155 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 69
+tx packets 95 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 21 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:43:10-03:00
+suspend_stats success=21 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1088 tail:1088 size:4096 skbs:0, rx head:1792 tail:1792 size:4096 skbs:0
+NORM_RAW: tx head:55592 tail:55592 size:2084864 skbs:0, rx head:1527912 tail:1527912 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:68/69/69
+  pass:69 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum69
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:95/95
+  pass:92
+  fail: buff_full:0 inactive:0
+  total:95
+[irqs]
+89: 0 gs201-pcie-cp
+94: 249 cp2ap_wakeup
+99: 0 bwctrl
+100: 3161 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 69
+tx packets 95 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:42:06.120087 cpif: s5100_pm_notifier: Suspend prepare
+15:42:06.159390 cpif: s5100_pm_notifier: Resume done
+15:42:06.210263 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:42:06.267899 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:42:06.283340 cpif: ipc_open: umts_router (opened 1) by python3
+15:42:06.283933 cpif: ipc_release: umts_router (opened 0) by python3
+15:42:06.390613 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:42:07.171234 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:42:07.222711 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:42:13.562550 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:43:10.122180 cpif: s5100_pm_notifier: Suspend prepare
+15:43:10.158339 cpif: s5100_pm_notifier: Resume done
+15:43:10.214264 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:43:10.267949 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:43:10.279171 cpif: ipc_open: umts_router (opened 1) by python3
+15:43:10.292789 cpif: ipc_release: umts_router (opened 0) by python3
+15:43:10.386720 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:43:13-03:00
+suspend_stats success=21 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1088 tail:1088 size:4096 skbs:0, rx head:1792 tail:1792 size:4096 skbs:0
+NORM_RAW: tx head:55592 tail:55592 size:2084864 skbs:0, rx head:1527912 tail:1527912 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:71/72/72
+  pass:72 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum72
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:98/98
+  pass:95
+  fail: buff_full:0 inactive:0
+  total:98
+[irqs]
+89: 0 gs201-pcie-cp
+94: 250 cp2ap_wakeup
+99: 0 bwctrl
+100: 3161 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 72
+tx packets 98 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 22 (5-0025, irq 70, alarm due -30 s ago) 2026-12-22T15:43:43-03:00
+suspend_stats success=22 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1184 tail:1184 size:4096 skbs:0, rx head:2224 tail:2224 size:4096 skbs:0
+NORM_RAW: tx head:55616 tail:55616 size:2084864 skbs:0, rx head:1527952 tail:1527952 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:71/72/72
+  pass:72 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum72
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:98/98
+  pass:95
+  fail: buff_full:0 inactive:0
+  total:98
+[irqs]
+89: 0 gs201-pcie-cp
+94: 253 cp2ap_wakeup
+99: 0 bwctrl
+100: 3166 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 72
+tx packets 98 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:43:10.122180 cpif: s5100_pm_notifier: Suspend prepare
+15:43:10.158339 cpif: s5100_pm_notifier: Resume done
+15:43:10.214264 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:43:10.267949 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:43:10.279171 cpif: ipc_open: umts_router (opened 1) by python3
+15:43:10.292789 cpif: ipc_release: umts_router (opened 0) by python3
+15:43:10.386720 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:43:11.151189 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:43:11.199061 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:43:14.930469 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:43:17.978891 cpif: s5100_pm_notifier: Suspend prepare
+15:43:42.958687 cpif: s5100_pm_notifier: Resume done
+15:43:43.014477 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:43:43.076255 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:43:43.082239 cpif: ipc_open: umts_router (opened 1) by python3
+15:43:43.086325 cpif: ipc_release: umts_router (opened 0) by python3
+15:43:43.190655 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:43:46-03:00
+suspend_stats success=22 fail=2 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1184 tail:1184 size:4096 skbs:0, rx head:3416 tail:3416 size:4096 skbs:0
+NORM_RAW: tx head:55616 tail:55616 size:2084864 skbs:0, rx head:1527952 tail:1527952 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:74/75/75
+  pass:75 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum75
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:101/101
+  pass:98
+  fail: buff_full:0 inactive:0
+  total:101
+[irqs]
+89: 0 gs201-pcie-cp
+94: 254 cp2ap_wakeup
+99: 0 bwctrl
+100: 3167 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 75
+tx packets 101 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 23 (rtc, irq 60, alarm due 1 s ago) 2026-12-22T15:44:47-03:00
+suspend_stats success=23 fail=4 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1376 tail:1376 size:4096 skbs:0, rx head:184 tail:184 size:4096 skbs:0
+NORM_RAW: tx head:55664 tail:55664 size:2084864 skbs:0, rx head:1528032 tail:1528032 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:74/75/75
+  pass:75 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum75
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:101/101
+  pass:98
+  fail: buff_full:0 inactive:0
+  total:101
+[irqs]
+89: 0 gs201-pcie-cp
+94: 259 cp2ap_wakeup
+99: 0 bwctrl
+100: 3177 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 75
+tx packets 101 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:43:43.014477 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:43:43.076255 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:43:43.082239 cpif: ipc_open: umts_router (opened 1) by python3
+15:43:43.086325 cpif: ipc_release: umts_router (opened 0) by python3
+15:43:43.190655 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:43:43.926350 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:43:43.971188 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:43:50.674278 gs201-pcie-cp 12100000.pcie: sleep refused before the freeze: link up, PHY out of isolation
+15:43:50.714882 gs201-pcie-cp 12100000.pcie: sleep refused before the freeze: link up, PHY out of isolation
+15:43:51.154552 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:44:13.066354 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:44:13.114575 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:44:13.126244 cpif: ipc_open: umts_router (opened 1) by python3
+15:44:13.130259 cpif: ipc_release: umts_router (opened 0) by python3
+15:44:13.234294 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:44:47.130690 cpif: s5100_pm_notifier: Suspend prepare
+15:44:47.156666 cpif: s5100_pm_notifier: Resume done
+15:44:47.166279 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:44:47.219483 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:44:47.226437 cpif: ipc_open: umts_router (opened 1) by python3
+15:44:47.230248 cpif: ipc_release: umts_router (opened 0) by python3
+15:44:47.346571 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 4  power-ons(cpbc): 4  early refusals: 2  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:44:50-03:00
+suspend_stats success=23 fail=4 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1376 tail:1376 size:4096 skbs:0, rx head:184 tail:184 size:4096 skbs:0
+NORM_RAW: tx head:55664 tail:55664 size:2084864 skbs:0, rx head:1528032 tail:1528032 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:77/78/78
+  pass:78 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum78
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:104/104
+  pass:101
+  fail: buff_full:0 inactive:0
+  total:104
+[irqs]
+89: 0 gs201-pcie-cp
+94: 260 cp2ap_wakeup
+99: 0 bwctrl
+100: 3177 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 78
+tx packets 104 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 24 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:45:51-03:00
+suspend_stats success=24 fail=4 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1472 tail:1472 size:4096 skbs:0, rx head:616 tail:616 size:4096 skbs:0
+NORM_RAW: tx head:55688 tail:55688 size:2084864 skbs:0, rx head:1528072 tail:1528072 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:77/78/78
+  pass:78 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum78
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:104/104
+  pass:101
+  fail: buff_full:0 inactive:0
+  total:104
+[irqs]
+89: 0 gs201-pcie-cp
+94: 263 cp2ap_wakeup
+99: 0 bwctrl
+100: 3182 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 78
+tx packets 104 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:44:47.130690 cpif: s5100_pm_notifier: Suspend prepare
+15:44:47.156666 cpif: s5100_pm_notifier: Resume done
+15:44:47.166279 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:44:47.219483 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:44:47.226437 cpif: ipc_open: umts_router (opened 1) by python3
+15:44:47.230248 cpif: ipc_release: umts_router (opened 0) by python3
+15:44:47.346571 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:44:48.094337 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:44:48.143232 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:44:54.211187 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:45:51.126395 cpif: s5100_pm_notifier: Suspend prepare
+15:45:51.154244 cpif: s5100_pm_notifier: Resume done
+15:45:51.210282 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:45:51.278836 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:45:51.287577 cpif: ipc_open: umts_router (opened 1) by python3
+15:45:51.289739 cpif: ipc_release: umts_router (opened 0) by python3
+15:45:51.390889 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:45:54-03:00
+suspend_stats success=24 fail=4 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1472 tail:1472 size:4096 skbs:0, rx head:2072 tail:2072 size:4096 skbs:0
+NORM_RAW: tx head:55688 tail:55688 size:2084864 skbs:0, rx head:1528072 tail:1528072 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:80/81/81
+  pass:81 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum81
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:107/107
+  pass:104
+  fail: buff_full:0 inactive:0
+  total:107
+[irqs]
+89: 0 gs201-pcie-cp
+94: 264 cp2ap_wakeup
+99: 0 bwctrl
+100: 3183 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 81
+tx packets 107 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 25 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:46:55-03:00
+suspend_stats success=25 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1664 tail:1664 size:4096 skbs:0, rx head:2936 tail:2936 size:4096 skbs:0
+NORM_RAW: tx head:55736 tail:55736 size:2084864 skbs:0, rx head:1528152 tail:1528152 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:80/81/81
+  pass:81 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum81
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:107/107
+  pass:104
+  fail: buff_full:0 inactive:0
+  total:107
+[irqs]
+89: 0 gs201-pcie-cp
+94: 269 cp2ap_wakeup
+99: 0 bwctrl
+100: 3193 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 81
+tx packets 107 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:45:51.126395 cpif: s5100_pm_notifier: Suspend prepare
+15:45:51.154244 cpif: s5100_pm_notifier: Resume done
+15:45:51.210282 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:45:51.278836 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:45:51.287577 cpif: ipc_open: umts_router (opened 1) by python3
+15:45:51.289739 cpif: ipc_release: umts_router (opened 0) by python3
+15:45:51.390889 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:45:52.122346 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:45:52.175214 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:45:58.874258 gs201-pcie-cp 12100000.pcie: sleep refused before the freeze: link up, PHY out of isolation
+15:45:58.902390 gs201-pcie-cp 12100000.pcie: sleep refused before the freeze: link up, PHY out of isolation
+15:45:59.178501 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:46:21.254404 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:46:21.307237 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:46:21.314276 cpif: ipc_open: umts_router (opened 1) by python3
+15:46:21.318285 cpif: ipc_release: umts_router (opened 0) by python3
+15:46:21.430577 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:46:55.130641 cpif: s5100_pm_notifier: Suspend prepare
+15:46:55.154356 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:46:55.158793 cpif: ap_wakeup_handler: cp2ap_wakeup work pending. gpio_val : 1
+15:46:55.166386 cpif: s5100_pm_notifier: Resume done
+15:46:55.166494 cpif: s5100_pm_notifier: cp2ap_wakeup work resume. gpio_val : 1
+15:46:55.206649 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:46:55.218445 cpif: ipc_open: umts_router (opened 1) by python3
+15:46:55.220472 cpif: ipc_release: umts_router (opened 0) by python3
+15:46:55.335406 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 4  power-ons(cpbc): 4  early refusals: 2  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:46:58-03:00
+suspend_stats success=25 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1664 tail:1664 size:4096 skbs:0, rx head:2936 tail:2936 size:4096 skbs:0
+NORM_RAW: tx head:55736 tail:55736 size:2084864 skbs:0, rx head:1528152 tail:1528152 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:83/84/84
+  pass:84 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum84
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:110/110
+  pass:107
+  fail: buff_full:0 inactive:0
+  total:110
+[irqs]
+89: 0 gs201-pcie-cp
+94: 270 cp2ap_wakeup
+99: 0 bwctrl
+100: 3193 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 84
+tx packets 110 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 26 (5-0025, irq 70, alarm due -8 s ago) 2026-12-22T15:47:50-03:00
+suspend_stats success=26 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1760 tail:1760 size:4096 skbs:0, rx head:3368 tail:3368 size:4096 skbs:0
+NORM_RAW: tx head:55760 tail:55760 size:2084864 skbs:0, rx head:1528192 tail:1528192 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:83/84/84
+  pass:84 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum84
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:110/110
+  pass:107
+  fail: buff_full:0 inactive:0
+  total:110
+[irqs]
+89: 0 gs201-pcie-cp
+94: 273 cp2ap_wakeup
+99: 0 bwctrl
+100: 3198 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 84
+tx packets 110 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:46:55.130641 cpif: s5100_pm_notifier: Suspend prepare
+15:46:55.154356 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:46:55.158793 cpif: ap_wakeup_handler: cp2ap_wakeup work pending. gpio_val : 1
+15:46:55.166386 cpif: s5100_pm_notifier: Resume done
+15:46:55.166494 cpif: s5100_pm_notifier: cp2ap_wakeup work resume. gpio_val : 1
+15:46:55.206649 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:46:55.218445 cpif: ipc_open: umts_router (opened 1) by python3
+15:46:55.220472 cpif: ipc_release: umts_router (opened 0) by python3
+15:46:55.335406 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:46:56.098771 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:46:56.150700 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:46:59.882605 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:47:49.915501 cpif: s5100_pm_notifier: Suspend prepare
+15:47:49.953341 cpif: s5100_pm_notifier: Resume done
+15:47:50.022328 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:47:50.078962 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:47:50.090439 cpif: ipc_open: umts_router (opened 1) by python3
+15:47:50.094249 cpif: ipc_release: umts_router (opened 0) by python3
+15:47:50.206558 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:47:53-03:00
+suspend_stats success=26 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1760 tail:1760 size:4096 skbs:0, rx head:648 tail:648 size:4096 skbs:0
+NORM_RAW: tx head:55760 tail:55760 size:2084864 skbs:0, rx head:1528192 tail:1528192 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:86/87/87
+  pass:87 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum87
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:113/113
+  pass:110
+  fail: buff_full:0 inactive:0
+  total:113
+[irqs]
+89: 0 gs201-pcie-cp
+94: 274 cp2ap_wakeup
+99: 0 bwctrl
+100: 3199 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 87
+tx packets 113 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 27 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:48:54-03:00
+suspend_stats success=27 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1856 tail:1856 size:4096 skbs:0, rx head:1080 tail:1080 size:4096 skbs:0
+NORM_RAW: tx head:55784 tail:55784 size:2084864 skbs:0, rx head:1528232 tail:1528232 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:86/87/87
+  pass:87 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum87
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:113/113
+  pass:110
+  fail: buff_full:0 inactive:0
+  total:113
+[irqs]
+89: 0 gs201-pcie-cp
+94: 277 cp2ap_wakeup
+99: 0 bwctrl
+100: 3204 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 87
+tx packets 113 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:47:50.022328 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:47:50.078962 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:47:50.090439 cpif: ipc_open: umts_router (opened 1) by python3
+15:47:50.094249 cpif: ipc_release: umts_router (opened 0) by python3
+15:47:50.206558 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:47:50.941580 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:47:50.991106 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:47:54.730612 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:47:57.746980 cpif: s5100_pm_notifier: Suspend prepare
+15:48:54.158850 cpif: s5100_pm_notifier: Resume done
+15:48:54.215393 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:48:54.268321 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:48:54.280732 cpif: ipc_open: umts_router (opened 1) by python3
+15:48:54.280839 cpif: ipc_release: umts_router (opened 0) by python3
+15:48:54.394537 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:48:57-03:00
+suspend_stats success=27 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1856 tail:1856 size:4096 skbs:0, rx head:1080 tail:1080 size:4096 skbs:0
+NORM_RAW: tx head:55784 tail:55784 size:2084864 skbs:0, rx head:1528232 tail:1528232 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:89/90/90
+  pass:90 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum90
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:116/116
+  pass:113
+  fail: buff_full:0 inactive:0
+  total:116
+[irqs]
+89: 0 gs201-pcie-cp
+94: 278 cp2ap_wakeup
+99: 0 bwctrl
+100: 3204 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 90
+tx packets 116 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 28 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:49:58-03:00
+suspend_stats success=28 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1952 tail:1952 size:4096 skbs:0, rx head:2952 tail:2952 size:4096 skbs:0
+NORM_RAW: tx head:55808 tail:55808 size:2084864 skbs:0, rx head:1528272 tail:1528272 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:89/90/90
+  pass:90 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum90
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:116/116
+  pass:113
+  fail: buff_full:0 inactive:0
+  total:116
+[irqs]
+89: 0 gs201-pcie-cp
+94: 281 cp2ap_wakeup
+99: 0 bwctrl
+100: 3210 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 90
+tx packets 116 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:48:54.158850 cpif: s5100_pm_notifier: Resume done
+15:48:54.215393 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:48:54.268321 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:48:54.280732 cpif: ipc_open: umts_router (opened 1) by python3
+15:48:54.280839 cpif: ipc_release: umts_router (opened 0) by python3
+15:48:54.394537 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:48:55.170327 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:48:55.223251 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:48:59.110550 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:49:58.120203 cpif: s5100_pm_notifier: Suspend prepare
+15:49:58.158314 cpif: s5100_pm_notifier: Resume done
+15:49:58.206427 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:49:58.261542 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:49:58.270286 cpif: ipc_open: umts_router (opened 1) by python3
+15:49:58.274282 cpif: ipc_release: umts_router (opened 0) by python3
+15:49:58.410420 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:50:01-03:00
+suspend_stats success=28 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:1952 tail:1952 size:4096 skbs:0, rx head:2952 tail:2952 size:4096 skbs:0
+NORM_RAW: tx head:55808 tail:55808 size:2084864 skbs:0, rx head:1528272 tail:1528272 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:92/93/93
+  pass:93 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum93
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:119/119
+  pass:116
+  fail: buff_full:0 inactive:0
+  total:119
+[irqs]
+89: 0 gs201-pcie-cp
+94: 282 cp2ap_wakeup
+99: 0 bwctrl
+100: 3210 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 93
+tx packets 119 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 29 (5-0025, irq 70, alarm due -4 s ago) 2026-12-22T15:50:57-03:00
+suspend_stats success=29 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2048 tail:2048 size:4096 skbs:0, rx head:3384 tail:3384 size:4096 skbs:0
+NORM_RAW: tx head:55832 tail:55832 size:2084864 skbs:0, rx head:1528312 tail:1528312 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:92/93/93
+  pass:93 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum93
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:119/119
+  pass:116
+  fail: buff_full:0 inactive:0
+  total:119
+[irqs]
+89: 0 gs201-pcie-cp
+94: 285 cp2ap_wakeup
+99: 0 bwctrl
+100: 3215 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 93
+tx packets 119 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:49:58.120203 cpif: s5100_pm_notifier: Suspend prepare
+15:49:58.158314 cpif: s5100_pm_notifier: Resume done
+15:49:58.206427 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:49:58.261542 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:49:58.270286 cpif: ipc_open: umts_router (opened 1) by python3
+15:49:58.274282 cpif: ipc_release: umts_router (opened 0) by python3
+15:49:58.410420 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:49:59.158383 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:49:59.211247 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:50:02.970523 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:50:05.886361 cpif: s5100_pm_notifier: Suspend prepare
+15:50:56.953652 cpif: s5100_pm_notifier: Resume done
+15:50:57.003011 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:50:57.055446 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:50:57.062247 cpif: ipc_open: umts_router (opened 1) by python3
+15:50:57.066240 cpif: ipc_release: umts_router (opened 0) by python3
+15:50:57.170409 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:51:00-03:00
+suspend_stats success=29 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2048 tail:2048 size:4096 skbs:0, rx head:3384 tail:3384 size:4096 skbs:0
+NORM_RAW: tx head:55832 tail:55832 size:2084864 skbs:0, rx head:1528312 tail:1528312 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:95/96/96
+  pass:96 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum96
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:122/122
+  pass:119
+  fail: buff_full:0 inactive:0
+  total:122
+[irqs]
+89: 0 gs201-pcie-cp
+94: 286 cp2ap_wakeup
+99: 0 bwctrl
+100: 3215 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 96
+tx packets 122 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 30 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:52:01-03:00
+suspend_stats success=30 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2144 tail:2144 size:4096 skbs:0, rx head:3816 tail:3816 size:4096 skbs:0
+NORM_RAW: tx head:55856 tail:55856 size:2084864 skbs:0, rx head:1528352 tail:1528352 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:95/96/96
+  pass:96 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum96
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:122/122
+  pass:119
+  fail: buff_full:0 inactive:0
+  total:122
+[irqs]
+89: 0 gs201-pcie-cp
+94: 289 cp2ap_wakeup
+99: 0 bwctrl
+100: 3220 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 96
+tx packets 122 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:50:57.003011 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:50:57.055446 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:50:57.062247 cpif: ipc_open: umts_router (opened 1) by python3
+15:50:57.066240 cpif: ipc_release: umts_router (opened 0) by python3
+15:50:57.170409 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:50:57.895172 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:50:57.943332 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:51:04.134732 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:52:01.118558 cpif: s5100_pm_notifier: Suspend prepare
+15:52:01.153543 cpif: s5100_pm_notifier: Resume done
+15:52:01.192920 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:52:01.247444 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:52:01.254474 cpif: ipc_open: umts_router (opened 1) by python3
+15:52:01.262842 cpif: ipc_release: umts_router (opened 0) by python3
+15:52:01.366355 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:52:04-03:00
+suspend_stats success=30 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2144 tail:2144 size:4096 skbs:0, rx head:1136 tail:1136 size:4096 skbs:0
+NORM_RAW: tx head:55856 tail:55856 size:2084864 skbs:0, rx head:1528352 tail:1528352 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:98/99/99
+  pass:99 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum99
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:125/125
+  pass:122
+  fail: buff_full:0 inactive:0
+  total:125
+[irqs]
+89: 0 gs201-pcie-cp
+94: 290 cp2ap_wakeup
+99: 0 bwctrl
+100: 3221 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 99
+tx packets 125 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 31 (cp2ap_wakeup, irq 94, alarm due -34 s ago) 2026-12-22T15:52:31-03:00
+suspend_stats success=31 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2144 tail:2144 size:4096 skbs:0, rx head:1136 tail:1136 size:4096 skbs:0
+NORM_RAW: tx head:55856 tail:55856 size:2084864 skbs:0, rx head:1528352 tail:1528352 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:98/99/99
+  pass:99 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum99
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:126/126
+  pass:123
+  fail: buff_full:0 inactive:0
+  total:126
+[irqs]
+89: 0 gs201-pcie-cp
+94: 292 cp2ap_wakeup
+99: 0 bwctrl
+100: 3221 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 99
+tx packets 126 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:52:01.118558 cpif: s5100_pm_notifier: Suspend prepare
+15:52:01.153543 cpif: s5100_pm_notifier: Resume done
+15:52:01.192920 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:52:01.247444 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:52:01.254474 cpif: ipc_open: umts_router (opened 1) by python3
+15:52:01.262842 cpif: ipc_release: umts_router (opened 0) by python3
+15:52:01.366355 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:52:02.114304 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:52:02.166818 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:52:08.430398 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:52:30.413889 cpif: s5100_pm_notifier: Suspend prepare
+15:52:30.417045 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:52:30.417327 cpif: ap_wakeup_handler: cp2ap_wakeup work pending. gpio_val : 1
+15:52:30.449974 cpif: s5100_pm_notifier: Resume done
+15:52:30.450067 cpif: s5100_pm_notifier: cp2ap_wakeup work resume. gpio_val : 1
+15:52:30.503621 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:52:31.266274 cpif: ipc_open: umts_router (opened 1) by python3
+15:52:31.274331 cpif: ipc_release: umts_router (opened 0) by python3
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:52:33-03:00
+suspend_stats success=31 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2240 tail:2240 size:4096 skbs:0, rx head:1568 tail:1568 size:4096 skbs:0
+NORM_RAW: tx head:55880 tail:55880 size:2084864 skbs:0, rx head:1528392 tail:1528392 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:101/102/102
+  pass:102 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum102
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:129/129
+  pass:126
+  fail: buff_full:0 inactive:0
+  total:129
+[irqs]
+89: 0 gs201-pcie-cp
+94: 292 cp2ap_wakeup
+99: 0 bwctrl
+100: 3226 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 102
+tx packets 129 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 32 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:53:35-03:00
+suspend_stats success=32 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2336 tail:2336 size:4096 skbs:0, rx head:2000 tail:2000 size:4096 skbs:0
+NORM_RAW: tx head:55904 tail:55904 size:2084864 skbs:0, rx head:1528432 tail:1528432 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:101/102/102
+  pass:102 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum102
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:129/129
+  pass:126
+  fail: buff_full:0 inactive:0
+  total:129
+[irqs]
+89: 0 gs201-pcie-cp
+94: 295 cp2ap_wakeup
+99: 0 bwctrl
+100: 3231 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 102
+tx packets 129 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:52:30.413889 cpif: s5100_pm_notifier: Suspend prepare
+15:52:30.417045 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:52:30.417327 cpif: ap_wakeup_handler: cp2ap_wakeup work pending. gpio_val : 1
+15:52:30.449974 cpif: s5100_pm_notifier: Resume done
+15:52:30.450067 cpif: s5100_pm_notifier: cp2ap_wakeup work resume. gpio_val : 1
+15:52:30.503621 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:52:31.266274 cpif: ipc_open: umts_router (opened 1) by python3
+15:52:31.274331 cpif: ipc_release: umts_router (opened 0) by python3
+15:52:36.998562 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:53:35.116986 cpif: s5100_pm_notifier: Suspend prepare
+15:53:35.155267 cpif: s5100_pm_notifier: Resume done
+15:53:35.206260 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:53:35.259017 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:53:35.284224 cpif: ipc_open: umts_router (opened 1) by python3
+15:53:35.284356 cpif: ipc_release: umts_router (opened 0) by python3
+15:53:35.391050 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 2  power-ons(cpbc): 2  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:53:38-03:00
+suspend_stats success=32 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2336 tail:2336 size:4096 skbs:0, rx head:3656 tail:3656 size:4096 skbs:0
+NORM_RAW: tx head:55904 tail:55904 size:2084864 skbs:0, rx head:1528432 tail:1528432 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:104/105/105
+  pass:105 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum105
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:132/132
+  pass:129
+  fail: buff_full:0 inactive:0
+  total:132
+[irqs]
+89: 0 gs201-pcie-cp
+94: 296 cp2ap_wakeup
+99: 0 bwctrl
+100: 3232 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 105
+tx packets 132 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 33 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:54:39-03:00
+suspend_stats success=33 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2432 tail:2432 size:4096 skbs:0, rx head:4088 tail:4088 size:4096 skbs:0
+NORM_RAW: tx head:55928 tail:55928 size:2084864 skbs:0, rx head:1528472 tail:1528472 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:104/105/105
+  pass:105 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum105
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:132/132
+  pass:129
+  fail: buff_full:0 inactive:0
+  total:132
+[irqs]
+89: 0 gs201-pcie-cp
+94: 299 cp2ap_wakeup
+99: 0 bwctrl
+100: 3237 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 105
+tx packets 132 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:53:35.116986 cpif: s5100_pm_notifier: Suspend prepare
+15:53:35.155267 cpif: s5100_pm_notifier: Resume done
+15:53:35.206260 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:53:35.259017 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:53:35.284224 cpif: ipc_open: umts_router (opened 1) by python3
+15:53:35.284356 cpif: ipc_release: umts_router (opened 0) by python3
+15:53:35.391050 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:53:36.118374 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:53:36.171080 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:53:39.926467 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:54:39.114982 cpif: s5100_pm_notifier: Suspend prepare
+15:54:39.154645 cpif: s5100_pm_notifier: Resume done
+15:54:39.198263 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:54:39.250717 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:54:39.270736 cpif: ipc_open: umts_router (opened 1) by python3
+15:54:39.274295 cpif: ipc_release: umts_router (opened 0) by python3
+15:54:39.378346 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:54:42-03:00
+suspend_stats success=33 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2432 tail:2432 size:4096 skbs:0, rx head:4088 tail:4088 size:4096 skbs:0
+NORM_RAW: tx head:55928 tail:55928 size:2084864 skbs:0, rx head:1528472 tail:1528472 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:107/108/108
+  pass:108 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum108
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:135/135
+  pass:132
+  fail: buff_full:0 inactive:0
+  total:135
+[irqs]
+89: 0 gs201-pcie-cp
+94: 300 cp2ap_wakeup
+99: 0 bwctrl
+100: 3237 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 108
+tx packets 135 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 34 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:55:43-03:00
+suspend_stats success=34 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2528 tail:2528 size:4096 skbs:0, rx head:1864 tail:1864 size:4096 skbs:0
+NORM_RAW: tx head:55952 tail:55952 size:2084864 skbs:0, rx head:1528512 tail:1528512 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:107/108/108
+  pass:108 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum108
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:135/135
+  pass:132
+  fail: buff_full:0 inactive:0
+  total:135
+[irqs]
+89: 0 gs201-pcie-cp
+94: 303 cp2ap_wakeup
+99: 0 bwctrl
+100: 3243 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 108
+tx packets 135 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:54:39.114982 cpif: s5100_pm_notifier: Suspend prepare
+15:54:39.154645 cpif: s5100_pm_notifier: Resume done
+15:54:39.198263 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:54:39.250717 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:54:39.270736 cpif: ipc_open: umts_router (opened 1) by python3
+15:54:39.274295 cpif: ipc_release: umts_router (opened 0) by python3
+15:54:39.378346 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:54:40.118338 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:54:40.171277 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:54:43.902622 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:55:43.121735 cpif: s5100_pm_notifier: Suspend prepare
+15:55:43.158291 cpif: s5100_pm_notifier: Resume done
+15:55:43.201668 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:55:43.255046 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:55:43.271148 cpif: ipc_open: umts_router (opened 1) by python3
+15:55:43.271359 cpif: ipc_release: umts_router (opened 0) by python3
+15:55:43.378815 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:55:46-03:00
+suspend_stats success=34 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2528 tail:2528 size:4096 skbs:0, rx head:1864 tail:1864 size:4096 skbs:0
+NORM_RAW: tx head:55952 tail:55952 size:2084864 skbs:0, rx head:1528512 tail:1528512 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:110/111/111
+  pass:111 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum111
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:138/138
+  pass:135
+  fail: buff_full:0 inactive:0
+  total:138
+[irqs]
+89: 0 gs201-pcie-cp
+94: 304 cp2ap_wakeup
+99: 0 bwctrl
+100: 3243 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 111
+tx packets 138 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 35 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:56:47-03:00
+suspend_stats success=35 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2624 tail:2624 size:4096 skbs:0, rx head:2296 tail:2296 size:4096 skbs:0
+NORM_RAW: tx head:55976 tail:55976 size:2084864 skbs:0, rx head:1528552 tail:1528552 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:110/111/111
+  pass:111 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum111
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:138/138
+  pass:135
+  fail: buff_full:0 inactive:0
+  total:138
+[irqs]
+89: 0 gs201-pcie-cp
+94: 307 cp2ap_wakeup
+99: 0 bwctrl
+100: 3248 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 111
+tx packets 138 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:55:43.121735 cpif: s5100_pm_notifier: Suspend prepare
+15:55:43.158291 cpif: s5100_pm_notifier: Resume done
+15:55:43.201668 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:55:43.255046 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:55:43.271148 cpif: ipc_open: umts_router (opened 1) by python3
+15:55:43.271359 cpif: ipc_release: umts_router (opened 0) by python3
+15:55:43.378815 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:55:44.134317 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:55:44.183205 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:55:47.962478 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:56:47.129808 cpif: s5100_pm_notifier: Suspend prepare
+15:56:47.158416 cpif: s5100_pm_notifier: Resume done
+15:56:47.202313 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:56:47.275794 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:56:47.279622 cpif: ipc_open: umts_router (opened 1) by python3
+15:56:47.282164 cpif: ipc_release: umts_router (opened 0) by python3
+15:56:47.386871 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:56:50-03:00
+suspend_stats success=35 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2624 tail:2624 size:4096 skbs:0, rx head:2560 tail:2560 size:4096 skbs:0
+NORM_RAW: tx head:57640 tail:57640 size:2084864 skbs:0, rx head:1631200 tail:1631200 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:113/114/114
+  pass:114 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum114
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:141/141
+  pass:138
+  fail: buff_full:0 inactive:0
+  total:141
+[irqs]
+89: 0 gs201-pcie-cp
+94: 308 cp2ap_wakeup
+99: 0 bwctrl
+100: 3301 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 114
+tx packets 141 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 36 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:57:51-03:00
+suspend_stats success=36 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2720 tail:2720 size:4096 skbs:0, rx head:2992 tail:2992 size:4096 skbs:0
+NORM_RAW: tx head:57664 tail:57664 size:2084864 skbs:0, rx head:1631240 tail:1631240 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:113/114/114
+  pass:114 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum114
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:141/141
+  pass:138
+  fail: buff_full:0 inactive:0
+  total:141
+[irqs]
+89: 0 gs201-pcie-cp
+94: 311 cp2ap_wakeup
+99: 0 bwctrl
+100: 3306 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 114
+tx packets 141 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:56:47.129808 cpif: s5100_pm_notifier: Suspend prepare
+15:56:47.158416 cpif: s5100_pm_notifier: Resume done
+15:56:47.202313 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:56:47.275794 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:56:47.279622 cpif: ipc_open: umts_router (opened 1) by python3
+15:56:47.282164 cpif: ipc_release: umts_router (opened 0) by python3
+15:56:47.386871 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:56:48.083151 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:56:48.134664 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:56:51.918934 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:57:51.120590 cpif: s5100_pm_notifier: Suspend prepare
+15:57:51.159423 cpif: s5100_pm_notifier: Resume done
+15:57:51.202968 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:57:51.251103 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:57:51.264330 cpif: ipc_open: umts_router (opened 1) by python3
+15:57:51.266502 cpif: ipc_release: umts_router (opened 0) by python3
+15:57:51.378695 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:57:54-03:00
+suspend_stats success=36 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2720 tail:2720 size:4096 skbs:0, rx head:488 tail:488 size:4096 skbs:0
+NORM_RAW: tx head:57664 tail:57664 size:2084864 skbs:0, rx head:1631240 tail:1631240 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:116/117/117
+  pass:117 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum117
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:144/144
+  pass:141
+  fail: buff_full:0 inactive:0
+  total:144
+[irqs]
+89: 0 gs201-pcie-cp
+94: 312 cp2ap_wakeup
+99: 0 bwctrl
+100: 3307 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 117
+tx packets 144 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 37 (5-0025, irq 70, alarm due -4 s ago) 2026-12-22T15:58:50-03:00
+suspend_stats success=37 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2816 tail:2816 size:4096 skbs:0, rx head:920 tail:920 size:4096 skbs:0
+NORM_RAW: tx head:57688 tail:57688 size:2084864 skbs:0, rx head:1631280 tail:1631280 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:116/117/117
+  pass:117 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum117
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:144/144
+  pass:141
+  fail: buff_full:0 inactive:0
+  total:144
+[irqs]
+89: 0 gs201-pcie-cp
+94: 315 cp2ap_wakeup
+99: 0 bwctrl
+100: 3312 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 117
+tx packets 144 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:57:51.120590 cpif: s5100_pm_notifier: Suspend prepare
+15:57:51.159423 cpif: s5100_pm_notifier: Resume done
+15:57:51.202968 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:57:51.251103 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:57:51.264330 cpif: ipc_open: umts_router (opened 1) by python3
+15:57:51.266502 cpif: ipc_release: umts_router (opened 0) by python3
+15:57:51.378695 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:57:52.146283 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:57:52.195396 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:57:55.958604 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:58:49.911345 cpif: s5100_pm_notifier: Suspend prepare
+15:58:49.955202 cpif: s5100_pm_notifier: Resume done
+15:58:49.986259 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:58:50.038882 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:58:50.050368 cpif: ipc_open: umts_router (opened 1) by python3
+15:58:50.054428 cpif: ipc_release: umts_router (opened 0) by python3
+15:58:50.156927 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:58:53-03:00
+suspend_stats success=37 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2816 tail:2816 size:4096 skbs:0, rx head:920 tail:920 size:4096 skbs:0
+NORM_RAW: tx head:57688 tail:57688 size:2084864 skbs:0, rx head:1631280 tail:1631280 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:119/120/120
+  pass:120 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum120
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:147/147
+  pass:144
+  fail: buff_full:0 inactive:0
+  total:147
+[irqs]
+89: 0 gs201-pcie-cp
+94: 316 cp2ap_wakeup
+99: 0 bwctrl
+100: 3312 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 120
+tx packets 147 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 38 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T15:59:54-03:00
+suspend_stats success=38 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2912 tail:2912 size:4096 skbs:0, rx head:1352 tail:1352 size:4096 skbs:0
+NORM_RAW: tx head:57712 tail:57712 size:2084864 skbs:0, rx head:1631320 tail:1631320 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:119/120/120
+  pass:120 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum120
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:147/147
+  pass:144
+  fail: buff_full:0 inactive:0
+  total:147
+[irqs]
+89: 0 gs201-pcie-cp
+94: 319 cp2ap_wakeup
+99: 0 bwctrl
+100: 3317 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 120
+tx packets 147 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:58:50.038882 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:58:50.050368 cpif: ipc_open: umts_router (opened 1) by python3
+15:58:50.054428 cpif: ipc_release: umts_router (opened 0) by python3
+15:58:50.156927 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:58:50.906351 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:58:50.959307 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:58:56.166721 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:58:57.674806 cpif: s5100_pm_notifier: Suspend prepare
+15:59:54.162248 cpif: s5100_pm_notifier: Resume done
+15:59:54.202989 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:59:54.254964 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:59:54.270258 cpif: ipc_open: umts_router (opened 1) by python3
+15:59:54.274247 cpif: ipc_release: umts_router (opened 0) by python3
+15:59:54.382780 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 2  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T15:59:57-03:00
+suspend_stats success=38 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:2912 tail:2912 size:4096 skbs:0, rx head:3104 tail:3104 size:4096 skbs:0
+NORM_RAW: tx head:57712 tail:57712 size:2084864 skbs:0, rx head:1631320 tail:1631320 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:122/123/123
+  pass:123 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum123
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:150/150
+  pass:147
+  fail: buff_full:0 inactive:0
+  total:150
+[irqs]
+89: 0 gs201-pcie-cp
+94: 320 cp2ap_wakeup
+99: 0 bwctrl
+100: 3318 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 123
+tx packets 150 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 39 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T16:00:58-03:00
+suspend_stats success=39 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3040 tail:3040 size:4096 skbs:0, rx head:3640 tail:3640 size:4096 skbs:0
+NORM_RAW: tx head:57736 tail:57736 size:2084864 skbs:0, rx head:1631360 tail:1631360 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:1 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:122/123/123
+  pass:123 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum123
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:150/150
+  pass:147
+  fail: buff_full:0 inactive:0
+  total:150
+[irqs]
+89: 0 gs201-pcie-cp
+94: 325 cp2ap_wakeup
+99: 0 bwctrl
+100: 3324 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 123
+tx packets 150 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+15:59:54.162248 cpif: s5100_pm_notifier: Resume done
+15:59:54.202989 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:59:54.254964 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:59:54.270258 cpif: ipc_open: umts_router (opened 1) by python3
+15:59:54.274247 cpif: ipc_release: umts_router (opened 0) by python3
+15:59:54.382780 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+15:59:55.146351 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+15:59:55.195200 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+15:59:58.934408 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:00:58.119971 cpif: s5100_pm_notifier: Suspend prepare
+16:00:58.162566 cpif: s5100_pm_notifier: Resume done
+16:00:58.186263 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:00:58.239529 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:00:58.250257 cpif: ipc_open: umts_router (opened 1) by python3
+16:00:58.254254 cpif: ipc_release: umts_router (opened 0) by python3
+16:00:58.362316 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:00:58.693799 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:00:58.803411 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 4  power-ons(cpbc): 4  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T16:01:01-03:00
+suspend_stats success=39 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3040 tail:3040 size:4096 skbs:0, rx head:3640 tail:3640 size:4096 skbs:0
+NORM_RAW: tx head:57736 tail:57736 size:2084864 skbs:0, rx head:1631360 tail:1631360 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:125/126/126
+  pass:126 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum126
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:153/153
+  pass:150
+  fail: buff_full:0 inactive:0
+  total:153
+[irqs]
+89: 0 gs201-pcie-cp
+94: 326 cp2ap_wakeup
+99: 0 bwctrl
+100: 3324 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 126
+tx packets 153 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 40 (5-0025, irq 70, alarm due -6 s ago) 2026-12-22T16:01:55-03:00
+suspend_stats success=40 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3136 tail:3136 size:4096 skbs:0, rx head:1368 tail:1368 size:4096 skbs:0
+NORM_RAW: tx head:57760 tail:57760 size:2084864 skbs:0, rx head:1631400 tail:1631400 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:125/126/126
+  pass:126 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum126
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:153/153
+  pass:150
+  fail: buff_full:0 inactive:0
+  total:153
+[irqs]
+89: 0 gs201-pcie-cp
+94: 329 cp2ap_wakeup
+99: 0 bwctrl
+100: 3330 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 126
+tx packets 153 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+16:00:58.119971 cpif: s5100_pm_notifier: Suspend prepare
+16:00:58.162566 cpif: s5100_pm_notifier: Resume done
+16:00:58.186263 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:00:58.239529 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:00:58.250257 cpif: ipc_open: umts_router (opened 1) by python3
+16:00:58.254254 cpif: ipc_release: umts_router (opened 0) by python3
+16:00:58.362316 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:00:58.693799 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:00:58.803411 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:00:59.142873 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:00:59.190459 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:01:02.938709 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:01:54.918728 cpif: s5100_pm_notifier: Suspend prepare
+16:01:54.954650 cpif: s5100_pm_notifier: Resume done
+16:01:54.994444 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:01:55.058760 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:01:55.063119 cpif: ipc_open: umts_router (opened 1) by python3
+16:01:55.064096 cpif: ipc_release: umts_router (opened 0) by python3
+16:01:55.202926 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 4  power-ons(cpbc): 4  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T16:01:58-03:00
+suspend_stats success=40 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3136 tail:3136 size:4096 skbs:0, rx head:1368 tail:1368 size:4096 skbs:0
+NORM_RAW: tx head:57760 tail:57760 size:2084864 skbs:0, rx head:1631400 tail:1631400 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:128/129/129
+  pass:129 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum129
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:156/156
+  pass:153
+  fail: buff_full:0 inactive:0
+  total:156
+[irqs]
+89: 0 gs201-pcie-cp
+94: 330 cp2ap_wakeup
+99: 0 bwctrl
+100: 3330 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 129
+tx packets 156 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 41 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T16:02:59-03:00
+suspend_stats success=41 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3232 tail:3232 size:4096 skbs:0, rx head:1800 tail:1800 size:4096 skbs:0
+NORM_RAW: tx head:57784 tail:57784 size:2084864 skbs:0, rx head:1631440 tail:1631440 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:128/129/129
+  pass:129 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum129
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:156/156
+  pass:153
+  fail: buff_full:0 inactive:0
+  total:156
+[irqs]
+89: 0 gs201-pcie-cp
+94: 333 cp2ap_wakeup
+99: 0 bwctrl
+100: 3335 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 129
+tx packets 156 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+16:01:55.058760 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:01:55.063119 cpif: ipc_open: umts_router (opened 1) by python3
+16:01:55.064096 cpif: ipc_release: umts_router (opened 0) by python3
+16:01:55.202926 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:01:55.918382 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:01:55.971125 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:01:59.714624 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:02:02.674247 cpif: s5100_pm_notifier: Suspend prepare
+16:02:59.150256 cpif: s5100_pm_notifier: Resume done
+16:02:59.195414 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:02:59.252756 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:02:59.259258 cpif: ipc_open: umts_router (opened 1) by python3
+16:02:59.262733 cpif: ipc_release: umts_router (opened 0) by python3
+16:02:59.374512 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 2  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T16:03:02-03:00
+suspend_stats success=41 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3232 tail:3232 size:4096 skbs:0, rx head:1800 tail:1800 size:4096 skbs:0
+NORM_RAW: tx head:57784 tail:57784 size:2084864 skbs:0, rx head:1631440 tail:1631440 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:131/132/132
+  pass:132 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum132
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:159/159
+  pass:156
+  fail: buff_full:0 inactive:0
+  total:159
+[irqs]
+89: 0 gs201-pcie-cp
+94: 334 cp2ap_wakeup
+99: 0 bwctrl
+100: 3335 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 132
+tx packets 159 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 42 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T16:04:03-03:00
+suspend_stats success=42 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3328 tail:3328 size:4096 skbs:0, rx head:2232 tail:2232 size:4096 skbs:0
+NORM_RAW: tx head:57808 tail:57808 size:2084864 skbs:0, rx head:1631480 tail:1631480 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:131/132/132
+  pass:132 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum132
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:159/159
+  pass:156
+  fail: buff_full:0 inactive:0
+  total:159
+[irqs]
+89: 0 gs201-pcie-cp
+94: 337 cp2ap_wakeup
+99: 0 bwctrl
+100: 3340 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 132
+tx packets 159 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+16:02:59.150256 cpif: s5100_pm_notifier: Resume done
+16:02:59.195414 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:02:59.252756 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:02:59.259258 cpif: ipc_open: umts_router (opened 1) by python3
+16:02:59.262733 cpif: ipc_release: umts_router (opened 0) by python3
+16:02:59.374512 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:03:00.142578 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:03:00.195247 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:03:03.966621 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:03:06.890702 cpif: s5100_pm_notifier: Suspend prepare
+16:04:03.162286 cpif: s5100_pm_notifier: Resume done
+16:04:03.202312 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:04:03.254904 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:04:03.262403 cpif: ipc_open: umts_router (opened 1) by python3
+16:04:03.266312 cpif: ipc_release: umts_router (opened 0) by python3
+16:04:03.374787 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T16:04:06-03:00
+suspend_stats success=42 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3328 tail:3328 size:4096 skbs:0, rx head:3720 tail:3720 size:4096 skbs:0
+NORM_RAW: tx head:57808 tail:57808 size:2084864 skbs:0, rx head:1631480 tail:1631480 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:134/135/135
+  pass:135 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum135
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:162/162
+  pass:159
+  fail: buff_full:0 inactive:0
+  total:162
+[irqs]
+89: 0 gs201-pcie-cp
+94: 338 cp2ap_wakeup
+99: 0 bwctrl
+100: 3341 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 135
+tx packets 162 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 43 (5-0025, irq 70, alarm due -29 s ago) 2026-12-22T16:04:37-03:00
+suspend_stats success=43 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3424 tail:3424 size:4096 skbs:0, rx head:56 tail:56 size:4096 skbs:0
+NORM_RAW: tx head:57832 tail:57832 size:2084864 skbs:0, rx head:1631520 tail:1631520 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:134/135/135
+  pass:135 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum135
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:162/162
+  pass:159
+  fail: buff_full:0 inactive:0
+  total:162
+[irqs]
+89: 0 gs201-pcie-cp
+94: 341 cp2ap_wakeup
+99: 0 bwctrl
+100: 3346 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 135
+tx packets 162 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+16:04:03.162286 cpif: s5100_pm_notifier: Resume done
+16:04:03.202312 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:04:03.254904 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:04:03.262403 cpif: ipc_open: umts_router (opened 1) by python3
+16:04:03.266312 cpif: ipc_release: umts_router (opened 0) by python3
+16:04:03.374787 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:04:04.254404 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:04:04.307415 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:04:08.038530 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:04:36.918410 cpif: s5100_pm_notifier: Suspend prepare
+16:04:36.954282 cpif: s5100_pm_notifier: Resume done
+16:04:36.994558 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:04:37.044162 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:04:37.060040 cpif: ipc_open: umts_router (opened 1) by python3
+16:04:37.061230 cpif: ipc_release: umts_router (opened 0) by python3
+16:04:37.166585 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 3  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T16:04:40-03:00
+suspend_stats success=43 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3424 tail:3424 size:4096 skbs:0, rx head:320 tail:320 size:4096 skbs:0
+NORM_RAW: tx head:59496 tail:59496 size:2084864 skbs:0, rx head:1734160 tail:1734160 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:137/138/138
+  pass:138 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum138
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:165/165
+  pass:162
+  fail: buff_full:0 inactive:0
+  total:165
+[irqs]
+89: 0 gs201-pcie-cp
+94: 342 cp2ap_wakeup
+99: 0 bwctrl
+100: 3400 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 138
+tx packets 165 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+--- wake 44 (pmic, before the alarm, irq 60, alarm due -60 s ago) 2026-12-22T16:05:41-03:00
+suspend_stats success=44 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3520 tail:3520 size:4096 skbs:0, rx head:752 tail:752 size:4096 skbs:0
+NORM_RAW: tx head:59520 tail:59520 size:2084864 skbs:0, rx head:1734200 tail:1734200 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:137/138/138
+  pass:138 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum138
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:165/165
+  pass:162
+  fail: buff_full:0 inactive:0
+  total:165
+[irqs]
+89: 0 gs201-pcie-cp
+94: 345 cp2ap_wakeup
+99: 0 bwctrl
+100: 3405 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 138
+tx packets 165 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+[kernel since last wake]
+16:04:37.044162 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:04:37.060040 cpif: ipc_open: umts_router (opened 1) by python3
+16:04:37.061230 cpif: ipc_release: umts_router (opened 0) by python3
+16:04:37.166585 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:04:37.886370 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:04:37.939308 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:04:41.694447 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+16:04:44.751070 cpif: s5100_pm_notifier: Suspend prepare
+16:05:41.162267 cpif: s5100_pm_notifier: Resume done
+16:05:41.209483 cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+16:05:41.265305 gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+16:05:41.287340 cpif: ipc_open: umts_router (opened 1) by python3
+16:05:41.294266 cpif: ipc_release: umts_router (opened 0) by python3
+16:05:41.394656 gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+link-ups: 3  power-ons(cpbc): 2  early refusals: 0  noirq refusals: 0  cpif aborts: 0  D0 failures: 0
+check ping=3 received
+--- after the ping 2026-12-22T16:05:45-03:00
+suspend_stats success=44 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:3520 tail:3520 size:4096 skbs:0, rx head:2032 tail:2032 size:4096 skbs:0
+NORM_RAW: tx head:59520 tail:59520 size:2084864 skbs:0, rx head:1734200 tail:1734200 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:1 ap2cp_wakeup:1 pcie_powered_on:1 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:140/141/141
+  pass:141 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum141
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:168/168
+  pass:165
+  fail: buff_full:0 inactive:0
+  total:168
+[irqs]
+89: 0 gs201-pcie-cp
+94: 346 cp2ap_wakeup
+99: 0 bwctrl
+100: 3406 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 141
+tx packets 168 dropped 0
+[route] defaults: dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+end: deadline
+inhibitor restored: 0, enable file removed 2026-12-22T16:10:14-03:00
+--- awake, 60 s after the end, the modem's inhibitor holding
+--- awake end 2026-12-22T16:11:14-03:00
+suspend_stats success=44 fail=6 ufs=0 d0=0
+[legacy_queues]
+active:0 magic:0x000000AA mem_access:1
+FMT: tx head:544 tail:544 size:4096 skbs:0, rx head:1288 tail:1288 size:4096 skbs:0
+NORM_RAW: tx head:59784 tail:59784 size:2084864 skbs:0, rx head:1734640 tail:1734640 size:2097152 skbs:0
+tx_flowctrl_mask:0x0 netif_stopped:0
+cp2ap_wakeup:0 ap2cp_wakeup:0 pcie_powered_on:0 reserve_doorbell:0
+[pktproc dl]
+Queue0
+  fore/rear/done:140/141/141
+  pass:141 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum141
+Queue1
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue2
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+Queue3
+  fore/rear/done:4467/0/0
+  pass:0 lro:0
+  fail:len0 chid0 addr0 nomem0 bmnomem0 csum0
+[pktproc ul]
+Queue0
+  fore/rear:0/0
+  pass:0
+  fail: buff_full:0 inactive:0
+  total:0
+Queue1
+  fore/rear:168/168
+  pass:165
+  fail: buff_full:0 inactive:0
+  total:168
+[irqs]
+89: 0 gs201-pcie-cp
+94: 375 cp2ap_wakeup
+99: 0 bwctrl
+100: 3464 mif_cp2ap_status
+[rmnet0] state UNKNOWN addr: inet/32 inet6/64 
+rx packets 141
+tx packets 168 dropped 0
+[route] defaults: dev wlp1s0 metric 600 ; dev rmnet0 metric 700 ; dev usb0 metric 2048 ; 
+route for 1.1.1.1 oif rmnet0: dev rmnet0
+[modem] network: roaming data bearer: up 
+check ping=3 received
+summary: sleeps 44, refused 6 in all, failing checks 0
+done 2026-12-22T16:11:17-03:00
