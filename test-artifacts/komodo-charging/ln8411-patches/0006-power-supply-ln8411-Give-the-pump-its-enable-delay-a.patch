@@ -1,0 +1,42 @@
+From c01341e24164864a21308ab86b6481ea65bd998d Mon Sep 17 00:00:00 2001
+From: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 23:29:17 +0000
+Subject: [PATCH 6/7] power: supply: ln8411: Give the pump its enable delay
+ after a start
+
+The contract changes during a start call external_power_changed() while
+the state is still IDLE, which queues the work 250 ms out. The start's
+own queue_delayed_work() then does nothing, and the queued work checks
+the pump as soon as the lock is free: 3 ms after CP_EN on komodo.
+Requeue with mod_delayed_work() so the first check comes after
+LN8411_ENABLE_DELAY_T.
+
+Found on the phone by the komodo bring-up.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XgCRJ3MZXotY4dYcc2rcDj
+---
+ drivers/power/supply/ln8411_charger.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/power/supply/ln8411_charger.c b/drivers/power/supply/ln8411_charger.c
+index be712a6e8..eedd8b530 100644
+--- a/drivers/power/supply/ln8411_charger.c
++++ b/drivers/power/supply/ln8411_charger.c
+@@ -1341,7 +1341,12 @@ static void ln8411_work(struct work_struct *work)
+ 			ln8411_queue(ln, LN8411_IDLE_T);
+ 			return;
+ 		}
+-		ln8411_queue(ln, LN8411_ENABLE_DELAY_T);
++		/*
++		 * The contract changes during the start kicked the work already
++		 * (external_power_changed while IDLE): push it back, so the pump
++		 * gets its enable delay before the first check.
++		 */
++		ln8411_kick(ln, LN8411_ENABLE_DELAY_T);
+ 		return;
+ 	}
+ 
+-- 
+2.43.0
+
