@@ -1,0 +1,34 @@
+From 244ba4c719e88ecd09355bcf7c3c372fd52e1cc1 Mon Sep 17 00:00:00 2001
+From: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 17:17:29 +0000
+Subject: [PATCH 1/2] omamobile-device-komodo: test that the haptics driver
+ loads at boot
+
+The test still asked for the blacklist that 'load the haptics driver at
+boot' removed, so test/all failed on the branch.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XgCRJ6uyznwD7phy5VjGif
+---
+ packages/omamobile-device-komodo/test/all | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/packages/omamobile-device-komodo/test/all b/packages/omamobile-device-komodo/test/all
+index 2e16f489..91a86e5d 100755
+--- a/packages/omamobile-device-komodo/test/all
++++ b/packages/omamobile-device-komodo/test/all
+@@ -81,9 +81,9 @@ if command -v udevadm >/dev/null && udevadm --help | grep -q '  verify '; then
+   udevadm verify "$feedback_rule" || fail "udev accepts the haptics rule"
+ fi
+ haptics_conf="$tmp/pkg/usr/lib/modprobe.d/omamobile-komodo-haptics.conf"
+-grep -Fxq 'blacklist cs40l26_vibra' "$haptics_conf" || fail "CS40L26 requires an explicit load"
++! grep -Eq '^(blacklist|install) cs40l26_vibra' "$haptics_conf" || fail "CS40L26 loads at boot"
+ grep -Fxq 'options cs40l26_vibra max_buzz_ms=100' "$haptics_conf" || fail "each haptic effect is bounded"
+-pass "CS40L26 haptics require an explicit load and have a dedicated feedbackd rule"
++pass "CS40L26 haptics load at boot, bounded, with a dedicated feedbackd rule"
+ 
+ grep -q 'KERNEL=="sda", MODE="0000"' \
+   "$tmp/pkg/usr/lib/udev/rules.d/10-omamobile-storage.rules" || fail "main UFS disk node stays inaccessible"
+-- 
+2.43.0
+

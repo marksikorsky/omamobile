@@ -1,0 +1,641 @@
+From 4e3be3d575c33e4369f78ded8fef868d113d19a2 Mon Sep 17 00:00:00 2001
+From: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 17:20:25 +0000
+Subject: [PATCH 2/2] omamobile-device-komodo 0.0.10: sleep with the modem up
+ behind the sleep policy
+
+The modem start took its sleep inhibitor unconditionally, a rule copied
+from the 10a and the 9a; nobody had tried sleep with the modem up on the
+9 Pro XL. The kernel already has the link's early sleep refusal for
+zumapro (pcie-gs201-cp sleep_guard) and CPIF's refusal while the CP holds
+its wake line, as the 7 Pro had when it started sleeping with the modem up.
+
+So the start script now asks omamobile-modem-sleep-policy first, as
+omamobile-modem's start does, and the package ships the attended
+runbook's marker, never suspend-verified. Nothing changes for the owner
+until /etc/omamobile/modem-suspend-enable exists at boot; then the phone
+may sleep with the modem up, on a kernel with the early refusal.
+
+device/komodo/MODEM-SLEEP-TEST.md is the gated runbook (read-only checks,
+an attended series on the charger, a drain comparison with the cable out,
+the owner's decision), with two recorders in bringup/: the 7 Pro's
+m6-data-capture.sh adapted to komodo's inhibitor, link counters and the
+9a's Can't-set-D0 state, and a read-only drain logger.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XgCRJ6uyznwD7phy5VjGif
+---
+ device/komodo/MODEM-SLEEP-TEST.md             | 143 +++++++++++++
+ device/komodo/bringup/modem-sleep-capture.sh  | 202 ++++++++++++++++++
+ device/komodo/bringup/modem-sleep-power.sh    |  88 ++++++++
+ packages/omamobile-device-komodo/PKGBUILD     |   2 +
+ .../bin/omamobile-komodo-modem-up             |  36 +++-
+ packages/omamobile-device-komodo/test/all     |  32 +++
+ .../vendor/omamobile-modem/suspend-runbook    |   9 +
+ packages/omamobile-device-komodo/version      |   2 +-
+ 8 files changed, 503 insertions(+), 11 deletions(-)
+ create mode 100644 device/komodo/MODEM-SLEEP-TEST.md
+ create mode 100755 device/komodo/bringup/modem-sleep-capture.sh
+ create mode 100755 device/komodo/bringup/modem-sleep-power.sh
+ create mode 100644 packages/omamobile-device-komodo/vendor/omamobile-modem/suspend-runbook
+
+diff --git a/device/komodo/MODEM-SLEEP-TEST.md b/device/komodo/MODEM-SLEEP-TEST.md
+new file mode 100644
+index 00000000..7055637e
+--- /dev/null
++++ b/device/komodo/MODEM-SLEEP-TEST.md
+@@ -0,0 +1,143 @@
++<!-- SPDX-License-Identifier: MIT -->
++# Pixel 9 Pro XL (komodo): sleep with the modem up
++
++Status (2026-12-22): **not run.** Code ready on the fork branch, nothing
++tested on the phone. Until S2 and S3 pass, the package keeps the modem's
++sleep inhibitor by default, as before.
++
++## Why the phone doesn't sleep with the modem up today
++
++`omamobile-komodo-modem-up` came from the 10a's start script, which came from
++the 9a's. It takes a sleep inhibitor (`omamobile-komodo-modem-nosleep`)
++before any driver loads and keeps it until the reboot, unconditionally.
++Nobody tried sleep with the modem up on komodo: the rule is the 9a's
++("one never woke", 2026-10-27), from before the link's sleep fixes.
++
++The 7 Pro sleeps with the modem up since 2026-11-15 through
++`omamobile-modem-sleep-policy` (AGENTS.md, "Suspend and modem"; cheetah
++SUSPEND-PLAN M6-D). Komodo's kernel already has what that needed:
++
++- `pcie-gs201-cp` with `sleep_guard` on zumapro: a sleep is refused in a
++  PM_SUSPEND_PREPARE notifier while the link is up or the PHY is out of
++  isolation (`sleep refused before the freeze`), and the root port and modem
++  are kept out of the PCI core's system sleep (the 9a's `Can't set D0`).
++- CPIF's `suspend_cp()` refuses while the CP holds CP2AP_WAKEUP (gpa5-1), and
++  for the S5400 while the CP isn't ONLINE; CP2AP_WAKEUP is a wake interrupt
++  (`enable_irq_wake`), and gpa5 has its SPIs in komodo's device tree.
++- `follow_screen = yes`: with the panel off the modem stops its signal
++  reports (47 a minute, each a link power-on, 2026-12-14).
++
++## What changes (omamobile-device-komodo 0.0.10)
++
++- `omamobile-komodo-modem-up` asks the sleep policy before taking the
++  inhibitor. A yes needs the device's word, the owner's file, no opt-out and
++  the kernel's early refusal (the policy reads the link module's file).
++- The package ships `/usr/lib/omamobile-modem/suspend-runbook`, the attended
++  runbook's marker, not `suspend-verified`. Alone it changes nothing: the
++  phone sleeps with the modem up only in a boot started with
++  `/etc/omamobile/modem-suspend-enable` present.
++- Off again: `rm /etc/omamobile/modem-suspend-enable` (or create
++  `/etc/omamobile/modem-suspend-disable`), then `systemctl reboot`.
++
++## Known risks
++
++1. The S5400 powers its link down when idle and up again on demand. With the
++   phone asleep each wake costs a link power-on; komodo hung about once in a
++   thousand power-ons before `elbi_order=2` (about 4500 passed after it, all
++   awake). A hang in a sleep is possible: the cluster watchdog (20 s, systemd)
++   is stopped in suspend, so a hard hang needs the buttons.
++2. The network drops the internet bearer every few minutes while the phone
++   sleeps (7 Pro: nine drops in 45 minutes). sitd sets it up again; data is
++   gone for up to a minute and a push can be late.
++3. Downloads: nothing keeps the phone awake for a download. While data flows
++   the link is up and the kernel refuses each sleep (7 Pro: 10 of 10 refused
++   with a 1 s ping, no packet lost); in a pause the phone sleeps and the
++   download's program is frozen until the next wake. Long downloads: the
++   "Stay awake" tile.
++4. Wi-Fi can't wake the phone on any Omamobile device (no WL_HOST_WAKE
++   consumer, no WoWLAN in the firmware): pushes over Wi-Fi wait for the next
++   wake. Only mobile data wakes it.
++
++## Runbook
++
++Each step: the command, Expect, Stop, Rollback, risk. The phone stays on
++slot B; nothing here writes a boot image, NV or `persist`.
++
++### S0. Read only (any time, risk none)
++
++```sh
++uname -r; cat /sys/power/mem_sleep; cat /proc/cmdline | tr ' ' '\n' | grep -E 'wdt|mem_sleep'
++pacman -Q omamobile-device-komodo omamobile-modem omamobile-modem-sit
++systemd-inhibit --list --no-legend --mode=block
++/usr/lib/omamobile-vendor/omamobile-modem-sleep-policy check; echo rc=$?
++m=$(modinfo -n pcie_gs201_cp); grep -a -c -e 'sleep refused before the freeze' -e gs201_pcie_cp_pm_notify "$m"
++cat /sys/module/cpif/parameters/keep_link_up /sys/module/pcie_gs201_cp/parameters/elbi_order
++cat /sys/module/s3c2410_wdt/parameters/keep_in_suspend 2>/dev/null
++grep -E 'cp2ap|gs201-pcie-cp' /proc/interrupts
++ls /sys/class/rtc/rtc0/wakealarm
++journalctl -k -b | grep -c 'cpbc: a poweron'
++```
++
++Expect: `s2idle` selected; the module count above 0; `keep_link_up` 0,
++`elbi_order` 2; `keep_in_suspend` N or absent (Y resets the phone in any
++sleep over about 87 s); the policy says no (no runbook marker yet).
++Stop: the module count is 0 (the kernel has no early refusal: don't go on),
++or `keep_in_suspend` is Y.
++
++### S1. Install 0.0.10 (risk low, no reboot)
++
++`tools/phone-install-package packages/omamobile-device-komodo`.
++Expect: `/usr/lib/omamobile-modem/suspend-runbook` exists; the policy still
++says no ("ignored" only once the owner's file exists). Nothing changes in
++this boot. Rollback: install 0.0.9 again.
++
++### S2. Attended series on the charger (risk medium; one reboot, the owner's yes)
++
++1. `touch /etc/omamobile/modem-suspend-enable`, Wi-Fi off, NFC polling off,
++   then `systemctl reboot` (never `reboot-to`).
++2. After the boot: `journalctl -b -u omamobile-komodo-modem-boot | grep -E 'sleep policy|no inhibitor'`,
++   `/usr/lib/omamobile-vendor/omamobile-modem-cp state` ONLINE, a ping over
++   the rmnet bearer 3/3.
++   Stop: the inhibitor is held (the policy said no: read its line).
++3. Copy and start `bringup/modem-sleep-capture.sh` detached, then close
++   every SSH session, lock the phone, screen off, auto-sleep on:
++   `systemd-run --unit=modem-sleep-capture -E WAKES=10 -E SLEEP_S=60 bash /root/modem-sleep-capture.sh`
++4. After 15-20 minutes, one short press of Power, then read
++   `/var/log/omamobile/modem-sleep-capture.log`.
++   Pass: 10 RTC wakes, every check `ping=3 received` (or the first check
++   after a bearer drop 0/3 and the next 3/3), `D0 failures: 0`, no UFS
++   error-handler line, `inhibitor restored: 1`.
++   Stop: a silent phone after the press (wait two minutes, press again,
++   then Power held about 30 s: the hang of risk 1, note the time), or the
++   script ending on three bad checks, UFS or D0.
++5. Optional, incoming data (the push path): before step 3 start a stream on
++   the phone, `systemd-run --unit=push-test curl -sN https://ntfy.sh/<random-topic>/json`;
++   during the series send `curl -d test https://ntfy.sh/<random-topic>` from
++   the Mac a few times. Pass: each message in `journalctl -u push-test`
++   within a minute, with a `cp2ap` wake in the log at that time.
++6. Optional, a download: `curl -o /dev/null` of a large file over rmnet
++   with the screen off. Expect early refusals while it runs, sleeps after.
++7. End: `systemctl reboot`. The script already removed the enable file.
++
++### S3. Drain with the modem up (risk low; two boots, cable out, the owner's yes)
++
++Same charge level, Wi-Fi off, screen off and locked, SSH closed, one hour
++each, `bringup/modem-sleep-power.sh` detached:
++
++- A: a normal boot (inhibitor held): `LABEL=inhibitor`.
++- B: a boot with the enable file: `LABEL=sleep`. `systemctl reboot` after,
++  and `rm /etc/omamobile/modem-suspend-enable` unless S4 says keep it.
++
++Read both logs: mean mA, sleeps, wake sources, cp2ap interrupts, link
++power-ons. Record the rows in docs/POWER-BASELINES.md style.
++
++### S4. Decision (the owner's)
++
++Keep sleep with the modem up only if S2 passed and B uses clearly less
++than A. Then the device package can ship `suspend-verified` (as
++device-cheetah 0.1.60) in its own version; otherwise the inhibitor stays
++and this plan records why.
++
++## Results
++
++(none yet)
+diff --git a/device/komodo/bringup/modem-sleep-capture.sh b/device/komodo/bringup/modem-sleep-capture.sh
+new file mode 100755
+index 00000000..56853ccb
+--- /dev/null
++++ b/device/komodo/bringup/modem-sleep-capture.sh
+@@ -0,0 +1,202 @@
++#!/bin/bash
++# SPDX-License-Identifier: MIT
++# modem-sleep-capture.sh: sleep with the modem up on the Pixel 9 Pro XL
++# (komodo), stage S2 of device/komodo/MODEM-SLEEP-TEST.md. The Pixel 7 Pro's
++# m6-data-capture.sh (device/cheetah/bringup, MODEM-PLAN M6-D) with komodo's
++# modem start: its inhibitor is omamobile-komodo-modem-nosleep, which
++# omamobile-komodo-modem-up skips only on omamobile-modem's sleep policy's
++# yes (the owner's /etc/omamobile/modem-suspend-enable beside the package's
++# runbook marker, created before the boot under test).
++#
++# Run on the phone as root, attended, on the charger, Wi-Fi off, in a boot
++# that ends in `systemctl reboot` (AGENTS.md section 4, "Suspend and modem"),
++# started detached (systemd-run) with every SSH session closed: sleepd won't
++# sleep under SSH. Auto-sleep (omamobile-sleepd) does the sleeping. This
++# script arms an RTC alarm in each awake window and, the moment a wake is
++# seen (polled every 0.5 s), takes a sleep inhibitor of its own and holds it
++# while it reads, so the next sleep can't cut the check off.
++#
++# Per wake it records: the wake source and whether the RTC alarm was due
++# (a PMIC wake well before the alarm is counted apart), CPIF's state before
++# and after a ping over the bearer, the bearer's packet counters, the route,
++# the UFS error-handler count, and the modem link's kernel lines since the
++# last wake with komodo's counts: the link driver's power-ons (cpbc markers),
++# its early and late sleep refusals, CPIF's aborts, and "Can't set D0" (the
++# 9a's dead-link state before the early refusal). Besides its log it arms
++# the RTC alarm and sends pings.
++#
++# No identifiers: addresses and gateways are logged only as present or
++# absent with their prefix length, routes by device and metric.
++#
++# Ends after WAKES RTC wakes, three failing wakes in a row, any rise in the
++# UFS error-handler count, a "Can't set D0" line, or MAX_S seconds (45
++# minutes). On any exit, a signal included, it takes the modem's inhibitor
++# again (the start script's own unit) and removes the owner's enable file:
++# the phone stops sleeping with the modem up the moment the series ends, and
++# the next boot keeps the inhibitor unless the file is created again.
++#
++#   systemd-run --unit=modem-sleep-capture -E WAKES=10 -E SLEEP_S=60 \
++#     bash /root/modem-sleep-capture.sh
++#
++# IFACE defaults to the rmnet device of a default route.
++# Log: /var/log/omamobile/modem-sleep-capture.log (an earlier one is kept as
++# .prev).
++set -u
++WAKES=${WAKES:-10}
++SLEEP_S=${SLEEP_S:-60}
++MAX_S=${MAX_S:-2700}
++ENABLE=/etc/omamobile/modem-suspend-enable
++POLICY=/usr/lib/omamobile-vendor/omamobile-modem-sleep-policy
++CP_STATE=/usr/lib/omamobile-vendor/omamobile-modem-cp
++out=/var/log/omamobile/modem-sleep-capture.log
++cpif=/sys/devices/platform/cpif
++IFACE=${IFACE:-$(ip route show default 2>/dev/null | grep -oE 'dev rmnet[0-9]+' | head -1 | cut -d' ' -f2)}
++
++inhibit() {	# omamobile-komodo-modem-up's own inhibitor, until the reboot
++	systemctl is-active -q omamobile-komodo-modem-nosleep ||
++		systemd-run -q --unit=omamobile-komodo-modem-nosleep \
++			systemd-inhibit --what=sleep --who=omamobile-komodo-modem \
++			--why="suspend with the modem up isn't qualified on the Pixel 9 Pro XL" --mode=block sleep infinity
++	rm -f "$ENABLE"
++}
++die() {
++	inhibit
++	echo "modem-sleep-capture: $*" >&2; exit 1
++}
++
++# Refusals, before anything is armed.
++[ "$(id -u)" = 0 ] || die "run as root"
++tr -d '\0' < /proc/device-tree/compatible 2>/dev/null | grep -c zumapro-komodo >/dev/null || die "not a Pixel 9 Pro XL (komodo)"
++online=0
++for s in /sys/class/power_supply/*/online; do [ "$(cat "$s" 2>/dev/null)" = 1 ] && online=1; done
++[ "$online" = 1 ] || die "not on the charger: modem tests run on the charger"
++systemctl is-active -q omamobile-komodo-modem || die "the modem profile isn't running"
++"$CP_STATE" state 2>/dev/null | grep -ci online >/dev/null || die "the CP isn't ONLINE"
++[ -n "$IFACE" ] && ip link show "$IFACE" >/dev/null 2>&1 || die "no bearer (rmnet) on a default route: mobile data is not up"
++if nmcli -t -f TYPE,STATE device 2>/dev/null | grep -c '^wifi:connected' >/dev/null; then
++	die "Wi-Fi is connected: turn it off for the series, so data and pushes use the modem"
++fi
++if systemd-inhibit --list --no-legend 2>/dev/null | grep -c omamobile-komodo-modem >/dev/null; then
++	die "the modem's sleep inhibitor holds: create $ENABLE and reboot first (MODEM-SLEEP-TEST.md S2)"
++fi
++
++restore() {
++	inhibit
++	echo "inhibitor restored: $(systemd-inhibit --list --no-legend 2>/dev/null | grep -c omamobile-komodo-modem), enable file $([ -e "$ENABLE" ] && echo kept || echo removed) $(date -Is)" >> "$out"
++}
++trap restore EXIT
++trap 'exit 1' INT TERM HUP
++
++mkdir -p "$(dirname "$out")"
++[ -e "$out" ] && mv -f "$out" "$out.prev"
++
++ufs_count() { dmesg | grep -c ufshcd_err_handler; }
++d0_count() { dmesg | grep -c "Can't set D0"; }
++
++addr_shape() {	# presence and prefix length only, never the address
++	ip -o addr show "$IFACE" | awk '{split($4, a, "/"); print $3 "/" a[2]}' | tr '\n' ' '
++}
++
++snap() {	# $1: label
++	echo "--- $1 $(date -Is)"
++	echo "suspend_stats success=$(cat /sys/power/suspend_stats/success) fail=$(cat /sys/power/suspend_stats/fail) ufs=$(ufs_count) d0=$(d0_count)"
++	echo "[legacy_queues]"; cat $cpif/legacy_queues 2>&1
++	echo "[pktproc dl]"; grep -E 'Queue|fore/rear|pass|fail' $cpif/pktproc/status 2>&1
++	echo "[pktproc ul]"; grep -E 'Queue|fore/rear|pass|fail|total' $cpif/pktproc_ul/status 2>&1
++	echo "[irqs]"; grep -E 'mif_|cp2ap|gs201-pcie-cp|pcie-cp|DW-PCI-MSI' /proc/interrupts |
++		awk '{s=0; for (i = 2; i <= 9; i++) s += $i; print $1, s, $NF}'
++	echo "[$IFACE] $(ip -s -o link show "$IFACE" | grep -oE 'state [A-Z]+') addr: $(addr_shape)"
++	ip -s link show "$IFACE" | awk '/RX:/ {getline; print "rx packets", $2} /TX:/ {getline; print "tx packets", $2, "dropped", $4}'
++	echo "[route] defaults: $(ip route show default | awk '{for (i = 1; i <= NF; i++) if ($i == "dev" || $i == "metric") printf "%s %s ", $i, $(i+1); printf "; "}')"
++	echo "route for 1.1.1.1 oif $IFACE: $(ip route get 1.1.1.1 oif "$IFACE" 2>&1 | grep -oE 'dev [^ ]+|unreachable|No route[^,]*' | head -1)"
++	echo "[modem] $(omamobile-sit status 2>&1 | grep -oE 'data bearer: [a-z]+|network: [a-z]+' | tr '\n' ' ')"
++}
++
++check() {
++	p=$(ping -c3 -W2 -I "$IFACE" 1.1.1.1 2>&1 | grep -oE '[0-9]+ received')
++	echo "check ping=${p:-none}"
++}
++
++kernel_since() {	# $1: seconds since the epoch
++	k=/run/msc-kmsg.$$
++	journalctl -k --no-pager -o short-precise --since "@$1" 2>/dev/null > "$k"
++	grep -E 'cpif|pcie-cp|sleep refused|abort suspend|Can.t set D0' "$k" |
++		grep -vE 'secure ATU|DBI ID|MSI re-armed|kerneltime|PHY isolated|link up: Gen|cpbc:' |
++		sed -E 's/^[A-Za-z]+ [0-9]+ //; s/ [^ ]+ kernel: / /' | tail -40
++	echo "link-ups: $(grep -cE 'link up: Gen' "$k")  power-ons(cpbc): $(grep -c 'cpbc: a poweron' "$k")  early refusals: $(grep -c 'sleep refused before the freeze' "$k")  noirq refusals: $(grep -c 'sleep refused: ' "$k")  cpif aborts: $(grep -c 'abort suspend' "$k")  D0 failures: $(grep -c "Can't set D0" "$k")"
++	rm -f "$k"
++}
++
++ufs0=$(ufs_count)
++d00=$(d0_count)
++{
++	echo "start $(date -Is) kernel $(uname -r) wakes=$WAKES sleep=${SLEEP_S}s max=${MAX_S}s iface=$IFACE ufs=$ufs0 d0=$d00"
++	echo "policy: $("$POLICY" check 2>&1)"
++	echo "params: keep_link_up=$(cat /sys/module/cpif/parameters/keep_link_up 2>/dev/null) elbi_order=$(cat /sys/module/pcie_gs201_cp/parameters/elbi_order 2>/dev/null) wdt_keep_in_suspend=$(cat /sys/module/s3c2410_wdt/parameters/keep_in_suspend 2>/dev/null) mem_sleep=$(cat /sys/power/mem_sleep)"
++	snap baseline
++	check
++	snap "baseline after ping"
++} > "$out" 2>&1
++
++start=$(cat /sys/power/suspend_stats/success)
++last=$start
++mark=$(date +%s)
++alarm=0
++rtc_wakes=0
++early=0
++bad=0
++deadline=$(( $(date +%s) + MAX_S ))
++while :; do
++	now=$(cat /sys/power/suspend_stats/success)
++	if [ "$now" -ne "$last" ]; then
++		systemd-inhibit --what=sleep --who=modem-sleep-capture --why="data check after a wake" \
++			--mode=block sleep 120 &
++		hold=$!
++		t=$(date +%s)
++		irq=$(cat /sys/power/pm_wakeup_irq 2>/dev/null)
++		name=$(awk -v i="$irq" '$1 == i":" {print $NF}' /proc/interrupts)
++		case $name in
++		*pmic*|*rtc*)
++			if [ "$alarm" -gt 0 ] && [ "$t" -ge $((alarm - 3)) ]; then
++				rtc_wakes=$((rtc_wakes + 1)); kind="rtc"
++			else
++				early=$((early + 1)); kind="pmic, before the alarm"
++			fi ;;
++		*) kind=${name:-unknown} ;;
++		esac
++		{
++			snap "wake $((now - start)) ($kind, irq $irq, alarm due $((alarm > 0 ? t - alarm : 0)) s ago)"
++			echo "[kernel since last wake]"; kernel_since "$mark"
++			check
++			snap "after the ping"
++		} >> "$out" 2>&1
++		kill "$hold" 2>/dev/null; wait "$hold" 2>/dev/null
++		case $(grep '^check ' "$out" | tail -1) in *"ping=3 received"*) bad=0 ;; *) bad=$((bad + 1)) ;; esac
++		mark=$t
++		last=$now
++		alarm=0
++		u=$(ufs_count)
++		[ "$u" -gt "$ufs0" ] && { echo "end: the UFS error handler ran ($ufs0 -> $u)" >> "$out"; break; }
++		[ "$(d0_count)" -gt "$d00" ] && { echo "end: CPIF lost the CP (Can't set D0): reboot" >> "$out"; break; }
++	fi
++	[ "$rtc_wakes" -ge "$WAKES" ] && { echo "end: $WAKES RTC wakes ($early early PMIC wakes)" >> "$out"; break; }
++	[ "$bad" -ge 3 ] && { echo "end: three failing wakes in a row" >> "$out"; break; }
++	[ "$(date +%s)" -ge "$deadline" ] && { echo "end: deadline" >> "$out"; break; }
++	# arm one when none is set, and again when the last went off while awake
++	if [ "$alarm" -eq 0 ] || [ "$(date +%s)" -ge "$alarm" ]; then
++		rtcwake -m no -s "$SLEEP_S" >/dev/null 2>&1 && alarm=$(( $(date +%s) + SLEEP_S ))
++	fi
++	sleep 0.5
++done
++
++# The inhibitor comes back first (the trap), then the awake read.
++restore
++trap - EXIT
++{
++	echo "--- awake, 60 s after the end, the modem's inhibitor holding"
++	sleep 60
++	snap "awake end"
++	check
++	echo "summary: sleeps $(( $(cat /sys/power/suspend_stats/success) - start )), refused $(cat /sys/power/suspend_stats/fail) in all, failing checks $(grep -c '^check ping=[0-2] received\|^check ping=none' "$out")"
++	echo "done $(date -Is)"
++} >> "$out" 2>&1
+diff --git a/device/komodo/bringup/modem-sleep-power.sh b/device/komodo/bringup/modem-sleep-power.sh
+new file mode 100755
+index 00000000..d9318191
+--- /dev/null
++++ b/device/komodo/bringup/modem-sleep-power.sh
+@@ -0,0 +1,88 @@
++#!/bin/bash
++# SPDX-License-Identifier: MIT
++# modem-sleep-power.sh: battery drain with the screen off and the modem up,
++# for stage S3 of device/komodo/MODEM-SLEEP-TEST.md (one run per boot: once
++# with the modem's inhibitor, once with sleep allowed). Read-only: it changes
++# no setting and requests no sleep; auto-sleep (omamobile-sleepd) sleeps or
++# not as the boot's policy says. It reads the fuel gauge at the start and
++# end of the run and once a minute while awake, counts the sleeps and their
++# wake sources, and the modem link's power-ons.
++#
++# Run detached on the phone as root, cable out (the drain is the gauge's
++# only honest number off the charger), screen off and locked, SSH closed:
++#
++#   systemd-run --unit=modem-sleep-power -E RUN_S=3600 -E LABEL=inhibitor \
++#     bash /root/modem-sleep-power.sh
++#
++# The gauge on this phone starts from a power-on reset at every boot, so its
++# percentage is a guess; the charge counter's change and the mean current over
++# the run are what the comparison uses, and both runs should start at a
++# similar charge. Log: /var/log/omamobile/modem-sleep-power-<LABEL>.log
++set -u
++RUN_S=${RUN_S:-3600}
++LABEL=${LABEL:-run}
++out=/var/log/omamobile/modem-sleep-power-$LABEL.log
++
++die() { echo "modem-sleep-power: $*" >&2; exit 1; }
++[ "$(id -u)" = 0 ] || die "run as root"
++tr -d '\0' < /proc/device-tree/compatible 2>/dev/null | grep -c zumapro-komodo >/dev/null || die "not a Pixel 9 Pro XL (komodo)"
++bat=
++for d in /sys/class/power_supply/*; do
++	[ "$(cat "$d/type" 2>/dev/null)" = Battery ] && { bat=$d; break; }
++done
++[ -n "$bat" ] || die "no battery in /sys/class/power_supply"
++for s in /sys/class/power_supply/*/online; do
++	[ "$(cat "$s" 2>/dev/null)" = 1 ] && die "a charger is online: run with the cable out"
++done
++
++rd() { cat "$bat/$1" 2>/dev/null || echo NA; }
++irq_sum() {	# the modem's wake line and the link's interrupts, all CPUs
++	grep -E "$1" /proc/interrupts | awk '{s=0; for (i = 2; i <= 9; i++) s += $i; t += s} END {print t+0}'
++}
++gauge() { echo "charge_counter=$(rd charge_counter) current_now=$(rd current_now) current_avg=$(rd current_avg) voltage_now=$(rd voltage_now) capacity=$(rd capacity)"; }
++
++mkdir -p "$(dirname "$out")"
++t0=$(date +%s)
++cc0=$(rd charge_counter)
++s0=$(cat /sys/power/suspend_stats/success); f0=$(cat /sys/power/suspend_stats/fail)
++cp0=$(irq_sum cp2ap); po0=$(journalctl -k -b --no-pager 2>/dev/null | grep -c 'cpbc: a poweron')
++{
++	echo "start $(date -Is) label=$LABEL kernel $(uname -r) run=${RUN_S}s"
++	echo "policy: $(/usr/lib/omamobile-vendor/omamobile-modem-sleep-policy check 2>&1)"
++	echo "inhibitors: $(systemd-inhibit --list --no-legend --mode=block 2>/dev/null | awk '{print $1}' | tr '\n' ' ')"
++	echo "wifi: $(nmcli -t -f TYPE,STATE device 2>/dev/null | grep '^wifi' | tr '\n' ' ')"
++	echo "gauge start: $(gauge)"
++} > "$out"
++
++declare -A wakes
++last=$s0
++next=$((t0 + 60))
++while [ "$(date +%s)" -lt $((t0 + RUN_S)) ]; do
++	now=$(cat /sys/power/suspend_stats/success)
++	if [ "$now" -ne "$last" ]; then
++		irq=$(cat /sys/power/pm_wakeup_irq 2>/dev/null)
++		name=$(awk -v i="$irq" '$1 == i":" {print $NF}' /proc/interrupts)
++		wakes[${name:-unknown}]=$(( ${wakes[${name:-unknown}]:-0} + 1 ))
++		last=$now
++	fi
++	if [ "$(date +%s)" -ge "$next" ]; then
++		echo "$(date +%T) $(gauge) sleeps=$((now - s0))" >> "$out"
++		next=$((next + 60))
++	fi
++	sleep 1
++done
++
++t1=$(date +%s)
++cc1=$(rd charge_counter)
++{
++	echo "gauge end: $(gauge)"
++	echo "sleeps entered: $(( $(cat /sys/power/suspend_stats/success) - s0 )), failed or refused: $(( $(cat /sys/power/suspend_stats/fail) - f0 ))"
++	echo "wake sources:"; for k in "${!wakes[@]}"; do echo "  $k ${wakes[$k]}"; done
++	echo "cp2ap_wakeup interrupts: $(( $(irq_sum cp2ap) - cp0 )), link power-ons: $(( $(journalctl -k -b --no-pager 2>/dev/null | grep -c 'cpbc: a poweron') - po0 ))"
++	if [[ $cc0 =~ ^-?[0-9]+$ && $cc1 =~ ^-?[0-9]+$ ]]; then
++		echo "charge used: $(( (cc0 - cc1) / 1000 )) mAh in $(( t1 - t0 )) s, mean $(( (cc0 - cc1) * 3600 / (t1 - t0) / 1000 )) mA"
++	else
++		echo "charge used: the gauge has no charge_counter"
++	fi
++	echo "done $(date -Is)"
++} >> "$out"
+diff --git a/packages/omamobile-device-komodo/PKGBUILD b/packages/omamobile-device-komodo/PKGBUILD
+index 25c01eae..170f1a90 100644
+--- a/packages/omamobile-device-komodo/PKGBUILD
++++ b/packages/omamobile-device-komodo/PKGBUILD
+@@ -75,6 +75,8 @@ package() {
+     "$pkgdir/usr/lib/omamobile/modem-sit.conf.d/50-komodo.conf"
+   install -Dm644 "$startdir/vendor/omamobile-vendor/profiles/modem-svc.conf" \
+     "$pkgdir/usr/lib/omamobile-vendor/profiles/modem-svc.conf"
++  install -Dm644 "$startdir/vendor/omamobile-modem/suspend-runbook" \
++    "$pkgdir/usr/lib/omamobile-modem/suspend-runbook"
+   install -Dm644 "$startdir/vendor/alsa-ucm2/Google/komodo/HiFi.conf" \
+     "$pkgdir/usr/share/alsa/ucm2/Google/komodo/HiFi.conf"
+   install -Dm644 "$startdir/vendor/alsa-ucm2/conf.d/aoc-snd-card/google,komodo-aoc-snd-card.conf" \
+diff --git a/packages/omamobile-device-komodo/bin/omamobile-komodo-modem-up b/packages/omamobile-device-komodo/bin/omamobile-komodo-modem-up
+index 58a9317c..7db75d13 100755
+--- a/packages/omamobile-device-komodo/bin/omamobile-komodo-modem-up
++++ b/packages/omamobile-device-komodo/bin/omamobile-komodo-modem-up
+@@ -41,8 +41,9 @@
+ #    (modem-bringup-started.unclean-<time>) and starts the modem; only a
+ #    second unclean end in a row, with that copy still there, holds until a
+ #    human has looked (TELEPHONY-PLAN section 2.4);
+-#  - no system suspend once the CP is up: a sleep inhibitor, its own unit, is
+-#    taken before any driver loads and lasts until the reboot.
++#  - no system suspend once the CP is up, unless omamobile-modem's sleep
++#    policy allows it: otherwise a sleep inhibitor, its own unit, is taken
++#    before any driver loads and lasts until the reboot.
+ set -euo pipefail
+ # The overrides are for test/modem-up's scratch root only.
+ LATCH=${OMAMOBILE_MODEM_LATCH:-/var/lib/omamobile/modem-bringup-started}
+@@ -66,6 +67,14 @@ LOG=${OMAMOBILE_MODEM_LOG:-/var/log/omamobile}
+ # only when the owner has created the switch (derekross/omamobile#1189).
+ SVC_IMAGE=${OMAMOBILE_MODEM_SVC_IMAGE:-/usr/lib/omamobile-vendor/modem-svc/root}
+ SVC_ENABLE=${OMAMOBILE_MODEM_SVC_ENABLE:-/etc/omamobile/modem-svc-enable}
++# omamobile-modem's answer to "may this phone sleep with the modem up?": yes
++# only with the device's word (this package ships the attended runbook's
++# marker, never suspend-verified, until the test passes), the owner's
++# /etc/omamobile/modem-suspend-enable beside it, no owner's
++# modem-suspend-disable, and the running kernel's early sleep refusal in
++# pcie_gs201_cp (linux-omamobile#232). Anything else, or a policy that is
++# missing or can't run, keeps the inhibitor.
++SLEEP_POLICY=${OMAMOBILE_MODEM_SLEEP_POLICY:-/usr/lib/omamobile-vendor/omamobile-modem-sleep-policy}
+ say() { printf 'omamobile-komodo-modem-up: %s\n' "$*"; }
+ gnss=0 phone=0 stopped=0
+ for a in "$@"; do
+@@ -183,14 +192,21 @@ for m in cpif shm_ipc pcie_gs201_cp phy_zuma_pcie; do
+   modinfo -n $m >/dev/null 2>&1 || { say "the running kernel has no $m module: the modem can't start"; exit 1; }
+ done
+ 
+-# No system suspend while the CP has been up this boot: suspend with the
+-# modem up isn't qualified on the 10a (on the 9a one never woke, 2026-10-27).
+-# Taken before the drivers load, kept until the reboot; systemctl suspend and
+-# logind's suspend then refuse.
+-systemctl is-active -q omamobile-komodo-modem-nosleep ||
+-  systemd-run -q --unit=omamobile-komodo-modem-nosleep \
+-    systemd-inhibit --what=sleep --who=omamobile-komodo-modem \
+-    --why="suspend with the modem up isn't qualified on the Pixel 9 Pro XL" --mode=block sleep infinity
++# No system suspend while the CP has been up this boot, unless the sleep
++# policy says yes (above): suspend with the modem up isn't qualified on the
++# 9 Pro XL. Asked before the drivers load (it reads the link module's file);
++# the inhibitor is taken before them too and kept until the reboot, so
++# systemctl suspend and logind's suspend refuse. With a yes the link driver's
++# early refusal holds a sleep off while the link is up, and CPIF's while the
++# CP holds its wake line.
++if [[ -x $SLEEP_POLICY ]] && "$SLEEP_POLICY" check; then
++  say "sleep with the modem up allowed by the sleep policy (attended test): no inhibitor this boot"
++else
++  systemctl is-active -q omamobile-komodo-modem-nosleep ||
++    systemd-run -q --unit=omamobile-komodo-modem-nosleep \
++      systemd-inhibit --what=sleep --who=omamobile-komodo-modem \
++      --why="suspend with the modem up isn't qualified on the Pixel 9 Pro XL" --mode=block sleep infinity
++fi
+ 
+ mkdir -p "$(dirname "$LATCH")" "$LOG"
+ printf '%s boot %s\n' "$(date -Is)" "$(boot_id)" > "$LATCH"; sync "$LATCH" 2>/dev/null || sync
+diff --git a/packages/omamobile-device-komodo/test/all b/packages/omamobile-device-komodo/test/all
+index 91a86e5d..2cc16961 100755
+--- a/packages/omamobile-device-komodo/test/all
++++ b/packages/omamobile-device-komodo/test/all
+@@ -55,6 +55,7 @@ for path in \
+   usr/lib/systemd/system/omamobile-sitd.service.d/20-komodo-restart.conf \
+   usr/lib/omamobile/modem-sit.conf.d/50-komodo.conf \
+   usr/lib/omamobile-vendor/profiles/modem-svc.conf \
++  usr/lib/omamobile-modem/suspend-runbook \
+   usr/share/alsa/ucm2/Google/komodo/HiFi.conf \
+   usr/share/alsa/ucm2/conf.d/aoc-snd-card/google,komodo-aoc-snd-card.conf \
+   usr/share/wireplumber/wireplumber.conf.d/55-komodo-aoc.conf \
+@@ -119,6 +120,37 @@ grep -qxF 'options pcie_gs201_cp elbi_order=2' vendor/modprobe.d/komodo-modem.co
+ grep -qE '^follow_screen = yes$' vendor/omamobile/modem-sit.conf.d/50-komodo.conf || fail "the modem is told when the panel goes off"
+ pass "the modem's link options and screen state, and the units' programs, are the package's"
+ 
++# Sleep with the modem up: the package carries the attended runbook's marker,
++# never the verified declaration, and the start script takes its inhibitor
++# unless omamobile-modem's sleep policy says yes. The decision block runs here
++# with a stub policy and stub systemd tools.
++[[ ! -e $tmp/pkg/usr/lib/omamobile-modem/suspend-verified ]] || fail "suspend with the modem up is not declared verified"
++[[ -z $(grep -v '^#' "$tmp/pkg/usr/lib/omamobile-modem/suspend-runbook") ]] || fail "the runbook marker is comments only"
++up=bin/omamobile-komodo-modem-up
++bash -n "$up" || fail "the modem start script parses"
++n_policy=$(grep -n '"\$SLEEP_POLICY" check' "$up" | cut -d: -f1)
++n_inhibit=$(grep -n 'unit=omamobile-komodo-modem-nosleep' "$up" | cut -d: -f1)
++n_driver=$(grep -n '^modprobe phy_zuma_pcie' "$up" | cut -d: -f1)
++[[ -n $n_policy && -n $n_inhibit && -n $n_driver ]] && (( n_policy < n_inhibit && n_inhibit < n_driver )) \
++  || fail "the policy is asked, and the inhibitor taken, before any driver loads"
++block=$(sed -n '/^if \[\[ -x \$SLEEP_POLICY \]\]/,/^fi$/p' "$up")
++[[ -n $block ]] || fail "the sleep decision block is found"
++sd=$tmp/sleep; mkdir -p "$sd"
++run_block() {  # $1: the policy's exit status, or "none" for a missing policy
++  : > "$sd/log"
++  if [[ $1 == none ]]; then SLEEP_POLICY=$sd/missing
++  else printf '#!/bin/bash\nexit %s\n' "$1" > "$sd/policy"; chmod +x "$sd/policy"; SLEEP_POLICY=$sd/policy; fi
++  ( say() { echo "say $*" >> "$sd/log"; }
++    systemctl() { echo "systemctl $*" >> "$sd/log"; return 1; }
++    systemd-run() { echo "systemd-run $*" >> "$sd/log"; }
++    eval "$block" )
++}
++run_block 0; ! grep -q '^systemd-run' "$sd/log" && grep -q 'no inhibitor' "$sd/log" || fail "a yes from the policy takes no inhibitor"
++for a in 1 2 none; do
++  run_block $a; grep -q '^systemd-run .*--unit=omamobile-komodo-modem-nosleep' "$sd/log" || fail "policy answer $a keeps the inhibitor"
++done
++pass "sleep with the modem up only on the policy's yes; the runbook marker, not a verified declaration"
++
+ # Idle power: the memory rate follows the panels, and ASPM L1 goes to the root port first.
+ idle=$tmp/idle; mkdir -p "$idle/acpm" "$idle/drm/card0-DSI-1" "$idle/net/wlp1s0" "$idle/pci/0000:00:00.0/0000:01:00.0"
+ ln -s "$idle/pci/0000:00:00.0/0000:01:00.0" "$idle/net/wlp1s0/device"
+diff --git a/packages/omamobile-device-komodo/vendor/omamobile-modem/suspend-runbook b/packages/omamobile-device-komodo/vendor/omamobile-modem/suspend-runbook
+new file mode 100644
+index 00000000..9a4cf7bb
+--- /dev/null
++++ b/packages/omamobile-device-komodo/vendor/omamobile-modem/suspend-runbook
+@@ -0,0 +1,9 @@
++# SPDX-License-Identifier: MIT
++# The Pixel 9 Pro XL: suspend with the modem up is under an attended test
++# (device/komodo/MODEM-SLEEP-TEST.md), not verified. This marker alone
++# changes nothing: omamobile-modem's sleep policy lets the phone sleep with
++# the modem up only when the owner has also created
++# /etc/omamobile/modem-suspend-enable (from the next boot), and only on a
++# kernel whose pcie_gs201_cp refuses a sleep early while the link is up.
++# Back to always awake with the modem up: remove that file, or create
++# /etc/omamobile/modem-suspend-disable, and reboot.
+diff --git a/packages/omamobile-device-komodo/version b/packages/omamobile-device-komodo/version
+index c5d54ec3..7c1886bb 100644
+--- a/packages/omamobile-device-komodo/version
++++ b/packages/omamobile-device-komodo/version
+@@ -1 +1 @@
+-0.0.9
++0.0.10
+-- 
+2.43.0
+
