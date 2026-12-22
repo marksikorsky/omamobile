@@ -1,0 +1,45 @@
++ uname -r
+7.3.0-rc6-omamobile-komodo-tfp
++ cat /sys/power/mem_sleep
+[s2idle] deep
++ cat /proc/cmdline
++ tr ' ' '\n'
++ grep -E 'wdt|mem_sleep'
+mem_sleep_default=s2idle
++ pacman -Q omamobile-device-komodo omamobile-modem omamobile-modem-sit
+omamobile-device-komodo 0.0.12-1
+omamobile-modem 0.1.29-1
+omamobile-modem-sit 0.3.55-1
++ systemd-inhibit --list --no-legend --mode=block
+omamobile-komodo-modem 0 root 898 systemd-inhibit sleep suspend with the modem up isn't qualified on the Pixel 9 Pro XL block
++ /usr/lib/omamobile-vendor/omamobile-modem-sleep-policy check
+omamobile-modem: suspend with the modem up isn't verified on this phone (/usr/lib/omamobile-modem/suspend-verified); the sleep inhibitor stays
++ echo rc=1
+rc=1
+++ modinfo -n pcie_gs201_cp
++ m=/lib/modules/7.3.0-rc6-omamobile-komodo-tfp/kernel/drivers/pci/controller/dwc/pcie-gs201-cp.ko.zst
++ grep -a -c -e 'sleep refused before the freeze' -e gs201_pcie_cp_pm_notify /lib/modules/7.3.0-rc6-omamobile-komodo-tfp/kernel/drivers/pci/controller/dwc/pcie-gs201-cp.ko.zst
+0
++ cat /sys/module/cpif/parameters/keep_link_up /sys/module/pcie_gs201_cp/parameters/elbi_order
+0
+2
++ cat /sys/module/s3c2410_wdt/parameters/keep_in_suspend
+N
++ grep -E 'cp2ap|gs201-pcie-cp' /proc/interrupts
+  89:          0          0          0          0          0          0          0          0  GICv3                    446 Level     gs201-pcie-cp
+  94:        157          0          0          0          0          0          0          0  gpa5                       1 Level     cp2ap_wakeup
+ 100:       2783          0          0          0          0          0          0          0  DW-PCI-MSI-0001:01:00.0    0 Edge      mif_cp2ap_msg, mif_cp2ap_status
++ ls /sys/class/rtc/rtc0/wakealarm
+/sys/class/rtc/rtc0/wakealarm
++ journalctl -k -b
++ grep -c 'cpbc: a poweron'
+80
+/lib/modules/7.3.0-rc6-omamobile-komodo-tfp/kernel/drivers/pci/controller/dwc/pcie-gs201-cp.ko.zst
++ : extra-check-decompressed
++ echo /lib/modules/7.3.0-rc6-omamobile-komodo-tfp/kernel/drivers/pci/controller/dwc/pcie-gs201-cp.ko.zst
++ case "$m" in
++ zstdcat /lib/modules/7.3.0-rc6-omamobile-komodo-tfp/kernel/drivers/pci/controller/dwc/pcie-gs201-cp.ko.zst
++ grep -a -c -e 'sleep refused before the freeze' -e gs201_pcie_cp_pm_notify
+2
+
+Note: the runbook grep runs on the compressed .ko.zst and gives 0; the extra zstdcat check of the same file gives 2.
