@@ -1,0 +1,13 @@
++ systemctl stop NetworkManager wpa_supplicant iwd
++ echo 1
++ sleep 1
++ echo 13120000.pcie
++ sleep 1
++ '[' -e /sys/bus/platform/drivers/pci-pwrctrl-slot/13120000.pcie:pcie@0,0 ']'
++ sleep 1
++ ls /sys/bus/pci/devices/
+0001:00:00.0
+0001:01:00.0
++ grep -E wlan /sys/kernel/debug/gpio
+ gpio-4   (                    |regulator-wlan-reg-o) out lo 
++ sync

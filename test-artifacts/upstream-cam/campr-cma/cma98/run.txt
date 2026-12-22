@@ -1,0 +1,82 @@
+== run 1 02:06:54
+== 7.3.0-rc6-omamobile-komodo-campr mode=0
+CmaTotal:         458752 kB
+CmaFree:          454120 kB
+Page block order: 9
+Pages per block:  512
+
+Free pages count per migrate type at order       0      1      2      3      4      5      6      7      8      9     10 
+Node    0, zone      DMA, type    Unmovable      1      1      0      0      1      0      0      1      0      1      0 
+Node    0, zone      DMA, type      Movable      4      3      3      2      4      8      5      9     11     12    290 
+Node    0, zone      DMA, type  Reclaimable      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone      DMA, type   HighAtomic      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone      DMA, type          CMA      0      1      0      1      1      1      1      0      1      1    110 
+Node    0, zone      DMA, type      Isolate      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type    Unmovable      1    120    187    128     89     55     30     18     24     43    100 
+Node    0, zone   Normal, type      Movable   3521   1066    383    177     86     36     10      6      4     24   2283 
+Node    0, zone   Normal, type  Reclaimable      1      1      4     13     10      9      4      0      1      1      0 
+Node    0, zone   Normal, type   HighAtomic      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type          CMA      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type      Isolate      0      0      0      0      0      0      0      0      0      0      0 
+
+Number of blocks type     Unmovable      Movable  Reclaimable   HighAtomic          CMA      Isolate 
+Node 0, zone      DMA            2          798            0            0          224            0 
+Node 0, zone   Normal          908         6234           26            0            0            0 
+<<<<<<<<<<
+ rc=0
+== run 1 done rc=0
+== run 2 02:07:02
+== 7.3.0-rc6-omamobile-komodo-campr mode=0
+CmaTotal:         458752 kB
+CmaFree:          450024 kB
+Page block order: 9
+Pages per block:  512
+
+Free pages count per migrate type at order       0      1      2      3      4      5      6      7      8      9     10 
+Node    0, zone      DMA, type    Unmovable      2      3      2      5      5      3      2      1      0      1      0 
+Node    0, zone      DMA, type      Movable      3      3      3      2      4      8      6      9     11     12    290 
+Node    0, zone      DMA, type  Reclaimable      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone      DMA, type   HighAtomic      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone      DMA, type          CMA      0      1      0      1      1      1      1      0      1      3    108 
+Node    0, zone      DMA, type      Isolate      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type    Unmovable      1      1      0     81     85     55     30     18     24     44    104 
+Node    0, zone   Normal, type      Movable   3432   1079    393    184     92     43     13      8      4     20   2288 
+Node    0, zone   Normal, type  Reclaimable      1      1      4     13     10      9      4      0      1      1      0 
+Node    0, zone   Normal, type   HighAtomic      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type          CMA      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type      Isolate      0      0      0      0      0      0      0      0      0      0      0 
+
+Number of blocks type     Unmovable      Movable  Reclaimable   HighAtomic          CMA      Isolate 
+Node 0, zone      DMA            2          798            0            0          224            0 
+Node 0, zone   Normal          908         6234           26            0            0            0 
+<<<<<<<<<<
+ rc=0
+== run 2 done rc=0
+== run 3 02:07:11
+== 7.3.0-rc6-omamobile-komodo-campr mode=0
+CmaTotal:         458752 kB
+CmaFree:          450024 kB
+Page block order: 9
+Pages per block:  512
+
+Free pages count per migrate type at order       0      1      2      3      4      5      6      7      8      9     10 
+Node    0, zone      DMA, type    Unmovable      2      3      2      5      5      3      2      1      0      1      0 
+Node    0, zone      DMA, type      Movable      3      3      3      2      4      8      6      9     11     12    290 
+Node    0, zone      DMA, type  Reclaimable      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone      DMA, type   HighAtomic      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone      DMA, type          CMA      0      1      0      1      1      1      1      0      1      3    108 
+Node    0, zone      DMA, type      Isolate      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type    Unmovable     26     24      4     28     83     52     29     20     24     45    105 
+Node    0, zone   Normal, type      Movable   2951   1100    402    192     97     45     13      8      4     25   2291 
+Node    0, zone   Normal, type  Reclaimable      6      7     11      1      9      9      4      0      1      1      0 
+Node    0, zone   Normal, type   HighAtomic      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type          CMA      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type      Isolate      0      0      0      0      0      0      0      0      0      0      0 
+
+Number of blocks type     Unmovable      Movable  Reclaimable   HighAtomic          CMA      Isolate 
+Node 0, zone      DMA            2          798            0            0          224            0 
+Node 0, zone   Normal          908         6234           26            0            0            0 
+<<<<<<<<<<
+ rc=0
+== run 3 done rc=0
+ALLDONE

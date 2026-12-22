@@ -1,0 +1,24 @@
+== run 1 02:10:58
+== 7.3.0-rc6-omamobile-komodo-campr mode=0
+CmaTotal:         458752 kB
+CmaFree:          454120 kB
+Page block order: 9
+Pages per block:  512
+
+Free pages count per migrate type at order       0      1      2      3      4      5      6      7      8      9     10 
+Node    0, zone      DMA, type    Unmovable      0      0      1      0      1      0      1      0      0      1      0 
+Node    0, zone      DMA, type      Movable      4      3      3      2      4      8      5      9     11     12    290 
+Node    0, zone      DMA, type  Reclaimable      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone      DMA, type   HighAtomic      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone      DMA, type          CMA      0      1      0      1      1      1      1      0      1      1    110 
+Node    0, zone      DMA, type      Isolate      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type    Unmovable      1     47    143     74     75     37     27     24     26     33    110 
+Node    0, zone   Normal, type      Movable    948    699    265    113     71     31     14      9      6     26   2265 
+Node    0, zone   Normal, type  Reclaimable      1      1      0      3     10      7      3      2      2      0      0 
+Node    0, zone   Normal, type   HighAtomic      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type          CMA      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type      Isolate      0      0      0      0      0      0      0      0      0      0      0 
+
+Number of blocks type     Unmovable      Movable  Reclaimable   HighAtomic          CMA      Isolate 
+Node 0, zone      DMA            2          798            0            0          224            0 
+Node 0, zone   Normal          922         6220           26            0            0            0 

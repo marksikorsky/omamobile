@@ -1,0 +1,9 @@
+== run 1 02:21:31
+zoomseq 1: omacam rc=0 IMG_20261222_022156.jpg 
+zoomseq 2: omacam rc=0 IMG_20261222_022227.jpg 
+zoomseq 3: omacam rc=0 IMG_20261222_022259.jpg 
+direct2x 1: omacam rc=0 IMG_20261222_022324.jpg 
+direct2x 2: omacam rc=0 IMG_20261222_022341.jpg 
+direct2x 3: omacam rc=0 IMG_20261222_022359.jpg 
+== run 1 done rc=0
+ALLDONE
