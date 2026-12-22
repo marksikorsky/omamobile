@@ -1,0 +1,70 @@
+start 2026-12-22T16:40:06-03:00 label=inhibitor kernel 7.3.0-rc6-omamobile-komodo-tfp run=3600s
+policy: omamobile-modem: suspend with the modem up isn't verified on this phone (/usr/lib/omamobile-modem/suspend-verified); the sleep inhibitor stays
+inhibitors: omamobile-komodo-modem 
+wifi: wifi:unavailable wifi-p2p:unavailable 
+gauge start: charge_counter=NA current_now=-392968 current_avg=-315625 voltage_now=4412421 capacity=99
+16:41:05 charge_counter=NA current_now=-286718 current_avg=-282812 voltage_now=4414218 capacity=99 sleeps=0
+16:42:05 charge_counter=NA current_now=-256250 current_avg=-286718 voltage_now=4412187 capacity=99 sleeps=0
+16:43:06 charge_counter=NA current_now=-278906 current_avg=-290625 voltage_now=4410078 capacity=99 sleeps=0
+16:44:05 charge_counter=NA current_now=-260937 current_avg=-291406 voltage_now=4408203 capacity=99 sleeps=0
+16:45:05 charge_counter=NA current_now=-641406 current_avg=-563281 voltage_now=4383906 capacity=99 sleeps=0
+16:46:05 charge_counter=NA current_now=-325781 current_avg=-294531 voltage_now=4403515 capacity=99 sleeps=0
+16:47:05 charge_counter=NA current_now=-289843 current_avg=-295312 voltage_now=4402500 capacity=99 sleeps=0
+16:48:05 charge_counter=NA current_now=-742968 current_avg=-725781 voltage_now=4378828 capacity=98 sleeps=0
+16:49:05 charge_counter=NA current_now=-1608593 current_avg=-1282031 voltage_now=4320703 capacity=98 sleeps=0
+16:50:06 charge_counter=NA current_now=-728125 current_avg=-468750 voltage_now=4373828 capacity=98 sleeps=0
+16:51:05 charge_counter=NA current_now=-428125 current_avg=-371875 voltage_now=4384140 capacity=98 sleeps=0
+16:52:05 charge_counter=NA current_now=-358593 current_avg=-343750 voltage_now=4385468 capacity=98 sleeps=0
+16:53:05 charge_counter=NA current_now=-359375 current_avg=-335156 voltage_now=4385312 capacity=97 sleeps=0
+16:54:05 charge_counter=NA current_now=-339843 current_avg=-338281 voltage_now=4384296 capacity=97 sleeps=0
+16:55:05 charge_counter=NA current_now=-368750 current_avg=-343750 voltage_now=4383515 capacity=97 sleeps=0
+16:56:05 charge_counter=NA current_now=-298437 current_avg=-332031 voltage_now=4382265 capacity=97 sleeps=0
+16:57:05 charge_counter=NA current_now=-357812 current_avg=-335937 voltage_now=4381015 capacity=97 sleeps=0
+16:58:05 charge_counter=NA current_now=-371875 current_avg=-332812 voltage_now=4380546 capacity=97 sleeps=0
+16:59:05 charge_counter=NA current_now=-321093 current_avg=-340625 voltage_now=4377968 capacity=97 sleeps=0
+17:00:05 charge_counter=NA current_now=-350000 current_avg=-327343 voltage_now=4378046 capacity=97 sleeps=0
+17:01:05 charge_counter=NA current_now=-307812 current_avg=-341406 voltage_now=4376406 capacity=96 sleeps=0
+17:02:05 charge_counter=NA current_now=-353125 current_avg=-332031 voltage_now=4375625 capacity=96 sleeps=0
+17:03:05 charge_counter=NA current_now=-384375 current_avg=-332812 voltage_now=4374453 capacity=96 sleeps=0
+17:04:05 charge_counter=NA current_now=-326562 current_avg=-330468 voltage_now=4373828 capacity=96 sleeps=0
+17:05:05 charge_counter=NA current_now=-304687 current_avg=-335156 voltage_now=4372109 capacity=96 sleeps=0
+17:06:05 charge_counter=NA current_now=-328906 current_avg=-332031 voltage_now=4371250 capacity=96 sleeps=0
+17:07:05 charge_counter=NA current_now=-378125 current_avg=-335156 voltage_now=4370156 capacity=96 sleeps=0
+17:08:05 charge_counter=NA current_now=-319531 current_avg=-335937 voltage_now=4369140 capacity=96 sleeps=0
+17:09:05 charge_counter=NA current_now=-362500 current_avg=-338281 voltage_now=4367500 capacity=95 sleeps=0
+17:10:05 charge_counter=NA current_now=-317187 current_avg=-325000 voltage_now=4367343 capacity=95 sleeps=0
+17:11:05 charge_counter=NA current_now=-283593 current_avg=-331250 voltage_now=4365000 capacity=95 sleeps=0
+17:12:05 charge_counter=NA current_now=-341406 current_avg=-325000 voltage_now=4364843 capacity=95 sleeps=0
+17:13:05 charge_counter=NA current_now=-296875 current_avg=-332031 voltage_now=4363359 capacity=95 sleeps=0
+17:14:05 charge_counter=NA current_now=-310156 current_avg=-335156 voltage_now=4362421 capacity=95 sleeps=0
+17:15:05 charge_counter=NA current_now=-1021093 current_avg=-614062 voltage_now=4335859 capacity=95 sleeps=0
+17:16:05 charge_counter=NA current_now=-468750 current_avg=-333593 voltage_now=4358281 capacity=95 sleeps=0
+17:17:05 charge_counter=NA current_now=-321093 current_avg=-334375 voltage_now=4358593 capacity=94 sleeps=0
+17:18:05 charge_counter=NA current_now=-310937 current_avg=-333593 voltage_now=4357968 capacity=94 sleeps=0
+17:19:05 charge_counter=NA current_now=-352343 current_avg=-325781 voltage_now=4357343 capacity=94 sleeps=0
+17:20:05 charge_counter=NA current_now=-367187 current_avg=-334375 voltage_now=4355859 capacity=94 sleeps=0
+17:21:06 charge_counter=NA current_now=-371875 current_avg=-342968 voltage_now=4353984 capacity=94 sleeps=0
+17:22:05 charge_counter=NA current_now=-354687 current_avg=-367187 voltage_now=4350625 capacity=94 sleeps=0
+17:23:05 charge_counter=NA current_now=-322656 current_avg=-378125 voltage_now=4348984 capacity=94 sleeps=0
+17:24:05 charge_counter=NA current_now=-328906 current_avg=-329687 voltage_now=4351250 capacity=94 sleeps=0
+17:25:05 charge_counter=NA current_now=-313281 current_avg=-338281 voltage_now=4349296 capacity=94 sleeps=0
+17:26:05 charge_counter=NA current_now=-341406 current_avg=-335937 voltage_now=4348359 capacity=93 sleeps=0
+17:27:05 charge_counter=NA current_now=-310937 current_avg=-335937 voltage_now=4347343 capacity=93 sleeps=0
+17:28:06 charge_counter=NA current_now=-397656 current_avg=-337500 voltage_now=4346796 capacity=93 sleeps=0
+17:29:05 charge_counter=NA current_now=-345312 current_avg=-332812 voltage_now=4345703 capacity=93 sleeps=0
+17:30:05 charge_counter=NA current_now=-375000 current_avg=-341406 voltage_now=4343828 capacity=93 sleeps=0
+17:31:05 charge_counter=NA current_now=-383593 current_avg=-331250 voltage_now=4343203 capacity=93 sleeps=0
+17:32:05 charge_counter=NA current_now=-460937 current_avg=-332812 voltage_now=4342734 capacity=93 sleeps=0
+17:33:05 charge_counter=NA current_now=-313281 current_avg=-338281 voltage_now=4341093 capacity=93 sleeps=0
+17:34:05 charge_counter=NA current_now=-392968 current_avg=-357031 voltage_now=4339140 capacity=92 sleeps=0
+17:35:05 charge_counter=NA current_now=-310937 current_avg=-325000 voltage_now=4339531 capacity=92 sleeps=0
+17:36:05 charge_counter=NA current_now=-382031 current_avg=-339062 voltage_now=4338046 capacity=92 sleeps=0
+17:37:05 charge_counter=NA current_now=-368750 current_avg=-340625 voltage_now=4336328 capacity=92 sleeps=0
+17:38:05 charge_counter=NA current_now=-396875 current_avg=-328125 voltage_now=4336171 capacity=92 sleeps=0
+17:39:05 charge_counter=NA current_now=-381250 current_avg=-331250 voltage_now=4335078 capacity=92 sleeps=0
+gauge end: charge_counter=NA current_now=-396875 current_avg=-332031 voltage_now=4333828 capacity=92
+sleeps entered: 0, failed or refused: 0
+wake sources:
+cp2ap_wakeup interrupts: 1844, link power-ons: 451
+charge used: the gauge has no charge_counter
+done 2026-12-22T17:40:06-03:00

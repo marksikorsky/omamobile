@@ -1,0 +1,60 @@
+Dec 22 17:46:29.658224 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 75
+Dec 22 17:46:29.658313 marcus-phone kernel: ak7375 4-000c: ak7375_vcm_resume I2C failure: -6
+Dec 22 17:46:29.658544 marcus-phone kernel: ak7375 1-000f: ak7375_vcm_resume I2C failure: -6
+Dec 22 17:46:29.658721 marcus-phone kernel: OOM killer enabled.
+Dec 22 17:46:29.658749 marcus-phone kernel: Restarting tasks: Starting
+Dec 22 17:46:29.658773 marcus-phone kernel: Restarting tasks: Done
+Dec 22 17:46:29.658810 marcus-phone kernel: random: crng reseeded on system resumption
+Dec 22 17:46:29.687251 marcus-phone kernel: cpif: s5100_pm_notifier: Resume done
+Dec 22 17:46:29.687424 marcus-phone kernel: cpif: s5100_pm_notifier: cp2ap_wakeup work resume. gpio_val : 1
+Dec 22 17:46:29.687494 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+Dec 22 17:46:29.688138 marcus-phone kernel: PM: suspend exit
+Dec 22 17:46:29.688197 marcus-phone kernel: cpbc: w wakeup work
+Dec 22 17:46:29.688248 marcus-phone kernel: cpbc: a poweron
+Dec 22 17:46:29.688304 marcus-phone kernel: cpbc: b gpio
+Dec 22 17:46:29.688362 marcus-phone kernel: PM: suspend entry (s2idle)
+Dec 22 17:46:29.691234 marcus-phone kernel: cpbc: c gpio done
+Dec 22 17:46:29.691300 marcus-phone kernel: cpbc: d msi addr
+Dec 22 17:46:29.691346 marcus-phone kernel: cpbc: e pcie poweron
+Dec 22 17:46:29.691410 marcus-phone kernel: cpbc: 1 link_up
+Dec 22 17:46:29.691485 marcus-phone kernel: cpbc: 3 phy_power_on
+Dec 22 17:46:29.691526 marcus-phone kernel: Filesystems sync: 0.006 seconds
+Dec 22 17:46:29.699247 marcus-phone kernel: zuma-pcie-phy 12140000.phy: external PLL lock 1, PLL lock 1, CDR lock 1, OC done 1
+Dec 22 17:46:29.699848 marcus-phone kernel: cpbc: 2 elbi (order 2)
+Dec 22 17:46:29.699908 marcus-phone kernel: cpbc: 2s soc clk_mode 0x15 clk_sel 0x33
+Dec 22 17:46:29.699953 marcus-phone kernel: cpbc: 2a type
+Dec 22 17:46:29.700001 marcus-phone kernel: cpbc: 2b rst all
+Dec 22 17:46:29.700055 marcus-phone kernel: cpbc: 2c rst pwr
+Dec 22 17:46:29.700096 marcus-phone kernel: cpbc: 2d rst all
+Dec 22 17:46:29.700140 marcus-phone kernel: cpbc: 2e nak
+Dec 22 17:46:29.700185 marcus-phone kernel: cpbc: 4 phy on, dbi
+Dec 22 17:46:29.719269 marcus-phone kernel: cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI on/off working
+Dec 22 17:46:29.719408 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: DBI ID 0xa5a5144d
+Dec 22 17:46:29.738712 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link up: Gen3 x2 (target Gen3), try 1
+Dec 22 17:46:29.739009 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+Dec 22 17:46:29.739199 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: bus already registered, MSI re-armed, root port windows restored
+Dec 22 17:46:29.739437 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: sleep refused before the freeze: link up, PHY out of isolation
+Dec 22 17:46:29.739624 marcus-phone kernel: random: crng reseeded on system resumption
+Dec 22 17:46:29.740073 marcus-phone kernel: PM: suspend exit
+Dec 22 17:46:29.747302 marcus-phone kernel: cpif: ipc_open: umts_router (opened 1) by python3
+Dec 22 17:46:29.755306 marcus-phone kernel: cpif: ipc_release: umts_router (opened 0) by python3
+Dec 22 17:46:29.771248 marcus-phone kernel: audit: type=1131 audit(1797972389.764:215): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=fprintd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=<x> addr=<x> terminal=? res=success'
+Dec 22 17:46:29.791440 marcus-phone kernel: audit: type=1334 audit(1797972389.784:216): prog-id=59 op=LOAD
+Dec 22 17:46:29.799242 marcus-phone kernel: audit: type=1334 audit(1797972389.792:217): prog-id=58 op=UNLOAD
+Dec 22 17:46:29.815524 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+Dec 22 17:46:29.817611 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+Dec 22 17:46:29.827753 marcus-phone kernel: audit: type=1130 audit(1797972389.820:218): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-suspend comm="systemd" exe="/usr/lib/systemd/systemd" hostname=<x> addr=<x> terminal=? res=failed'
+Dec 22 17:46:29.867246 marcus-phone kernel: audit: type=1130 audit(1797972389.860:219): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=fprintd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=<x> addr=<x> terminal=? res=success'
+Dec 22 17:46:29.867408 marcus-phone kernel: cpbc: off soc clk_mode 0x14 clk_sel 0x33
+Dec 22 17:46:29.867453 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+Dec 22 17:46:31.679312 marcus-phone kernel: ieee80211 phy0: brcmf_msgbuf_query_dcmd: Timeout on response for query command
+Dec 22 17:46:31.681143 marcus-phone kernel: ieee80211 phy0: brcmf_cfg80211_get_channel: chanspec failed (-5)
+Dec 22 17:46:33.695304 marcus-phone kernel: ieee80211 phy0: brcmf_msgbuf_query_dcmd: Timeout on response for query command
+Dec 22 17:46:33.697188 marcus-phone kernel: ieee80211 phy0: _brcmf_set_multicast_list: Setting mcast_list failed, -5
+Dec 22 17:46:35.143244 marcus-phone kernel: audit: type=1130 audit(1797972395.136:220): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=run-p7571-i25491 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=<x> addr=<x> terminal=? res=success'
+Dec 22 17:46:35.275430 marcus-phone kernel: audit: type=1131 audit(1797972395.268:221): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=run-p7571-i25491 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=<x> addr=<x> terminal=? res=success'
+Dec 22 17:46:35.711268 marcus-phone kernel: ieee80211 phy0: brcmf_msgbuf_query_dcmd: Timeout on response for query command
+Dec 22 17:46:35.713278 marcus-phone kernel: ieee80211 phy0: _brcmf_set_multicast_list: Setting allmulti failed, -5
+Dec 22 17:46:37.727364 marcus-phone kernel: ieee80211 phy0: brcmf_msgbuf_query_dcmd: Timeout on response for query command
+Dec 22 17:46:37.730151 marcus-phone kernel: ieee80211 phy0: brcmf_cfg80211_get_tx_power: error (-5)
+Dec 22 17:46:38.415329 marcus-phone kernel: PM: suspend entry (s2idle)

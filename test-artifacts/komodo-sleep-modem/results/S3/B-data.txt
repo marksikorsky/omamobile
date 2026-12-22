@@ -1,0 +1,8 @@
+Dec 22 17:50:57 marcus-phone python3[5335]: Default internet path cellular
+Dec 22 17:51:16 marcus-phone python3[5335]: Default internet path none
+Dec 22 17:51:28 marcus-phone python3[5335]: Default internet path cellular
+Dec 22 17:51:47 marcus-phone python3[5335]: Default internet path none
+Dec 22 17:54:01 marcus-phone python3[5335]: Default internet path cellular
+Dec 22 17:54:20 marcus-phone python3[5335]: Default internet path none
+Dec 22 17:57:40 marcus-phone python3[5335]: Default internet path cellular
+Dec 22 17:57:59 marcus-phone python3[5335]: Default internet path none

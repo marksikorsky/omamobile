@@ -1,0 +1,36 @@
+start 2026-12-22T17:50:11-03:00 label=sleep kernel 7.3.0-rc6-omamobile-komodo-tfp run=3600s
+policy: omamobile-modem: the phone may sleep with the modem up (the device declares it verified, MODEM-PLAN M6; the kernel refuses a sleep early while the link is up)
+inhibitors: 
+wifi: wifi:unavailable wifi-p2p:unavailable 
+gauge start: charge_counter=NA current_now=-1559375 current_avg=-353906 voltage_now=4275625 capacity=90
+17:51:10 charge_counter=NA current_now=-288281 current_avg=-387500 voltage_now=4312265 capacity=90 sleeps=3
+17:52:10 charge_counter=NA current_now=-303125 current_avg=-446875 voltage_now=4307031 capacity=90 sleeps=5
+17:53:10 charge_counter=NA current_now=-512500 current_avg=-442968 voltage_now=4294375 capacity=90 sleeps=9
+17:54:10 charge_counter=NA current_now=-392968 current_avg=-389062 voltage_now=4310156 capacity=90 sleeps=11
+17:55:17 charge_counter=NA current_now=-449218 current_avg=-317968 voltage_now=4313203 capacity=89 sleeps=13
+17:56:24 charge_counter=NA current_now=-1251562 current_avg=-292968 voltage_now=4294687 capacity=89 sleeps=14
+17:57:23 charge_counter=NA current_now=-678906 current_avg=-265625 voltage_now=4310937 capacity=89 sleeps=17
+17:58:14 charge_counter=NA current_now=-550000 current_avg=-340625 voltage_now=4310703 capacity=89 sleeps=19
+17:59:10 charge_counter=NA current_now=-422656 current_avg=-378125 voltage_now=4299062 capacity=89 sleeps=25
+18:06:56 charge_counter=NA current_now=-354687 current_avg=-259375 voltage_now=4307812 capacity=88 sleeps=25
+18:06:57 charge_counter=NA current_now=-669531 current_avg=-389843 voltage_now=4267734 capacity=88 sleeps=26
+18:06:58 charge_counter=NA current_now=-409375 current_avg=-414843 voltage_now=4282109 capacity=88 sleeps=26
+18:06:59 charge_counter=NA current_now=-394531 current_avg=-417187 voltage_now=4289453 capacity=88 sleeps=26
+18:07:00 charge_counter=NA current_now=-287500 current_avg=-406250 voltage_now=4296250 capacity=88 sleeps=26
+18:07:01 charge_counter=NA current_now=-306250 current_avg=-396875 voltage_now=4297812 capacity=88 sleeps=26
+18:07:02 charge_counter=NA current_now=-357812 current_avg=-383593 voltage_now=4298593 capacity=88 sleeps=26
+18:25:30 charge_counter=NA current_now=-1446875 current_avg=-278125 voltage_now=4260546 capacity=87 sleeps=27
+18:25:31 charge_counter=NA current_now=-567187 current_avg=-373437 voltage_now=4254921 capacity=87 sleeps=27
+18:25:32 charge_counter=NA current_now=-409375 current_avg=-386718 voltage_now=4268203 capacity=87 sleeps=27
+18:25:33 charge_counter=NA current_now=-607812 current_avg=-406250 voltage_now=4271484 capacity=87 sleeps=27
+18:25:34 charge_counter=NA current_now=-283593 current_avg=-389062 voltage_now=4278203 capacity=87 sleeps=27
+18:25:35 charge_counter=NA current_now=-460937 current_avg=-385937 voltage_now=4279843 capacity=87 sleeps=27
+18:25:37 charge_counter=NA current_now=-345312 current_avg=-370312 voltage_now=4282187 capacity=87 sleeps=27
+18:25:38 charge_counter=NA current_now=-480468 current_avg=-389062 voltage_now=4279921 capacity=83 sleeps=27
+gauge end: charge_counter=NA current_now=-574218 current_avg=-391406 voltage_now=4212265 capacity=83
+sleeps entered: 28, failed or refused: 8
+wake sources:
+  cp2ap_wakeup 27
+cp2ap_wakeup interrupts: 464, link power-ons: 119
+charge used: the gauge has no charge_counter
+done 2026-12-22T19:02:39-03:00

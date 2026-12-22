@@ -1,0 +1,33 @@
+2026-12-22T16:24:42-03:00 orchestrator start state=A DRY=0 RUN_S=3600
+2026-12-22T16:39:44-03:00 cable out; inhibitor starts at cap=99% v=4411640 charge_now=4845000 reg=roaming tech=LTE signal=28 data=true
+2026-12-22T16:39:45-03:00 wifi off
+ok
+2026-12-22T16:39:45-03:00 lock: "secure":true
+2026-12-22T16:39:45-03:00 rescue timer at 2026-12-22 17:59:45
+2026-12-22T16:40:05-03:00 power script started rc=0
+2026-12-22T17:40:07-03:00 inhibitor charge_now used 372 mAh in 3602 s, mean 372 mA
+2026-12-22T17:40:07-03:00 inhibitor ended at cap=92% v=4324531 charge_now=4470000 reg=roaming tech=LTE signal=26 data=true, result: charge used: the gauge has no charge_counter
+2026-12-22T17:40:07-03:00 wifi on
+2026-12-22T17:43:07-03:00 reboot for B
+2026-12-22T17:44:54-03:00 orchestrator start state=B DRY=0 RUN_S=3600
+2026-12-22T17:45:00-03:00 policy: : omamobile-komodo-modem-up: sleep with the modem up allowed by the sleep policy (attended test): no inhibitor this boot
+2026-12-22T17:45:00-03:00 inhibitors: 
+2026-12-22T17:45:30-03:00 cable out; sleep starts at cap=91% v=4312812 charge_now=4430000 reg=roaming tech=LTE-CA signal=26 data=true
+2026-12-22T17:45:52-03:00 wifi off
+ok
+2026-12-22T17:45:57-03:00 lock: "secure":true
+2026-12-22T17:45:57-03:00 rescue timer at 2026-12-22 19:05:57
+2026-12-22T17:46:17-03:00 power script started rc=0
+2026-12-22T17:49:03-03:00 orchestrator start state=B DRY=0 RUN_S=3600
+2026-12-22T17:49:08-03:00 policy: : omamobile-komodo-modem-up: sleep with the modem up allowed by the sleep policy (attended test): no inhibitor this boot
+2026-12-22T17:49:08-03:00 inhibitors: 
+2026-12-22T17:49:38-03:00 cable out; sleep starts at cap=90% v=4308984 charge_now=4395000 reg=roaming tech=LTE signal=35 data=true
+2026-12-22T17:49:39-03:00 wifi off
+ok
+2026-12-22T17:49:39-03:00 lock: "secure":true
+2026-12-22T17:49:40-03:00 rescue timer at 2026-12-22 19:09:39
+2026-12-22T17:50:10-03:00 power script started rc=0
+2026-12-22T19:02:43-03:00 sleep charge_now used 325 mAh in 4353 s, mean 268 mA
+2026-12-22T19:02:43-03:00 sleep ended at cap=83% v=4239140 charge_now=4067500 reg=roaming tech=LTE signal=35 data=true, result: charge used: the gauge has no charge_counter
+2026-12-22T19:02:43-03:00 wifi on
+2026-12-22T19:56:51-03:00 finished, reboot
