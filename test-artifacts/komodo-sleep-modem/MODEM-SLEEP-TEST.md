@@ -27,7 +27,7 @@ SUSPEND-PLAN M6-D). Komodo's kernel already has what that needed:
 - `follow_screen = yes`: with the panel off the modem stops its signal
   reports (47 a minute, each a link power-on, 2026-12-14).
 
-## What changes (omamobile-device-komodo 0.0.10)
+## What changes (omamobile-device-komodo 0.0.13)
 
 - `omamobile-komodo-modem-up` asks the sleep policy before taking the
   inhibitor. A yes needs the device's word, the owner's file, no opt-out and
@@ -61,7 +61,10 @@ SUSPEND-PLAN M6-D). Komodo's kernel already has what that needed:
 ## Runbook
 
 Each step: the command, Expect, Stop, Rollback, risk. The phone stays on
-slot B; nothing here writes a boot image, NV or `persist`.
+slot B; nothing here writes a boot image, NV or `persist`. The owner
+(2026-12-21) wants no yes asked for ordinary steps such as these reboots:
+tell him only when his hands are needed (the cable out for S3, leave the
+phone alone during a series, a button after a hang).
 
 ### S0. Read only (any time, risk none)
 
@@ -84,14 +87,14 @@ sleep over about 87 s); the policy says no (no runbook marker yet).
 Stop: the module count is 0 (the kernel has no early refusal: don't go on),
 or `keep_in_suspend` is Y.
 
-### S1. Install 0.0.10 (risk low, no reboot)
+### S1. Install 0.0.13 (risk low, no reboot)
 
 `tools/phone-install-package packages/omamobile-device-komodo`.
 Expect: `/usr/lib/omamobile-modem/suspend-runbook` exists; the policy still
 says no ("ignored" only once the owner's file exists). Nothing changes in
-this boot. Rollback: install 0.0.9 again.
+this boot. Rollback: install 0.0.12 again (branch claude/project-thread-iyg7qu).
 
-### S2. Attended series on the charger (risk medium; one reboot, the owner's yes)
+### S2. Attended series on the charger (risk medium; one reboot)
 
 1. `touch /etc/omamobile/modem-suspend-enable`, Wi-Fi off, NFC polling off,
    then `systemctl reboot` (never `reboot-to`).
@@ -102,8 +105,10 @@ this boot. Rollback: install 0.0.9 again.
 3. Copy and start `bringup/modem-sleep-capture.sh` detached, then close
    every SSH session, lock the phone, screen off, auto-sleep on:
    `systemd-run --unit=modem-sleep-capture -E WAKES=10 -E SLEEP_S=60 bash /root/modem-sleep-capture.sh`
-4. After 15-20 minutes, one short press of Power, then read
-   `/var/log/omamobile/modem-sleep-capture.log`.
+4. After 15-20 minutes connect over SSH: once the series ends the script
+   takes the inhibitor back, so the phone stays awake. Read
+   `/var/log/omamobile/modem-sleep-capture.log`. Ask the owner for one short
+   press of Power only if SSH doesn't answer.
    Pass: 10 RTC wakes, every check `ping=3 received` (or the first check
    after a bearer drop 0/3 and the next 3/3), `D0 failures: 0`, no UFS
    error-handler line, `inhibitor restored: 1`.
@@ -119,7 +124,7 @@ this boot. Rollback: install 0.0.9 again.
    with the screen off. Expect early refusals while it runs, sleeps after.
 7. End: `systemctl reboot`. The script already removed the enable file.
 
-### S3. Drain with the modem up (risk low; two boots, cable out, the owner's yes)
+### S3. Drain with the modem up (risk low; two boots, cable out: the owner's hands)
 
 Same charge level, Wi-Fi off, screen off and locked, SSH closed, one hour
 each, `bringup/modem-sleep-power.sh` detached:

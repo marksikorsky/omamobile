@@ -1,7 +1,7 @@
-From 4e3be3d575c33e4369f78ded8fef868d113d19a2 Mon Sep 17 00:00:00 2001
+From 0f2a2358a64eb73a627bee1279f5111ee786f96f Mon Sep 17 00:00:00 2001
 From: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
 Date: Tue, 22 Dec 2026 17:20:25 +0000
-Subject: [PATCH 2/2] omamobile-device-komodo 0.0.10: sleep with the modem up
+Subject: [PATCH 1/2] omamobile-device-komodo 0.0.13: sleep with the modem up
  behind the sleep policy
 
 The modem start took its sleep inhibitor unconditionally, a rule copied
@@ -41,7 +41,7 @@ Claude-Session: https://claude.ai/code/session_01XgCRJ6uyznwD7phy5VjGif
 
 diff --git a/device/komodo/MODEM-SLEEP-TEST.md b/device/komodo/MODEM-SLEEP-TEST.md
 new file mode 100644
-index 00000000..7055637e
+index 00000000..abc5099a
 --- /dev/null
 +++ b/device/komodo/MODEM-SLEEP-TEST.md
 @@ -0,0 +1,143 @@
@@ -74,7 +74,7 @@ index 00000000..7055637e
 +- `follow_screen = yes`: with the panel off the modem stops its signal
 +  reports (47 a minute, each a link power-on, 2026-12-14).
 +
-+## What changes (omamobile-device-komodo 0.0.10)
++## What changes (omamobile-device-komodo 0.0.13)
 +
 +- `omamobile-komodo-modem-up` asks the sleep policy before taking the
 +  inhibitor. A yes needs the device's word, the owner's file, no opt-out and
@@ -131,12 +131,12 @@ index 00000000..7055637e
 +Stop: the module count is 0 (the kernel has no early refusal: don't go on),
 +or `keep_in_suspend` is Y.
 +
-+### S1. Install 0.0.10 (risk low, no reboot)
++### S1. Install 0.0.13 (risk low, no reboot)
 +
 +`tools/phone-install-package packages/omamobile-device-komodo`.
 +Expect: `/usr/lib/omamobile-modem/suspend-runbook` exists; the policy still
 +says no ("ignored" only once the owner's file exists). Nothing changes in
-+this boot. Rollback: install 0.0.9 again.
++this boot. Rollback: install 0.0.12 again (branch claude/project-thread-iyg7qu).
 +
 +### S2. Attended series on the charger (risk medium; one reboot, the owner's yes)
 +
@@ -491,10 +491,10 @@ index 00000000..d9318191
 +	echo "done $(date -Is)"
 +} >> "$out"
 diff --git a/packages/omamobile-device-komodo/PKGBUILD b/packages/omamobile-device-komodo/PKGBUILD
-index 25c01eae..170f1a90 100644
+index 4732cbb3..9086343f 100644
 --- a/packages/omamobile-device-komodo/PKGBUILD
 +++ b/packages/omamobile-device-komodo/PKGBUILD
-@@ -75,6 +75,8 @@ package() {
+@@ -77,6 +77,8 @@ package() {
      "$pkgdir/usr/lib/omamobile/modem-sit.conf.d/50-komodo.conf"
    install -Dm644 "$startdir/vendor/omamobile-vendor/profiles/modem-svc.conf" \
      "$pkgdir/usr/lib/omamobile-vendor/profiles/modem-svc.conf"
@@ -565,7 +565,7 @@ index 58a9317c..7db75d13 100755
  mkdir -p "$(dirname "$LATCH")" "$LOG"
  printf '%s boot %s\n' "$(date -Is)" "$(boot_id)" > "$LATCH"; sync "$LATCH" 2>/dev/null || sync
 diff --git a/packages/omamobile-device-komodo/test/all b/packages/omamobile-device-komodo/test/all
-index 91a86e5d..2cc16961 100755
+index ce46d2af..448f9cd2 100755
 --- a/packages/omamobile-device-komodo/test/all
 +++ b/packages/omamobile-device-komodo/test/all
 @@ -55,6 +55,7 @@ for path in \
@@ -576,7 +576,7 @@ index 91a86e5d..2cc16961 100755
    usr/share/alsa/ucm2/Google/komodo/HiFi.conf \
    usr/share/alsa/ucm2/conf.d/aoc-snd-card/google,komodo-aoc-snd-card.conf \
    usr/share/wireplumber/wireplumber.conf.d/55-komodo-aoc.conf \
-@@ -119,6 +120,37 @@ grep -qxF 'options pcie_gs201_cp elbi_order=2' vendor/modprobe.d/komodo-modem.co
+@@ -124,6 +125,37 @@ grep -qxF 'options pcie_gs201_cp elbi_order=2' vendor/modprobe.d/komodo-modem.co
  grep -qE '^follow_screen = yes$' vendor/omamobile/modem-sit.conf.d/50-komodo.conf || fail "the modem is told when the panel goes off"
  pass "the modem's link options and screen state, and the units' programs, are the package's"
  
@@ -630,12 +630,12 @@ index 00000000..9a4cf7bb
 +# Back to always awake with the modem up: remove that file, or create
 +# /etc/omamobile/modem-suspend-disable, and reboot.
 diff --git a/packages/omamobile-device-komodo/version b/packages/omamobile-device-komodo/version
-index c5d54ec3..7c1886bb 100644
+index 8cbf02c3..43b29618 100644
 --- a/packages/omamobile-device-komodo/version
 +++ b/packages/omamobile-device-komodo/version
 @@ -1 +1 @@
--0.0.9
-+0.0.10
+-0.0.12
++0.0.13
 -- 
 2.43.0
 
