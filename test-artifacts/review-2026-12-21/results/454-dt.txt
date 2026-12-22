@@ -1,0 +1,8 @@
+uname -r: 7.3.0-rc6-omamobile-komodo-tfp
+compatible: google,zumapro-komodo google,zumapro 
+model: Google Pixel 9 Pro XL
+chosen bootargs: fbcon=font:TER16x32 gs_decon.stage=1 clk_ignore_unused pd_ignore_unused rdinit=/init panic=10 mem_sleep_default=s2idle clk_ignore_unused pd_ignore_unused printk.devkmsg=on bootconfig reboot=warm gs_decon.stage=2 gs_decon.fbdev=1 gs_dsim_cmd.allow_tx=1 console=null exynos_drm.panel_name=google-km4.20
+cmdline has gs_decon.stage=1: 1  androidboot via bootconfig: 1  cmdline words: 25
+reserved-memory nodes: 37
+42
+androidboot.bootreason = "watchdog", "apc", "early"

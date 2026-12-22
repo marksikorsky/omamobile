@@ -1,0 +1,43 @@
+== load TESTONLY
+  [21:18:41] 1 offset0: status=Charging cv=4480000 ilim=3000000 Traw=311 off=0
+step 2 WARM 46.5: target 465 (tenths), T=311, offset=154
+  [21:19:06] 2: status=Not charging cv=4200000 ilim=3000000 Traw=310 off=154
+step 3a 45.0: target 450 (tenths), T=310, offset=140
+  [21:19:31] 3a: status=Not charging cv=4200000 ilim=3000000 Traw=309 off=140
+step 3b 43.5: target 435 (tenths), T=309, offset=126
+  [21:19:56] 3b: status=Charging cv=4480000 ilim=3000000 Traw=308 off=126
+step 4a HOT 48.5: target 485 (tenths), T=308, offset=177
+  [21:20:21] 4a: status=Not charging cv=4480000 ilim=3000000 Traw=307 off=177
+step 4b 46.5: target 465 (tenths), T=307, offset=158
+  [21:20:46] 4b: status=Not charging cv=4480000 ilim=3000000 Traw=306 off=158
+step 4c 45.5: target 455 (tenths), T=306, offset=149
+  [21:21:11] 4c: status=Not charging cv=4200000 ilim=3000000 Traw=306 off=149
+step 5: offset 0, wait for 4.48
+  [21:21:36] 5a: status=Charging cv=4480000 ilim=3000000 Traw=305 off=0
+unbind gauge 1-0036
+  [21:22:21] 5b gauge gone (4 polls): status=Not charging cv=4480000 ilim=3000000 Traw=NA off=0
+  [21:22:46] 5c gauge back: status=Charging cv=4480000 ilim=3000000 Traw=303 off=0
+== step 7: ilim 1500000 on PD
+  [21:22:58] 7: status=Charging cv=4480000 ilim=1500000 Traw=303 off=0
+== kernel log
+[   99.128142] ------------[ cut here ]------------
+[   99.128250] WARNING: drivers/power/supply/power_supply_core.c:1916 at power_supply_unregister+0xd0/0xd8, CPU#1: rmmod/3448
+[   99.128344] Modules linked in: snd_soc_cs35l41_spi snd_soc_cs35l41 snd_soc_wm_adsp snd_soc_cs35l41_lib typec_displayport aoc_char_dev aoc_alsa_dev aoc_alsa_dev_util snd_soc_core snd_pcm_dmaengine snd_compress snd_pcm snd_timer snd soundcore aoc_channel_dev aoc_core mailbox_wc gs201_aoc_sysmmu gsa trusty_virtio trusty_ipc panthor trusty_log drm_gpuvm drm_exec gpu_sched trusty_core ledtrig_pattern max77779_battery max77779_charger(O-) tcpci_maxim cs40l26_vibra tcpci cs_dsp leds_lm3644 tcpm ff_memless gpio_s2mpg13 gs101_acpm_tmu clk_acpm cfg80211 rfkill ip6t_REJECT nf_reject_ipv6 xt_hl ip6t_rt ipt_REJECT nf_reject_ipv4 xt_LOG nf_log_syslog nft_limit xt_limit xt_addrtype xt_tcpudp overlay xt_conntrack nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_compat x_tables nf_tables binfmt_misc fuse zstd zram 842_decompress 842_compress lz4hc_compress zsmalloc zstd_compress
+[   99.128800] pc : power_supply_unregister+0xd0/0xd8
+[   99.128811] lr : devm_power_supply_release+0x1c/0x30
+[   99.129006]  power_supply_unregister+0xd0/0xd8 (P)
+[   99.129031]  devm_power_supply_release+0x1c/0x30
+[   99.129226]  cleanup_module+0x18/0x678 [max77779_charger]
+[   99.216394] max77779-charger 1-0069: charge voltage 4350000 uV as found, JEITA on
+[   99.224818] max77779-battery 1-0036: Read-only fuel gauge; firmware model retained; temperature reported
+[  109.284080] max77779-charger 1-0069: battery at 31.2 C: charge voltage 4480000 uV
+[  129.764005] max77779-charger 1-0069: battery at 46.4 C: charge voltage 4200000 uV
+[  180.964091] max77779-charger 1-0069: battery at 43.5 C: charge voltage 4480000 uV
+[  201.443480] max77779-charger 1-0069: battery at 48.5 C: charging stopped
+[  252.643445] max77779-charger 1-0069: battery at 45.5 C: charging allowed
+[  252.644983] max77779-charger 1-0069: battery at 45.5 C: charge voltage 4200000 uV
+[  283.364057] max77779-charger 1-0069: battery at 30.6 C: charge voltage 4480000 uV
+[  303.841505] max77779-charger 1-0069: no battery temperature: charging stopped until it is back
+[  344.533581] max77779-battery 1-0036: Read-only fuel gauge; firmware model retained; temperature reported
+[  344.804275] max77779-charger 1-0069: battery temperature back: 30.4 C
+[  344.805159] max77779-charger 1-0069: battery at 30.4 C: charging allowed
