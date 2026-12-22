@@ -1,0 +1,400 @@
+--- wt-tele/drivers/media/platform/samsung/gs201-csis/gs201-csis.c	2026-12-21 16:27:24.103631012 +0000
++++ wt-campr/drivers/media/platform/samsung/gs201-csis/gs201-csis.c	2026-12-21 22:48:12.000000000 +0000
+@@ -86,7 +86,9 @@
+  * end's CSIS core, whose image logical channel (LoCH) takes a link's data
+  * type on one virtual channel and writes it to memory through its Bayer
+  * WDMA (zumapro-csis-core.h). Without the core's registers in the device
+- * tree the link runs alone (as link_only), counting frames.
++ * tree the link runs alone (as link_only), counting frames. zuma (Tensor G3)
++ * takes the same path; its core and link registers are assumed to match
++ * zumapro's (see gs201_csis_zuma).
+  */
+ struct gs201_csis_soc {
+ 	bool wdma;		/* gs201's CSIS WDMA, routing and CSIS sysreg */
+@@ -144,7 +146,7 @@
+ 	u32 dropped;
+ 	u32 missed_fe;
+ 	u32 link_irqs;
+-	u32 core_irqs;		/* zumapro: core interrupts this link handled */
++	u32 core_irqs;		/* zuma/zumapro: core interrupts this link handled */
+ 	u32 core_last_agg;
+ 	u32 core_last_proc;
+ 	u32 wdma_started_at;	/* the link frame end the WDMA started at */
+@@ -165,13 +167,13 @@
+ struct gs201_csis {
+ 	struct dev_pm_qos_request mif_req;	/* MIF floor while the WDMA runs */
+ 	const struct gs201_csis_soc *soc;
+-	void __iomem *core;	/* zumapro: the CSIS core page, or NULL */
+-	unsigned int loch;	/* zumapro: the image LoCH this link writes through */
+-	void *sq_buf;		/* zumapro: the LoCH's status queue */
++	void __iomem *core;	/* zuma/zumapro: the CSIS core page, or NULL */
++	unsigned int loch;	/* zuma/zumapro: the image LoCH this link writes through */
++	void *sq_buf;		/* zuma/zumapro: the LoCH's status queue */
+ 	dma_addr_t sq_dma;
+-	struct clk *fe_clk;	/* zumapro: the ISP front end's NOC clock */
++	struct clk *fe_clk;	/* zuma/zumapro: the ISP front end's NOC clock */
+ 	unsigned long fe_rate_old;
+-	void *scratch;		/* zumapro: frames with no buffer go here */
++	void *scratch;		/* zuma/zumapro: frames with no buffer go here */
+ 	dma_addr_t scratch_dma;
+ 	size_t scratch_size;
+ 	struct device *dev;
+@@ -189,7 +191,6 @@
+ 	u32 link_sel_saved;
+ 	u32 ebuf_ctrl_saved;
+ 	unsigned int link_id;
+-	int bringup_irq;	/* bring-up: the borrowed link's interrupt */
+ 	unsigned int ctx_id;
+ 	unsigned int ebuf;
+ 	unsigned int wdma_ch;
+@@ -225,7 +226,6 @@
+ 	u32 sequence;
+ 	struct gs201_csis_stats stats;
+ 	bool wdma_err_logged;
+-	bool stopping;	/* the sensor is being stopped: a cut frame is no error */
+ 
+ 	struct dentry *debugfs;
+ };
+@@ -360,24 +360,29 @@
+  * stock uses quad, 2), to try how a C-PHY link hands its lines to the
+  * WDMA.
+  */
+-/* zumapro bring-up: the CSIS core's memory format and the link's parallel mode */
++/*
++ * zuma/zumapro bring-up: the CSIS core's memory format and the link's
++ * parallel mode
++ */
+ static int zp_mem_fmt = -1;
+ module_param(zp_mem_fmt, int, 0644);
+-MODULE_PARM_DESC(zp_mem_fmt, "zumapro Bayer WDMA memory format (bring-up; default RAW10 packed 4, 2 RAW16)");
++MODULE_PARM_DESC(zp_mem_fmt, "zuma/zumapro Bayer WDMA memory format (bring-up; default RAW10 packed 4, 2 RAW16)");
+ 
+ /*
+- * zumapro: ABL leaves the front end's NOC clock at a sixth of SHARED3
+- * (111 MHz); the main camera's C-PHY link (18.8 Gbps) then overruns the
+- * front end (link ERR_DESKEW_OVER, short frames). While a link streams, the
++ * Measured on zumapro (zuma uses the same default, unmeasured): ABL leaves
++ * the front end's NOC clock at a sixth of SHARED3 (111 MHz); the main
++ * camera's C-PHY link (18.8 Gbps) then overruns the front end (link
++ * ERR_DESKEW_OVER, short frames). While a link streams, the
+  * INT DVFS domain (the clock's rail) goes up first, then the clock.
+  */
+ static unsigned int fe_khz = 331776;
+ module_param(fe_khz, uint, 0644);
+-MODULE_PARM_DESC(fe_khz, "zumapro ISP-FE NOC clock in kHz while streaming (0: leave it)");
++MODULE_PARM_DESC(fe_khz, "zuma/zumapro ISP-FE NOC clock in kHz while streaming (0: leave it)");
+ 
++/* TODO: zumapro's INT rate; whether zuma's INT has this operating point is unknown */
+ static unsigned int fe_int_khz = 533000;
+ module_param(fe_int_khz, uint, 0644);
+-MODULE_PARM_DESC(fe_int_khz, "zumapro INT DVFS rate in kHz while streaming, before the ISP-FE clock (0: leave it)");
++MODULE_PARM_DESC(fe_int_khz, "zuma/zumapro INT DVFS rate in kHz while streaming, before the ISP-FE clock (default zumapro's point; 0: leave it)");
+ 
+ static int cmn_ctrl_extra = -1;
+ module_param(cmn_ctrl_extra, int, 0644);
+@@ -385,16 +390,7 @@
+ 
+ static int zp_dt = -1;
+ module_param(zp_dt, int, 0644);
+-
+-/*
+- * Bring-up: a zumapro instance takes this link instead of its own (its
+- * registers, its "l<n>" PHY and interrupt from the node), to find which
+- * receiver a camera is wired to without a new device tree. -1: its own.
+- */
+-static int bringup_link = -1;
+-module_param(bringup_link, int, 0444);
+-MODULE_PARM_DESC(bringup_link, "zumapro bring-up: use this CSIS link (-1: the node's)");
+-MODULE_PARM_DESC(zp_dt, "zumapro LoCH data type code (bring-up; default from the CSI-2 data type)");
++MODULE_PARM_DESC(zp_dt, "zuma/zumapro LoCH data type code (bring-up; default from the CSI-2 data type)");
+ 
+ static int parallel_mode = -1;
+ module_param(parallel_mode, int, 0644);
+@@ -402,7 +398,7 @@
+ 
+ static int pixel_mode = -1;
+ module_param(pixel_mode, int, 0644);
+-MODULE_PARM_DESC(pixel_mode, "Link channel pixel mode, 0-3 (bring-up; default the SoC's: gs201 2, quad; zumapro 3)");
++MODULE_PARM_DESC(pixel_mode, "Link channel pixel mode, 0-3 (bring-up; default the SoC's: gs201 2, quad; zumapro 3, zuma the same, unverified)");
+ 
+ /*
+  * Bring-up: start the WDMA channel only at the link's Nth frame end after
+@@ -551,7 +547,7 @@
+ 
+ static bool cached_buffers = true;
+ module_param(cached_buffers, bool, 0644);
+-MODULE_PARM_DESC(cached_buffers, "Allocate capture buffers cached (non-coherent, synced when a frame completes)");
++MODULE_PARM_DESC(cached_buffers, "Allocate capture buffers cached (non-coherent, synced at dequeue)");
+ 
+ /* The stock RAW path writes WDMA channel 2; which one we need is a CAM4 test */
+ static unsigned int wdma_channel;
+@@ -721,7 +717,7 @@
+ }
+ 
+ /* -----------------------------------------------------------------------------
+- * Hardware: the zumapro CSIS core's image LoCH
++ * Hardware: the zuma/zumapro CSIS core's image LoCH
+  */
+ 
+ static inline u32 core_read(struct gs201_csis *csis, u32 reg)
+@@ -911,24 +907,6 @@
+ 	wdma_write(csis, CSIS_WDMA_CH(csis->wdma_ch, reg), val);
+ }
+ 
+-/*
+- * A cached buffer's lines that the CPU still holds are stale once the WDMA
+- * has written the frame. vb2 syncs MMAP buffers when they complete, but not
+- * DMABUF ones, and libcamera queues its exported buffers as DMABUF; the
+- * exporter's begin_cpu_access does nothing either. Without this the top of
+- * every frame read back as cache lines of zeros and of older frames (in
+- * libcamera's statistics and in raw captures; the GPU read the real data).
+- */
+-static void gs201_csis_buffer_done(struct gs201_csis *csis,
+-				   struct gs201_csis_buffer *buf,
+-				   enum vb2_buffer_state state)
+-{
+-	if (buf->vb.vb2_buf.vb2_queue->non_coherent_mem)
+-		dma_sync_single_for_cpu(csis->dev, buf->addr,
+-					csis->pix.sizeimage, DMA_FROM_DEVICE);
+-	vb2_buffer_done(&buf->vb.vb2_buf, state);
+-}
+-
+ static void gs201_csis_wdma_set_addr(struct gs201_csis *csis, dma_addr_t addr)
+ {
+ 	unsigned int n;
+@@ -1136,13 +1114,8 @@
+ 			csis->stats.wdma_started_at = csis->stats.frame_end;
+ 		}
+ 	}
+-	/*
+-	 * Count what the mask takes as an error: a source left out of it
+-	 * (ERR_WRONG_CONFIG by default) still latches, twice a frame on
+-	 * sensors that send phase-detection or embedded lines.
+-	 */
+-	if ((src0 & CSIS_INT0_ERRORS & int0_mask) || (src1 & CSIS_INT1_ERRORS)) {
+-		unsigned long b0 = src0 & CSIS_INT0_ERRORS & int0_mask;
++	if ((src0 & CSIS_INT0_ERRORS) || (src1 & CSIS_INT1_ERRORS)) {
++		unsigned long b0 = src0 & CSIS_INT0_ERRORS;
+ 		unsigned long b1 = src1 & CSIS_INT1_ERRORS;
+ 
+ 		csis->stats.link_errors++;
+@@ -1154,7 +1127,7 @@
+ 	}
+ 	spin_unlock(&csis->slock);
+ 
+-	if (src0 & CSIS_INT0_ERRORS & int0_mask)
++	if (src0 & CSIS_INT0_ERRORS)
+ 		dev_dbg_ratelimited(csis->dev, "link %u error 0x%08x\n",
+ 				    csis->link_id, src0);
+ 
+@@ -1286,7 +1259,7 @@
+ 		failed->vb.vb2_buf.timestamp = ktime_get_ns();
+ 		failed->vb.sequence = csis->sequence++;
+ 		failed->vb.field = V4L2_FIELD_NONE;
+-		gs201_csis_buffer_done(csis, failed, keep_failed ?
++		vb2_buffer_done(&failed->vb.vb2_buf, keep_failed ?
+ 				VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR);
+ 	}
+ 
+@@ -1294,7 +1267,7 @@
+ 		done->vb.vb2_buf.timestamp = ktime_get_ns();
+ 		done->vb.sequence = csis->sequence++;
+ 		done->vb.field = V4L2_FIELD_NONE;
+-		gs201_csis_buffer_done(csis, done,
++		vb2_buffer_done(&done->vb.vb2_buf,
+ 				(src & CSIS_WDMA_INT_ERRORS) && !keep_failed ?
+ 				VB2_BUF_STATE_ERROR : VB2_BUF_STATE_DONE);
+ 	}
+@@ -1303,9 +1276,9 @@
+ }
+ 
+ /*
+- * zumapro: the CSIS core's interrupt is shared by every LoCH. Start of frame
+- * latched the slot address: that buffer becomes active and the next is
+- * programmed; DMA done completes it.
++ * zuma/zumapro: the CSIS core's interrupt is shared by every LoCH. Start of
++ * frame latched the slot address: that buffer becomes active and the next
++ * is programmed; DMA done completes it.
+  */
+ static irqreturn_t zp_core_irq(int irq, void *data)
+ {
+@@ -1333,8 +1306,7 @@
+ 	csis->stats.wdma_fs[0] += !!(proc & ZP_IMG_PROC_SOF);
+ 	csis->stats.wdma_fe[0] += !!(proc & ZP_IMG_PROC_EOF);
+ 	csis->stats.wdma_le[0] += !!(proc & ZP_IMG_PROC_FRAME_DONE);
+-	/* stopping the sensor cuts its last frame short (errors 0x0404) */
+-	if (err && !READ_ONCE(csis->stopping)) {
++	if (err) {
+ 		unsigned long be = err;
+ 		unsigned int bit;
+ 
+@@ -1390,14 +1362,14 @@
+ 		failed->vb.vb2_buf.timestamp = ktime_get_ns();
+ 		failed->vb.sequence = csis->sequence++;
+ 		failed->vb.field = V4L2_FIELD_NONE;
+-		gs201_csis_buffer_done(csis, failed, keep_failed ?
++		vb2_buffer_done(&failed->vb.vb2_buf, keep_failed ?
+ 				VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR);
+ 	}
+ 	if (done) {
+ 		done->vb.vb2_buf.timestamp = ktime_get_ns();
+ 		done->vb.sequence = csis->sequence++;
+ 		done->vb.field = V4L2_FIELD_NONE;
+-		gs201_csis_buffer_done(csis, done, err && !keep_failed ?
++		vb2_buffer_done(&done->vb.vb2_buf, err && !keep_failed ?
+ 				VB2_BUF_STATE_ERROR : VB2_BUF_STATE_DONE);
+ 	}
+ 
+@@ -1954,24 +1926,6 @@
+ 	return 0;
+ }
+ 
+-/*
+- * The pages come zeroed, and for a cached buffer those zeros can still be
+- * dirty in the CPU's cache: write them back before the WDMA's first frame,
+- * or they land on top of it (vb2 does not, for a DMABUF buffer).
+- */
+-static int gs201_csis_buf_init(struct vb2_buffer *vb)
+-{
+-	struct gs201_csis *csis = vb2_get_drv_priv(vb->vb2_queue);
+-
+-	if (vb->vb2_queue->non_coherent_mem)
+-		dma_sync_single_for_device(csis->dev,
+-					   vb2_dma_contig_plane_dma_addr(vb, 0),
+-					   vb2_plane_size(vb, 0),
+-					   DMA_FROM_DEVICE);
+-
+-	return 0;
+-}
+-
+ static int gs201_csis_buf_prepare(struct vb2_buffer *vb)
+ {
+ 	struct gs201_csis *csis = vb2_get_drv_priv(vb->vb2_queue);
+@@ -2000,7 +1954,7 @@
+ 
+ 	spin_lock_irqsave(&csis->slock, flags);
+ 	list_add_tail(&buf->list, &csis->pending);
+-	/* zumapro programs the slot at frame start only */
++	/* the zuma/zumapro core programs the slot at frame start only */
+ 	if (!csis->next && vb2_start_streaming_called(vb->vb2_queue) &&
+ 	    !csis->core)
+ 		gs201_csis_next_buffer(csis);
+@@ -2044,7 +1998,6 @@
+ 	csis->sequence = 0;
+ 	memset(&csis->stats, 0, sizeof(csis->stats));
+ 	csis->wdma_err_logged = false;
+-	csis->stopping = false;
+ 	csis->dma_on = !link_only && (csis->soc->wdma || csis->core);
+ 
+ 	spin_lock_irqsave(&csis->slock, flags);
+@@ -2139,7 +2092,6 @@
+ 
+ 	spin_lock_irqsave(&csis->slock, flags);
+ 	csis->wdma_arm = 0;
+-	csis->stopping = true;
+ 	spin_unlock_irqrestore(&csis->slock, flags);
+ 	/*
+ 	 * zumapro: stop the LoCH while its link still sends, so it isn't left
+@@ -2198,7 +2150,6 @@
+ 
+ static const struct vb2_ops gs201_csis_vb2_ops = {
+ 	.queue_setup = gs201_csis_queue_setup,
+-	.buf_init = gs201_csis_buf_init,
+ 	.buf_prepare = gs201_csis_buf_prepare,
+ 	.buf_queue = gs201_csis_buf_queue,
+ 	.start_streaming = gs201_csis_start_streaming,
+@@ -2580,7 +2531,7 @@
+ 		return PTR_ERR(csis->link);
+ 
+ 	if (!csis->soc->wdma) {
+-		/* zumapro: the CSIS core page, optional (without it, link only) */
++		/* zuma/zumapro: the CSIS core page, optional (without it, link only) */
+ 		res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "core");
+ 		if (res) {
+ 			csis->core = devm_ioremap(dev, res->start, resource_size(res));
+@@ -2631,27 +2582,6 @@
+ 	ret = device_property_read_u32(dev, "google,csis-link", &csis->link_id);
+ 	if (ret || csis->link_id >= csis->soc->num_links)
+ 		return dev_err_probe(dev, -EINVAL, "bad google,csis-link\n");
+-	if (!csis->soc->wdma && bringup_link >= 0 &&
+-	    bringup_link < csis->soc->num_links &&
+-	    of_property_match_string(dev->of_node, "phy-names", "l0") >= 0) {
+-		char name[8];
+-
+-		res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "link");
+-		csis->link = devm_ioremap(dev, res->start +
+-					  ((int)bringup_link - (int)csis->link_id) * 0x10000,
+-					  0x1000);
+-		if (!csis->link)
+-			return -ENOMEM;
+-		csis->link_id = bringup_link;
+-		snprintf(name, sizeof(name), "l%d", bringup_link);
+-		csis->phy = devm_phy_get(dev, name);
+-		if (IS_ERR(csis->phy))
+-			return dev_err_probe(dev, PTR_ERR(csis->phy), "no PHY %s\n", name);
+-		csis->bringup_irq = platform_get_irq_byname(pdev, name);
+-		if (csis->bringup_irq < 0)
+-			return csis->bringup_irq;
+-		dev_warn(dev, "bring-up: on link %d\n", bringup_link);
+-	}
+ 	ret = device_property_read_u32(dev, "google,wdma-context", &csis->ctx_id);
+ 	if (csis->soc->wdma && (ret || csis->ctx_id > 3))
+ 		return dev_err_probe(dev, -EINVAL, "bad google,wdma-context\n");
+@@ -2672,8 +2602,7 @@
+ 					     "no CSIS sysreg\n");
+ 	}
+ 
+-	if (!csis->phy)
+-		csis->phy = devm_phy_get(dev, NULL);
++	csis->phy = devm_phy_get(dev, NULL);
+ 	if (IS_ERR(csis->phy))
+ 		return dev_err_probe(dev, PTR_ERR(csis->phy), "no PHY\n");
+ 
+@@ -2704,7 +2633,7 @@
+ 			goto err_mem;
+ 	}
+ 
+-	irq = csis->bringup_irq ?: platform_get_irq_byname(pdev, "link");
++	irq = platform_get_irq_byname(pdev, "link");
+ 	if (irq < 0) {
+ 		ret = irq;
+ 		goto err_mem;
+@@ -2791,8 +2720,29 @@
+ 	.dma_bits = ZP_ADDR_BITS,
+ };
+ 
++/*
++ * zuma (Tensor G3): the zumapro path. Google's zuma event table puts the
++ * CSIS core's aggregate and LoCH image interrupt registers at zumapro's
++ * offsets; the rest of the core and link is unverified on zuma.
++ */
++static const struct gs201_csis_soc gs201_csis_zuma = {
++	/* Links 0-11: IRQ_CSIS0..11_ISPFE in Google's zuma DT */
++	.num_links = 12,
++	/* TODO: zumapro HAL value; zuma's CMN_CTRL bits 15:12 are unknown */
++	.cmn_ctrl_extra = ZP_LINK_CMN_CTRL_F12,
++	/* TODO: zumapro's pixel mode; unverified on zuma */
++	.pixel_mode = ZP_LINK_PIXEL_MODE,
++	/* TODO: zumapro's WDMA address width; unverified on zuma */
++	.dma_bits = ZP_ADDR_BITS,
++	/*
++	 * TODO: dbg_bit23 and phy_cmn_ctrl left off as on zumapro; zuma's
++	 * camera software is not read for either, nor its link version.
++	 */
++};
++
+ static const struct of_device_id gs201_csis_of_match[] = {
+ 	{ .compatible = "google,gs201-csis", .data = &gs201_csis_gs201 },
++	{ .compatible = "google,zuma-csis", .data = &gs201_csis_zuma },
+ 	{ .compatible = "google,zumapro-csis", .data = &gs201_csis_zumapro },
+ 	{ }
+ };
+@@ -2808,5 +2758,5 @@
+ };
+ module_platform_driver(gs201_csis_driver);
+ 
+-MODULE_DESCRIPTION("Google gs201 CSIS camera receiver and WDMA driver");
++MODULE_DESCRIPTION("Google gs201, zuma and zumapro CSIS camera receiver driver");
+ MODULE_LICENSE("GPL");
+Files wt-tele/drivers/media/platform/samsung/gs201-csis/Kconfig and wt-campr/drivers/media/platform/samsung/gs201-csis/Kconfig differ
+Files wt-tele/drivers/media/platform/samsung/gs201-csis/gs201-csis.c and wt-campr/drivers/media/platform/samsung/gs201-csis/gs201-csis.c differ

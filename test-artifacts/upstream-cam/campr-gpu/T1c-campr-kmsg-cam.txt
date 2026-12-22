@@ -1,0 +1,15 @@
+6,47,0,-;cma: Reserved 384 MiB at 0x00000000ab000000
+6,247,24561,-;Memory: 15575520K/16777216K available (22144K kernel code, 7310K rwdata, 16512K rodata, 4032K init, 1024K bss, 735040K reserved, 458752K cma-reserved)
+6,269,75891,-;/soc/csis@1c060000: Fixed dependency cycle(s) with /soc/usi@108800c0/i2c@10880000/camera@33
+6,270,75922,-;/soc/usi@108800c0/i2c@10880000/camera@33: Fixed dependency cycle(s) with /soc/csis@1c060000
+6,271,76021,-;/soc/csis@1c050000: Fixed dependency cycle(s) with /soc/usi@108900c0/i2c@10890000/camera@1a
+6,272,76051,-;/soc/usi@108900c0/i2c@10890000/camera@1a: Fixed dependency cycle(s) with /soc/csis@1c050000
+6,273,76119,-;/soc/csis@1c0a0000: Fixed dependency cycle(s) with /soc/usi@108a00c0/i2c@108a0000/camera@1a
+6,274,76147,-;/soc/usi@108a00c0/i2c@108a0000/camera@1a: Fixed dependency cycle(s) with /soc/csis@1c0a0000
+6,275,76281,-;/soc/csis@1c040000: Fixed dependency cycle(s) with /soc/usi@108c00c0/i2c@108c0000/camera@3d
+6,276,76309,-;/soc/usi@108c00c0/i2c@108c0000/camera@3d: Fixed dependency cycle(s) with /soc/csis@1c040000
+6,712,5641147,-;gs201-csis 1c040000.csis: link 0 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+6,713,5643335,-;gs201-csis 1c050000.csis: link 1 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+6,716,5647300,-;gs201-csis 1c060000.csis: link 2 -> WDMA context 0, 2 C-PHY trios, LRTE packet delimiters
+6,719,5650993,-;gs201-csis 1c0a0000.csis: link 6 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+6,720,5666434,-;s5kgn1 4-003d: S5KGNK, model 0x08ef

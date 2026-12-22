@@ -1,0 +1,3 @@
+ [stream:0 fmt:SGRBG10_1X10/8160x6144 field:none]
+ [stream:0 fmt:SGRBG10_1X10/8160x6144 field:none]
+ [stream:0 fmt:SGRBG10_1X10/8160x6144 field:none colorspace:raw xfer:none ycbcr:601 quantization:full-range

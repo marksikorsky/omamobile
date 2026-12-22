@@ -1,0 +1,77 @@
+7.3.0-rc6-omamobile-komodo-campr
+active
+gs201 CSIS WDMA (platform:1c040000.csis):
+	/dev/video0
+	/dev/media0
+
+gs201 CSIS WDMA (platform:1c050000.csis):
+	/dev/video1
+	/dev/media1
+
+gs201 CSIS WDMA (platform:1c060000.csis):
+	/dev/video2
+	/dev/media2
+
+gs201 CSIS WDMA (platform:1c0a0000.csis):
+	/dev/video3
+	/dev/media3
+- entity 1: gs201-csis link 0 (2 pads, 2 links, 0 routes)
+	pad0: SINK,MUST_CONNECT
+		[stream:0 fmt:SRGGB10_1X10/640x480 field:none colorspace:raw]
+		<- "s5kgnk 4-003d":0 [ENABLED,IMMUTABLE]
+	pad1: SOURCE,MUST_CONNECT
+		[stream:0 fmt:SRGGB10_1X10/640x480 field:none colorspace:raw]
+		-> "gs201-csis-wdma0":0 [ENABLED,IMMUTABLE]
+- entity 4: gs201-csis-wdma0 (1 pad, 1 link)
+	pad0: SINK,MUST_CONNECT
+		<- "gs201-csis link 0":1 [ENABLED,IMMUTABLE]
+- entity 10: s5kgnk 4-003d (1 pad, 1 link, 0 routes)
+	pad0: SOURCE
+		[stream:0 fmt:SGRBG10_1X10/8160x6144 field:none colorspace:raw xfer:none ycbcr:601 quantization:full-range
+		-> "gs201-csis link 0":0 [ENABLED,IMMUTABLE]
+- entity 14: ak7375 4-000c (0 pad, 0 link, 0 routes)
+	[0]: 'pRAA' (10-bit Bayer RGRG/GBGB Packed)
+	[1]: 'pgAA' (10-bit Bayer GRGR/BGBG Packed)
+	[2]: 'pGAA' (10-bit Bayer GBGB/RGRG Packed)
+	[3]: 'pBAA' (10-bit Bayer BGBG/GRGR Packed)
+	[4]: 'RGGB' (8-bit Bayer RGRG/GBGB)
+	[5]: 'GRBG' (8-bit Bayer GRGR/BGBG)
+	[6]: 'GBRG' (8-bit Bayer GBGB/RGRG)
+	[7]: 'BA81' (8-bit Bayer BGBG/GRGR)
+Format Video Capture:
+	Width/Height      : 640/480
+	Pixel Format      : 'pRAA' (10-bit Bayer RGRG/GBGB Packed)
+	Field             : None
+	Bytes per Line    : 832
+	Size Image        : 399360
+	Colorspace        : Raw
+	Transfer Function : None
+ioctl: VIDIOC_SUBDEV_ENUM_MBUS_CODE (pad=0,stream=0)
+	0x300f: MEDIA_BUS_FMT_SRGGB10_1X10
+	0x300a: MEDIA_BUS_FMT_SGRBG10_1X10
+	0x300e: MEDIA_BUS_FMT_SGBRG10_1X10
+	0x3007: MEDIA_BUS_FMT_SBGGR10_1X10
+	0x3014: MEDIA_BUS_FMT_SRGGB8_1X8
+	0x3002: MEDIA_BUS_FMT_SGRBG8_1X8
+	0x3013: MEDIA_BUS_FMT_SGBRG8_1X8
+	0x3001: MEDIA_BUS_FMT_SBGGR8_1X8
+/dev/v4l-subdev0
+/dev/v4l-subdev1
+/dev/v4l-subdev2
+/dev/v4l-subdev3
+/dev/v4l-subdev4
+/dev/v4l-subdev5
+/dev/v4l-subdev6
+/dev/v4l-subdev7
+/dev/v4l-subdev8
+/dev/v4l-subdev9
+/sys/class/video4linux/v4l-subdev0 gs201-csis link 0
+/sys/class/video4linux/v4l-subdev1 s5kgnk 4-003d
+/sys/class/video4linux/v4l-subdev2 ak7375 4-000c
+/sys/class/video4linux/v4l-subdev3 gs201-csis link 2
+/sys/class/video4linux/v4l-subdev4 imx858 0-0033
+/sys/class/video4linux/v4l-subdev5 gs201-csis link 1
+/sys/class/video4linux/v4l-subdev6 imx858 1-001a
+/sys/class/video4linux/v4l-subdev7 ak7375 1-000f
+/sys/class/video4linux/v4l-subdev8 gs201-csis link 6
+/sys/class/video4linux/v4l-subdev9 imx858 2-001a
