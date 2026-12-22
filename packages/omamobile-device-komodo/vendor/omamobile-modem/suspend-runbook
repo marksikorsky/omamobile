@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# The Pixel 9 Pro XL: suspend with the modem up is under an attended test
+# (device/komodo/MODEM-SLEEP-TEST.md), not verified. This marker alone
+# changes nothing: omamobile-modem's sleep policy lets the phone sleep with
+# the modem up only when the owner has also created
+# /etc/omamobile/modem-suspend-enable (from the next boot), and only on a
+# kernel whose pcie_gs201_cp refuses a sleep early while the link is up.
+# Back to always awake with the modem up: remove that file, or create
+# /etc/omamobile/modem-suspend-disable, and reboot.

@@ -1,0 +1,143 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Pixel 9 Pro XL (komodo): sleep with the modem up
+
+Status (2026-12-22): **not run.** Code ready on the fork branch, nothing
+tested on the phone. Until S2 and S3 pass, the package keeps the modem's
+sleep inhibitor by default, as before.
+
+## Why the phone doesn't sleep with the modem up today
+
+`omamobile-komodo-modem-up` came from the 10a's start script, which came from
+the 9a's. It takes a sleep inhibitor (`omamobile-komodo-modem-nosleep`)
+before any driver loads and keeps it until the reboot, unconditionally.
+Nobody tried sleep with the modem up on komodo: the rule is the 9a's
+("one never woke", 2026-10-27), from before the link's sleep fixes.
+
+The 7 Pro sleeps with the modem up since 2026-11-15 through
+`omamobile-modem-sleep-policy` (AGENTS.md, "Suspend and modem"; cheetah
+SUSPEND-PLAN M6-D). Komodo's kernel already has what that needed:
+
+- `pcie-gs201-cp` with `sleep_guard` on zumapro: a sleep is refused in a
+  PM_SUSPEND_PREPARE notifier while the link is up or the PHY is out of
+  isolation (`sleep refused before the freeze`), and the root port and modem
+  are kept out of the PCI core's system sleep (the 9a's `Can't set D0`).
+- CPIF's `suspend_cp()` refuses while the CP holds CP2AP_WAKEUP (gpa5-1), and
+  for the S5400 while the CP isn't ONLINE; CP2AP_WAKEUP is a wake interrupt
+  (`enable_irq_wake`), and gpa5 has its SPIs in komodo's device tree.
+- `follow_screen = yes`: with the panel off the modem stops its signal
+  reports (47 a minute, each a link power-on, 2026-12-14).
+
+## What changes (omamobile-device-komodo 0.0.13)
+
+- `omamobile-komodo-modem-up` asks the sleep policy before taking the
+  inhibitor. A yes needs the device's word, the owner's file, no opt-out and
+  the kernel's early refusal (the policy reads the link module's file).
+- The package ships `/usr/lib/omamobile-modem/suspend-runbook`, the attended
+  runbook's marker, not `suspend-verified`. Alone it changes nothing: the
+  phone sleeps with the modem up only in a boot started with
+  `/etc/omamobile/modem-suspend-enable` present.
+- Off again: `rm /etc/omamobile/modem-suspend-enable` (or create
+  `/etc/omamobile/modem-suspend-disable`), then `systemctl reboot`.
+
+## Known risks
+
+1. The S5400 powers its link down when idle and up again on demand. With the
+   phone asleep each wake costs a link power-on; komodo hung about once in a
+   thousand power-ons before `elbi_order=2` (about 4500 passed after it, all
+   awake). A hang in a sleep is possible: the cluster watchdog (20 s, systemd)
+   is stopped in suspend, so a hard hang needs the buttons.
+2. The network drops the internet bearer every few minutes while the phone
+   sleeps (7 Pro: nine drops in 45 minutes). sitd sets it up again; data is
+   gone for up to a minute and a push can be late.
+3. Downloads: nothing keeps the phone awake for a download. While data flows
+   the link is up and the kernel refuses each sleep (7 Pro: 10 of 10 refused
+   with a 1 s ping, no packet lost); in a pause the phone sleeps and the
+   download's program is frozen until the next wake. Long downloads: the
+   "Stay awake" tile.
+4. Wi-Fi can't wake the phone on any Omamobile device (no WL_HOST_WAKE
+   consumer, no WoWLAN in the firmware): pushes over Wi-Fi wait for the next
+   wake. Only mobile data wakes it.
+
+## Runbook
+
+Each step: the command, Expect, Stop, Rollback, risk. The phone stays on
+slot B; nothing here writes a boot image, NV or `persist`.
+
+### S0. Read only (any time, risk none)
+
+```sh
+uname -r; cat /sys/power/mem_sleep; cat /proc/cmdline | tr ' ' '\n' | grep -E 'wdt|mem_sleep'
+pacman -Q omamobile-device-komodo omamobile-modem omamobile-modem-sit
+systemd-inhibit --list --no-legend --mode=block
+/usr/lib/omamobile-vendor/omamobile-modem-sleep-policy check; echo rc=$?
+m=$(modinfo -n pcie_gs201_cp); grep -a -c -e 'sleep refused before the freeze' -e gs201_pcie_cp_pm_notify "$m"
+cat /sys/module/cpif/parameters/keep_link_up /sys/module/pcie_gs201_cp/parameters/elbi_order
+cat /sys/module/s3c2410_wdt/parameters/keep_in_suspend 2>/dev/null
+grep -E 'cp2ap|gs201-pcie-cp' /proc/interrupts
+ls /sys/class/rtc/rtc0/wakealarm
+journalctl -k -b | grep -c 'cpbc: a poweron'
+```
+
+Expect: `s2idle` selected; the module count above 0; `keep_link_up` 0,
+`elbi_order` 2; `keep_in_suspend` N or absent (Y resets the phone in any
+sleep over about 87 s); the policy says no (no runbook marker yet).
+Stop: the module count is 0 (the kernel has no early refusal: don't go on),
+or `keep_in_suspend` is Y.
+
+### S1. Install 0.0.13 (risk low, no reboot)
+
+`tools/phone-install-package packages/omamobile-device-komodo`.
+Expect: `/usr/lib/omamobile-modem/suspend-runbook` exists; the policy still
+says no ("ignored" only once the owner's file exists). Nothing changes in
+this boot. Rollback: install 0.0.12 again (branch claude/project-thread-iyg7qu).
+
+### S2. Attended series on the charger (risk medium; one reboot, the owner's yes)
+
+1. `touch /etc/omamobile/modem-suspend-enable`, Wi-Fi off, NFC polling off,
+   then `systemctl reboot` (never `reboot-to`).
+2. After the boot: `journalctl -b -u omamobile-komodo-modem-boot | grep -E 'sleep policy|no inhibitor'`,
+   `/usr/lib/omamobile-vendor/omamobile-modem-cp state` ONLINE, a ping over
+   the rmnet bearer 3/3.
+   Stop: the inhibitor is held (the policy said no: read its line).
+3. Copy and start `bringup/modem-sleep-capture.sh` detached, then close
+   every SSH session, lock the phone, screen off, auto-sleep on:
+   `systemd-run --unit=modem-sleep-capture -E WAKES=10 -E SLEEP_S=60 bash /root/modem-sleep-capture.sh`
+4. After 15-20 minutes, one short press of Power, then read
+   `/var/log/omamobile/modem-sleep-capture.log`.
+   Pass: 10 RTC wakes, every check `ping=3 received` (or the first check
+   after a bearer drop 0/3 and the next 3/3), `D0 failures: 0`, no UFS
+   error-handler line, `inhibitor restored: 1`.
+   Stop: a silent phone after the press (wait two minutes, press again,
+   then Power held about 30 s: the hang of risk 1, note the time), or the
+   script ending on three bad checks, UFS or D0.
+5. Optional, incoming data (the push path): before step 3 start a stream on
+   the phone, `systemd-run --unit=push-test curl -sN https://ntfy.sh/<random-topic>/json`;
+   during the series send `curl -d test https://ntfy.sh/<random-topic>` from
+   the Mac a few times. Pass: each message in `journalctl -u push-test`
+   within a minute, with a `cp2ap` wake in the log at that time.
+6. Optional, a download: `curl -o /dev/null` of a large file over rmnet
+   with the screen off. Expect early refusals while it runs, sleeps after.
+7. End: `systemctl reboot`. The script already removed the enable file.
+
+### S3. Drain with the modem up (risk low; two boots, cable out, the owner's yes)
+
+Same charge level, Wi-Fi off, screen off and locked, SSH closed, one hour
+each, `bringup/modem-sleep-power.sh` detached:
+
+- A: a normal boot (inhibitor held): `LABEL=inhibitor`.
+- B: a boot with the enable file: `LABEL=sleep`. `systemctl reboot` after,
+  and `rm /etc/omamobile/modem-suspend-enable` unless S4 says keep it.
+
+Read both logs: mean mA, sleeps, wake sources, cp2ap interrupts, link
+power-ons. Record the rows in docs/POWER-BASELINES.md style.
+
+### S4. Decision (the owner's)
+
+Keep sleep with the modem up only if S2 passed and B uses clearly less
+than A. Then the device package can ship `suspend-verified` (as
+device-cheetah 0.1.60) in its own version; otherwise the inhibitor stays
+and this plan records why.
+
+## Results
+
+(none yet)

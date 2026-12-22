@@ -77,6 +77,8 @@ package() {
     "$pkgdir/usr/lib/omamobile/modem-sit.conf.d/50-komodo.conf"
   install -Dm644 "$startdir/vendor/omamobile-vendor/profiles/modem-svc.conf" \
     "$pkgdir/usr/lib/omamobile-vendor/profiles/modem-svc.conf"
+  install -Dm644 "$startdir/vendor/omamobile-modem/suspend-runbook" \
+    "$pkgdir/usr/lib/omamobile-modem/suspend-runbook"
   install -Dm644 "$startdir/vendor/alsa-ucm2/Google/komodo/HiFi.conf" \
     "$pkgdir/usr/share/alsa/ucm2/Google/komodo/HiFi.conf"
   install -Dm644 "$startdir/vendor/alsa-ucm2/conf.d/aoc-snd-card/google,komodo-aoc-snd-card.conf" \
