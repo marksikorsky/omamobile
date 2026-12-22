@@ -1,0 +1,60 @@
+#!/bin/bash
+# komodo-deep-sleep pre|post: choose deep SoC sleep (zuma_sleep, modem
+# online) or plain s2idle for the coming suspend, and undo it after.
+#
+# Deep sleep only when all hold, else s2idle as before:
+#   /etc/omamobile/deep-sleep-enable exists and deep-sleep-disable doesn't;
+#   zuma_sleep is loaded with modem=1 and its status says "deep: ready";
+#   the modem is ONLINE, no USB host, no open PCM, cameras idle.
+# For a deep sleep the Wi-Fi port is unbound and Bluetooth soft-blocked
+# (every #8 deep cycle ran that way); post puts both back.
+set -u
+D=/sys/kernel/debug/zuma_sleep
+P=/sys/module/zuma_sleep/parameters
+W=/sys/bus/platform/drivers/gs201-pcie
+WIFI=13120000.pcie
+RUN=/run/komodo-deep-sleep
+log() { echo "komodo-deep-sleep: $*"; }
+
+why_not() {
+  [[ -e /etc/omamobile/deep-sleep-enable ]] || { echo "not enabled"; return; }
+  [[ ! -e /etc/omamobile/deep-sleep-disable ]] || { echo "owner opt-out"; return; }
+  [[ $(cat $P/modem 2>/dev/null) == Y ]] || { echo "module not loaded with modem=1"; return; }
+  grep -qx "deep: ready" $D/status 2>/dev/null || { echo "module: $(grep '^deep:' $D/status 2>/dev/null || echo no status)"; return; }
+  [[ $(cat /sys/devices/platform/cpif/modem_state 2>/dev/null) == ONLINE ]] || { echo "modem not ONLINE"; return; }
+  local s
+  for s in /sys/class/udc/*/state; do [[ $(cat "$s") == "not attached" ]] || { echo "USB attached"; return; }; done
+  for s in /proc/asound/card*/pcm*/sub*/status; do [[ ! -e $s || $(cat "$s") == closed ]] || { echo "audio open"; return; }; done
+  for s in /sys/kernel/debug/1c*.csis/regs; do [[ ! -e $s || $(cat "$s") == "not streaming" ]] || { echo "camera streaming"; return; }; done
+  grep -qw deep /sys/power/mem_sleep 2>/dev/null || { echo "no deep in mem_sleep"; return; }
+}
+
+pre() {
+  rm -rf $RUN; mkdir -p $RUN
+  echo s2idle >/sys/power/mem_sleep 2>/dev/null
+  local r; r=$(why_not)
+  if [[ -n $r ]]; then log "s2idle: $r"; return 0; fi
+  if [[ $(rfkill -n -o TYPE,SOFT | awk '$1=="bluetooth"{print $2; exit}') == unblocked ]]; then
+    rfkill block bluetooth && touch $RUN/bt
+  fi
+  if [[ -e $W/$WIFI ]]; then
+    echo $WIFI >$W/unbind && touch $RUN/wifi
+  fi
+  if [[ -e $W/$WIFI ]]; then log "s2idle: Wi-Fi port still bound"; post; return 0; fi
+  echo deep >/sys/power/mem_sleep && touch $RUN/deep && log "deep sleep (modem online)"
+}
+
+post() {
+  echo s2idle >/sys/power/mem_sleep 2>/dev/null
+  if [[ -e $RUN/deep ]]; then
+    log "$(grep -E '^(suspends|last: wake-up|cp2|deep)' $D/status 2>/dev/null | tr '\n' ';')"
+  fi
+  if [[ -e $RUN/wifi && ! -e $W/$WIFI ]]; then echo $WIFI >$W/bind || log "Wi-Fi rebind failed"; fi
+  [[ -e $RUN/bt ]] && rfkill unblock bluetooth
+  rm -rf $RUN
+}
+
+case ${1-} in
+pre) pre ;; post) post ;; why) r=$(why_not); echo "${r:-deep}" ;;
+*) echo "usage: $0 pre|post|why" >&2; exit 64 ;;
+esac
