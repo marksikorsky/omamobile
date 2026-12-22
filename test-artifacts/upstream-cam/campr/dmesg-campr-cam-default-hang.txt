@@ -1,0 +1,34 @@
+[    0.000000] cma: Reserved 384 MiB at 0x00000000ab000000
+[    0.024922] Memory: 15575520K/16777216K available (22144K kernel code, 7310K rwdata, 16512K rodata, 4032K init, 1024K bss, 735040K reserved, 458752K cma-reserved)
+[    0.076694] /soc/csis@1c060000: Fixed dependency cycle(s) with /soc/usi@108800c0/i2c@10880000/camera@33
+[    0.076727] /soc/usi@108800c0/i2c@10880000/camera@33: Fixed dependency cycle(s) with /soc/csis@1c060000
+[    0.076827] /soc/csis@1c050000: Fixed dependency cycle(s) with /soc/usi@108900c0/i2c@10890000/camera@1a
+[    0.076857] /soc/usi@108900c0/i2c@10890000/camera@1a: Fixed dependency cycle(s) with /soc/csis@1c050000
+[    0.076927] /soc/csis@1c0a0000: Fixed dependency cycle(s) with /soc/usi@108a00c0/i2c@108a0000/camera@1a
+[    0.076955] /soc/usi@108a00c0/i2c@108a0000/camera@1a: Fixed dependency cycle(s) with /soc/csis@1c0a0000
+[    0.077088] /soc/csis@1c040000: Fixed dependency cycle(s) with /soc/usi@108c00c0/i2c@108c0000/camera@3d
+[    0.077116] /soc/usi@108c00c0/i2c@108c0000/camera@3d: Fixed dependency cycle(s) with /soc/csis@1c040000
+[    5.822913] gs201-csis 1c040000.csis: link 0 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+[    5.825416] gs201-csis 1c050000.csis: link 1 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+[    5.840078] gs201-csis 1c060000.csis: link 2 -> WDMA context 0, 2 C-PHY trios, LRTE packet delimiters
+[    5.878169] gs201-csis 1c0a0000.csis: link 6 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+[    5.986040] imx386 0-0033: model 0x0858
+[    6.031801] imx386 1-001a: model 0x0858
+[    6.062037] imx386 2-001a: model 0x0858
+[    6.107803] s5kgn1 4-003d: S5KGNK, model 0x08ef
+[  281.075850] cma: __cma_alloc_frozen: reserved: alloc failed, req-size: 49152 pages, ret: -16
+[  281.075866] cma: number of available pages: 
+[  281.075867] cma: range 0: +122@1158+47872@50432
+[  281.075876] cma: 
+[  281.242449] cma: __cma_alloc_frozen: reserved: alloc failed, req-size: 49152 pages, ret: -16
+[  281.242464] cma: number of available pages: 
+[  281.242465] cma: range 0: +122@1158+47872@50432
+[  281.242473] cma: 
+[  281.415018] cma: __cma_alloc_frozen: reserved: alloc failed, req-size: 49152 pages, ret: -16
+[  281.415040] cma: number of available pages: 
+[  281.415042] cma: range 0: +122@1158+47872@50432
+[  281.415054] cma: 
+[  281.557743] cma: __cma_alloc_frozen: reserved: alloc failed, req-size: 49152 pages, ret: -16
+[  281.557760] cma: number of available pages: 
+[  281.557762] cma: range 0: +122@1158+47872@50432
+[  281.557774] cma: 
