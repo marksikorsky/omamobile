@@ -81,9 +81,9 @@ if command -v udevadm >/dev/null && udevadm --help | grep -q '  verify '; then
   udevadm verify "$feedback_rule" || fail "udev accepts the haptics rule"
 fi
 haptics_conf="$tmp/pkg/usr/lib/modprobe.d/omamobile-komodo-haptics.conf"
-grep -Fxq 'blacklist cs40l26_vibra' "$haptics_conf" || fail "CS40L26 requires an explicit load"
+! grep -Eq '^(blacklist|install) cs40l26_vibra' "$haptics_conf" || fail "CS40L26 loads at boot"
 grep -Fxq 'options cs40l26_vibra max_buzz_ms=100' "$haptics_conf" || fail "each haptic effect is bounded"
-pass "CS40L26 haptics require an explicit load and have a dedicated feedbackd rule"
+pass "CS40L26 haptics load at boot, bounded, with a dedicated feedbackd rule"
 
 grep -q 'KERNEL=="sda", MODE="0000"' \
   "$tmp/pkg/usr/lib/udev/rules.d/10-omamobile-storage.rules" || fail "main UFS disk node stays inaccessible"
