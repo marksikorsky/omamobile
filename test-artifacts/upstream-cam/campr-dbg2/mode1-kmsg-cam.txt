@@ -1,0 +1,17 @@
+NODE_DATA(0) allocated [mem 0xbfe01c0c0-0xbfe01e8bf]
+cma: Reserved 384 MiB at 0x00000000ab000000
+pcpu-alloc: s107160 r8192 d32104 u147456 alloc=36*4096
+pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+ftrace: allocating 70760 entries in 278 pages
+ftrace: allocated 278 pages with 4 groups
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+Memory: 15575520K/16777216K available (22144K kernel code, 7310K rwdata, 16512K rodata, 4032K init, 1024K bss, 735040K reserved, 458752K cma-reserved)
+DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+thermal_sys: Registered thermal governor 'power_allocator'
+ASID allocator initialised with 65536 entries
+HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages

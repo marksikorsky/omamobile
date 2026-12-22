@@ -1,0 +1,30 @@
+NODE_DATA(0) allocated [mem 0xbfe01c0c0-0xbfe01e8bf]
+cma: Reserved 384 MiB at 0x00000000ab000000
+pcpu-alloc: s107160 r8192 d32104 u147456 alloc=36*4096
+pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+ftrace: allocating 70760 entries in 278 pages
+ftrace: allocated 278 pages with 4 groups
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+Memory: 15575520K/16777216K available (22144K kernel code, 7310K rwdata, 16512K rodata, 4032K init, 1024K bss, 735040K reserved, 458752K cma-reserved)
+DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+thermal_sys: Registered thermal governor 'power_allocator'
+ASID allocator initialised with 65536 entries
+HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+gs201-csis 1c040000.csis: DBG start 3 bufs, sizeimage 62914560
+gs201-csis 1c040000.csis: DBG claimed 0
+gs201-csis 1c040000.csis: DBG pipeline 0
+gs201-csis 1c040000.csis: DBG next buffer done, voting INT
+gs201-csis 1c040000.csis: DBG INT voted, voting ISP-FE
+gs201-csis 1c040000.csis: DBG ISP-FE voted, scratch 62914560
+gs201-csis 1c040000.csis: DBG scratch 00000000ef71977d 0x00000000b6900000
+gs201-csis 1c040000.csis: DBG addr set, routing
+gs201-csis 1c040000.csis: DBG routed, starting LoCH
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x18001fe0, 10240 bytes a line, format 4, slot 0 0x0:ab500000
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+s5kgn1 4-003d: streaming 8160x6144: mode_select 1, frame_count 255 -> 1 in 100 ms, mclk 24576000 Hz
+gs201-csis 1c040000.csis: stopped: FS 15 FE 14 link errors 27 (last 0x00000008), WDMA done 15 errors 2374 (last 0x00000020), dropped 0, missed frame ends 0

@@ -1,0 +1,12 @@
+[  277.647936] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x18001fe0, 10240 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  277.655186] gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+[  278.529857] s5kgn1 4-003d: streaming 8160x6144: mode_select 1, frame_count 255 -> 1 in 100 ms, mclk 24576000 Hz; frame_length 6326, exposure 6310, analogue gain 0x20
+[  278.530067] gs201-csis 1c040000.csis: link 0 on: 8160x6144 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000008/0x00000000 FRM_CNT 0x00000001; CAM 0 Hz, INT 533000000 Hz
+[  278.926616] gs201-csis 1c040000.csis: LoCH 0 at stop: frame 10, done frame 10, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+[  278.940757] gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x0000000b SRC0/1 0x00000008/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 21 link interrupts
+[  278.948605] s5kgn1 4-003d: stopping: frame_count 11
+[  278.958318] gs201-csis 1c040000.csis: stopped: FS 11 FE 10 link errors 0 (last 0x00000000), WDMA done 11 errors 0 (last 0x00000000), dropped 0, missed frame ends 0
+[  278.958368] gs201-csis 1c040000.csis: link FS by VC: b0 x11
+[  278.958388] gs201-csis 1c040000.csis: link FE by VC: b0 x10
+[  278.958402] gs201-csis 1c040000.csis: WDMA FS by channel: b0 x11
+[  278.958416] gs201-csis 1c040000.csis: WDMA FE by channel: b0 x11

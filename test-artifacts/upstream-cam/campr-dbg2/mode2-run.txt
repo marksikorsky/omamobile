@@ -1,0 +1,25 @@
+== 7.3.0-rc6-omamobile-komodo-campr mode=2
+CmaTotal:         458752 kB
+CmaFree:          454120 kB
+Page block order: 9
+Pages per block:  512
+
+Free pages count per migrate type at order       0      1      2      3      4      5      6      7      8      9     10 
+Node    0, zone      DMA, type    Unmovable      1      1      0      0      1      0      0      1      0      1      0 
+Node    0, zone      DMA, type      Movable      4      3      3      2      4      8      5      9     11     12    290 
+Node    0, zone      DMA, type  Reclaimable      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone      DMA, type   HighAtomic      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone      DMA, type          CMA      0      1      0      1      1      1      1      0      1      1    110 
+Node    0, zone      DMA, type      Isolate      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type    Unmovable      0      0      0      1      0      1      0      0      1      1      0 
+Node    0, zone   Normal, type      Movable      1      1      1      1      1      1      1      0      1      1   2830 
+Node    0, zone   Normal, type  Reclaimable      0      1      1      0      1      1      0      0      1      0      0 
+Node    0, zone   Normal, type   HighAtomic      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type          CMA      0      0      0      0      0      0      0      0      0      0      0 
+Node    0, zone   Normal, type      Isolate      0      0      0      0      0      0      0      0      0      0      0 
+
+Number of blocks type     Unmovable      Movable  Reclaimable   HighAtomic          CMA      Isolate 
+Node 0, zone      DMA            2          798            0            0          224            0 
+Node 0, zone   Normal          282         6862           24            0            0            0 
+<<<<<<<<<<
+ rc=0
