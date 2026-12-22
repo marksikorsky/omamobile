@@ -1,0 +1,43 @@
+2026-12-22T14:35:00-03:00 runner start CAP=bash /root/modem-sleep-capture.sh SLEEPTOG=1
+2026-12-22T14:35:15-03:00 wifi off rc=0
+2026-12-22T14:37:47-03:00 data after 45 tries: dev=
+2026-12-22T14:37:47-03:00 defaults: dev usb0 
+2026-12-22T14:37:47-03:00 sleep toggle on
+ok
+{"locked":true,"requested":true,"pending":false,"sessionLocked":true,"secure":true,"realScreens":1,"passwordPam":true,"fingerprint":true,"fingerprintUnavailable":false,"authenticating":false,"lastEvent":"secure=true","lastEventAt":"2026-12-22T17:32:40.921Z"}
+2026-12-22T14:37:47-03:00 capture started rc=0
+2026-12-22T14:37:52-03:00 capture active=failed suspend_success=0
+2026-12-22T14:37:52-03:00 sleep toggle off
+2026-12-22T14:37:52-03:00 wifi on rc=0
+== capture unit
+Dec 22 14:37:47 marcus-phone systemd[1]: Started [systemd-run] /usr/bin/bash /root/modem-sleep-capture.sh.
+Dec 22 14:37:47 marcus-phone bash[5804]: modem-sleep-capture: no bearer (rmnet) on a default route: mobile data is not up
+Dec 22 14:37:47 marcus-phone systemd[1]: modem-sleep-capture.service: Main process exited, code=exited, status=1/FAILURE
+Dec 22 14:37:47 marcus-phone systemd[1]: modem-sleep-capture.service: Failed with result 'exit-code'.
+== policy line
+Dec 22 14:32:30 marcus-phone omamobile-komodo-modem-up[905]: omamobile-komodo-modem-up: sleep with the modem up allowed by the sleep policy (attended test): no inhibitor this boot
+== sit-data
+Dec 22 14:34:40 marcus-phone python3[4566]:     raise RuntimeError('No rmnet device carries the internet bearer (no ping answered)')
+Dec 22 14:34:40 marcus-phone python3[4566]: RuntimeError: No rmnet device carries the internet bearer (no ping answered)
+Dec 22 14:35:40 marcus-phone python3[5033]:     raise RuntimeError('No rmnet device carries the internet bearer (no ping answered)')
+Dec 22 14:35:40 marcus-phone python3[5033]: RuntimeError: No rmnet device carries the internet bearer (no ping answered)
+Dec 22 14:36:39 marcus-phone python3[5279]:     raise RuntimeError('No rmnet device carries the internet bearer (no ping answered)')
+Dec 22 14:36:39 marcus-phone python3[5279]: RuntimeError: No rmnet device carries the internet bearer (no ping answered)
+Dec 22 14:37:38 marcus-phone python3[5509]:     raise RuntimeError('No rmnet device carries the internet bearer (no ping answered)')
+Dec 22 14:37:38 marcus-phone python3[5509]: RuntimeError: No rmnet device carries the internet bearer (no ping answered)
+Dec 22 14:38:38 marcus-phone python3[5843]:     raise RuntimeError('No rmnet device carries the internet bearer (no ping answered)')
+Dec 22 14:38:38 marcus-phone python3[5843]: RuntimeError: No rmnet device carries the internet bearer (no ping answered)
+Dec 22 14:39:37 marcus-phone python3[6029]:     raise RuntimeError('No rmnet device carries the internet bearer (no ping answered)')
+Dec 22 14:39:37 marcus-phone python3[6029]: RuntimeError: No rmnet device carries the internet bearer (no ping answered)
+Dec 22 14:39:48 marcus-phone python3[6145]: Bearer CID 1 carried by rmnet0
+Dec 22 14:39:48 marcus-phone python3[6145]: Cellular fallback ready; Wi-Fi remains preferred
+Dec 22 14:39:48 marcus-phone python3[6145]: Default internet path Wi-Fi/other
+Dec 22 14:40:24 marcus-phone python3[6145]: Cellular bearer carries nothing; its default route is removed
+== sit status
+stage: running
+SIM: ready (PIN tries left 3, PUK 10); radio: on
+network: roaming LTE 72402
+IMS voice: no, SMS: no, data bearer: up (IMS failed)
+== suspend_stats
+0
+0
