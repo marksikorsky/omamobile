@@ -41,8 +41,9 @@
 #    (modem-bringup-started.unclean-<time>) and starts the modem; only a
 #    second unclean end in a row, with that copy still there, holds until a
 #    human has looked (TELEPHONY-PLAN section 2.4);
-#  - no system suspend once the CP is up: a sleep inhibitor, its own unit, is
-#    taken before any driver loads and lasts until the reboot.
+#  - no system suspend once the CP is up, unless omamobile-modem's sleep
+#    policy allows it: otherwise a sleep inhibitor, its own unit, is taken
+#    before any driver loads and lasts until the reboot.
 set -euo pipefail
 # The overrides are for test/modem-up's scratch root only.
 LATCH=${OMAMOBILE_MODEM_LATCH:-/var/lib/omamobile/modem-bringup-started}
@@ -66,6 +67,14 @@ LOG=${OMAMOBILE_MODEM_LOG:-/var/log/omamobile}
 # only when the owner has created the switch (derekross/omamobile#1189).
 SVC_IMAGE=${OMAMOBILE_MODEM_SVC_IMAGE:-/usr/lib/omamobile-vendor/modem-svc/root}
 SVC_ENABLE=${OMAMOBILE_MODEM_SVC_ENABLE:-/etc/omamobile/modem-svc-enable}
+# omamobile-modem's answer to "may this phone sleep with the modem up?": yes
+# only with the device's word (this package ships the attended runbook's
+# marker, never suspend-verified, until the test passes), the owner's
+# /etc/omamobile/modem-suspend-enable beside it, no owner's
+# modem-suspend-disable, and the running kernel's early sleep refusal in
+# pcie_gs201_cp (linux-omamobile#232). Anything else, or a policy that is
+# missing or can't run, keeps the inhibitor.
+SLEEP_POLICY=${OMAMOBILE_MODEM_SLEEP_POLICY:-/usr/lib/omamobile-vendor/omamobile-modem-sleep-policy}
 say() { printf 'omamobile-komodo-modem-up: %s\n' "$*"; }
 gnss=0 phone=0 stopped=0
 for a in "$@"; do
@@ -183,14 +192,21 @@ for m in cpif shm_ipc pcie_gs201_cp phy_zuma_pcie; do
   modinfo -n $m >/dev/null 2>&1 || { say "the running kernel has no $m module: the modem can't start"; exit 1; }
 done
 
-# No system suspend while the CP has been up this boot: suspend with the
-# modem up isn't qualified on the 10a (on the 9a one never woke, 2026-10-27).
-# Taken before the drivers load, kept until the reboot; systemctl suspend and
-# logind's suspend then refuse.
-systemctl is-active -q omamobile-komodo-modem-nosleep ||
-  systemd-run -q --unit=omamobile-komodo-modem-nosleep \
-    systemd-inhibit --what=sleep --who=omamobile-komodo-modem \
-    --why="suspend with the modem up isn't qualified on the Pixel 9 Pro XL" --mode=block sleep infinity
+# No system suspend while the CP has been up this boot, unless the sleep
+# policy says yes (above): suspend with the modem up isn't qualified on the
+# 9 Pro XL. Asked before the drivers load (it reads the link module's file);
+# the inhibitor is taken before them too and kept until the reboot, so
+# systemctl suspend and logind's suspend refuse. With a yes the link driver's
+# early refusal holds a sleep off while the link is up, and CPIF's while the
+# CP holds its wake line.
+if [[ -x $SLEEP_POLICY ]] && "$SLEEP_POLICY" check; then
+  say "sleep with the modem up allowed by the sleep policy (attended test): no inhibitor this boot"
+else
+  systemctl is-active -q omamobile-komodo-modem-nosleep ||
+    systemd-run -q --unit=omamobile-komodo-modem-nosleep \
+      systemd-inhibit --what=sleep --who=omamobile-komodo-modem \
+      --why="suspend with the modem up isn't qualified on the Pixel 9 Pro XL" --mode=block sleep infinity
+fi
 
 mkdir -p "$(dirname "$LATCH")" "$LOG"
 printf '%s boot %s\n' "$(date -Is)" "$(boot_id)" > "$LATCH"; sync "$LATCH" 2>/dev/null || sync

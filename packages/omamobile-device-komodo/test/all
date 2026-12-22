@@ -55,6 +55,7 @@ for path in \
   usr/lib/systemd/system/omamobile-sitd.service.d/20-komodo-restart.conf \
   usr/lib/omamobile/modem-sit.conf.d/50-komodo.conf \
   usr/lib/omamobile-vendor/profiles/modem-svc.conf \
+  usr/lib/omamobile-modem/suspend-runbook \
   usr/share/alsa/ucm2/Google/komodo/HiFi.conf \
   usr/share/alsa/ucm2/conf.d/aoc-snd-card/google,komodo-aoc-snd-card.conf \
   usr/share/wireplumber/wireplumber.conf.d/55-komodo-aoc.conf \
@@ -118,6 +119,37 @@ grep -qxF 'options cpif keep_link_up=0' vendor/modprobe.d/komodo-modem.conf || f
 grep -qxF 'options pcie_gs201_cp elbi_order=2' vendor/modprobe.d/komodo-modem.conf || fail "the ELBI reset comes after the PHY is on"
 grep -qE '^follow_screen = yes$' vendor/omamobile/modem-sit.conf.d/50-komodo.conf || fail "the modem is told when the panel goes off"
 pass "the modem's link options and screen state, and the units' programs, are the package's"
+
+# Sleep with the modem up: the package carries the attended runbook's marker,
+# never the verified declaration, and the start script takes its inhibitor
+# unless omamobile-modem's sleep policy says yes. The decision block runs here
+# with a stub policy and stub systemd tools.
+[[ ! -e $tmp/pkg/usr/lib/omamobile-modem/suspend-verified ]] || fail "suspend with the modem up is not declared verified"
+[[ -z $(grep -v '^#' "$tmp/pkg/usr/lib/omamobile-modem/suspend-runbook") ]] || fail "the runbook marker is comments only"
+up=bin/omamobile-komodo-modem-up
+bash -n "$up" || fail "the modem start script parses"
+n_policy=$(grep -n '"\$SLEEP_POLICY" check' "$up" | cut -d: -f1)
+n_inhibit=$(grep -n 'unit=omamobile-komodo-modem-nosleep' "$up" | cut -d: -f1)
+n_driver=$(grep -n '^modprobe phy_zuma_pcie' "$up" | cut -d: -f1)
+[[ -n $n_policy && -n $n_inhibit && -n $n_driver ]] && (( n_policy < n_inhibit && n_inhibit < n_driver )) \
+  || fail "the policy is asked, and the inhibitor taken, before any driver loads"
+block=$(sed -n '/^if \[\[ -x \$SLEEP_POLICY \]\]/,/^fi$/p' "$up")
+[[ -n $block ]] || fail "the sleep decision block is found"
+sd=$tmp/sleep; mkdir -p "$sd"
+run_block() {  # $1: the policy's exit status, or "none" for a missing policy
+  : > "$sd/log"
+  if [[ $1 == none ]]; then SLEEP_POLICY=$sd/missing
+  else printf '#!/bin/bash\nexit %s\n' "$1" > "$sd/policy"; chmod +x "$sd/policy"; SLEEP_POLICY=$sd/policy; fi
+  ( say() { echo "say $*" >> "$sd/log"; }
+    systemctl() { echo "systemctl $*" >> "$sd/log"; return 1; }
+    systemd-run() { echo "systemd-run $*" >> "$sd/log"; }
+    eval "$block" )
+}
+run_block 0; ! grep -q '^systemd-run' "$sd/log" && grep -q 'no inhibitor' "$sd/log" || fail "a yes from the policy takes no inhibitor"
+for a in 1 2 none; do
+  run_block $a; grep -q '^systemd-run .*--unit=omamobile-komodo-modem-nosleep' "$sd/log" || fail "policy answer $a keeps the inhibitor"
+done
+pass "sleep with the modem up only on the policy's yes; the runbook marker, not a verified declaration"
 
 # Idle power: the memory rate follows the panels, and ASPM L1 goes to the root port first.
 idle=$tmp/idle; mkdir -p "$idle/acpm" "$idle/drm/card0-DSI-1" "$idle/net/wlp1s0" "$idle/pci/0000:00:00.0/0000:01:00.0"
