@@ -1,0 +1,3 @@
+1
+mif before kexec: 2028000
+loaded 1

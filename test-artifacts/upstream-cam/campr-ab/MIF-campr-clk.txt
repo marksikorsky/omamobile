@@ -1,0 +1,20 @@
+7.3.0-rc6-omamobile-komodo-campr
+0
+ intcam                              0       0        0        111000000   0          0     50000      Y   deviceless                      no_connection_id         
+ int                                 0       0        0        356000000   0          0     50000      Y   1c0a0000.csis                   int                      
+                                                                                                           1c060000.csis                   int                      
+                                                                                                           1c050000.csis                   int                      
+                                                                                                           1c040000.csis                   int                      
+ mif                                 0       0        0        2028000000  0          0     50000      Y   deviceless                      no_connection_id         
+                zumapro_gout_apm_intmem_pclk 0       0        0        393216000   0          0     50000      Y                  deviceless                      no_connection_id         
+                zumapro_gout_apm_intmem_aclk 1       1        0        393216000   0          0     50000      Y                  15700000.sram                   no_connection_id         
+             zumapro_gout_hsi0_usb_link 1       1        0        213000000   0          0     50000      Y               11210000.usb                    bus_early                
+                zumapro_gout_hsi0_eusb_bus 1       1        0        106500000   0          0     50000      Y                  11110000.phy                    bus                      
+                               zumapro_gout_hsi0_usi2_ip 1       1        0        39936000    0          0     50000      Y                                 111d0000.spi                    spi_busclk0              
+                zumapro_dout_misc_noc 2       2        0        199680000   0          0     50000      Y                  10010000.clock-controller       bus                      
+             zumapro_dout_g3d_nocd   1       1        0        133120000   0          0     50000      Y               1ee00000.clock-controller       bus                      
+                zumapro_dout_hsi2_noc 2       2        0        266496000   0          0     50000      Y                  13000000.clock-controller       bus                      
+                zumapro_dout_peric0_noc 2       2        0        66624000    0          0     50000      Y                  10800000.clock-controller       bus                      
+                zumapro_dout_hsi0_noc 1       1        0        266496000   0          0     50000      Y                  11000000.clock-controller       bus                      
+                zumapro_dout_hsi1_noc 1       1        0        532992000   0          0     50000      Y                  12000000.clock-controller       bus                      
+                zumapro_dout_peric1_noc 1       2        0        66624000    0          0     50000      Y                  10c00000.clock-controller       bus                      

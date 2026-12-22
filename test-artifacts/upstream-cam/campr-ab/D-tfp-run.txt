@@ -1,0 +1,15 @@
+CmaFree:          390904 kB
+try 1 rc=1 frames=0
+Failed to start camera session
+CmaFree:          388856 kB
+try 2 rc=1 frames=0
+Failed to start camera session
+CmaFree:          388856 kB
+try 3 rc=1 frames=0
+Failed to start camera session
+CmaFree:          388856 kB
+try 4 rc=1 frames=0
+Failed to start camera session
+CmaFree:          388856 kB
+try 5 rc=1 frames=0
+Failed to start camera session
