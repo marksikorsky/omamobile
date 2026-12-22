@@ -1,0 +1,947 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd801]
+[    0.000000] Linux version 7.3.0-rc6-omamobile-komodo-mif+ (root@c000c0377ed1) (Android (15071444, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad), LLD 22.0.2 (/mnt/disks/build-disk/src/googleplex-android/llvm-r596125-release/out/llvm-project/llvm de03d430485c884861198b25459851f429cbdbad)) #1 SMP PREEMPT Tue Dec 22 13:24:29 UTC 2026
+[    0.000000] KASLR enabled
+[    0.000000] Machine model: Google Pixel 9 Pro XL
+[    0.000000] efi: UEFI not found.
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000d0000000, size 64 MiB
+[    0.000000] OF: reserved mem: initialized node display-pool, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000d0000000..0x00000000d3ffffff (65536 KiB) map reusable display-pool
+[    0.000000] OF: reserved mem: 0x00000000b5000000..0x00000000b50affff (704 KiB) nomap non-reusable pkvm_guest_firmware
+[    0.000000] OF: reserved mem: 0x00000000e0000000..0x00000000e37fffff (57344 KiB) nomap non-reusable sec_pt
+[    0.000000] OF: reserved mem: 0x00000000b6200000..0x00000000bfffffff (161792 KiB) nomap non-reusable sec_dram
+[    0.000000] OF: reserved mem: 0x0000000017bb5000..0x0000000017bbffff (44 KiB) nomap non-reusable xhci-dma-buffer@17bb5000
+[    0.000000] OF: reserved mem: 0x0000000017bc0000..0x0000000017bfffff (256 KiB) nomap non-reusable xhci-dma@17bc0000
+[    0.000000] OF: reserved mem: 0x00000000197fd000..0x00000000197fffff (12 KiB) nomap non-reusable cp-aoc@197fd000
+[    0.000000] OF: reserved mem: 0x0000000090000000..0x000000009005ffff (384 KiB) nomap non-reusable ect@90000000
+[    0.000000] OF: reserved mem: 0x0000000090200000..0x00000000905fefff (4092 KiB) nomap non-reusable gsa@90200000
+[    0.000000] OF: reserved mem: 0x00000000905ff000..0x00000000905fffff (4 KiB) nomap non-reusable gsa-log@905ff000
+[    0.000000] OF: reserved mem: 0x0000000091300000..0x000000009135ffff (384 KiB) nomap non-reusable gxp-scratchpad@91300000
+[    0.000000] OF: reserved mem: 0x0000000091360000..0x000000009137ffff (128 KiB) nomap non-reusable iif-wait-table@91360000
+[    0.000000] OF: reserved mem: 0x0000000091380000..0x000000009139ffff (128 KiB) nomap non-reusable iif-signal-table@91380000
+[    0.000000] OF: reserved mem: 0x00000000913a0000..0x00000000913fffff (384 KiB) nomap non-reusable gxp-gap@913a0000
+[    0.000000] OF: reserved mem: 0x0000000091400000..0x0000000091cfffff (9216 KiB) nomap non-reusable gxp-secure-data@91400000
+[    0.000000] OF: reserved mem: 0x0000000091d00000..0x0000000091ffffff (3072 KiB) nomap non-reusable gxp-fw@91d00000
+[    0.000000] OF: reserved mem: 0x0000000092000000..0x00000000923fffff (4096 KiB) nomap non-reusable gxp-mcu-fw@92000000
+[    0.000000] OF: reserved mem: 0x0000000092e00000..0x0000000093ffffff (18432 KiB) nomap non-reusable tpu-fw@92e00000
+[    0.000000] OF: reserved mem: 0x0000000094000000..0x0000000096ffffff (49152 KiB) nomap non-reusable aoc@94000000
+[    0.000000] OF: reserved mem: 0x0000000097000000..0x00000000973fffff (4096 KiB) nomap non-reusable xhci-dma-dram@97000000
+[    0.000000] OF: reserved mem: 0x00000000c3000000..0x00000000c307ffff (512 KiB) nomap non-reusable seclog@c3000000
+[    0.000000] OF: reserved mem: 0x00000000d8100000..0x00000000d810ffff (64 KiB) nomap non-reusable dss-header@d8100000
+[    0.000000] OF: reserved mem: 0x00000000d8110000..0x00000000d880ffff (7168 KiB) nomap non-reusable dss-kevents@d8110000
+[    0.000000] OF: reserved mem: 0x00000000d8810000..0x00000000da00ffff (24576 KiB) nomap non-reusable dss-s2d@d8810000
+[    0.000000] OF: reserved mem: 0x00000000da010000..0x00000000daa0ffff (10240 KiB) nomap non-reusable dss-array-reset@da010000
+[    0.000000] OF: reserved mem: 0x00000000daa10000..0x00000000db40ffff (10240 KiB) nomap non-reusable dss-array-panic@daa10000
+[    0.000000] OF: reserved mem: 0x00000000db410000..0x00000000dc50ffff (17408 KiB) nomap non-reusable dss-slcdump@db410000
+[    0.000000] OF: reserved mem: 0x00000000dc510000..0x00000000dd60ffff (17408 KiB) nomap non-reusable dss-preslcdump@dc510000
+[    0.000000] OF: reserved mem: 0x00000000dd610000..0x00000000dda0ffff (4096 KiB) nomap non-reusable dss-bcm@dd610000
+[    0.000000] OF: reserved mem: 0x00000000dda10000..0x00000000dda1ffff (64 KiB) nomap non-reusable dss-itmon@dda10000
+[    0.000000] OF: reserved mem: 0x00000000dda20000..0x00000000de01ffff (6144 KiB) nomap non-reusable dss-s2d-extract@dda20000
+[    0.000000] OF: reserved mem: 0x00000000e8000000..0x00000000e9ffffff (32768 KiB) nomap non-reusable cp-extra@e8000000
+[    0.000000] OF: reserved mem: 0x00000000ea400000..0x00000000eaffffff (12288 KiB) nomap non-reusable cp@ea400000
+[    0.000000] OF: reserved mem: 0x00000000f6200000..0x00000000f6200fff (4 KiB) nomap non-reusable cp-msi@f6200000
+[    0.000000] OF: reserved mem: 0x00000000fd3f0000..0x00000000fd3fdfff (56 KiB) nomap non-reusable dss-log@fd3f0000
+[    0.000000] OF: reserved mem: 0x00000000fd3fe000..0x00000000fd3fefff (4 KiB) nomap non-reusable debug_kinfo_reserved@fd3fe000
+[    0.000000] OF: reserved mem: 0x00000000fd3ff000..0x00000000fd7fefff (4096 KiB) nomap non-reusable ramoops@fd3ff000
+[    0.000000] OF: reserved mem: 0x00000000fd7ff000..0x00000000fd7fffff (4 KiB) nomap non-reusable debug-tail@fd7ff000
+[    0.000000] OF: reserved mem: 0x00000000fd800000..0x00000000fd8fffff (1024 KiB) nomap non-reusable bldr-log@fd800000
+[    0.000000] OF: reserved mem: 0x00000000f8800000..0x00000000f97fffff (16384 KiB) nomap non-reusable abl@f8800000
+[    0.000000] OF: reserved mem: 0x00000000fac00000..0x00000000fbb56fff (15708 KiB) nomap non-reusable splash@fac00000
+[    0.000000] NUMA: Faking a node at [mem 0x0000000080000000-0x0000000bffffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0xbfe08d4c0-0xbfe08fcbf]
+[    0.000000] cma: Reserved 384 MiB at 0x0000000098000000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.2
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x0000000bffffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000008fffffff]
+[    0.000000]   node   0: [mem 0x0000000090000000-0x000000009005ffff]
+[    0.000000]   node   0: [mem 0x0000000090060000-0x00000000901fffff]
+[    0.000000]   node   0: [mem 0x0000000090200000-0x00000000905fffff]
+[    0.000000]   node   0: [mem 0x0000000090600000-0x00000000912fffff]
+[    0.000000]   node   0: [mem 0x0000000091300000-0x00000000923fffff]
+[    0.000000]   node   0: [mem 0x0000000092400000-0x0000000092dfffff]
+[    0.000000]   node   0: [mem 0x0000000092e00000-0x00000000973fffff]
+[    0.000000]   node   0: [mem 0x0000000097400000-0x00000000b4ffffff]
+[    0.000000]   node   0: [mem 0x00000000b5000000-0x00000000b50affff]
+[    0.000000]   node   0: [mem 0x00000000b50b0000-0x00000000b61fffff]
+[    0.000000]   node   0: [mem 0x00000000b6200000-0x00000000bfffffff]
+[    0.000000]   node   0: [mem 0x00000000c0000000-0x00000000c2ffffff]
+[    0.000000]   node   0: [mem 0x00000000c3000000-0x00000000c307ffff]
+[    0.000000]   node   0: [mem 0x00000000c3080000-0x00000000d80fffff]
+[    0.000000]   node   0: [mem 0x00000000d8100000-0x00000000de01ffff]
+[    0.000000]   node   0: [mem 0x00000000de020000-0x00000000dfffffff]
+[    0.000000]   node   0: [mem 0x00000000e0000000-0x00000000e37fffff]
+[    0.000000]   node   0: [mem 0x00000000e3800000-0x00000000e7ffffff]
+[    0.000000]   node   0: [mem 0x00000000e8000000-0x00000000e9ffffff]
+[    0.000000]   node   0: [mem 0x00000000ea000000-0x00000000ea3fffff]
+[    0.000000]   node   0: [mem 0x00000000ea400000-0x00000000eaffffff]
+[    0.000000]   node   0: [mem 0x00000000eb000000-0x00000000f61fffff]
+[    0.000000]   node   0: [mem 0x00000000f6200000-0x00000000f6200fff]
+[    0.000000]   node   0: [mem 0x00000000f6201000-0x00000000f87fffff]
+[    0.000000]   node   0: [mem 0x00000000f8800000-0x00000000f97fffff]
+[    0.000000]   node   0: [mem 0x00000000f9800000-0x00000000fabfffff]
+[    0.000000]   node   0: [mem 0x00000000fac00000-0x00000000fbb56fff]
+[    0.000000]   node   0: [mem 0x00000000fbb57000-0x00000000fd3effff]
+[    0.000000]   node   0: [mem 0x00000000fd3f0000-0x00000000fd8fffff]
+[    0.000000]   node   0: [mem 0x00000000fd900000-0x00000000ffffffff]
+[    0.000000]   node   0: [mem 0x0000000880000000-0x0000000bffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x0000000bffffffff]
+[    0.000000] Load bootconfig: 32749 bytes 231 nodes
+[    0.000000] percpu: Embedded 36 pages/cpu s107160 r8192 d32104 u147456
+[    0.000000] pcpu-alloc: s107160 r8192 d32104 u147456 alloc=36*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: SYS_ID_AA64MMFR1_EL1[11:8]: forced to 0
+[    0.000000] CPU features: SYS_ID_AA64PFR1_EL1[11:8]: forced to 0
+[    0.000000] CPU features: detected: Address authentication (architected QARMA3 algorithm)
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: HCRX_EL2 register
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: ARM errata 2966298, 3117295
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: fbcon=font:TER16x32 gs_decon.stage=1 clk_ignore_unused pd_ignore_unused rdinit=/init panic=10 mem_sleep_default=s2idle clk_ignore_unused pd_ignore_unused printk.devkmsg=on bootconfig reboot=warm gs_decon.stage=2 gs_decon.fbdev=1 gs_dsim_cmd.allow_tx=1 console=null exynos_drm.panel_name=google-km4.20a8a00a tcpci_max77759.conf_sbu=0 arm64.nomte ufs_pixel_fips140.fips_first_lba=151942 ufs_pixel_fips140.fips_last_lba=152453 ufs_pixel_fips140.fips_lu=0 ufs_pixel_fips140.use_hw_keys=true id_aa64mmfr1.vh=0  bootconfig
+[    0.000000] random: crng init done
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000f2200000-0x00000000f6200000] (64MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 4194304
+[    0.000000] Policy zone: Normal
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] ftrace: allocating 70760 entries in 278 pages
+[    0.000000] ftrace: allocated 278 pages with 4 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] TRACE EVENT ERROR: Event mtu3_gadget_ep_enable has double dereference in TP_printk: &REC->gpd_ring->dma
+[    0.000000] ------------[ cut here ]------------
+[    0.000000] Event mtu3_gadget_ep_enable has double dereference in TP_printk: &REC->gpd_ring->dma
+[    0.000000] WARNING: kernel/trace/trace_events.c:421 at test_double_dereference+0x16c/0x178, CPU#0: swapper/0/0
+[    0.000000] Modules linked in:
+[    0.000000] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.3.0-rc6-omamobile-komodo-mif+ #1 PREEMPT 
+[    0.000000] Hardware name: Google Pixel 9 Pro XL (DT)
+[    0.000000] pstate: 600000c5 (nZCv daIF -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    0.000000] pc : test_double_dereference+0x16c/0x178
+[    0.000000] lr : test_double_dereference+0x16c/0x178
+[    0.000000] sp : ffffa2450d9d3d60
+[    0.000000] x29: ffffa2450d9d3d60 x28: 00000000000000d3 x27: ffffa2450cd8757c
+[    0.000000] x26: ffffa2450df47075 x25: ffffa2450cd8757c x24: ffffa2450df4707a
+[    0.000000] x23: 0000000000000013 x22: ffffa2450d4bbcc8 x21: ffffa2450df47150
+[    0.000000] x20: 0000000000000013 x19: ffffa2450df47067 x18: 0000000000000136
+[    0.000000] x17: 6566657265642065 x16: 6c62756f64207361 x15: 0000000000000003
+[    0.000000] x14: ffffa2450da17ea0 x13: 0000000000000fff x12: 0000000000000003
+[    0.000000] x11: 0000000000000003 x10: 0000000000000000 x9 : 0000000000000000
+[    0.000000] x8 : 0000000000000000 x7 : 6572656420656c62 x6 : 000000000000000a
+[    0.000000] x5 : ffffa2450e10c37d x4 : ffffa2450d483753 x3 : 0000000000000000
+[    0.000000] x2 : 0000000000000000 x1 : ffffa2450d9d3a80 x0 : 0000000000000054
+[    0.000000] Call trace:
+[    0.000000]  test_double_dereference+0x16c/0x178 (P)
+[    0.000000]  trace_event_raw_init+0x1fc/0x528
+[    0.000000]  event_trace_enable+0xd8/0x190
+[    0.000000]  trace_event_init+0x14/0x28
+[    0.000000]  trace_init+0x10/0x30
+[    0.000000]  start_kernel+0x1b8/0x3d8
+[    0.000000]  __primary_switched+0x88/0x98
+[    0.000000] ---[ end trace 0000000000000000 ]---
+[    0.000000] TRACE EVENT ERROR: Event mtu3_gadget_ep_disable has double dereference in TP_printk: &REC->gpd_ring->dma
+[    0.000000] TRACE EVENT ERROR: Event mtu3_gadget_ep_set_halt has double dereference in TP_printk: &REC->gpd_ring->dma
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 960 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000010440000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 24.57MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5ab00a189, max_idle_ns: 440795202599 ns
+[    0.000000] sched_clock: 56 bits at 25MHz, resolution 40ns, wraps every 4398046511099ns
+[    0.001002] Console: colour dummy device 80x25
+[    0.001072] Calibrating delay loop (skipped), value calculated using timer frequency.. 49.15 BogoMIPS (lpj=98304)
+[    0.001079] pid_max: default: 32768 minimum: 301
+[    0.001242] landlock: Up and running.
+[    0.001495] LSM support for eBPF active
+[    0.001668] Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.001684] Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.001894] VFS: Finished mounting rootfs on nullfs
+[    0.003149] rcu: Hierarchical SRCU implementation.
+[    0.003152] rcu: 	Max phase no-delay instances is 1000.
+[    0.003250] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.005175] EFI services will not be available.
+[    0.005357] smp: Bringing up secondary CPUs ...
+[    0.005952] Detected PIPT I-cache on CPU1
+[    0.005987] GICv3: CPU1: found redistributor 100 region 0:0x0000000010460000
+[    0.006019] CPU1: Booted secondary processor 0x0000000100 [0x410fd801]
+[    0.006636] Detected PIPT I-cache on CPU2
+[    0.006670] GICv3: CPU2: found redistributor 200 region 0:0x0000000010480000
+[    0.006698] CPU2: Booted secondary processor 0x0000000200 [0x410fd801]
+[    0.007266] Detected PIPT I-cache on CPU3
+[    0.007289] GICv3: CPU3: found redistributor 300 region 0:0x00000000104a0000
+[    0.007312] CPU3: Booted secondary processor 0x0000000300 [0x410fd801]
+[    0.007826] CPU features: detected: Spectre-BHB
+[    0.007835] CPU features: detected: SSBS not fully self-synchronizing
+[    0.007837] Detected PIPT I-cache on CPU4
+[    0.007842] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU4: 0x1001111010312122
+[    0.007848] CPU features: Unsupported CPU feature variation detected.
+[    0.007873] GICv3: CPU4: found redistributor 400 region 0:0x00000000104c0000
+[    0.007897] CPU4: Booted secondary processor 0x0000000400 [0x410fd811]
+[    0.008438] Detected PIPT I-cache on CPU5
+[    0.008445] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU5: 0x1001111010312122
+[    0.008478] GICv3: CPU5: found redistributor 500 region 0:0x00000000104e0000
+[    0.008503] CPU5: Booted secondary processor 0x0000000500 [0x410fd811]
+[    0.009040] Detected PIPT I-cache on CPU6
+[    0.009047] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU6: 0x1001111010312122
+[    0.009082] GICv3: CPU6: found redistributor 600 region 0:0x0000000010500000
+[    0.009107] CPU6: Booted secondary processor 0x0000000600 [0x410fd811]
+[    0.009777] CPU features: detected: Broken broadcast TLBI completion
+[    0.009781] Detected PIPT I-cache on CPU7
+[    0.009785] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x1001111011312122, CPU7: 0x1001111010312122
+[    0.009816] GICv3: CPU7: found redistributor 700 region 0:0x0000000010520000
+[    0.009838] CPU7: Booted secondary processor 0x0000000700 [0x410fd821]
+[    0.009907] smp: Brought up 1 node, 8 CPUs
+[    0.009913] SMP: Total of 8 processors activated.
+[    0.009915] CPU: All CPU(s) started at EL2
+[    0.009927] CPU features: detected: Branch Target Identification
+[    0.009929] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.009931] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.009934] CPU features: detected: Common not Private translations
+[    0.009935] CPU features: detected: CRC32 instructions
+[    0.009937] CPU features: detected: Data independent timing control (DIT)
+[    0.009939] CPU features: detected: E0PD
+[    0.009941] CPU features: detected: Enhanced Counter Virtualization
+[    0.009942] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.009945] CPU features: detected: Enhanced Privileged Access Never
+[    0.009946] CPU features: detected: Enhanced Virtualization Traps
+[    0.009949] CPU features: detected: Fine Grained Traps
+[    0.009952] CPU features: detected: Generic authentication (architected QARMA3 algorithm)
+[    0.009956] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.009959] CPU features: detected: LSE atomic instructions
+[    0.009961] CPU features: detected: Privileged Access Never
+[    0.009963] CPU features: detected: PMUv3
+[    0.009965] CPU features: detected: RAS Extension Support
+[    0.009967] CPU features: detected: RASv1p1 Extension Support
+[    0.009968] CPU features: detected: Speculation barrier (SB)
+[    0.009970] CPU features: detected: Stage-2 Force Write-Back
+[    0.009973] CPU features: detected: TLB range maintenance instructions
+[    0.009974] CPU features: detected: WFx with timeout
+[    0.009975] CPU features: detected: XNX
+[    0.009978] CPU features: detected: Memory Partitioning And Monitoring
+[    0.009981] CPU features: detected: Memory Partitioning And Monitoring Virtualisation
+[    0.009984] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.009985] CPU features: detected: Scalable Vector Extension
+[    0.010035] alternatives: applying system-wide alternatives
+[    0.014022] CPU features: detected: Activity Monitors Unit (AMU) on CPU0-7
+[    0.014034] CPU features: detected: ICV_DIR_EL1 trapping
+[    0.014036] CPU features: detected: Hardware dirty bit management on CPU0-7
+[    0.014042] SVE: maximum available vector length 16 bytes per vector
+[    0.014045] SVE: default vector length 16 bytes per vector
+[    0.014581] Memory: 15372460K/16777216K available (22144K kernel code, 7310K rwdata, 16508K rodata, 4032K init, 1024K bss, 938088K reserved, 458752K cma-reserved)
+[    0.015375] devtmpfs: initialized
+[    0.021059] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.021101] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.022174] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.022177] 0 pages in range for non-PLT usage
+[    0.022179] 511472 pages in range for PLT usage
+[    0.023972] DMI: not present or invalid.
+[    0.025369] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.025866] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[    0.025992] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.026011] audit: initializing netlink subsys (disabled)
+[    0.026079] audit: type=2000 audit(0.024:1): state=initialized audit_enabled=0 res=1
+[    0.027248] thermal_sys: Registered thermal governor 'step_wise'
+[    0.027252] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.027311] cpuidle: using governor menu
+[    0.027465] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.027587] ASID allocator initialised with 65536 entries
+[    0.029330] Serial: AMBA PL011 UART driver
+[    0.031968] printk: legacy console [ramoops-1] enabled
+[    0.032606] pstore: Registered ramoops as persistent store backend
+[    0.032610] ramoops: using 0x400000@0xfd3ff000, ecc: 0
+[    0.034739] /soc/interrupt-controller@10400000: Fixed dependency cycle(s) with /soc/interrupt-controller@10400000
+[    0.036339] samsung-pinctrl 10840000.pinctrl: irq number not available
+[    0.038633] samsung-pinctrl 10c40000.pinctrl: irq number not available
+[    0.041032] samsung-pinctrl 12040000.pinctrl: irq number not available
+[    0.041946] samsung-pinctrl 13040000.pinctrl: irq number not available
+[    0.042313] samsung-pinctrl 13060000.pinctrl: irq number not available
+[    0.045083] samsung-pinctrl 154d0000.pinctrl: irq number not available
+[    0.048132] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.048141] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.048146] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.048150] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.048154] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.048158] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.048162] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.048165] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.049384] ACPI: Interpreter disabled.
+[    0.051632] iommu: Default domain type: Translated
+[    0.051640] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.052105] SCSI subsystem initialized
+[    0.052172] libata version 3.00 loaded.
+[    0.052266] usbcore: registered new interface driver usbfs
+[    0.052287] usbcore: registered new interface driver hub
+[    0.052303] usbcore: registered new device driver usb
+[    0.052817] pps_core: LinuxPPS API ver. 1 registered
+[    0.052821] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.052829] PTP clock support registered
+[    0.052902] EDAC MC: Ver: 3.0.0
+[    0.053109] scmi_core: SCMI protocol bus registered
+[    0.053666] FPGA manager framework
+[    0.054236] vgaarb: loaded
+[    0.054478] clocksource: Switched to clocksource arch_sys_counter
+[    0.054684] VFS: Disk quotas dquot_6.6.0
+[    0.054698] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.054984] netfs: FS-Cache loaded
+[    0.055066] pnp: PnP ACPI: disabled
+[    0.057969] NET: Registered PF_INET protocol family
+[    0.058123] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.063739] tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.063768] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.063781] TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.063964] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.064263] TCP: Hash tables configured (established 131072 bind 65536)
+[    0.064319] UDP hash table entries: 8192 (order: 7, 524288 bytes, linear)
+[    0.064483] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.064677] RPC: Registered named UNIX socket transport module.
+[    0.064683] RPC: Registered udp transport module.
+[    0.064687] RPC: Registered tcp transport module.
+[    0.064690] RPC: Registered tcp-with-tls transport module.
+[    0.064694] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.064703] PCI: CLS 0 bytes, default 64
+[    0.064821] Unpacking initramfs...
+[    0.075638] kvm [1]: nv: 571 coarse grained trap handlers
+[    0.075828] kvm [1]: nv: 710 fine grained trap handlers
+[    0.075968] kvm [1]: IPA Size Limit: 40 bits
+[    0.077123] kvm [1]: GICv3: no GICV resource entry
+[    0.077129] kvm [1]: disabling GICv2 emulation
+[    0.077162] kvm [1]: GIC system register CPU interface enabled
+[    0.077183] kvm [1]: vgic interrupt IRQ9
+[    0.077214] kvm [1]: Hyp nVHE mode initialized successfully
+[    0.087485] Initialise system trusted keyrings
+[    0.087562] workingset: timestamp_bits=42 (anon: 37) max_order=22 bucket_order=0 (anon: 0)
+[    0.087746] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.087857] NFS: Registering the id_resolver key type
+[    0.087868] Key type id_resolver registered
+[    0.087872] Key type id_legacy registered
+[    0.087883] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.087888] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.088068] Key type asymmetric registered
+[    0.088071] Asymmetric key parser 'x509' registered
+[    0.088097] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    0.088152] io scheduler mq-deadline registered
+[    0.088156] io scheduler kyber registered
+[    0.088167] io scheduler bfq registered
+[    0.090709] Freeing initrd memory: 6492K
+[    0.095640] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.118342] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.120107] msm_serial: driver initialized
+[    0.120389] SuperH (H)SCI(F) driver initialized
+[    0.120490] STM32 USART driver initialized
+[    0.122482] gs-decon 19470000.display-controller: unexpected scanout size 1344x2992 (source 1344x2992)
+[    0.122778] [drm] Initialized simpledrm 1.0.0 for chosen:framebuffer on minor 0
+[    0.180091] Console: switching to colour frame buffer device 84x93
+[    0.223217] simple-framebuffer chosen:framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.232689] loop: module loaded
+[    0.233792] megasas: 07.734.00.00-rc1
+[    0.236696] spi spi0.0: feedback delay set to default (0)
+[    0.238220] tun: Universal TUN/TAP device driver, 1.6
+[    0.238581] VFIO - User Level meta-driver version: 0.3
+[    0.241137] usbcore: registered new interface driver usb-storage
+[    0.243734] i2c_dev: i2c /dev entries driver
+[    0.249197] s3c2410-wdt 10060000.watchdog: watchdog inactive, reset disabled, irq disabled
+[    0.249410] s3c2410-wdt 10070000.watchdog: watchdog inactive, reset disabled, irq disabled
+[    0.254962] exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    0.254973] exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: unable to find vcc-max-microamp
+[    0.254979] exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: Unable to find vccq-supply regulator, assuming enabled
+[    0.254984] exynos-ufshc 13200000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+[    0.268955] scsi host0: ufshcd
+[    0.298683] exynos-ufshc 13200000.ufs: Power mode changed to : FAST series_B G_4 L_2
+[    0.299074] scsi 0:0:0:49488: Well-known LUN    KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.299841] scsi 0:0:0:49476: Well-known LUN    KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.300511] scsi 0:0:0:49456: Well-known LUN    KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.300516] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.301218] hid: raw HID events driver (C) Jiri Kosina
+[    0.301271] scsi 0:0:0:0: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.301302] usbcore: registered new interface driver usbhid
+[    0.301308] usbhid: USB HID core driver
+[    0.302164] scsi 0:0:0:1: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.302227] sd 0:0:0:0: [sda] 62387200 4096-byte logical blocks: (256 GB/238 GiB)
+[    0.302274] sd 0:0:0:0: [sda] Write Protect is off
+[    0.302282] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[    0.302366] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    0.302420] sd 0:0:0:0: [sda] Preferred minimum I/O size 4096 bytes
+[    0.302428] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[    0.303031] scsi 0:0:0:2: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.303190] sd 0:0:0:1: [sdb] 16384 4096-byte logical blocks: (67.1 MB/64.0 MiB)
+[    0.303238] sd 0:0:0:1: [sdb] Write Protect is off
+[    0.303245] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+[    0.303315] sd 0:0:0:1: [sdb] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[    0.303353] sd 0:0:0:1: [sdb] Preferred minimum I/O size 4096 bytes
+[    0.303360] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[    0.303844] scsi 0:0:0:3: Direct-Access     KIOXIA   THGJFJT1E45BATPC 0300 PQ: 0 ANSI: 6
+[    0.303971] sd 0:0:0:2: [sdc] 16384 4096-byte logical blocks: (67.1 MB/64.0 MiB)
+[    0.304017] sd 0:0:0:2: [sdc] Write Protect is off
+[    0.304024] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+[    0.304128] sd 0:0:0:2: [sdc] Write cache: disabled, read cache: enabled, supports DPO and FUA
+[    0.304168] sd 0:0:0:2: [sdc] Preferred minimum I/O size 4096 bytes
+[    0.304174] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[    0.304835] sd 0:0:0:3: [sdd] 1024 4096-byte logical blocks: (4.19 MB/4.00 MiB)
+[    0.304887] sd 0:0:0:3: [sdd] Write Protect is off
+[    0.304894] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+[    0.304960] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    0.304999] sd 0:0:0:3: [sdd] Preferred minimum I/O size 4096 bytes
+[    0.305005] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+[    0.307856] NET: Registered PF_INET6 protocol family
+[    0.308267] Segment Routing with IPv6
+[    0.308281] In-situ OAM (IOAM) with IPv6
+[    0.308315] NET: Registered PF_PACKET protocol family
+[    0.308367] Key type dns_resolver registered
+[    0.318297] registered taskstats version 1
+[    0.318458] Loading compiled-in X.509 certificates
+[    0.321807] Demotion targets for Node 0: null
+[    0.323433]  sdb: sdb1 sdb2 sdb3 sdb4 sdb5 sdb6 sdb7 sdb8 sdb9 sdb10 sdb11 sdb12
+[    0.323642]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19 sda20 sda21 sda22 sda23 sda24 sda25 sda26 sda27 sda28 sda29 sda30 sda31 sda32 sda33 sda34
+[    0.324329] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    0.325710] sd 0:0:0:0: [sda] Attached SCSI disk
+[    0.327146]  sdc: sdc1 sdc2 sdc3 sdc4 sdc5 sdc6 sdc7 sdc8 sdc9 sdc10 sdc11 sdc12
+[    0.327346]  sdd: sdd1 sdd2 sdd3 sdd4
+[    0.327679] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    0.327861] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    0.330975] exynos-acpm-protocol firmware:power-management: 16 channels, 16 usable
+[    0.341222] s5m-rtc s2mpg14-rtc: registered as rtc0
+[    0.342749] s5m-rtc s2mpg14-rtc: setting system clock to 2026-12-22T17:04:41 UTC (1797959081)
+[    0.342834] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[    0.343515] clk: Not disabling unused clocks
+[    0.343523] PM: genpd: Not disabling unused power domains
+[    0.343560] Warning: unable to open an initial console.
+[    0.343608] synaptics-tcm spi0.0: feedback delay set to default (0)
+[    0.348136] Freeing unused kernel memory: 4032K
+[    0.348246] Run /init as init process
+[    0.348251]   with arguments:
+[    0.348254]     /init
+[    0.348256]   with environment:
+[    0.348258]     HOME=/
+[    0.348260]     TERM=linux
+[    0.363617] omamobile: ufs-ro: running from slot b: its boot images are the allowlisted ones, the other slot stays read-only
+[    0.363661] omamobile: ufs-ro: allowlist: boot_b init_boot_b vendor_boot_b vendor_kernel_boot_b dtbo_b userdata
+[    0.366210] omamobile: ufs-ro: /dev/sda: whole-disk node removed (partitions guarded individually)
+[    0.368776] omamobile: ufs-ro: /dev/sdb set read-only
+[    0.371209] omamobile: ufs-ro: /dev/sdc set read-only
+[    0.373622] omamobile: ufs-ro: /dev/sdd set read-only
+[    0.376107] omamobile: ufs-ro: /dev/sda1 (persist) set read-only
+[    0.378537] omamobile: ufs-ro: /dev/sda10 (metadata) set read-only
+[    0.381008] omamobile: ufs-ro: /dev/sda11 (fips) set read-only
+[    0.383487] omamobile: ufs-ro: /dev/sda12 (ufs_internal) set read-only
+[    0.385886] omamobile: ufs-ro: /dev/sda13 (boot_a) set read-only
+[    0.388360] omamobile: ufs-ro: /dev/sda14 (init_boot_a) set read-only
+[    0.390811] omamobile: ufs-ro: /dev/sda15 (vendor_boot_a) set read-only
+[    0.393231] omamobile: ufs-ro: /dev/sda16 (vendor_kernel_boot_a) set read-only
+[    0.395755] omamobile: ufs-ro: /dev/sda17 (dtbo_a) set read-only
+[    0.398173] omamobile: ufs-ro: /dev/sda18 (vbmeta_a) set read-only
+[    0.400604] omamobile: ufs-ro: /dev/sda19 (vbmeta_system_a) set read-only
+[    0.402938] omamobile: ufs-ro: /dev/sda2 (klog) set read-only
+[    0.405250] omamobile: ufs-ro: /dev/sda20 (vbmeta_vendor_a) set read-only
+[    0.407560] omamobile: ufs-ro: /dev/sda21 (pvmfw_a) set read-only
+[    0.409845] omamobile: ufs-ro: /dev/sda22 (modem_a) set read-only
+[    0.411307] omamobile: ufs-ro: /dev/sda23 (boot_b) left writable (allowlist)
+[    0.412823] omamobile: ufs-ro: /dev/sda24 (init_boot_b) left writable (allowlist)
+[    0.414274] omamobile: ufs-ro: /dev/sda25 (vendor_boot_b) left writable (allowlist)
+[    0.415752] omamobile: ufs-ro: /dev/sda26 (vendor_kernel_boot_b) left writable (allowlist)
+[    0.417205] omamobile: ufs-ro: /dev/sda27 (dtbo_b) left writable (allowlist)
+[    0.419527] omamobile: ufs-ro: /dev/sda28 (vbmeta_b) set read-only
+[    0.421781] omamobile: ufs-ro: /dev/sda29 (vbmeta_system_b) set read-only
+[    0.424052] omamobile: ufs-ro: /dev/sda3 (misc) set read-only
+[    0.426304] omamobile: ufs-ro: /dev/sda30 (vbmeta_vendor_b) set read-only
+[    0.428761] omamobile: ufs-ro: /dev/sda31 (pvmfw_b) set read-only
+[    0.431034] omamobile: ufs-ro: /dev/sda32 (modem_b) set read-only
+[    0.433423] omamobile: ufs-ro: /dev/sda33 (super) set read-only
+[    0.434890] omamobile: ufs-ro: /dev/sda34 (userdata) left writable (allowlist)
+[    0.437186] omamobile: ufs-ro: /dev/sda4 (frp) set read-only
+[    0.439660] omamobile: ufs-ro: /dev/sda5 (efs) set read-only
+[    0.441908] omamobile: ufs-ro: /dev/sda6 (efs_backup) set read-only
+[    0.444259] omamobile: ufs-ro: /dev/sda7 (modem_userdata) set read-only
+[    0.446580] omamobile: ufs-ro: /dev/sda8 (trusty_persist) set read-only
+[    0.448947] omamobile: ufs-ro: /dev/sda9 (trusty_userdata) set read-only
+[    0.451275] omamobile: ufs-ro: /dev/sdb1 (bl1_a) set read-only
+[    0.453594] omamobile: ufs-ro: /dev/sdb10 (ldfw_a) set read-only
+[    0.455943] omamobile: ufs-ro: /dev/sdb11 (dpm_a) set read-only
+[    0.458230] omamobile: ufs-ro: /dev/sdb12 (gcf_a) set read-only
+[    0.460640] omamobile: ufs-ro: /dev/sdb2 (pbl_a) set read-only
+[    0.463084] omamobile: ufs-ro: /dev/sdb3 (bl2_a) set read-only
+[    0.465337] omamobile: ufs-ro: /dev/sdb4 (dram_train_a) set read-only
+[    0.467726] omamobile: ufs-ro: /dev/sdb5 (abl_a) set read-only
+[    0.470008] omamobile: ufs-ro: /dev/sdb6 (bl31_a) set read-only
+[    0.472366] omamobile: ufs-ro: /dev/sdb7 (tzsw_a) set read-only
+[    0.474650] omamobile: ufs-ro: /dev/sdb8 (gsa_a) set read-only
+[    0.476990] omamobile: ufs-ro: /dev/sdb9 (gsa_bl1_a) set read-only
+[    0.479344] omamobile: ufs-ro: /dev/sdc1 (bl1_b) set read-only
+[    0.481720] omamobile: ufs-ro: /dev/sdc10 (ldfw_b) set read-only
+[    0.484089] omamobile: ufs-ro: /dev/sdc11 (dpm_b) set read-only
+[    0.486491] omamobile: ufs-ro: /dev/sdc12 (gcf_b) set read-only
+[    0.488803] omamobile: ufs-ro: /dev/sdc2 (pbl_b) set read-only
+[    0.491190] omamobile: ufs-ro: /dev/sdc3 (bl2_b) set read-only
+[    0.493497] omamobile: ufs-ro: /dev/sdc4 (dram_train_b) set read-only
+[    0.495790] omamobile: ufs-ro: /dev/sdc5 (abl_b) set read-only
+[    0.498119] omamobile: ufs-ro: /dev/sdc6 (bl31_b) set read-only
+[    0.500597] omamobile: ufs-ro: /dev/sdc7 (tzsw_b) set read-only
+[    0.502946] omamobile: ufs-ro: /dev/sdc8 (gsa_b) set read-only
+[    0.505249] omamobile: ufs-ro: /dev/sdc9 (gsa_bl1_b) set read-only
+[    0.507621] omamobile: ufs-ro: /dev/sdd1 (devinfo) set read-only
+[    0.509936] omamobile: ufs-ro: /dev/sdd2 (pinfo) set read-only
+[    0.512316] omamobile: ufs-ro: /dev/sdd3 (blenv) set read-only
+[    0.514719] omamobile: ufs-ro: /dev/sdd4 (mfg_data) set read-only
+[    0.514868] omamobile: ufs-ro: guard running (pid 321)
+[    0.524112] omamobile: first light on 7.3.0-rc6-omamobile-komodo-mif+
+[    0.626967] synaptics-tcm spi0.0: S3908GA1B0-15.0, TouchComm v1, build 4432710, message CRC off
+[    0.654277] synaptics-tcm spi0.0: app fw 0x0001, config 18241104a003c0180000000000000000, 13440x29920, 10 objects, 128 byte report config
+[    0.654409] input: Synaptics TouchComm Touchscreen as /devices/platform/soc/111d00c0.usi/111d0000.spi/spi_master/spi0/spi0.0/input/input1
+[    1.533690] configfs-gadget.g1 gadget.0: HOST MAC xx:xx:xx:xx:xx:xx
+[    1.533701] configfs-gadget.g1 gadget.0: MAC xx:xx:xx:xx:xx:xx
+[    1.557475] omamobile: USB gadget up on 11210000.usb
+[    1.566388] omamobile: ssh: root@172.16.42.1
+[    1.570521] omamobile: ready
+[    1.639106] EXT4-fs (sda34): mounted filesystem 6577f3d8-cfba-43a3-a7d2-e83ea991c5aa r/w with ordered data mode. Quota mode: none.
+[    1.659563] omamobile: arch: switching to Arch Linux on /dev/sda34
+[    2.768569] systemd[1]: systemd 262.2-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+[    2.768604] systemd[1]: Detected architecture arm64.
+[    2.769503] systemd[1]: Hostname set to <marcus-phone>.
+[    2.841227] systemd[1]: bpf-restrict-fs: Failed to load BPF object: No such process
+[    2.841404] systemd[1]: Using hardware watchdog /dev/watchdog0: 'S3C2410 Watchdog', version 0.
+[    2.841419] systemd[1]: Watchdog running with a hardware timeout of 20s.
+[    2.901114] zram: Added device: zram0
+[    2.908263] (generato[458]: '/usr/lib/systemd/system-generators/systemd-gpt-auto-generator' failed with exit status 1.
+[    3.078083] systemd[1]: Queued start job for default target Graphical Interface.
+[    3.096772] systemd[1]: Created slice CUPS Slice.
+[    3.097373] systemd[1]: Created slice Slice /system/dirmngr.
+[    3.097890] systemd[1]: Created slice Slice /system/getty.
+[    3.098412] systemd[1]: Created slice Slice /system/gpg-agent.
+[    3.098939] systemd[1]: Created slice Slice /system/gpg-agent-browser.
+[    3.099464] systemd[1]: Created slice Slice /system/gpg-agent-extra.
+[    3.099960] systemd[1]: Created slice Slice /system/gpg-agent-ssh.
+[    3.100456] systemd[1]: Created slice Slice /system/keyboxd.
+[    3.100968] systemd[1]: Created slice Slice /system/modprobe.
+[    3.101483] systemd[1]: Created slice Slice /system/systemd-zram-setup.
+[    3.101833] systemd[1]: Created slice User and Session Slice.
+[    3.101904] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[    3.102126] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[    3.102157] systemd[1]: Expecting device /dev/zram0...
+[    3.102172] systemd[1]: Reached target Local dm-clone Devices.
+[    3.102194] systemd[1]: Reached target Login Prompts.
+[    3.102211] systemd[1]: Reached target Image Downloads.
+[    3.102225] systemd[1]: Reached target Local Integrity Protected Volumes.
+[    3.102268] systemd[1]: Reached target Remote Encrypted Volumes.
+[    3.102285] systemd[1]: Reached target Remote File Systems.
+[    3.102301] systemd[1]: Reached target Remote Integrity Protected Volumes.
+[    3.102318] systemd[1]: Reached target Remote Verity Protected Volumes.
+[    3.102332] systemd[1]: Reached target Slice Units.
+[    3.102383] systemd[1]: Reached target Local Verity Protected Volumes.
+[    3.102526] systemd[1]: Listening on Device-mapper event daemon FIFOs.
+[    3.103459] systemd[1]: Listening on Query the User Interactively for a Password.
+[    3.104615] systemd[1]: Listening on Process Core Dump Socket.
+[    3.105310] systemd[1]: Listening on Credential Encryption/Decryption.
+[    3.106010] systemd[1]: Listening on Disk Encryption Enrollment Service Socket.
+[    3.106756] systemd[1]: Listening on Factory Reset Management.
+[    3.106832] systemd[1]: Listening on Hostname Service Socket.
+[    3.108707] systemd[1]: Listening on Journal Audit Socket.
+[    3.108811] systemd[1]: Listening on Journal Socket (/dev/log).
+[    3.108913] systemd[1]: Listening on Journal Sockets.
+[    3.109011] systemd[1]: Listening on DDI File System Mounter Socket.
+[    3.109900] systemd[1]: Listening on Console Output Muting Service Socket.
+[    3.110059] systemd[1]: Listening on Network Management Metrics Varlink Socket.
+[    3.110242] systemd[1]: Listening on Network Management Varlink Socket.
+[    3.110372] systemd[1]: Listening on Network Management Netlink Socket.
+[    3.110469] systemd[1]: Listening on Namespace Resource Manager Socket.
+[    3.110608] systemd[1]: Listening on Userspace Out-Of-Memory (OOM) Killer Socket.
+[    3.110666] systemd[1]: TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+[    3.110686] systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.111309] systemd[1]: Listening on Disk Repartitioning Service Socket.
+[    3.112452] systemd[1]: Listening on Report System Basic Metrics Socket.
+[    3.113555] systemd[1]: Listening on CGroup Report Varlink Socket.
+[    3.114297] systemd[1]: Listening on Report Files Metrics Socket.
+[    3.115753] systemd[1]: Listening on Report Signing Socket (Local Software Key).
+[    3.115779] systemd[1]: Report Signing Socket (TPM2) skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.115797] systemd[1]: Report Signing Socket (configfs-tsm) skipped, unmet condition check ConditionSecurity=cvm
+[    3.116390] systemd[1]: Listening on System Report Socket.
+[    3.116485] systemd[1]: Listening on Resolve Monitor Varlink Socket.
+[    3.116552] systemd[1]: Listening on Resolve Service Varlink Socket.
+[    3.117306] systemd[1]: Listening on Simple Block Device Backed Storage Provider.
+[    3.118063] systemd[1]: Listening on Simple File System Backed Storage Provider.
+[    3.118720] systemd[1]: Listening on System Install Tool.
+[    3.118749] systemd[1]: Recompute TPM PCR Policy on Completed System Update skipped, unmet condition check ConditionSecurity=measured-uki
+[    3.119737] systemd[1]: Listening on System Updates.
+[    3.119803] systemd[1]: Listening on udev Kernel Socket.
+[    3.119895] systemd[1]: Listening on udev Varlink Socket.
+[    3.119977] systemd[1]: Listening on User Database Manager Socket.
+[    3.121367] systemd[1]: Mounting Huge Pages File System...
+[    3.122270] systemd[1]: Mounting POSIX Message Queue File System...
+[    3.123038] systemd[1]: Mounting Arbitrary Executable File Formats File System...
+[    3.123818] systemd[1]: Mounting Kernel Debug File System...
+[    3.124586] systemd[1]: Mounting Kernel Trace File System...
+[    3.125827] systemd[1]: Starting Create List of Static Device Nodes...
+[    3.125914] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    3.125960] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    3.125997] systemd[1]: Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[    3.126962] systemd[1]: Starting Load Kernel Module fuse...
+[    3.127113] systemd[1]: Clear SysFail Entry If The Boot Is Successful skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/LoaderEntrySysFail-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+[    3.127167] systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    3.130308] systemd[1]: Starting Journal Service...
+[    3.135555] systemd[1]: Starting Load Kernel Modules...
+[    3.137194] systemd[1]: Starting Generate Network Units from Kernel Command Line...
+[    3.137258] systemd[1]: TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    3.137300] systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[    3.146521] systemd[1]: Starting Remount Root and Kernel File Systems...
+[    3.146682] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[    3.146733] systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[    3.146769] systemd[1]: TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    3.148768] systemd[1]: Starting Load udev Rules from Credentials...
+[    3.149458] fuse: init (API version 7.46)
+[    3.151055] systemd[1]: Starting Coldplug All udev Devices...
+[    3.152365] systemd[1]: Starting Virtual Console Setup...
+[    3.157779] systemd[1]: Mounted Huge Pages File System.
+[    3.157931] systemd[1]: Mounted POSIX Message Queue File System.
+[    3.158062] systemd[1]: Mounted Arbitrary Executable File Formats File System.
+[    3.158172] systemd[1]: Mounted Kernel Debug File System.
+[    3.158277] systemd[1]: Mounted Kernel Trace File System.
+[    3.158681] systemd[1]: Finished Create List of Static Device Nodes.
+[    3.159066] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    3.159275] systemd[1]: Finished Load Kernel Module fuse.
+[    3.159769] systemd[1]: Finished Generate Network Units from Kernel Command Line.
+[    3.160533] systemd[1]: Finished Remount Root and Kernel File Systems.
+[    3.160879] systemd[1]: Finished Load Kernel Modules.
+[    3.161165] systemd[1]: Reached target Preparation for Network.
+[    3.161403] systemd[1]: Listening on Network Management Resolve Hook Socket.
+[    3.162803] systemd[1]: Mounting FUSE Control File System...
+[    3.163054] systemd-journald[496]: Collecting audit messages is enabled.
+[    3.163525] systemd[1]: Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[    3.164808] systemd[1]: Starting Platform Persistent Storage Archival...
+[    3.165798] systemd[1]: Starting Load/Save OS Random Seed...
+[    3.167002] systemd[1]: Starting Apply Kernel Variables...
+[    3.170595] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+[    3.170638] systemd[1]: TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[    3.171516] systemd[1]: Finished Load udev Rules from Credentials.
+[    3.174530] audit: type=1130 audit(1797959084.324:2): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-udev-load-credentials comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    3.184156] systemd[1]: Mounted FUSE Control File System.
+[    3.184758] systemd[1]: Finished Load/Save OS Random Seed.
+[    3.184861] audit: type=1130 audit(1797959084.336:3): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-random-seed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    3.185023] systemd[1]: First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[    3.191059] systemd[1]: Finished Platform Persistent Storage Archival.
+[    3.191163] audit: type=1130 audit(1797959084.344:4): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-pstore comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    3.191543] systemd[1]: Started Journal Service.
+[    3.191651] audit: type=1130 audit(1797959084.344:5): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    3.194466] audit: type=1130 audit(1797959084.344:6): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-sysctl comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    3.200977] audit: type=1130 audit(1797959084.352:7): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-vconsole-setup comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    3.240598] audit: type=1334 audit(1797959084.392:8): prog-id=20 op=LOAD
+[    3.240767] audit: type=1334 audit(1797959084.392:9): prog-id=21 op=LOAD
+[    3.240884] audit: type=1334 audit(1797959084.392:10): prog-id=22 op=LOAD
+[    3.253986] systemd-journald[496]: Received client request to flush runtime journal.
+[    3.767164] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.778139] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    3.778398] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    4.239910] zram0: detected capacity change from 0 to 15849472
+[    4.366355] cpu cpu0: EM: invalid perf. state: -22
+[    4.367467] lm3644 0-0063: LM3644 (ID 0x02)
+[    4.376281] lm3644 0-0063: torch: 53 steps, 977-73777 uA per channel
+[    4.385332] cpu cpu4: EM: invalid perf. state: -22
+[    4.399512] cpu cpu7: EM: invalid perf. state: -22
+[    4.423372] gs101-acpm-tmu firmware:power-management:thermal-sensor: 4 thermal zones
+[    4.460002] cs40l26-vibra 2-0043: supply vdd-a not found, using dummy regulator
+[    4.460373] cs40l26-vibra 2-0043: supply vdd-p not found, using dummy regulator
+[    4.466421] maxtcpc 1-0025: dummy supplies not allowed for exclusive requests (id=vbus)
+[    4.466427] maxtcpc 1-0025: Failed to get vbus regulator handle
+[    4.468525] cs40l26-vibra 2-0043: Cirrus Logic CS40L26 ID 0x40a260, revision 0xa1
+[    4.468848] cs40l26-vibra 2-0043: No cs40l26.bin, continuing without RAM waveforms
+[    4.470210] cs40l26-vibra 2-0043: DSP1: cs40l26.wmfw: format 3 timestamp 0x665f047f
+[    4.470223] cs40l26-vibra 2-0043: DSP1: cs40l26.wmfw: Tue 04 Jun 2024 12:11:43 GMT Daylight Time
+[    4.473999] maxtcpc 1-0025: dummy supplies not allowed for exclusive requests (id=vbus)
+[    4.474002] maxtcpc 1-0025: Failed to get vbus regulator handle
+[    4.489261] max77779-battery 1-0036: Fuel gauge; firmware 3.8; device tree battery model present; temperature reported
+[    4.508453] Adding 7924732k swap on /dev/zram0.  Priority:100 extents:1 across:7924732k SSDsc
+[    4.667066] cs40l26-vibra 2-0043: DSP1: Firmware: 1800d4 vendor: 0x2 v7.2.81, 13 algorithms
+[    4.832060] maxtcpc 1-0025: dummy supplies not allowed for exclusive requests (id=vbus)
+[    4.832072] maxtcpc 1-0025: Failed to get vbus regulator handle
+[    4.875330] cs40l26-vibra 2-0043: Firmware 0x1800d4 rev 7.2.81 running
+[    4.875572] input: cs40l26_vibra as /devices/platform/soc/10c900c0.usi/10c90000.i2c/i2c-2/2-0043/input/input2
+[    4.941708] trusty trusty: trusty version: Project: ripcurrentpro, Build: 16325047, Built: 23:20:55 Sep 11 2026
+[    4.941717] trusty trusty: selected api version: 5 (requested 5)
+[    4.966296] trusty-log trusty:log: /dev/trusty-log0 registered
+[    4.973460] panthor 1f000000.gpu: [drm] clock rate = 150000000
+[    4.973537] panthor 1f000000.gpu: error -ENODEV: _opp_set_regulators: no regulator (mali) found
+[    4.974053] panthor 1f000000.gpu: [drm] Mali-G715 id 0xb8a2 major 0x1 minor 0x3 status 0x0
+[    4.974055] panthor 1f000000.gpu: [drm] Features: L2:0x8140306 Tiler:0x809 Mem:0x301 MMU:0x2830 AS:0xff
+[    4.974057] panthor 1f000000.gpu: [drm] shader_present=0x1110055 l2_present=0x1 tiler_present=0x1
+[    4.975750] panthor 1f000000.gpu: [drm] Firmware protected mode entry is not supported, ignoring
+[    4.975786] panthor 1f000000.gpu: [drm] Firmware git sha: 95a25d71030715381f33105394285e1dcc860a65 
+[    4.976005] panthor 1f000000.gpu: [drm] CSF FW using interface v2.8.0, Features 0x0 Instrumentation features 0x71
+[    4.976126] panthor 1f000000.gpu: [drm] Using Transparent Hugepage
+[    4.976269] [drm] Initialized panthor 1.9.0 for 1f000000.gpu on minor 1
+[    4.982938] trusty_ipc virtio0: vring0: va(id)  00000000f2db55dd(ffffffc3) qsz 32 notifyid 1
+[    4.982960] trusty_ipc virtio0: vring1: va(id)  00000000fe2088cc(ffffffc4) qsz 32 notifyid 2
+[    4.983246] trusty-virtio trusty:virtio: initializing done
+[    4.983372] trusty_ipc virtio0: is online
+[    4.997666] google-gsa 16490000.gsa: mailbox ready, irq 47, Trusty
+[    5.013129] wc-mbox 15200000.mailbox: probe completed successfully
+[    5.013270] wc-mbox 15220000.mailbox: probe completed successfully
+[    5.013382] wc-mbox 15240000.mailbox: probe completed successfully
+[    5.020105] aoc: found aoc with interrupt:0 dram:[mem 0x94000000-0x96ffffff]
+[    5.021139] aoc: unsupported dmic power list, err = -22.
+[    5.021143] aoc 154b0000.aoc: failed to register acpm aoc reset callback
+[    5.049954] kauditd_printk_skb: 126 callbacks suppressed
+[    5.049969] audit: type=1130 audit(1797959086.200:93): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=NetworkManager comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.066149] alsa: aoc_path_init
+[    5.068975] alsa: aoc_card_init
+[    5.074962] audit: type=1130 audit(1797959086.228:94): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-user-sessions comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.079324] aoc 154b0000.aoc: attempting to load firmware "aoc-komodo.bin"
+[    5.082114] audit: type=1130 audit(1797959086.232:95): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=NetworkManager-dispatcher comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.093980] audit: type=1130 audit(1797959086.244:96): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=sshd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.103095] audit: type=1130 audit(1797959086.256:97): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=cups comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.114795] aoc: AoC board id 0x40802 rev 0x10000
+[    5.115387] aoc: successfully loaded firmware version 16099865-polygon type release
+[    5.115392] aoc 154b0000.aoc: AoC using default DVFS on this device.
+[    5.115523] aoc 154b0000.aoc: Loading signed aoc image
+[    5.115852] google-gsa 16490000.gsa: TZ: com.android.trusty.gsa.hwmgr.aoc connected
+[    5.117981] audit: type=1130 audit(1797959086.268:98): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-quit-wait comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.118544] google-gsa 16490000.gsa: AoC cmd 0 (Trusty): 0
+[    5.121049] audit: type=1130 audit(1797959086.272:99): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=plymouth-quit comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.122758] audit: type=1130 audit(1797959086.276:100): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=sddm comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.123857] google-gsa 16490000.gsa: cmd 150: answer 0x80000096 err 0 argc 0
+[    5.123868] google-gsa 16490000.gsa: loading AoC image: header 0x00000000b01eb000 body 0x0000000094000000
+[    5.151889] google-gsa 16490000.gsa: cmd 90: answer 0x8000005a err 0 argc 0
+[    5.151931] google-gsa 16490000.gsa: cmd 151: answer 0x80000097 err 0 argc 0
+[    5.151939] aoc 154b0000.aoc: preventing AP from sleep for 2 sec for aoc boot
+[    5.152270] audit: type=1130 audit(1797959086.304:101): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=komodo-mif comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    5.152603] google-gsa 16490000.gsa: AoC cmd 1 (Trusty): 2
+[    5.158600] audit: type=1130 audit(1797959086.312:102): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=omamobile-komodo-root-ready comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[    6.086261] aoc: firmware version 16099865-polygon did become online with 94 services
+[    6.105143] aoc_chan: probe service with name com.google.usf
+[    6.106328] aoc_chan com.google.usf: Demux handler started!
+[    6.106545] aoc_chan: probe service with name com.google.usf.non_wake_up
+[    6.109015] aoc_chan com.google.usf.non_wake_up: Demux handler started!
+[    6.109104] aoc_chan: probe service with name com.google.chre
+[    6.109308] aoc_chan com.google.chre: Demux handler started!
+[    6.109500] aoc_chan: probe service with name com.google.chre.non_wake_up
+[    6.109715] aoc_chan com.google.chre.non_wake_up: Demux handler started!
+[    6.111305] aoc_chan: probe service with name usf_sh_mem_doorbell
+[    6.118599] aoc_alsa audio_output_control: services 0: audio_output_control vs. audio_output_control
+[    6.118616] aoc_alsa audio_output_control: services number 32 vs. reg number 1
+[    6.118937] aoc_alsa audio_input_control: services 1: audio_input_control vs. audio_input_control
+[    6.118948] aoc_alsa audio_input_control: services number 32 vs. reg number 2
+[    6.135376] aoc_alsa audio_playback0: services 2: audio_playback0 vs. audio_playback0
+[    6.135392] aoc_alsa audio_playback0: services number 32 vs. reg number 3
+[    6.135455] aoc_alsa audio_playback1: services 3: audio_playback1 vs. audio_playback1
+[    6.135462] aoc_alsa audio_playback1: services number 32 vs. reg number 4
+[    6.135547] aoc_alsa audio_playback2: services 4: audio_playback2 vs. audio_playback2
+[    6.135554] aoc_alsa audio_playback2: services number 32 vs. reg number 5
+[    6.140136] aoc_alsa audio_playback3: services 5: audio_playback3 vs. audio_playback3
+[    6.140149] aoc_alsa audio_playback3: services number 32 vs. reg number 6
+[    6.146223] aoc_alsa audio_playback4: services 6: audio_playback4 vs. audio_playback4
+[    6.146237] aoc_alsa audio_playback4: services number 32 vs. reg number 7
+[    6.146756] aoc_alsa audio_playback5: services 7: audio_playback5 vs. audio_playback5
+[    6.146768] aoc_alsa audio_playback5: services number 32 vs. reg number 8
+[    6.147258] aoc_alsa audio_playback6: services 8: audio_playback6 vs. audio_playback6
+[    6.147267] aoc_alsa audio_playback6: services number 32 vs. reg number 9
+[    6.147523] aoc_alsa audio_raw: services 9: audio_raw vs. audio_raw
+[    6.147532] aoc_alsa audio_raw: services number 32 vs. reg number 10
+[    6.147627] aoc_alsa audio_ultrasonic: services 10: audio_ultrasonic vs. audio_ultrasonic
+[    6.147635] aoc_alsa audio_ultrasonic: services number 32 vs. reg number 11
+[    6.149111] aoc_alsa audio_immersive: services 11: audio_immersive vs. audio_immersive
+[    6.149123] aoc_alsa audio_immersive: services number 32 vs. reg number 12
+[    6.151440] aoc_alsa audio_haptics: services 12: audio_haptics vs. audio_haptics
+[    6.151453] aoc_alsa audio_haptics: services number 32 vs. reg number 13
+[    6.151652] aoc_alsa audio_hifiin: services 13: audio_hifiin vs. audio_hifiin
+[    6.151662] aoc_alsa audio_hifiin: services number 32 vs. reg number 14
+[    6.151735] aoc_alsa audio_hifiout: services 14: audio_hifiout vs. audio_hifiout
+[    6.151743] aoc_alsa audio_hifiout: services number 32 vs. reg number 15
+[    6.151858] aoc_alsa audio_voip_rx: services 15: audio_voip_rx vs. audio_voip_rx
+[    6.151866] aoc_alsa audio_voip_rx: services number 32 vs. reg number 16
+[    6.151936] aoc_alsa audio_incall_pb_0: services 16: audio_incall_pb_0 vs. audio_incall_pb_0
+[    6.151943] aoc_alsa audio_incall_pb_0: services number 32 vs. reg number 17
+[    6.152012] aoc_alsa audio_incall_pb_1: services 17: audio_incall_pb_1 vs. audio_incall_pb_1
+[    6.152019] aoc_alsa audio_incall_pb_1: services number 32 vs. reg number 18
+[    6.156789] aoc_alsa audio_incall_pb_2: services 18: audio_incall_pb_2 vs. audio_incall_pb_2
+[    6.156804] aoc_alsa audio_incall_pb_2: services number 32 vs. reg number 19
+[    6.158779] aoc_alsa audio_incall_cap_0: services 19: audio_incall_cap_0 vs. audio_incall_cap_0
+[    6.158794] aoc_alsa audio_incall_cap_0: services number 32 vs. reg number 20
+[    6.159558] aoc_alsa audio_incall_cap_1: services 20: audio_incall_cap_1 vs. audio_incall_cap_1
+[    6.159571] aoc_alsa audio_incall_cap_1: services number 32 vs. reg number 21
+[    6.161257] aoc_alsa audio_incall_cap_2: services 21: audio_incall_cap_2 vs. audio_incall_cap_2
+[    6.161272] aoc_alsa audio_incall_cap_2: services number 32 vs. reg number 22
+[    6.177415] aoc_alsa audio_capture0: services 22: audio_capture0 vs. audio_capture0
+[    6.177430] aoc_alsa audio_capture0: services number 32 vs. reg number 23
+[    6.177998] aoc_alsa audio_capture1: services 23: audio_capture1 vs. audio_capture1
+[    6.178009] aoc_alsa audio_capture1: services number 32 vs. reg number 24
+[    6.178107] aoc_alsa audio_capture2: services 24: audio_capture2 vs. audio_capture2
+[    6.178116] aoc_alsa audio_capture2: services number 32 vs. reg number 25
+[    6.179400] aoc_alsa audio_capture3: services 25: audio_capture3 vs. audio_capture3
+[    6.179410] aoc_alsa audio_capture3: services number 32 vs. reg number 26
+[    6.180774] aoc_alsa ultrasonic_capture: services 26: ultrasonic_capture vs. ultrasonic_capture
+[    6.180784] aoc_alsa ultrasonic_capture: services number 32 vs. reg number 27
+[    6.182227] aoc_alsa audio_voip_tx: services 27: audio_voip_tx vs. audio_voip_tx
+[    6.182239] aoc_alsa audio_voip_tx: services number 32 vs. reg number 28
+[    6.189484] aoc_alsa decoder_eof: services 28: decoder_eof vs. decoder_eof
+[    6.189497] aoc_alsa decoder_eof: services number 32 vs. reg number 29
+[    6.189573] aoc_alsa audio_android_aec: services 29: audio_android_aec vs. audio_android_aec
+[    6.189581] aoc_alsa audio_android_aec: services number 32 vs. reg number 30
+[    6.192757] aoc_alsa audio_capture_inject: services 30: audio_capture_inject vs. audio_capture_inject
+[    6.192769] aoc_alsa audio_capture_inject: services number 32 vs. reg number 31
+[    6.195018] aoc_alsa audio_hotword_tap: services 31: audio_hotword_tap vs. audio_hotword_tap
+[    6.195030] aoc_alsa audio_hotword_tap: services number 32 vs. reg number 32
+[    6.195037] aoc_alsa audio_hotword_tap: alsa-aoc communication is ready!
+[    7.166528] aoc 154b0000.aoc: re-enabling low power mode
+[   10.140595] kauditd_printk_skb: 16 callbacks suppressed
+[   10.140603] audit: type=1334 audit(1797959091.292:115): prog-id=46 op=LOAD
+[   10.140619] audit: type=1334 audit(1797959091.292:116): prog-id=47 op=LOAD
+[   10.204867] audit: type=1334 audit(1797959091.356:117): prog-id=48 op=LOAD
+[   10.271958] audit: type=1130 audit(1797959091.424:118): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=polkit comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   10.304543] audit: type=1130 audit(1797959091.456:119): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rtkit-daemon comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   10.483973] audit: type=1130 audit(1797959091.636:120): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=upower comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   12.146354] audit: type=1130 audit(1797959093.296:121): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=udisks2 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   13.176292] audit: type=1334 audit(1797959094.328:122): prog-id=49 op=LOAD
+[   13.302847] audit: type=1130 audit(1797959094.456:123): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=fprintd comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   15.097435] audit: type=1131 audit(1797959096.248:124): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=NetworkManager-dispatcher comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   15.648888] audit: type=1130 audit(1797959096.800:125): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=omamobile-aoc comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+[   15.664021] audit: type=1334 audit(1797959096.816:126): prog-id=50 op=LOAD
+[   15.664392] audit: type=1334 audit(1797959096.816:127): prog-id=51 op=LOAD
+[   15.664625] audit: type=1334 audit(1797959096.816:128): prog-id=52 op=LOAD
+[   15.766667] audit: type=1130 audit(1797959096.916:129): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=power-profiles-daemon comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   15.770283] audit: type=1130 audit(1797959096.920:130): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=omamobile-power-profile comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   15.809623] audit: type=1130 audit(1797959096.960:131): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=komodo-sensor-power comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   35.087985] audit: type=1131 audit(1797959116.240:132): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-hostnamed comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   35.154669] audit: type=1334 audit(1797959116.308:133): prog-id=43 op=UNLOAD
+[   47.939256] audit: type=1101 audit(1797959129.092:134): pid=3070 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   47.941978] audit: type=1103 audit(1797959129.092:135): pid=3070 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   47.942142] audit: type=1006 audit(1797959129.092:136): pid=3070 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=3 res=1
+[   47.942175] audit: type=1300 audit(1797959129.092:136): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffc954edb0 a2=1 a3=0 items=0 ppid=824 pid=3070 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=3 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[   47.942192] audit: type=1327 audit(1797959129.092:136): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[   48.094008] audit: type=1130 audit(1797959129.244:137): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[   48.142836] audit: type=1101 audit(1797959129.296:138): pid=3075 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=success'
+[   48.142957] audit: type=1103 audit(1797959129.296:139): pid=3075 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=? acct="root" exe="/usr/lib/systemd/systemd-executor" hostname=? addr=? terminal=? res=failed'
+[   48.143080] audit: type=1006 audit(1797959129.296:140): pid=3075 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=4 res=1
+[   48.143103] audit: type=1300 audit(1797959129.296:140): arch=c00000b7 syscall=64 success=yes exit=1 a0=8 a1=fffff29015c0 a2=1 a3=0 items=0 ppid=1 pid=3075 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4 comm="(systemd)" exe="/usr/lib/systemd/systemd-executor" key=(null)
+[   54.597582] kauditd_printk_skb: 108 callbacks suppressed
+[   54.597628] audit: type=1101 audit(1797959135.748:186): pid=3101 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   54.599283] audit: type=1103 audit(1797959135.752:187): pid=3101 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   54.599530] audit: type=1006 audit(1797959135.752:188): pid=3101 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=6 res=1
+[   54.599566] audit: type=1300 audit(1797959135.752:188): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=fffffbdf3890 a2=1 a3=0 items=0 ppid=824 pid=3101 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=6 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[   54.599584] audit: type=1327 audit(1797959135.752:188): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[   54.641759] audit: type=1105 audit(1797959135.792:189): pid=3101 uid=0 auid=0 ses=6 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   54.646419] audit: type=1103 audit(1797959135.796:190): pid=3104 uid=0 auid=0 ses=6 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   54.656873] audit: type=1103 audit(1797959135.808:191): pid=3105 uid=0 auid=0 ses=6 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   54.668448] audit: type=1106 audit(1797959135.820:192): pid=3101 uid=0 auid=0 ses=6 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   54.668606] audit: type=1104 audit(1797959135.820:193): pid=3101 uid=0 auid=0 ses=6 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   60.598888] kauditd_printk_skb: 12 callbacks suppressed
+[   60.598925] audit: type=1101 audit(1797959141.752:204): pid=3136 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   60.600581] audit: type=1103 audit(1797959141.752:205): pid=3136 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   60.600767] audit: type=1006 audit(1797959141.752:206): pid=3136 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=8 res=1
+[   60.600799] audit: type=1300 audit(1797959141.752:206): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffff52c0b0 a2=1 a3=0 items=0 ppid=824 pid=3136 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=8 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[   60.600818] audit: type=1327 audit(1797959141.752:206): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[   60.650799] audit: type=1105 audit(1797959141.804:207): pid=3136 uid=0 auid=0 ses=8 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   60.654200] audit: type=1103 audit(1797959141.804:208): pid=3139 uid=0 auid=0 ses=8 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   60.662979] audit: type=1103 audit(1797959141.816:209): pid=3140 uid=0 auid=0 ses=8 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   60.676651] audit: type=1106 audit(1797959141.828:210): pid=3136 uid=0 auid=0 ses=8 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   60.676831] audit: type=1104 audit(1797959141.828:211): pid=3136 uid=0 auid=0 ses=8 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   68.533632] kauditd_printk_skb: 10 callbacks suppressed
+[   68.533680] audit: type=1101 audit(1797959149.684:220): pid=3166 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   68.535622] audit: type=1103 audit(1797959149.688:221): pid=3166 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   68.535856] audit: type=1006 audit(1797959149.688:222): pid=3166 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=10 res=1
+[   68.535897] audit: type=1300 audit(1797959149.688:222): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffe800d1d0 a2=1 a3=0 items=0 ppid=824 pid=3166 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=10 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[   68.535920] audit: type=1327 audit(1797959149.688:222): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[   68.598249] audit: type=1105 audit(1797959149.748:223): pid=3166 uid=0 auid=0 ses=10 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   68.603565] audit: type=1103 audit(1797959149.756:224): pid=3169 uid=0 auid=0 ses=10 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   68.612524] audit: type=1103 audit(1797959149.764:225): pid=3170 uid=0 auid=0 ses=10 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   68.628286] audit: type=1106 audit(1797959149.780:226): pid=3166 uid=0 auid=0 ses=10 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   68.628689] audit: type=1104 audit(1797959149.780:227): pid=3166 uid=0 auid=0 ses=10 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   74.373244] kauditd_printk_skb: 10 callbacks suppressed
+[   74.373281] audit: type=1101 audit(1797959155.524:236): pid=3192 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   74.375266] audit: type=1103 audit(1797959155.528:237): pid=3192 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   74.375373] audit: type=1006 audit(1797959155.528:238): pid=3192 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=12 res=1
+[   74.375395] audit: type=1300 audit(1797959155.528:238): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffe74708c0 a2=1 a3=0 items=0 ppid=824 pid=3192 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=12 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[   74.375406] audit: type=1327 audit(1797959155.528:238): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[   74.434561] audit: type=1105 audit(1797959155.584:239): pid=3192 uid=0 auid=0 ses=12 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   74.440257] audit: type=1103 audit(1797959155.592:240): pid=3195 uid=0 auid=0 ses=12 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   74.449135] audit: type=1103 audit(1797959155.600:241): pid=3196 uid=0 auid=0 ses=12 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   74.458355] audit: type=1106 audit(1797959155.608:242): pid=3192 uid=0 auid=0 ses=12 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   74.458536] audit: type=1104 audit(1797959155.612:243): pid=3192 uid=0 auid=0 ses=12 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   80.169963] kauditd_printk_skb: 14 callbacks suppressed
+[   80.169972] audit: type=1100 audit(1797959161.320:256): pid=3319 uid=0 auid=0 ses=13 msg='op=PAM:authentication grantors=pam_rootok acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[   80.173540] audit: type=1101 audit(1797959161.324:257): pid=3319 uid=0 auid=0 ses=13 msg='op=PAM:accounting grantors=pam_unix acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[   80.175190] audit: type=1103 audit(1797959161.328:258): pid=3319 uid=0 auid=0 ses=13 msg='op=PAM:setcred grantors=pam_rootok acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[   80.175445] audit: type=1105 audit(1797959161.328:259): pid=3319 uid=0 auid=0 ses=13 msg='op=PAM:session_open grantors=pam_unix,pam_limits acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[   80.198899] audit: type=1106 audit(1797959161.352:260): pid=3319 uid=0 auid=0 ses=13 msg='op=PAM:session_close grantors=pam_unix,pam_limits acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[   80.198924] audit: type=1104 audit(1797959161.352:261): pid=3319 uid=0 auid=0 ses=13 msg='op=PAM:setcred grantors=pam_rootok acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[   85.279648] audit: type=1106 audit(1797959166.432:262): pid=3198 uid=0 auid=0 ses=13 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   85.279943] audit: type=1104 audit(1797959166.432:263): pid=3198 uid=0 auid=0 ses=13 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   90.593693] audit: type=1101 audit(1797959171.744:264): pid=3338 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   90.596499] audit: type=1103 audit(1797959171.748:265): pid=3338 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   90.596720] audit: type=1006 audit(1797959171.748:266): pid=3338 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=14 res=1
+[   90.596760] audit: type=1300 audit(1797959171.748:266): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffde3cfdb0 a2=1 a3=0 items=0 ppid=824 pid=3338 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=14 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[   90.596782] audit: type=1327 audit(1797959171.748:266): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[   90.637684] audit: type=1105 audit(1797959171.788:267): pid=3338 uid=0 auid=0 ses=14 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   90.640886] audit: type=1103 audit(1797959171.792:268): pid=3341 uid=0 auid=0 ses=14 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   90.646991] audit: type=1103 audit(1797959171.800:269): pid=3342 uid=0 auid=0 ses=14 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   90.657513] audit: type=1106 audit(1797959171.808:270): pid=3338 uid=0 auid=0 ses=14 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   90.657848] audit: type=1104 audit(1797959171.808:271): pid=3338 uid=0 auid=0 ses=14 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   96.952147] kauditd_printk_skb: 14 callbacks suppressed
+[   96.952195] audit: type=1106 audit(1797959178.104:284): pid=3344 uid=0 auid=0 ses=15 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[   96.952801] audit: type=1104 audit(1797959178.104:285): pid=3344 uid=0 auid=0 ses=15 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  103.346521] audit: type=1101 audit(1797959184.496:286): pid=3374 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  103.348153] audit: type=1103 audit(1797959184.500:287): pid=3374 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  103.348325] audit: type=1006 audit(1797959184.500:288): pid=3374 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=16 res=1
+[  103.348344] audit: type=1300 audit(1797959184.500:288): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffe7432f30 a2=1 a3=0 items=0 ppid=824 pid=3374 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=16 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[  103.348359] audit: type=1327 audit(1797959184.500:288): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[  103.418696] audit: type=1105 audit(1797959184.572:289): pid=3374 uid=0 auid=0 ses=16 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  103.423321] audit: type=1103 audit(1797959184.576:290): pid=3377 uid=0 auid=0 ses=16 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  103.430240] audit: type=1103 audit(1797959184.580:291): pid=3378 uid=0 auid=0 ses=16 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  103.447553] audit: type=1106 audit(1797959184.600:292): pid=3374 uid=0 auid=0 ses=16 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  103.447867] audit: type=1104 audit(1797959184.600:293): pid=3374 uid=0 auid=0 ses=16 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  117.298337] [UFW BLOCK] IN=usb0 OUT= MAC=xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:86:dd SRC=<redacted> DST=<redacted> LEN=84 TC=0 HOPLIMIT=255 FLOWLBL=723456 PROTO=UDP SPT=5353 DPT=5353 LEN=44 
+[  138.957487] komodo-boot-success: devinfo is /dev/sdd1 on /dev/sdd
+[  138.967461] komodo-boot-success: slot b already successful
+[  138.971640] kauditd_printk_skb: 14 callbacks suppressed
+[  138.971652] audit: type=1130 audit(1797959220.124:306): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=komodo-boot-success comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  138.971694] audit: type=1131 audit(1797959220.124:307): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=komodo-boot-success comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+[  156.120102] audit: type=1100 audit(1797959237.272:308): pid=3668 uid=0 auid=0 ses=17 msg='op=PAM:authentication grantors=pam_rootok acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[  156.125155] audit: type=1101 audit(1797959237.276:309): pid=3668 uid=0 auid=0 ses=17 msg='op=PAM:accounting grantors=pam_unix acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[  156.131419] audit: type=1103 audit(1797959237.284:310): pid=3668 uid=0 auid=0 ses=17 msg='op=PAM:setcred grantors=pam_rootok acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[  156.131954] audit: type=1105 audit(1797959237.284:311): pid=3668 uid=0 auid=0 ses=17 msg='op=PAM:session_open grantors=pam_unix,pam_limits acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[  156.153162] audit: type=1106 audit(1797959237.304:312): pid=3668 uid=0 auid=0 ses=17 msg='op=PAM:session_close grantors=pam_unix,pam_limits acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[  156.153246] audit: type=1104 audit(1797959237.304:313): pid=3668 uid=0 auid=0 ses=17 msg='op=PAM:setcred grantors=pam_rootok acct="marcus" exe="/usr/bin/su" hostname=? addr=? terminal=? res=success'
+[  209.002670] audit: type=1103 audit(1797959290.156:314): pid=3960 uid=0 auid=0 ses=17 msg='op=PAM:setcred grantors=pam_rootok acct="marcus" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[  209.003005] audit: type=1006 audit(1797959290.156:315): pid=3960 uid=0 old-auid=0 auid=1000 tty=(none) old-ses=17 ses=18 res=1
+[  209.003051] audit: type=1300 audit(1797959290.156:315): arch=c00000b7 syscall=64 success=yes exit=4 a0=3 a1=ffffdc228620 a2=4 a3=0 items=0 ppid=3957 pid=3960 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=18 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[  209.003089] audit: type=1327 audit(1797959290.156:315): proctitle=72756E75736572002D75006D6172637573002D2D00656E76005844475F52554E54494D455F4449523D2F72756E2F757365722F3130303000444255535F53455353494F4E5F4255535F414444524553533D756E69783A706174683D2F72756E2F757365722F313030302F6275730073797374656D63746C002D2D75736572002D
+[  209.021927] audit: type=1105 audit(1797959290.172:316): pid=3960 uid=0 auid=1000 ses=18 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="marcus" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[  209.037244] audit: type=1106 audit(1797959290.188:317): pid=3960 uid=0 auid=1000 ses=18 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="marcus" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[  209.037333] audit: type=1104 audit(1797959290.188:318): pid=3960 uid=0 auid=1000 ses=18 msg='op=PAM:setcred grantors=pam_rootok acct="marcus" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[  209.209837] audit: type=1103 audit(1797959290.360:319): pid=3973 uid=0 auid=0 ses=17 msg='op=PAM:setcred grantors=pam_rootok acct="marcus" exe="/usr/bin/runuser" hostname=? addr=? terminal=? res=success'
+[  209.210141] audit: type=1006 audit(1797959290.360:320): pid=3973 uid=0 old-auid=0 auid=1000 tty=(none) old-ses=17 ses=19 res=1
+[  209.210186] audit: type=1300 audit(1797959290.360:320): arch=c00000b7 syscall=64 success=yes exit=4 a0=3 a1=ffffc0634450 a2=4 a3=0 items=0 ppid=3972 pid=3973 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=19 comm="runuser" exe="/usr/bin/runuser" key=(null)
+[  216.797862] [UFW BLOCK] IN=usb0 OUT= MAC=xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:86:dd SRC=<redacted> DST=<redacted> LEN=84 TC=0 HOPLIMIT=255 FLOWLBL=723456 PROTO=UDP SPT=5353 DPT=5353 LEN=44 
+[  217.458070] kauditd_printk_skb: 13 callbacks suppressed
+[  217.458107] audit: type=1101 audit(1797959298.608:331): pid=4063 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  217.460845] audit: type=1103 audit(1797959298.612:332): pid=4063 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  217.461209] audit: type=1006 audit(1797959298.612:333): pid=4063 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=21 res=1
+[  217.461276] audit: type=1300 audit(1797959298.612:333): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=fffff4a3da40 a2=1 a3=0 items=0 ppid=824 pid=4063 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=21 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[  217.461311] audit: type=1327 audit(1797959298.612:333): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[  217.518205] audit: type=1105 audit(1797959298.668:334): pid=4063 uid=0 auid=0 ses=21 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  217.523231] audit: type=1103 audit(1797959298.676:335): pid=4066 uid=0 auid=0 ses=21 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  217.532822] audit: type=1103 audit(1797959298.684:336): pid=4067 uid=0 auid=0 ses=21 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  217.547897] audit: type=1106 audit(1797959298.700:337): pid=4063 uid=0 auid=0 ses=21 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
+[  217.548281] audit: type=1104 audit(1797959298.700:338): pid=4063 uid=0 auid=0 ses=21 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=fe80::94:4cf6:b9db:4dbe%usb0 addr=fe80::94:4cf6:b9db:4dbe terminal=ssh res=success'
