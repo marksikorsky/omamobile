@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Pixel 9 Pro XL (komodo): sleep with the modem up
 
-Status (2026-12-22): **not run.** Code ready on the fork branch, nothing
-tested on the phone. Until S2 and S3 pass, the package keeps the modem's
-sleep inhibitor by default, as before.
+Status (2026-12-22 evening): **S0-S3 run; S2 passed, S3 saves about 28 %,
+one silent reset in the first sleep of a run.** The package still keeps the
+modem's sleep inhibitor by default; S4 is the owner's.
 
 ## Why the phone doesn't sleep with the modem up today
 
@@ -151,4 +151,34 @@ and this plan records why.
 
 ## Results
 
-(none yet)
+All on one phone, kernel tfp #2, package 0.0.13, data-only eSIM in LTE
+roaming, Wi-Fi off. Logs are the attended runs' own (not in the tree).
+
+- **S0 (2026-12-22):** passed. The link module is `.ko.zst`; the policy
+  reads it (zstd), the runbook's first grep didn't.
+- **S2, 18:25-19:11Z, on the Mac's USB power:** passed. 44 sleeps, 6 early
+  refusals (link up), 1973 s asleep; wakes: 29 RTC, 12 the USB-C
+  controller (the cable), 3 the modem. Data 46 of 46 checks, no bearer
+  drop, `Can't set D0` 0, UFS 0, CPIF aborts 0. The recorder counted the
+  RTC wakes wrong (fixed in 3a8bfbea).
+- **S3, cable out, auto-sleep on, an hour each:**
+
+  | | A: inhibitor | B: sleep allowed |
+  | --- | --- | --- |
+  | start | 99 %, 4.412 V | 90 %, 4.309 V |
+  | mean current (charge_now) | 372 mA | 268 mA |
+  | time asleep | 0 | 4037 of 4353 s (93 %) |
+  | wakes | none | 27, all the modem's |
+  | cp2ap interrupts / link power-ons | 1844 / 451 | 464 / 119 |
+  | D0 / UFS | 0 / 0 | 0 / 0 |
+
+  About 104 mA (28 %) less with sleep. 268 mA asleep is still high: s2idle
+  here keeps the cores in WFI with no idle states, so the saving is mostly
+  user space and the modem link stopping; the rest is the SoC floor.
+- **A silent reset in B's first try:** 7 s after Wi-Fi was turned off,
+  brcmfmac logged four query timeouts; the next line was `PM: suspend
+  entry (s2idle)` and the boot ended there. The phone restarted by itself
+  68 s later (no oops, no pstore). Not seen in S2's 44 sleeps or B's 28.
+  Suspects, unproven: brcmfmac's suspend against a Wi-Fi chip that had
+  stopped answering, or risk 1's link power-on hang. The gauge has no
+  `charge_counter` (modem-sleep-power.sh's "charge used" stays empty).
