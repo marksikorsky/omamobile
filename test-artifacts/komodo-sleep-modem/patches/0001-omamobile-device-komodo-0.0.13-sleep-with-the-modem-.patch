@@ -1,7 +1,7 @@
 From 0f2a2358a64eb73a627bee1279f5111ee786f96f Mon Sep 17 00:00:00 2001
 From: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
 Date: Tue, 22 Dec 2026 17:20:25 +0000
-Subject: [PATCH 1/2] omamobile-device-komodo 0.0.13: sleep with the modem up
+Subject: [PATCH 1/3] omamobile-device-komodo 0.0.13: sleep with the modem up
  behind the sleep policy
 
 The modem start took its sleep inhibitor unconditionally, a rule copied

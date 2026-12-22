@@ -73,7 +73,7 @@ uname -r; cat /sys/power/mem_sleep; cat /proc/cmdline | tr ' ' '\n' | grep -E 'w
 pacman -Q omamobile-device-komodo omamobile-modem omamobile-modem-sit
 systemd-inhibit --list --no-legend --mode=block
 /usr/lib/omamobile-vendor/omamobile-modem-sleep-policy check; echo rc=$?
-m=$(modinfo -n pcie_gs201_cp); grep -a -c -e 'sleep refused before the freeze' -e gs201_pcie_cp_pm_notify "$m"
+m=$(modinfo -n pcie_gs201_cp); zstdcat -f "$m" | grep -a -c -e 'sleep refused before the freeze' -e gs201_pcie_cp_pm_notify   # the module is .ko.zst
 cat /sys/module/cpif/parameters/keep_link_up /sys/module/pcie_gs201_cp/parameters/elbi_order
 cat /sys/module/s3c2410_wdt/parameters/keep_in_suspend 2>/dev/null
 grep -E 'cp2ap|gs201-pcie-cp' /proc/interrupts
@@ -95,6 +95,12 @@ says no ("ignored" only once the owner's file exists). Nothing changes in
 this boot. Rollback: install 0.0.12 again (branch claude/project-thread-iyg7qu).
 
 ### S2. Attended series on the charger (risk medium; one reboot)
+
+Link to the phone: USB from the Mac, which is also the charger (500 mA
+counts as online). The USB link drops while the phone sleeps and returns
+when it wakes; the script runs detached, so nothing depends on it. If USB
+NCM doesn't come back after the series, turn Wi-Fi on from the phone and
+read the log over Wi-Fi.
 
 1. `touch /etc/omamobile/modem-suspend-enable`, Wi-Fi off, NFC polling off,
    then `systemctl reboot` (never `reboot-to`).

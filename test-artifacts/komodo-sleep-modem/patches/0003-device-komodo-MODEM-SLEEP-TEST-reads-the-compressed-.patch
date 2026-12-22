@@ -1,0 +1,44 @@
+From cb611e94dc1af1f8f96ccd09a768a3add8a3a718 Mon Sep 17 00:00:00 2001
+From: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 17:23:52 +0000
+Subject: [PATCH 3/3] device/komodo: MODEM-SLEEP-TEST reads the compressed link
+ module, and says how to reach the phone in S2
+
+The policy already decompresses .ko.zst (omamobile-modem 0.1.26+); the
+runbook's own grep didn't, and read 0 on the phone (S0, 2026-12-22).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XgCRJ6uyznwD7phy5VjGif
+---
+ device/komodo/MODEM-SLEEP-TEST.md | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/device/komodo/MODEM-SLEEP-TEST.md b/device/komodo/MODEM-SLEEP-TEST.md
+index 62292512..84cffa6f 100644
+--- a/device/komodo/MODEM-SLEEP-TEST.md
++++ b/device/komodo/MODEM-SLEEP-TEST.md
+@@ -73,7 +73,7 @@ uname -r; cat /sys/power/mem_sleep; cat /proc/cmdline | tr ' ' '\n' | grep -E 'w
+ pacman -Q omamobile-device-komodo omamobile-modem omamobile-modem-sit
+ systemd-inhibit --list --no-legend --mode=block
+ /usr/lib/omamobile-vendor/omamobile-modem-sleep-policy check; echo rc=$?
+-m=$(modinfo -n pcie_gs201_cp); grep -a -c -e 'sleep refused before the freeze' -e gs201_pcie_cp_pm_notify "$m"
++m=$(modinfo -n pcie_gs201_cp); zstdcat -f "$m" | grep -a -c -e 'sleep refused before the freeze' -e gs201_pcie_cp_pm_notify   # the module is .ko.zst
+ cat /sys/module/cpif/parameters/keep_link_up /sys/module/pcie_gs201_cp/parameters/elbi_order
+ cat /sys/module/s3c2410_wdt/parameters/keep_in_suspend 2>/dev/null
+ grep -E 'cp2ap|gs201-pcie-cp' /proc/interrupts
+@@ -96,6 +96,12 @@ this boot. Rollback: install 0.0.12 again (branch claude/project-thread-iyg7qu).
+ 
+ ### S2. Attended series on the charger (risk medium; one reboot)
+ 
++Link to the phone: USB from the Mac, which is also the charger (500 mA
++counts as online). The USB link drops while the phone sleeps and returns
++when it wakes; the script runs detached, so nothing depends on it. If USB
++NCM doesn't come back after the series, turn Wi-Fi on from the phone and
++read the log over Wi-Fi.
++
+ 1. `touch /etc/omamobile/modem-suspend-enable`, Wi-Fi off, NFC polling off,
+    then `systemctl reboot` (never `reboot-to`).
+ 2. After the boot: `journalctl -b -u omamobile-komodo-modem-boot | grep -E 'sleep policy|no inhibitor'`,
+-- 
+2.43.0
+

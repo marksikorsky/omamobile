@@ -1,7 +1,7 @@
 From 8eba2cb93337f00ac95470cc9d5dcadf9823fd43 Mon Sep 17 00:00:00 2001
 From: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
 Date: Tue, 22 Dec 2026 17:22:23 +0000
-Subject: [PATCH 2/2] device/komodo: MODEM-SLEEP-TEST asks the owner only for
+Subject: [PATCH 2/3] device/komodo: MODEM-SLEEP-TEST asks the owner only for
  his hands
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
