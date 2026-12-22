@@ -1,0 +1,9 @@
+CmaTotal:         458752 kB
+CmaFree:          454120 kB
+		VIDIOC_STREAMON returned -1 (Broken pipe)
+ rc=0
+[   30.600230] gs201-csis 1c040000.csis: DBG pipeline 0
+[   34.663902] gs201-csis 1c040000.csis: DBG pipeline 0
+[   44.903997] gs201-csis 1c040000.csis: DBG pipeline -32
+	pad1: SOURCE,MUST_CONNECT
+		[stream:0 fmt:SGRBG10_1X10/8160x6144 field:none colorspace:raw xfer:none ycbcr:601 quantization:full-range]

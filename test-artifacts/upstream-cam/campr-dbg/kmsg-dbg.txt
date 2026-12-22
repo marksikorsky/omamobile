@@ -1,0 +1,40 @@
+6,47,0,-;cma: Reserved 384 MiB at 0x00000000ab000000
+6,247,24979,-;Memory: 15575520K/16777216K available (22144K kernel code, 7310K rwdata, 16512K rodata, 4032K init, 1024K bss, 735040K reserved, 458752K cma-reserved)
+6,750,13980714,-;gs201-csis 1c040000.csis: DBG start 3 bufs, sizeimage 15728640
+6,751,14311853,-;gs201-csis 1c040000.csis: DBG claimed 0
+6,753,14635907,-;gs201-csis 1c040000.csis: DBG pipeline -32
+6,777,29961329,-;gs201-csis 1c040000.csis: DBG start 3 bufs, sizeimage 15728640
+6,778,30280198,-;gs201-csis 1c040000.csis: DBG claimed 0
+6,779,30600230,-;gs201-csis 1c040000.csis: DBG pipeline 0
+6,780,30924156,-;gs201-csis 1c040000.csis: DBG next buffer done, voting INT
+6,781,31240462,-;gs201-csis 1c040000.csis: DBG INT voted, voting ISP-FE
+6,782,31560172,-;gs201-csis 1c040000.csis: DBG ISP-FE voted, scratch 15728640
+6,785,31882191,-;gs201-csis 1c040000.csis: DBG scratch 00000000ed99f4a4 0x00000000ae200000
+6,786,32199908,-;gs201-csis 1c040000.csis: DBG addr set, routing
+6,787,32519925,-;gs201-csis 1c040000.csis: DBG routed, starting LoCH
+6,788,32839917,-;gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:ab500000
+6,791,32846596,-;gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+6,792,33720846,-;s5kgn1 4-003d: streaming 4080x3072: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz
+6,797,33999274,-;gs201-csis 1c040000.csis: stopped: FS 10 FE 10 link errors 20 (last 0x00000008), WDMA done 10 errors 0 (last 0x00000000), dropped 0, missed frame ends 0
+6,803,34033209,-;gs201-csis 1c040000.csis: DBG start 3 bufs, sizeimage 3932160
+6,804,34343851,-;gs201-csis 1c040000.csis: DBG claimed 0
+6,805,34663902,-;gs201-csis 1c040000.csis: DBG pipeline 0
+6,806,34983907,-;gs201-csis 1c040000.csis: DBG next buffer done, voting INT
+6,807,35304235,-;gs201-csis 1c040000.csis: DBG INT voted, voting ISP-FE
+6,808,35623903,-;gs201-csis 1c040000.csis: DBG ISP-FE voted, scratch 3932160
+6,809,35944831,-;gs201-csis 1c040000.csis: DBG scratch 00000000f190c2bd 0x00000000ac100000
+6,810,36263906,-;gs201-csis 1c040000.csis: DBG addr set, routing
+6,814,36583940,-;gs201-csis 1c040000.csis: DBG routed, starting LoCH
+6,815,36903903,-;gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:ab500000
+6,817,36906227,-;gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+6,818,37776921,-;s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz
+6,823,38045702,-;gs201-csis 1c040000.csis: stopped: FS 10 FE 10 link errors 20 (last 0x00000008), WDMA done 10 errors 0 (last 0x00000000), dropped 0, missed frame ends 0
+6,841,44258630,-;gs201-csis 1c040000.csis: DBG start 3 bufs, sizeimage 62914560
+6,842,44583918,-;gs201-csis 1c040000.csis: DBG claimed 0
+6,844,44903997,-;gs201-csis 1c040000.csis: DBG pipeline -32
+6,880,68078566,-;gs201-csis 1c040000.csis: DBG start 3 bufs, sizeimage 62914560
+6,881,68392435,-;gs201-csis 1c040000.csis: DBG claimed 0
+6,882,68712479,-;gs201-csis 1c040000.csis: DBG pipeline 0
+6,883,69032458,-;gs201-csis 1c040000.csis: DBG next buffer done, voting INT
+6,884,69352196,-;gs201-csis 1c040000.csis: DBG INT voted, voting ISP-FE
+6,885,69671900,-;gs201-csis 1c040000.csis: DBG ISP-FE voted, scratch 62914560
