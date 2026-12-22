@@ -82,6 +82,10 @@ fi
 
 restore() {
 	inhibit
+	for _ in $(seq 25); do	# a transient unit's lock shows a moment after its start
+		systemd-inhibit --list --no-legend 2>/dev/null | grep -c omamobile-komodo-modem >/dev/null && break
+		sleep 0.2
+	done
 	echo "inhibitor restored: $(systemd-inhibit --list --no-legend 2>/dev/null | grep -c omamobile-komodo-modem), enable file $([ -e "$ENABLE" ] && echo kept || echo removed) $(date -Is)" >> "$out"
 }
 trap restore EXIT
@@ -142,6 +146,7 @@ start=$(cat /sys/power/suspend_stats/success)
 last=$start
 mark=$(date +%s)
 alarm=0
+prev_alarm=0	# the alarm before a re-arm: a wake on it can be seen after the re-arm
 rtc_wakes=0
 early=0
 bad=0
@@ -157,7 +162,10 @@ while :; do
 		name=$(awk -v i="$irq" '$1 == i":" {print $NF}' /proc/interrupts)
 		case $name in
 		*pmic*|*rtc*)
-			if [ "$alarm" -gt 0 ] && [ "$t" -ge $((alarm - 3)) ]; then
+			# the current alarm, or the one just replaced: the loop can see
+			# the alarm's time pass before suspend_stats counts its wake
+			if { [ "$alarm" -gt 0 ] && [ "$t" -ge $((alarm - 3)) ]; } ||
+			   { [ "$prev_alarm" -gt 0 ] && [ "$t" -ge $((prev_alarm - 3)) ] && [ "$t" -le $((prev_alarm + 30)) ]; }; then
 				rtc_wakes=$((rtc_wakes + 1)); kind="rtc"
 			else
 				early=$((early + 1)); kind="pmic, before the alarm"
@@ -175,6 +183,7 @@ while :; do
 		mark=$t
 		last=$now
 		alarm=0
+		prev_alarm=0
 		u=$(ufs_count)
 		[ "$u" -gt "$ufs0" ] && { echo "end: the UFS error handler ran ($ufs0 -> $u)" >> "$out"; break; }
 		[ "$(d0_count)" -gt "$d00" ] && { echo "end: CPIF lost the CP (Can't set D0): reboot" >> "$out"; break; }
@@ -183,7 +192,9 @@ while :; do
 	[ "$bad" -ge 3 ] && { echo "end: three failing wakes in a row" >> "$out"; break; }
 	[ "$(date +%s)" -ge "$deadline" ] && { echo "end: deadline" >> "$out"; break; }
 	# arm one when none is set, and again when the last went off while awake
-	if [ "$alarm" -eq 0 ] || [ "$(date +%s)" -ge "$alarm" ]; then
+	# (5 s past it, so a wake on it has time to show in suspend_stats first)
+	if [ "$alarm" -eq 0 ] || [ "$(date +%s)" -ge $((alarm + 5)) ]; then
+		[ "$alarm" -gt 0 ] && prev_alarm=$alarm
 		rtcwake -m no -s "$SLEEP_S" >/dev/null 2>&1 && alarm=$(( $(date +%s) + SLEEP_S ))
 	fi
 	sleep 0.5
