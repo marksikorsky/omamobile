@@ -1,0 +1,14 @@
+S1 (2026-12-22 ~17:26Z), tfp #2, over Wi-Fi (Mac USB link not up although the phone gadget is configured)
+
+Installed: omamobile-device-komodo 0.0.13-1 built from marksikorsky/omamobile claude/komodo-modem-sleep-on-0012 (cb611e94) with tools/phone-install-package. No reboot.
+Rollback copy: /var/lib/k-sleep/omamobile-device-komodo-0.0.12-1-aarch64.pkg.tar.xz (sha256 52aad064...), file list /var/lib/k-sleep/files-0.0.12.txt.
+Before: pacman -Qkk showed only the backup file /etc/pacman.d/omamobile-mirrorlist changed; after: unchanged (no .pacnew needed). Local unowned files 90-komodo-qfp.conf and 90-komodo-main-focus.rules untouched.
+
+/usr/lib/omamobile-modem/suspend-runbook: present (573 bytes)
+/etc/omamobile/modem-suspend-enable: absent (not created)
+sleep-policy check: rc=1 ("isn't verified ... the sleep inhibitor stays")
+inhibitors: omamobile-komodo-modem 898 block "suspend with the modem up isn't qualified on the Pixel 9 Pro XL"
+zstd: /usr/bin/zstd
+all 43 files of 0.0.12 still present (speaker-cal, system-sleep nfc hook, UCM)
+CP ONLINE in this boot; omamobile-komodo-modem, omamobile-fp, omamobile-aoc active; no failed units
+Phone: USB power online, battery 100 %, 4.445 V, Full; screen off (DPMS Off)
