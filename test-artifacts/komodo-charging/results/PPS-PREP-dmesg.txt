@@ -1,0 +1,9 @@
+[  447.885472] komodo_ln8411_ov: apply 0 (id 1)
+[  447.885623] komodo_ln8411_ov: fuel gauge phandle 0x7ffffff4, link 0
+[  447.886334] komodo_ln8411_ov: enable 0
+[  448.939001] ln8411 7-006e: device ID 0xa0, revision 3
+[  459.311045] ln8411 7-006e: not starting: inhibited
+[  469.551265] ln8411 7-006e: not starting: inhibited
+[  479.791462] ln8411 7-006e: not starting: inhibited
+[  487.683327] komodo_ln8411_ov: remove 0
+[  494.897448]  ip6t_REJECT nf_reject_ipv6 xt_hl ip6t_rt ipt_REJECT nf_reject_ipv4 xt_LOG nf_log_syslog nft_limit xt_limit xt_addrtype overlay xt_tcpudp xt_conntrack nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_compat x_tables nf_tables binfmt_misc fuse zstd zram 842_decompress 842_compress lz4hc_compress zsmalloc zstd_compress [last unloaded: komodo_ln8411_ov(O)]
