@@ -1,0 +1,33 @@
+uname -r: 7.3.0-rc6-omamobile-komodo-tfp
+cmdline: fbcon=font:TER16x32 gs_decon.stage=1 clk_ignore_unused pd_ignore_unused rdinit=/init panic=10 mem_sleep_default=s2idle gs_decon.stage=1 console=null exynos_drm.panel_name=google-km4.20a8a00a tcpci_max77759.conf_sbu=0 arm64.nomte ufs_pixel_fips140.fips_first_lba=151942 ufs_pixel_fips140.fips_last_lba=152453 ufs_pixel_fips140.fips_lu=0 ufs_pixel_fips140.use_hw_keys=true id_aa64mmfr1.vh=0  bootconfig
+chosen: fbcon=font:TER16x32 gs_decon.stage=1 clk_ignore_unused pd_ignore_unused rdinit=/init panic=10 mem_sleep_default=s2idle gs_decon.stage=1 console=null exynos_drm.panel_name=google-km4.20a8a00a tcpci_max77759.conf_sbu=0 arm64.nomte ufs_pixel_fips140.fips_first_lba=151942 ufs_pixel_fips140.fips_last_lba=152453 ufs_pixel_fips140.fips_lu=0 ufs_pixel_fips140.use_hw_keys=true id_aa64mmfr1.vh=0  bootconfig
+/sys/module/gs_decon/parameters/fbdev = N
+/sys/module/gs_decon/parameters/max_refresh = 120
+/sys/module/gs_decon/parameters/screen_off = 1
+/sys/module/gs_decon/parameters/stage = 1
+fb: /dev/fb0 drm: card0 card0-Unknown-1 card1 renderD128 version 
+connected 
+Starting Pixel 9 Pro XL AoC (audio and sensors)...
+komodo-aoc: up: Services : 94, FW Revision : 0x0
+bind
+module
+uevent
+unbind
+komodo-aoc: no sound card (see dmesg)
+omamobile-aoc.service: Main process exited, code=exited, status=1/FAILURE
+omamobile-aoc.service: Failed with result 'exit-code'.
+Failed to start Pixel 9 Pro XL AoC (audio and sensors).
+[    4.303156] alsa: aoc_card_init
+[    5.053555] aoc_alsa audio_output_control: services 0: audio_output_control vs. audio_output_control
+[    5.053571] aoc_alsa audio_output_control: services number 32 vs. reg number 1
+[    5.055626] aoc_alsa audio_input_control: services 1: audio_input_control vs. audio_input_control
+[    5.055642] aoc_alsa audio_input_control: services number 32 vs. reg number 2
+[    5.067376] aoc_alsa audio_playback0: services 2: audio_playback0 vs. audio_playback0
+[    5.067396] aoc_alsa audio_playback0: services number 32 vs. reg number 3
+[    5.071176] aoc_alsa audio_playback1: services 3: audio_playback1 vs. audio_playback1
+[    5.071191] aoc_alsa audio_playback1: services number 32 vs. reg number 4
+[    5.071290] aoc_alsa audio_playback2: services 4: audio_playback2 vs. audio_playback2
+[    5.071299] aoc_alsa audio_playback2: services number 32 vs. reg number 5
+[    5.071382] aoc_alsa audio_playback3: services 5: audio_playback3 vs. audio_playback3
+--- no soundcards ---
+grim-ok
