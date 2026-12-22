@@ -1,0 +1,86 @@
+From 7487289f64613279c650fd19437e1b2e5ead1e40 Mon Sep 17 00:00:00 2001
+From: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 04:28:51 +0000
+Subject: [PATCH 4/4] arm64: dts: exynos: google: Describe the komodo LN8411
+ charge pump
+
+The Pixel 9 Pro XL has its LN8411 on HSI2C10 at 0x6e with no interrupt
+line, as Google's zuma-charge-pump-ln8411.dtsi and stock DTBO 34 show.
+Add it in a fragment for the komodo board to include after its MAX77779
+nodes, disabled, with Google's komodo limits at 20 to 42 C: 7.413 A
+(1.5 C of 4942 mAh) to 4.35 V, then the MAX77779 under 0.5 C.
+
+The bus is on so the chip can be seen before the driver is let near it.
+Nothing includes the fragment yet: the komodo board DT is not in this
+tree (pull request #276). Checked with dtbs_check by including it in
+zumapro-tegu.dts with the node enabled.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XgCRJ3MZXotY4dYcc2rcDj
+---
+ .../google/zumapro-komodo-charge-pump.dtsi    | 53 +++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/exynos/google/zumapro-komodo-charge-pump.dtsi
+
+diff --git a/arch/arm64/boot/dts/exynos/google/zumapro-komodo-charge-pump.dtsi b/arch/arm64/boot/dts/exynos/google/zumapro-komodo-charge-pump.dtsi
+new file mode 100644
+index 000000000..01b441754
+--- /dev/null
++++ b/arch/arm64/boot/dts/exynos/google/zumapro-komodo-charge-pump.dtsi
+@@ -0,0 +1,53 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * The Pixel 9 Pro XL's (komodo) LN8411 direct charger, for USB PD PPS
++ * charging, from Google's zuma-charge-pump-ln8411.dtsi and
++ * zuma-komodo-caiman-charging.dtsi: on HSI2C10 at 0x6e, with no interrupt
++ * line, beside the MAX77779 on HSI2C6.
++ *
++ * Included by the komodo board after its MAX77779 Type-C controller
++ * (usb_tcpc), charger (charger) and fuel gauge (fuel_gauge). The bus is
++ * on, so the chip can be seen at 0x6e; the charger node is disabled until
++ * it has been tested on a phone, and even then it only charges once its
++ * charge_behaviour is set to auto.
++ *
++ * The limits are Google's komodo battery table at 20 to 42 degrees
++ * (zuma-komodo-battery.dtsi: 4942 mAh, 1.5 C up to 4.35 V, then 0.5 C):
++ * 7.413 A to 4.35 V, then the MAX77779 takes over under 0.5 C (2.47 A).
++ */
++
++&hsi2c10 {
++	clock-frequency = <400000>;
++	pinctrl-names = "default";
++	pinctrl-0 = <&hsi2c10_bus>;
++	status = "okay";
++
++	charge_pump: charger@6e {
++		compatible = "cirrus,ln8411";
++		reg = <0x6e>;
++		power-supplies = <&usb_tcpc>;
++		cirrus,main-charger = <&charger>;
++		cirrus,fuel-gauge = <&fuel_gauge>;
++		cirrus,si-fet-ovp-drive;
++		cirrus,input-current-limit-microamp = <3000000>;
++		cirrus,charge-current-max-microamp = <7413000>;
++		cirrus,charge-voltage-microvolt = <4350000>;
++		cirrus,handover-current-microamp = <2470000>;
++		cirrus,battery-temp-range-millicelsius = <20000 42000>;
++		#cooling-cells = <2>;
++		status = "disabled";
++	};
++};
++
++&pinctrl_peric1 {
++	hsi2c10_bus: hsi2c10-bus-pins {
++		samsung,pins = "gpp20-0", "gpp20-1";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_2>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
++		samsung,pin-drv = <0>;
++	};
++};
++
++&usi10 {
++	status = "okay";
++};
+-- 
+2.43.0
+
