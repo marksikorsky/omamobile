@@ -1,0 +1,55 @@
+20:19:20 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=385 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2428906 bat_v=4364921 bat_t=335 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:22 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=385 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=8593 bat_v=4239765 bat_t=336 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:24 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=380 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=4687 bat_v=4236328 bat_t=336 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:26 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=380 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=-10937 bat_v=4233046 bat_t=337 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:29 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=375 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=781 bat_v=4230390 bat_t=337 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:31 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=375 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=-7812 bat_v=4227890 bat_t=337 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:33 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=375 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=4687 bat_v=4226171 bat_t=337 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:35 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=370 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=-2343 bat_v=4224296 bat_t=337 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:37 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=370 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=5468 bat_v=4222968 bat_t=337 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:39 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=370 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2343 bat_v=4221562 bat_t=337 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:42 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=370 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2343 bat_v=4220312 bat_t=337 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:44 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=370 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=3906 bat_v=4219062 bat_t=336 chg=Not charging/[inhibit-charge] cap=7413000
+20:19:47 ln=Not charging/[auto] ibus=0 vbus=1806250 die=365 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=-284375 bat_v=4300234 bat_t=336 chg=Charging/[auto] cap=3000000
+20:19:49 ln=Not charging/[auto] ibus=0 vbus=281250 die=375 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=3870312 bat_v=4417421 bat_t=333 chg=Charging/[auto] cap=3000000
+20:19:49 STOP: vbat 4417421
+20:19:49 STOP: battery current 3870312 over cap 3000000
+20:19:51 ln=Not charging/[inhibit-charge] ibus=0 vbus=131250 die=380 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=3764843 bat_v=4420078 bat_t=333 chg=Charging/[auto] cap=3000000
+20:19:54 ln=Not charging/[inhibit-charge] ibus=0 vbus=68750 die=385 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=3677343 bat_v=4421484 bat_t=332 chg=Charging/[auto] cap=3000000
+20:19:56 ln=Not charging/[inhibit-charge] ibus=0 vbus=31250 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2429687 bat_v=4374843 bat_t=332 chg=Charging/[auto] cap=3000000
+20:19:58 ln=Not charging/[inhibit-charge] ibus=0 vbus=12500 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2432812 bat_v=4370625 bat_t=333 chg=Charging/[auto] cap=3000000
+20:20:00 ln=Not charging/[inhibit-charge] ibus=0 vbus=6250 die=385 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2425000 bat_v=4369531 bat_t=333 chg=Charging/[auto] cap=3000000
+20:20:02 ln=Not charging/[inhibit-charge] ibus=0 vbus=6250 die=385 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2425000 bat_v=4369375 bat_t=333 chg=Charging/[auto] cap=3000000
+20:20:04 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=385 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2423437 bat_v=4369453 bat_t=334 chg=Charging/[auto] cap=3000000
+20:20:06 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2431250 bat_v=4369765 bat_t=334 chg=Charging/[auto] cap=3000000
+20:20:09 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2434375 bat_v=4370468 bat_t=335 chg=Charging/[auto] cap=3000000
+20:20:11 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=385 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2453906 bat_v=4371015 bat_t=335 chg=Charging/[auto] cap=3000000
+20:20:13 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2431250 bat_v=4372031 bat_t=335 chg=Charging/[auto] cap=3000000
+20:20:15 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2440625 bat_v=4373046 bat_t=335 chg=Charging/[auto] cap=3000000
+20:20:17 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2443750 bat_v=4373906 bat_t=336 chg=Charging/[auto] cap=3000000
+20:20:19 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2419531 bat_v=4374687 bat_t=336 chg=Charging/[auto] cap=3000000
+20:20:21 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2428125 bat_v=4375625 bat_t=336 chg=Charging/[auto] cap=3000000
+20:20:24 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2418750 bat_v=4376640 bat_t=336 chg=Charging/[auto] cap=3000000
+20:20:26 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2425781 bat_v=4377421 bat_t=336 chg=Charging/[auto] cap=3000000
+20:20:28 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2428906 bat_v=4378046 bat_t=336 chg=Charging/[auto] cap=3000000
+20:20:30 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2426562 bat_v=4378906 bat_t=337 chg=Charging/[auto] cap=3000000
+20:20:32 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2428125 bat_v=4379531 bat_t=337 chg=Charging/[auto] cap=3000000
+20:20:34 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2425781 bat_v=4380078 bat_t=337 chg=Charging/[auto] cap=3000000
+20:20:36 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2464843 bat_v=4380781 bat_t=337 chg=Charging/[auto] cap=3000000
+20:20:39 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2431250 bat_v=4381328 bat_t=337 chg=Charging/[auto] cap=3000000
+20:20:41 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2425781 bat_v=4382031 bat_t=338 chg=Charging/[auto] cap=3000000
+20:20:43 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2428906 bat_v=4382656 bat_t=338 chg=Charging/[auto] cap=3000000
+20:20:45 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2425781 bat_v=4383359 bat_t=338 chg=Charging/[auto] cap=3000000
+20:20:47 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2439062 bat_v=4383828 bat_t=338 chg=Charging/[auto] cap=3000000
+20:20:49 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2428125 bat_v=4384531 bat_t=338 chg=Charging/[auto] cap=3000000
+20:20:51 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2431250 bat_v=4385156 bat_t=338 chg=Charging/[auto] cap=3000000
+20:20:54 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2420312 bat_v=4385781 bat_t=338 chg=Charging/[auto] cap=3000000
+20:20:56 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2441406 bat_v=4386250 bat_t=339 chg=Charging/[auto] cap=3000000
+20:20:58 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2425000 bat_v=4386953 bat_t=339 chg=Charging/[auto] cap=3000000
+20:21:00 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2425781 bat_v=4387500 bat_t=339 chg=Charging/[auto] cap=3000000
+20:21:02 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2431250 bat_v=4387968 bat_t=339 chg=Charging/[auto] cap=3000000
+20:21:04 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=395 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2428125 bat_v=4388515 bat_t=339 chg=Charging/[auto] cap=3000000
+20:21:06 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2428906 bat_v=4389140 bat_t=339 chg=Charging/[auto] cap=3000000
+20:21:09 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2425000 bat_v=4389609 bat_t=339 chg=Charging/[auto] cap=3000000
+20:21:11 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2431250 bat_v=4390078 bat_t=339 chg=Charging/[auto] cap=3000000
+20:21:13 ln=Not charging/[inhibit-charge] ibus=0 vbus=0 die=390 pd_on=1 pd_v=9000000 pd_i=2200000 bat_i=2425781 bat_v=4390468 bat_t=340 chg=Charging/[auto] cap=3000000

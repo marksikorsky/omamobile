@@ -1,0 +1,18 @@
+diff --git a/drivers/power/supply/ln8411_charger.c b/drivers/power/supply/ln8411_charger.c
+index be712a6..eedd8b5 100644
+--- a/drivers/power/supply/ln8411_charger.c
++++ b/drivers/power/supply/ln8411_charger.c
+@@ -1341,7 +1341,12 @@ static void ln8411_work(struct work_struct *work)
+ 			ln8411_queue(ln, LN8411_IDLE_T);
+ 			return;
+ 		}
+-		ln8411_queue(ln, LN8411_ENABLE_DELAY_T);
++		/*
++		 * The contract changes during the start kicked the work already
++		 * (external_power_changed while IDLE): push it back, so the pump
++		 * gets its enable delay before the first check.
++		 */
++		ln8411_kick(ln, LN8411_ENABLE_DELAY_T);
+ 		return;
+ 	}
+ 

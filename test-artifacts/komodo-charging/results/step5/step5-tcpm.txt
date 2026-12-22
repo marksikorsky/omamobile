@@ -1,0 +1,50 @@
+[ 1459.541425] Not APDO type (source), ignoring
+[ 1459.541429] Requesting APDO 3: 9000 mV, 2200 mA
+[ 1459.542012] set_auto_vbus_discharge_threshold mode:0 pps_active:n vbus:0 pps_apdo_min_volt:3300 ret:0
+[ 1459.545570] pending state change SNK_NEGOTIATE_PPS_CAPABILITIES -> HARD_RESET_SEND @ 60 ms [rev3 POWER_NEGOTIATION]
+[ 1459.828148] Setting voltage/current limit 9000 mV 2200 mA
+[ 1459.829591] set_auto_vbus_discharge_threshold mode:3 pps_active:y vbus:9000 pps_apdo_min_volt:3300 ret:0
+[ 1459.831799] Not APDO type (source), ignoring
+[ 1459.833073] set_auto_vbus_discharge_threshold mode:3 pps_active:y vbus:9000 pps_apdo_min_volt:3300 ret:0
+[ 1459.833176] Not APDO type (source), ignoring
+[ 1459.833181] Requesting APDO 3: 9000 mV, 2200 mA
+[ 1459.834996] set_auto_vbus_discharge_threshold mode:0 pps_active:n vbus:0 pps_apdo_min_volt:3300 ret:0
+[ 1459.840412] pending state change SNK_NEGOTIATE_PPS_CAPABILITIES -> HARD_RESET_SEND @ 60 ms [rev3 POWER_NEGOTIATION]
+[ 1459.867185] Setting voltage/current limit 9000 mV 2200 mA
+[ 1459.868637] set_auto_vbus_discharge_threshold mode:3 pps_active:y vbus:9000 pps_apdo_min_volt:3300 ret:0
+[ 1459.868719] Not APDO type (source), ignoring
+[ 1459.868721] Requesting APDO 3: 9000 mV, 1700 mA
+[ 1459.869672] set_auto_vbus_discharge_threshold mode:0 pps_active:n vbus:0 pps_apdo_min_volt:3300 ret:0
+[ 1459.873427] pending state change SNK_NEGOTIATE_PPS_CAPABILITIES -> HARD_RESET_SEND @ 60 ms [rev3 POWER_NEGOTIATION]
+[ 1459.900128] Setting voltage/current limit 9000 mV 1700 mA
+[ 1459.901566] set_auto_vbus_discharge_threshold mode:3 pps_active:y vbus:9000 pps_apdo_min_volt:3300 ret:0
+[ 1461.362447] Requesting PDO 1: 9000 mV, 2200 mA
+[ 1461.362872] set_auto_vbus_discharge_threshold mode:0 pps_active:n vbus:0 pps_apdo_min_volt:3300 ret:0
+[ 1461.366449] pending state change SNK_NEGOTIATE_CAPABILITIES -> HARD_RESET_SEND @ 60 ms [rev3 POWER_NEGOTIATION]
+[ 1461.649270] Setting voltage/current limit 9000 mV 2200 mA
+[ 1461.650670] set_auto_vbus_discharge_threshold mode:3 pps_active:n vbus:9000 pps_apdo_min_volt:3300 ret:0
+[ 1568.747727] Not APDO type (source), ignoring
+[ 1568.747732] Requesting APDO 3: 9000 mV, 2200 mA
+[ 1568.748214] set_auto_vbus_discharge_threshold mode:0 pps_active:n vbus:0 pps_apdo_min_volt:3300 ret:0
+[ 1568.751824] pending state change SNK_NEGOTIATE_PPS_CAPABILITIES -> HARD_RESET_SEND @ 60 ms [rev3 POWER_NEGOTIATION]
+[ 1569.033921] Setting voltage/current limit 9000 mV 2200 mA
+[ 1569.035441] set_auto_vbus_discharge_threshold mode:3 pps_active:y vbus:9000 pps_apdo_min_volt:3300 ret:0
+[ 1569.037548] Not APDO type (source), ignoring
+[ 1569.038466] set_auto_vbus_discharge_threshold mode:3 pps_active:y vbus:9000 pps_apdo_min_volt:3300 ret:0
+[ 1569.038824] Not APDO type (source), ignoring
+[ 1569.038829] Requesting APDO 3: 9000 mV, 2200 mA
+[ 1569.039910] set_auto_vbus_discharge_threshold mode:0 pps_active:n vbus:0 pps_apdo_min_volt:3300 ret:0
+[ 1569.046183] pending state change SNK_NEGOTIATE_PPS_CAPABILITIES -> HARD_RESET_SEND @ 60 ms [rev3 POWER_NEGOTIATION]
+[ 1569.073152] Setting voltage/current limit 9000 mV 2200 mA
+[ 1569.074976] set_auto_vbus_discharge_threshold mode:3 pps_active:y vbus:9000 pps_apdo_min_volt:3300 ret:0
+[ 1569.075886] Not APDO type (source), ignoring
+[ 1569.075891] Requesting APDO 3: 9000 mV, 1700 mA
+[ 1569.076576] set_auto_vbus_discharge_threshold mode:0 pps_active:n vbus:0 pps_apdo_min_volt:3300 ret:0
+[ 1569.080288] pending state change SNK_NEGOTIATE_PPS_CAPABILITIES -> HARD_RESET_SEND @ 60 ms [rev3 POWER_NEGOTIATION]
+[ 1569.107111] Setting voltage/current limit 9000 mV 1700 mA
+[ 1569.108571] set_auto_vbus_discharge_threshold mode:3 pps_active:y vbus:9000 pps_apdo_min_volt:3300 ret:0
+[ 1570.795858] Requesting PDO 1: 9000 mV, 2200 mA
+[ 1570.796285] set_auto_vbus_discharge_threshold mode:0 pps_active:n vbus:0 pps_apdo_min_volt:3300 ret:0
+[ 1570.799841] pending state change SNK_NEGOTIATE_CAPABILITIES -> HARD_RESET_SEND @ 60 ms [rev3 POWER_NEGOTIATION]
+[ 1571.082126] Setting voltage/current limit 9000 mV 2200 mA
+[ 1571.083574] set_auto_vbus_discharge_threshold mode:3 pps_active:n vbus:9000 pps_apdo_min_volt:3300 ret:0

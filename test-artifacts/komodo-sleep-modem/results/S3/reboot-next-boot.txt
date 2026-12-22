@@ -1,0 +1,57 @@
+Dec 22 17:47:46 marcus-phone kernel: OF: reserved mem: 0x00000000da010000..0x00000000daa0ffff (10240 KiB) nomap non-reusable dss-array-reset@da010000
+Dec 22 17:47:46 marcus-phone kernel: Kernel command line: fbcon=font:TER16x32 gs_decon.stage=1 clk_ignore_unused pd_ignore_unused panic=10 mem_sleep_default=s2idle clk_ignore_unused pd_ignore_unused printk.devkmsg=on bootconfig reboot=warm gs_decon.stage=2 gs_decon.fbdev=1 gs_dsim_cmd.allow_tx=1 console=null exynos_drm.panel_name=google-km4.20a8a00a tcpci_max77759.conf_sbu=0 arm64.nomte ufs_pixel_fips140.fips_first_lba=151942 ufs_pixel_fips140.fips_last_lba=152453 ufs_pixel_fips140.fips_lu=0 ufs_pixel_fips140.use_hw_keys=true id_aa64mmfr1.vh=0  bootconfig
+Dec 22 17:47:46 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog inactive, reset disabled, irq disabled
+Dec 22 17:47:46 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog inactive, reset disabled, irq disabled
+Dec 22 17:47:46 marcus-phone systemd[1]: Using hardware watchdog /dev/watchdog0: 'S3C2410 Watchdog', version 0.
+Dec 22 17:47:46 marcus-phone systemd[1]: Watchdog running with a hardware timeout of 20s.
+Dec 22 17:47:46 marcus-phone systemd[1]: Listening on Factory Reset Management.
+Dec 22 17:47:48 marcus-phone kernel: gs201-pcie 13120000.pcie: ELBI QCH_SEL 0x577 SOFT_RESET 0xf DEVICE_TYPE 0x4
+Dec 22 17:47:48 marcus-phone kernel: aoc 154b0000.aoc: failed to register acpm aoc reset callback
+Dec 22 17:48:43 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:48:43 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:49:49 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:49:49 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:50:10 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:50:10 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:50:23 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:50:23 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:50:30 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:50:30 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:50:40 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:50:40 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:51:56 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:51:56 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:52:04 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:52:04 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:52:16 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:52:16 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:52:31 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:52:31 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:52:56 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:52:56 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:53:09 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:53:09 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:53:33 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:53:33 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:53:44 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:53:44 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:54:29 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+Dec 22 17:54:29 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+Dec 22 17:54:43 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+== cmdline
+bootconfig
+reboot=warm
+bootconfig
+== last
+marcus   tty1                          Tue Dec 22 19:57   still logged in
+reboot   system boot  7.3.0-rc6-omamo* Tue Dec 22 19:57   still running
+shutdown system down  7.3.0-rc6-omamo* Tue Dec 22 19:56 - 19:57  (00:00)
+marcus   tty1                          Tue Dec 22 17:47 - down   (02:09)
+reboot   system boot  7.3.0-rc6-omamo* Tue Dec 22 17:47 - 19:56  (02:09)
+marcus   tty1                          Tue Dec 22 17:43 - crash  (00:04)
+reboot   system boot  7.3.0-rc6-omamo* Tue Dec 22 17:43 - crash  (00:04)
+shutdown system down  7.3.0-rc6-omamo* Tue Dec 22 17:43 - 17:43  (00:00)
+== pstore
+total 0
+drwxr-x---  2 root root 0 Dec 22 19:57 .
+drwxr-xr-x 10 root root 0 Dec 22 19:57 ..

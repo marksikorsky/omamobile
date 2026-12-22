@@ -31,3 +31,7 @@ B saves about 104 mA (28 %) against A, with the modem up and data on.
 After B: Wi-Fi on, enable file removed, auto-sleep off as before, unit disabled, state finished, `systemctl reboot` (19:56 -03; the 3 min wait before it ran 54 min because the phone slept through it). After the reboot: modem inhibitor held, fp bridge with one storageproxyd, CP ONLINE, roaming LTE, ping over rmnet 3/3, 4 video nodes, GPU, AoC, idle-power, sitd and sit-data, Wi-Fi, no failed units.
 
 Files: power-inhibitor.log, power-sleep.log, k-s3.log (runner), B-data.txt (sit-data path changes), boot-2-kernel-tail.txt. Addresses redacted.
+
+## Reset reason (added)
+
+Kernel log of the reset boot from Wi-Fi off to its last line: reboot-boot-kernel.txt. Next boot: the watchdogs report "inactive, reset disabled"; the command line has only `reboot=warm` and `bootconfig` (the bootloader's reason is in bootconfig, which the journal does not keep for an earlier boot); `last -x` marks that boot "crash"; /sys/fs/pstore is empty. No reset reason is recorded anywhere on the phone for it. See reboot-next-boot.txt.

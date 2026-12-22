@@ -1,0 +1,52 @@
+[ 1321.700706] ln8411 7-006e: not starting: inhibited
+[ 1331.940771] ln8411 7-006e: not starting: inhibited
+[ 1342.180619] ln8411 7-006e: not starting: inhibited
+[ 1346.206618] ln8411 7-006e: starting at 4218 mV, cc_max 3000 mA
+[ 1346.497893] ln8411 7-006e: no APDO for 4:1 (-95), trying 2:1
+[ 1346.535637] ln8411 7-006e: request 8940000 uV 1700000 uA (was 8940000 uV 2200000 uA)
+[ 1347.623162] ln8411 7-006e: idle -> check-active: ratio 2:1, adapter 8940 mV 1700 mA, iin_cc 1500 mA, cc_max 3000 mA
+[ 1347.623774] ln8411 7-006e: not switching: SYS_STS 0xc2 SAFETY_STS 0x00
+[ 1347.623818] ln8411 7-006e: stop (the pump is not switching)
+[ 1348.295506] ln8411 7-006e: check-active -> idle: ratio 2:1, adapter 8940 mV 1700 mA, iin_cc 1500 mA, cc_max 3000 mA
+[ 1348.580924] ln8411 7-006e: not starting: waiting to retry
+[ 1350.610262] ln8411 7-006e: not starting: inhibited
+[ 1350.617894] ln8411 7-006e: not starting: inhibited
+[ 1360.868835] ln8411 7-006e: not starting: inhibited
+[ 1371.108826] ln8411 7-006e: not starting: inhibited
+[ 1381.348639] ln8411 7-006e: not starting: inhibited
+[ 1391.592726] ln8411 7-006e: not starting: inhibited
+[ 1401.829141] ln8411 7-006e: not starting: inhibited
+[ 1412.068799] ln8411 7-006e: not starting: inhibited
+[ 1422.308833] ln8411 7-006e: not starting: inhibited
+[ 1432.548764] ln8411 7-006e: not starting: inhibited
+[ 1442.788811] ln8411 7-006e: not starting: inhibited
+[ 1453.032885] ln8411 7-006e: not starting: inhibited
+[ 1459.540493] ln8411 7-006e: starting at 4241 mV, cc_max 3000 mA
+[ 1459.833111] ln8411 7-006e: no APDO for 4:1 (-95), trying 2:1
+[ 1459.868676] ln8411 7-006e: request 9000000 uV 1700000 uA (was 9000000 uV 2200000 uA)
+[ 1460.971046] ln8411 7-006e: idle -> check-active: ratio 2:1, adapter 9000 mV 1700 mA, iin_cc 1500 mA, cc_max 3000 mA
+[ 1460.974295] ln8411 7-006e: not switching: SYS_STS 0xc2 SAFETY_STS 0x00
+[ 1460.974323] ln8411 7-006e: stop (the pump is not switching)
+[ 1461.655363] ln8411 7-006e: check-active -> idle: ratio 2:1, adapter 9000 mV 1700 mA, iin_cc 1500 mA, cc_max 3000 mA
+[ 1461.662766] ln8411 7-006e: not starting: inhibited
+[ 1471.716831] ln8411 7-006e: not starting: inhibited
+[ 1481.956676] ln8411 7-006e: not starting: inhibited
+[ 1492.196689] ln8411 7-006e: not starting: inhibited
+[ 1502.436806] ln8411 7-006e: not starting: inhibited
+[ 1512.676784] ln8411 7-006e: not starting: inhibited
+[ 1520.977195] ln8411 7-006e: device ID 0xa0, revision 3
+[ 1523.357563] ln8411 7-006e: not starting: inhibited
+[ 1533.416780] ln8411 7-006e: not starting: inhibited
+[ 1543.652746] ln8411 7-006e: not starting: inhibited
+[ 1548.369302] ln8411 7-006e: not starting: battery voltage
+[ 1558.500820] ln8411 7-006e: not starting: battery voltage
+[ 1568.746572] ln8411 7-006e: starting at 4248 mV, cc_max 3000 mA
+[ 1569.038761] ln8411 7-006e: no APDO for 4:1 (-95), trying 2:1
+[ 1569.075840] ln8411 7-006e: request 9000000 uV 1700000 uA (was 9000000 uV 2200000 uA)
+[ 1570.151012] ln8411 7-006e: idle -> check-active: ratio 2:1, adapter 9000 mV 1700 mA, iin_cc 1500 mA, cc_max 3000 mA
+[ 1570.407275] ln8411 7-006e: not switching: SYS_STS 0xc2 SAFETY_STS 0x00
+[ 1570.407330] ln8411 7-006e: stop (the pump is not switching)
+[ 1571.092193] ln8411 7-006e: check-active -> idle: ratio 2:1, adapter 9000 mV 1700 mA, iin_cc 1500 mA, cc_max 3000 mA
+[ 1571.364731] ln8411 7-006e: not starting: waiting to retry
+[ 1581.540789] ln8411 7-006e: not starting: waiting to retry
+[ 1591.477724] ln8411 7-006e: not starting: inhibited
