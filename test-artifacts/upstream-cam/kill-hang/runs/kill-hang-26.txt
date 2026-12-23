@@ -1,0 +1,27 @@
+20:21:02.778 run 26 unit k-khu26 started
+20:21:04.428 LoCH seen=2
+20:21:04.479 KILL sent to k-khu26 (pid 13257)
+20:21:05.309 systemctl stop rc=0
+20:21:05.320 pid gone at step 1
+[  272.285088] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  272.286703] gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x1, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+[  272.288238] gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+[  273.082579] gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000000/0x00000000 FRM_CNT 0x000
+[  273.129064] gs201-csis 1c040000.csis: LoCH 0 at stop: frame 2, done frame 2, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+[  273.129104] gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000003 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 6 link interrupts
+[  273.131064] gs201-csis 1c040000.csis: stopped: FS 3 FE 3 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  273.131080] gs201-csis 1c040000.csis: link FS by VC: b0 x3
+[  273.131087] gs201-csis 1c040000.csis: link FE by VC: b0 x3
+[  273.131094] gs201-csis 1c040000.csis: WDMA FS by channel: b0 x3
+[  273.131101] gs201-csis 1c040000.csis: WDMA FE by channel: b0 x3
+[  273.220692] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x0c000ff0, 5120 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  273.221371] gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x1, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+[  273.222918] gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+[  274.046768] gs201-csis 1c040000.csis: link 0 on: 4080x3072 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000008/0x00000000 FRM_CNT 0x000
+[  274.100666] gs201-csis 1c040000.csis: LoCH 0 at stop: frame 2, done frame 2, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+[  274.100723] gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000003 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 6 link interrupts
+[  274.102080] gs201-csis 1c040000.csis: stopped: FS 3 FE 3 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+[  274.102105] gs201-csis 1c040000.csis: link FS by VC: b0 x3
+[  274.102115] gs201-csis 1c040000.csis: link FE by VC: b0 x3
+[  274.102126] gs201-csis 1c040000.csis: WDMA FS by channel: b0 x3
+[  274.102135] gs201-csis 1c040000.csis: WDMA FE by channel: b0 x3
