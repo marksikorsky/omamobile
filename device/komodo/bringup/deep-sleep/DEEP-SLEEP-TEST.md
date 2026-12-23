@@ -31,6 +31,30 @@ Not changed: the PMU sequences, the domain cycle, the display save/restore
 (`keep_display`), the S5400 pin restore at syscore. These are #8's,
 unchanged.
 
+## Results so far (12-22, audit thread)
+
+D0–D4 passed: one real SYS_SLEEP of 30.4 s with the modem online, data ok
+after it. Stop: after the deep sleep every ACPM TMU zone (big, mid, little,
+gpu) read 10 C for good, so throttling was blind until a reboot. Fixed in
+the module (below); D3 and D4 run again before D5. deep-run.sh fixes from
+that run are in (false PASS on a double cp2ap line, a refusal before the
+module counted as a pass).
+
+## The TMU across deep sleep
+
+The mainline gs101-acpm-tmu driver has no PM callbacks; Google's gs_tmu_v3
+turns each sensor off and sends AP_SUSPEND before every suspend, and sends
+AP_RESUME and turns each sensor on after it. The module now does that, only
+around a deep sleep, from a device of its own (`zuma-sleep-tmu`):
+- no ACPM TMU handle at load = the module refuses to load;
+- the TMU not suspended = deep sleep refused;
+- after the wake it reads all sensors; if big or gpu reads 10 C or less it
+  sends INIT again (as the driver's probe) and turns the sensors on;
+- status line `tmu: suspends N resumes N errors N (last E) reinits N, after
+  the last wake B M L G C`, and a `zuma-sleep: TMU back, ...` kernel line;
+- deep-run.sh stops a run when the TMU has errors or any of the four reads
+  10 C or less, and k-therm.sh stays on for every run.
+
 ## Pieces
 
 | file | where on the phone |
@@ -51,7 +75,7 @@ or a wedged shell comes back by itself.
 
 - Cable OUT for D3 onwards (the hook refuses deep sleep with USB attached;
   #8 too). On the cable nothing changes: s2idle.
-- Screen off (`hyprctl dispatch dpms off`) before each run: the display save
+- Screen off (`hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })'`) before each run: the display save
   wants the controller idle with one window.
 - Run `deep-run.sh` detached: `systemd-run --unit=k-deep /var/lib/k-deep/deep-run.sh ...`.
   Wi-Fi is unbound during each cycle, so SSH drops; it comes back between
@@ -95,12 +119,14 @@ Cable out, screen off, then
 `systemd-run --unit=k-deep /var/lib/k-deep/deep-run.sh core 3`.
 Each `echo mem` returns an error (the abort is the point); pass = log says
 `PASS 3/3`: module ready after each, modem ONLINE, ping over rmnet, and the
-screen comes back on with `dpms on` (check it shows a picture).
+screen comes back on with `hl.dsp.dpms({ action = "enable" })` (check it shows a picture).
 
 ## D4: one real deep sleep, RTC 30 s
 
-`deep-run.sh rtc 1 30`. Pass: dmesg `zuma-sleep: the SoC slept`, modem
-ONLINE, data ok, screen fine after `dpms on`, Wi-Fi back.
+`deep-run.sh rtc 1 30`. Also: the thermal zones stay live after it (k-therm.log
+moves, not 10000 flat), and `tmu:` shows `errors 0`; `reinits 1` means
+AP_RESUME alone was not enough and INIT brought it back: say so in the result. Pass: dmesg `zuma-sleep: the SoC slept`, modem
+ONLINE, data ok, screen fine after dpms enable, Wi-Fi back.
 "the SoC stayed up" = firmware refused (not a failure, but no saving): send
 the log.
 

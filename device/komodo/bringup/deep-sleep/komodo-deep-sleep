@@ -47,7 +47,7 @@ pre() {
 post() {
   echo s2idle >/sys/power/mem_sleep 2>/dev/null
   if [[ -e $RUN/deep ]]; then
-    log "$(grep -E '^(suspends|last: wake-up|cp2|deep)' $D/status 2>/dev/null | tr '\n' ';')"
+    log "$(grep -E '^(suspends|last: wake-up|cp2|deep|tmu)' $D/status 2>/dev/null | tr '\n' ';')"
   fi
   if [[ -e $RUN/wifi && ! -e $W/$WIFI ]]; then echo $WIFI >$W/bind || log "Wi-Fi rebind failed"; fi
   [[ -e $RUN/bt ]] && rfkill unblock bluetooth

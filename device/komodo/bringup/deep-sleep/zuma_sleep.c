@@ -17,6 +17,7 @@
 #include <linux/cpuhotplug.h>
 #include <linux/cpumask.h>
 #include <linux/debugfs.h>
+#include <linux/firmware/samsung/exynos-acpm-protocol.h>
 #include <linux/delay.h>
 #include <linux/io.h>
 #include <linux/module.h>
@@ -905,6 +906,142 @@ static bool komodo_camera_idle(void)
 	return true;
 }
 
+/*
+ * The ACPM TMU loses its sensors in SYS_SLEEP: after a deep sleep every
+ * gs101-acpm-tmu zone read 10 C for good (D4, 12-22), and the firmware's own
+ * hardware trips go with them. Do what Google's gs_tmu_v3 does around every
+ * suspend, here only around a deep one: each sensor off, then AP_SUSPEND;
+ * after it AP_RESUME, then each sensor on. A device of our own gives us the
+ * suspend and resume phases; the mainline TMU driver has no PM callbacks.
+ */
+#define ZUMA_TMU_CHAN		9
+#define ZUMA_TMU_SENSORS	7
+static struct platform_device *zuma_tmu_pdev;
+static struct acpm_handle *zuma_tmu;
+static bool zuma_tmu_down;
+static struct {
+	unsigned int suspends, resumes, errors, reinits;
+	int last_err, temp[ZUMA_TMU_SENSORS];
+} zuma_tmu_stats;
+
+static void zuma_tmu_err(int ret)
+{
+	if (ret) {
+		zuma_tmu_stats.errors++;
+		zuma_tmu_stats.last_err = ret;
+	}
+}
+
+static int zuma_tmu_suspend(struct device *dev)
+{
+	unsigned int i;
+
+	if (!zuma_tmu || !enable || pm_suspend_target_state != PM_SUSPEND_MEM)
+		return 0;
+	for (i = 0; i < ZUMA_TMU_SENSORS; i++)
+		zuma_tmu_err(zuma_tmu->ops->tmu.tz_control(zuma_tmu, ZUMA_TMU_CHAN, i, false));
+	zuma_tmu_err(zuma_tmu->ops->tmu.suspend(zuma_tmu, ZUMA_TMU_CHAN));
+	zuma_tmu_down = true;
+	zuma_tmu_stats.suspends++;
+	return 0;
+}
+
+static void zuma_tmu_read(void)
+{
+	unsigned int i;
+
+	for (i = 0; i < ZUMA_TMU_SENSORS; i++)
+		if (zuma_tmu->ops->tmu.read_temp(zuma_tmu, ZUMA_TMU_CHAN, i,
+						 &zuma_tmu_stats.temp[i]))
+			zuma_tmu_stats.temp[i] = -1;
+}
+
+static int zuma_tmu_resume(struct device *dev)
+{
+	unsigned int i;
+
+	if (!zuma_tmu_down)
+		return 0;
+	zuma_tmu_down = false;
+	zuma_tmu_err(zuma_tmu->ops->tmu.resume(zuma_tmu, ZUMA_TMU_CHAN));
+	for (i = 0; i < ZUMA_TMU_SENSORS; i++)
+		zuma_tmu_err(zuma_tmu->ops->tmu.tz_control(zuma_tmu, ZUMA_TMU_CHAN, i, true));
+	zuma_tmu_read();
+	/* 10 C flat is the dead reading seen on D4: try the probe's INIT too. */
+	if (zuma_tmu_stats.temp[0] <= 10 || zuma_tmu_stats.temp[3] <= 10) {
+		zuma_tmu_stats.reinits++;
+		zuma_tmu_err(zuma_tmu->ops->tmu.init(zuma_tmu, ZUMA_TMU_CHAN));
+		for (i = 0; i < ZUMA_TMU_SENSORS; i++)
+			zuma_tmu_err(zuma_tmu->ops->tmu.tz_control(zuma_tmu, ZUMA_TMU_CHAN, i, true));
+		msleep(20);
+		zuma_tmu_read();
+	}
+	zuma_tmu_stats.resumes++;
+	pr_info("zuma-sleep: TMU back, %d %d %d %d C (big mid little gpu), %u errors\n",
+		zuma_tmu_stats.temp[0], zuma_tmu_stats.temp[1],
+		zuma_tmu_stats.temp[2], zuma_tmu_stats.temp[3],
+		zuma_tmu_stats.errors);
+	return 0;
+}
+
+static DEFINE_SIMPLE_DEV_PM_OPS(zuma_tmu_pm, zuma_tmu_suspend, zuma_tmu_resume);
+
+static int zuma_tmu_probe(struct platform_device *pdev)
+{
+	struct device_node *np, *acpm;
+
+	np = of_find_compatible_node(NULL, NULL, "google,zumapro-acpm-tmu");
+	if (!np)
+		np = of_find_compatible_node(NULL, NULL, "google,zuma-acpm-tmu");
+	if (!np)
+		return -ENODEV;
+	acpm = of_get_parent(np);
+	of_node_put(np);
+	zuma_tmu = devm_acpm_get_by_node(&pdev->dev, acpm);
+	of_node_put(acpm);
+	if (IS_ERR(zuma_tmu)) {
+		int ret = PTR_ERR(zuma_tmu);
+
+		zuma_tmu = NULL;
+		return ret;
+	}
+	return 0;
+}
+
+static struct platform_driver zuma_tmu_driver = {
+	.probe = zuma_tmu_probe,
+	.driver = {
+		.name = "zuma-sleep-tmu",
+		.pm = pm_sleep_ptr(&zuma_tmu_pm),
+	},
+};
+
+static int zuma_tmu_register(void)
+{
+	int ret = platform_driver_register(&zuma_tmu_driver);
+
+	if (ret)
+		return ret;
+	zuma_tmu_pdev = platform_device_register_simple("zuma-sleep-tmu", -1, NULL, 0);
+	if (IS_ERR(zuma_tmu_pdev)) {
+		platform_driver_unregister(&zuma_tmu_driver);
+		return PTR_ERR(zuma_tmu_pdev);
+	}
+	/* Deep sleep without the TMU coming back is not allowed. */
+	if (!zuma_tmu) {
+		platform_device_unregister(zuma_tmu_pdev);
+		platform_driver_unregister(&zuma_tmu_driver);
+		return -ENODEV;
+	}
+	return 0;
+}
+
+static void zuma_tmu_unregister(void)
+{
+	platform_device_unregister(zuma_tmu_pdev);
+	platform_driver_unregister(&zuma_tmu_driver);
+}
+
 static int zuma_sleep_suspend(void *data)
 {
 	unsigned int cpu = smp_processor_id();
@@ -919,6 +1056,10 @@ static int zuma_sleep_suspend(void *data)
 	}
 	if (!enable)
 		return keep_display ? -EBUSY : 0;
+	if (!zuma_tmu_down) {
+		pr_info("zuma-sleep: refusing deep sleep, the TMU was not suspended\n");
+		return -EBUSY;
+	}
 	/* Every #8 deep cycle ran with the Wi-Fi port unbound; the hook does it. */
 	if (komodo_wifi && READ_ONCE(komodo_wifi->driver)) {
 		pr_info("zuma-sleep: refusing deep sleep with the Wi-Fi port bound\n");
@@ -1315,6 +1456,11 @@ static int zuma_status_show(struct seq_file *m, void *unused)
 		   zuma_flexpmu(FLEXPMU_MIF_COUNT_SLEEP, 1),
 		   flexpmu ? "found" : "missing");
 	seq_printf(m, "restored interfaces: %#x\n", zuma_stats.s2mpu_mask);
+	seq_printf(m, "tmu: suspends %u resumes %u errors %u (last %d) reinits %u, after the last wake %d %d %d %d C\n",
+		   zuma_tmu_stats.suspends, zuma_tmu_stats.resumes,
+		   zuma_tmu_stats.errors, zuma_tmu_stats.last_err,
+		   zuma_tmu_stats.reinits, zuma_tmu_stats.temp[0], zuma_tmu_stats.temp[1],
+		   zuma_tmu_stats.temp[2], zuma_tmu_stats.temp[3]);
 	if (cp_trial)
 		km_cp_report(m);
 	seq_printf(m, "now: wake-up enables %#x %#x, status %#x %#x, EINT masks %#x %#x %#x\n",
@@ -1564,10 +1710,18 @@ static int __init zuma_sleep_init(void)
 			pr_warn("zuma-sleep: no firmware debug buffer, every resume counts as an early wake-up\n");
 	}
 
+	ret = zuma_tmu_register();
+	if (ret) {
+		pr_err("zuma-sleep: no ACPM TMU handle: %d\n", ret);
+		goto err_unmap;
+	}
+
 	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/zuma-sleep:online",
 				zuma_cpu_online, zuma_cpu_offline);
-	if (ret < 0)
+	if (ret < 0) {
+		zuma_tmu_unregister();
 		goto err_unmap;
+	}
 	zuma_cpuhp = ret;
 
 	/* A VT switch would restart scanout between DPMS off and syscore. */
@@ -1603,6 +1757,7 @@ static void __exit zuma_sleep_exit(void)
 	cancel_delayed_work_sync(&zuma_deadman_work);
 	cancel_delayed_work_sync(&zuma_watch_work);
 	unregister_syscore(&zuma_sleep_syscore);
+	zuma_tmu_unregister();
 	if (keep_display)
 		pm_set_vt_switch(1);
 	cpuhp_remove_state_nocalls(zuma_cpuhp);

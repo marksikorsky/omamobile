@@ -33,19 +33,31 @@ for ((c = 1; c <= n; c++)); do
   why=$($HOOK why); [[ $why == deep ]] || fail "cycle $c: $why"
   $HOOK pre
   [[ $(cat /sys/power/mem_sleep) == *"[deep]"* ]] || fail "cycle $c: hook chose s2idle"
-  cp2=$(awk '/cp2ap/ {s=0; for(i=2;i<=9;i++) s+=$i; print s}' /proc/interrupts)
+  cp2=$(awk '/cp2ap_wakeup/ {for(i=2;i<=9;i++) s+=$i} END {print s+0}' /proc/interrupts)
   [[ $mode == rtc ]] && rtcwake -m no -s "$secs" >/dev/null
+  n0=$(awk '/^suspends/ {print $2+0}' $D/status)
   t0=$(date +%s.%N)
   echo mem >/sys/power/state; rc=$?
   t1=$(date +%s.%N)
   echo 1 >$D/alive 2>/dev/null
   $HOOK post
-  cp2b=$(awk '/cp2ap/ {s=0; for(i=2;i<=9;i++) s+=$i; print s}' /proc/interrupts)
+  cp2b=$(awk '/cp2ap_wakeup/ {for(i=2;i<=9;i++) s+=$i} END {print s+0}' /proc/interrupts)
   echo 0 >/sys/class/rtc/rtc0/wakealarm
   say "cycle $c: state rc=$rc, $(awk -v a="$t0" -v b="$t1" 'BEGIN{printf "%.1f", b-a}') s, cp2ap +$((cp2b - cp2))"
-  grep -E "^(suspends|last: wake|cp2|deep)" $D/status | sed 's/^/    /'
+  grep -E "^(suspends|last: wake|cp2|deep|tmu)" $D/status | sed 's/^/    /'
   dmesg | grep "zuma-sleep" | tail -3 | sed 's/^/    /'
+  n1=$(awk '/^suspends/ {print $2+0}' $D/status)
+  if [[ $n1 == "$n0" ]]; then
+    say "cycle $c: refused before the module: $(cat /sys/power/suspend_stats/last_failed_dev) $(cat /sys/power/suspend_stats/last_failed_step) $(cat /sys/power/suspend_stats/last_failed_errno)"
+    refused=$((${refused:-0} + 1)); ((refused > 5)) && fail "cycle $c: refused 6 times"
+    c=$((c - 1)); sleep 8; continue
+  fi
   grep -qx "deep: ready" $D/status || fail "cycle $c: module latched an error"
+  # The ACPM TMU must come back: errors 0 and every sensor above 10 C.
+  read -r terr ta tb tc td < <(awk '/^tmu:/ {print $7, $(NF-4), $(NF-3), $(NF-2), $(NF-1)}' $D/status)
+  [[ ${terr:-x} == 0 ]] && ((ta > 10 && tb > 10 && tc > 10 && td > 10)) ||
+    fail "cycle $c: TMU not back ($(grep '^tmu:' $D/status))"
+  say "cycle $c: TMU back, $ta $tb $tc $td C"
   [[ $(cat /sys/devices/platform/cpif/modem_state) == ONLINE ]] || fail "cycle $c: modem $(cat /sys/devices/platform/cpif/modem_state)"
   data_ok || fail "cycle $c: data dead after the wake"
   say "cycle $c: modem ONLINE, data ok"
