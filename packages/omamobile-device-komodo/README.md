@@ -61,9 +61,14 @@ and gives the active seat access. It only takes effect when the kernel
 registers that device. The board description and the `cs40l26.wmfw` DSP
 firmware are separate prerequisites.
 
-The driver loads at boot (the motor was checked through feedbackd on the
-phone, 2026-12-21). The module option caps each hardware effect at 100 ms
-in case the stop event is lost.
+`omamobile-komodo-haptics.service` loads the driver behind a hang marker,
+as on the other Pixels (the driver is blacklisted otherwise): a boot that
+hangs in the probe leaves `/var/lib/omamobile/komodo-haptics-started`, and
+later boots keep haptics off until `omamobile-komodo-haptics-start --retry`.
+The motor was checked through feedbackd on the phone (2026-12-21, with the
+driver loading straight at boot; the marker path has not run on the phone
+yet). The module option caps each hardware effect at 100 ms in case the
+stop event is lost.
 
 ## NFC
 

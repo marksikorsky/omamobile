@@ -28,6 +28,10 @@ package() {
     "$pkgdir/usr/bin/omamobile-komodo-gpu-start"
   install -Dm644 "$startdir/systemd/omamobile-komodo-gpu.service" \
     "$pkgdir/usr/lib/systemd/system/omamobile-komodo-gpu.service"
+  install -Dm755 "$startdir/bin/omamobile-komodo-haptics-start" \
+    "$pkgdir/usr/bin/omamobile-komodo-haptics-start"
+  install -Dm644 "$startdir/systemd/omamobile-komodo-haptics.service" \
+    "$pkgdir/usr/lib/systemd/system/omamobile-komodo-haptics.service"
   install -Dm755 "$startdir/bin/omamobile-komodo-idle-power" \
     "$pkgdir/usr/bin/omamobile-komodo-idle-power"
   install -Dm644 "$startdir/systemd/omamobile-komodo-idle-power.service" \
@@ -102,6 +106,8 @@ package() {
     "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-root-ready.service"
   ln -s ../omamobile-komodo-gpu.service \
     "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-gpu.service"
+  ln -s ../omamobile-komodo-haptics.service \
+    "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-haptics.service"
   ln -s ../omamobile-komodo-idle-power.service \
     "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-idle-power.service"
   ln -s ../omamobile-aoc.service \

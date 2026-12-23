@@ -20,7 +20,7 @@ else
   printf 'skip - full-repository descriptor, overlay, and DTBO-source checks (standalone package build)\n'
 fi
 
-bash -n PKGBUILD bin/omamobile-komodo-root-ready bin/omamobile-komodo-gpu-start bin/omamobile-komodo-idle-power vendor/systemd/system-sleep/omamobile-komodo-nfc test/nfc-sleep || fail "package scripts parse"
+bash -n PKGBUILD bin/omamobile-komodo-root-ready bin/omamobile-komodo-gpu-start bin/omamobile-komodo-haptics-start bin/omamobile-komodo-idle-power vendor/systemd/system-sleep/omamobile-komodo-nfc test/nfc-sleep || fail "package scripts parse"
 grep -q '^check()' PKGBUILD || fail "PKGBUILD runs this test"
 pass "package scripts parse and PKGBUILD enables the check"
 
@@ -36,10 +36,12 @@ for path in \
   usr/share/omamobile/device.conf \
   usr/bin/omamobile-komodo-root-ready \
   usr/bin/omamobile-komodo-gpu-start \
+  usr/bin/omamobile-komodo-haptics-start \
   usr/bin/omamobile-komodo-idle-power \
   usr/lib/systemd/system/omamobile-komodo-idle-power.service \
   usr/lib/systemd/system/omamobile-komodo-root-ready.service \
   usr/lib/systemd/system/omamobile-komodo-gpu.service \
+  usr/lib/systemd/system/omamobile-komodo-haptics.service \
   usr/lib/modprobe.d/omamobile-komodo-gpu.conf \
   usr/lib/modprobe.d/omamobile-komodo-clk-acpm.conf \
   usr/lib/modprobe.d/komodo-audio.conf \
@@ -71,6 +73,7 @@ for path in \
   usr/lib/systemd/system-sleep/omamobile-komodo-nfc \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-root-ready.service \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-gpu.service \
+  usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-haptics.service \
   usr/lib/systemd/network/20-usb-gadget.network \
   usr/lib/NetworkManager/conf.d/10-omamobile-usb.conf \
   usr/lib/udev/rules.d/10-omamobile-storage.rules \
@@ -92,7 +95,8 @@ if command -v udevadm >/dev/null && udevadm --help | grep -c '  verify ' >/dev/n
   udevadm verify "$feedback_rule" || fail "udev accepts the haptics rule"
 fi
 haptics_conf="$tmp/pkg/usr/lib/modprobe.d/omamobile-komodo-haptics.conf"
-! grep -q '^blacklist cs40l26_vibra' "$haptics_conf" || fail "CS40L26 loads at boot"
+grep -qx 'blacklist cs40l26_vibra' "$haptics_conf" || fail "CS40L26 loads only behind the hang marker"
+test/haptics-start || fail "test/haptics-start"
 grep -Fxq 'options cs40l26_vibra max_buzz_ms=100' "$haptics_conf" || fail "each haptic effect is bounded"
 pass "CS40L26 haptics load at boot, bounded, with a dedicated feedbackd rule"
 
@@ -163,6 +167,8 @@ pass "idle power stops black frames only when supported and enabled"
 
 [[ -x $tmp/pkg/usr/lib/systemd/system-sleep/omamobile-komodo-nfc ]] || fail "the NFC sleep hook is executable"
 test/nfc-sleep
+test/modem-up || fail "test/modem-up"
+bash -n bin/omamobile-komodo-modem-up test/modem-up || fail "the modem start parses"
 
 # --- the speaker calibration: installed, not enabled, after the AoC; WirePlumber waits for it ---
 bash -n bin/omamobile-komodo-speaker-cal bin/omamobile-komodo-speaker-cal-wait test/speaker-cal test/speaker-cal-wait || fail "the speaker calibration scripts parse"
