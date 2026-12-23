@@ -1,0 +1,36 @@
+Available cameras:
+1: Internal back camera (/base/soc/usi@108c00c0/i2c@108c0000/camera@3d)
+2: Internal back camera (/base/soc/usi@108900c0/i2c@10890000/camera@1a)
+3: Internal back camera (/base/soc/usi@108800c0/i2c@10880000/camera@33)
+4: Internal front camera (/base/soc/usi@108a00c0/i2c@108a0000/camera@1a)
+=== cam 1
+[0:28:32.170866499] [27054]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/s5kgnk.yaml
+[0:28:32.180205759] [27054]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858-i2c@10890000-camera@1a.yaml
+[0:28:32.188241390] [27054]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858-i2c@10880000-camera@33.yaml
+[0:28:32.188955193] [27054]  WARN CameraSensor camera_sensor_legacy.cpp:617 'imx858 2-001a': Rotation control not available, default to 0 degrees
+[0:28:32.195781431] [27054]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858.yaml
+[0:28:32.244151095] [27054] ERROR DmaBufAllocator dma_buf_allocator.cpp:173 dma-heap allocation failure for frame-1
+[0:28:32.244192110] [27054] ERROR DmaBufAllocator dma_buf_allocator.cpp:231 Unable to create buffer
+[0:28:32.245595588] [27053] ERROR Allocator framebuffer_allocator.cpp:97 Stream is not part of /base/soc/usi@108c00c0/i2c@108c0000/camera@3d active configuration
+=== cam 2
+[0:28:32.344838865] [27066]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/s5kgnk.yaml
+[0:28:32.350674331] [27066]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858-i2c@10890000-camera@1a.yaml
+[0:28:32.355298246] [27066]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858-i2c@10880000-camera@33.yaml
+[0:28:32.355784762] [27066]  WARN CameraSensor camera_sensor_legacy.cpp:617 'imx858 2-001a': Rotation control not available, default to 0 degrees
+[0:28:32.359873539] [27066]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858.yaml
+[0:28:32.434559864] [27073]  INFO eGL egl.cpp:415 EGL: EGL_EXTENSIONS: EGL_ANDROID_blob_cache EGL_ANDROID_native_fence_sync EGL_EXT_config_select_group EGL_EXT_create_context_robustness EGL_EXT_image_
+=== cam 3
+[0:28:33.168625296] [27108]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/s5kgnk.yaml
+[0:28:33.174312288] [27108]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858-i2c@10890000-camera@1a.yaml
+[0:28:33.178892219] [27108]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858-i2c@10880000-camera@33.yaml
+[0:28:33.179316888] [27108]  WARN CameraSensor camera_sensor_legacy.cpp:617 'imx858 2-001a': Rotation control not available, default to 0 degrees
+[0:28:33.183387477] [27108]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858.yaml
+[0:28:33.265200647] [27114]  INFO eGL egl.cpp:415 EGL: EGL_EXTENSIONS: EGL_ANDROID_blob_cache EGL_ANDROID_native_fence_sync EGL_EXT_config_select_group EGL_EXT_create_context_robustness EGL_EXT_image_
+=== cam 4
+[0:28:33.984685728] [27125]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/s5kgnk.yaml
+[0:28:33.993441835] [27125]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858-i2c@10890000-camera@1a.yaml
+[0:28:34.001127908] [27125]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858-i2c@10880000-camera@33.yaml
+[0:28:34.001829871] [27125]  WARN CameraSensor camera_sensor_legacy.cpp:617 'imx858 2-001a': Rotation control not available, default to 0 degrees
+[0:28:34.008623843] [27125]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/simple/imx858.yaml
+[0:28:34.091146746] [27131]  INFO eGL egl.cpp:415 EGL: EGL_EXTENSIONS: EGL_ANDROID_blob_cache EGL_ANDROID_native_fence_sync EGL_EXT_config_select_group EGL_EXT_create_context_robustness EGL_EXT_image_
+17:17:59 bat=355 i=745312 cap=85 big-thermal=460 mid-thermal=480 little-thermal=460 gpu-thermal=440 max77779-battery=355

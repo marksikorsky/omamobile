@@ -1,0 +1,321 @@
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO applying Omarchy theme colors mode=Dark
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO gyroscope has_gyro=true
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO accelerometer claimed
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(4s)
+2026-12-23T17:20:35-03:00 marcus-phone libcamera[29121]:  WARN CameraSensor camera_sensor_legacy.cpp:617 'imx858 2-001a': Rotation control not available, default to 0 degrees
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO camera controls camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" caps=Caps { ev: Some((-2.0, 2.0)), exposure_time: Some((6, 41558)), gain: Some((1.0, 16.0
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO camera controls camera="/base/soc/usi@108900c0/i2c@10890000/camera@1a" caps=Caps { ev: Some((-2.0, 2.0)), exposure_time: Some((8, 33247)), gain: Some((1.0, 16.0
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO camera controls camera="/base/soc/usi@108800c0/i2c@10880000/camera@33" caps=Caps { ev: Some((-2.0, 2.0)), exposure_time: Some((8, 33247)), gain: Some((1.0, 16.0
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO camera controls camera="/base/soc/usi@108a00c0/i2c@108a0000/camera@1a" caps=Caps { ev: Some((-2.0, 2.0)), exposure_time: Some((8, 33247)), gain: Some((1.0, 16.0
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO cameras found count=4
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO lens table path=/home/marcus/.config/omacam/lenses.toml
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO cameras count=4
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=1 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=2032x1536 buffers=4 raw=false status=Adjusted 
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=1 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(60.01320290463902)
+2026-12-23T17:20:35-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=1 count=4 asked=4 frame_bytes=12582912 total_mib="48.0"
+2026-12-23T17:20:36-03:00 marcus-phone omacam[29121]:  INFO stream started generation=1 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=2024x1536 stride=8192 ms=905
+2026-12-23T17:20:39-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.0" switch_ms=933 switching=false capturing=false luma="11" exposure_us=33284 gain=16.0
+2026-12-23T17:20:39-03:00 marcus-phone omacam[29121]:  INFO script step=Shot("/var/lib/k-cam/run1/p1x.png")
+2026-12-23T17:20:39-03:00 marcus-phone omacam[29121]:  INFO window saved path=/var/lib/k-cam/run1/p1x.png
+2026-12-23T17:20:39-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="25.1" switch_ms=933 switching=false capturing=false luma="11" exposure_us=33284 gain=16.0
+2026-12-23T17:20:39-03:00 marcus-phone omacam[29121]:  INFO script step=Zoom(0.5)
+2026-12-23T17:20:39-03:00 marcus-phone omacam[29121]:  INFO state lens=Ultra wide zoom=0.5 size=2024x1536 fps="25.1" switch_ms=933 switching=true capturing=false luma="11" exposure_us=33284 gain=16.0
+2026-12-23T17:20:39-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(3s)
+2026-12-23T17:20:39-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=2 camera="/base/soc/usi@108900c0/i2c@10890000/camera@1a" purpose=Preview asked=2016x1512 buffers=4 raw=false status=Adjusted 
+2026-12-23T17:20:39-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=2 camera="/base/soc/usi@108900c0/i2c@10890000/camera@1a" max_fps=Some(60.222824450466724)
+2026-12-23T17:20:39-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=2 count=4 asked=4 frame_bytes=12386304 total_mib="47.2"
+2026-12-23T17:20:40-03:00 marcus-phone omacam[29121]:  INFO stream started generation=2 camera="/base/soc/usi@108900c0/i2c@10890000/camera@1a" size=2008x1512 stride=8192 ms=265
+2026-12-23T17:20:42-03:00 marcus-phone omacam[29121]:  INFO state lens=Ultra wide zoom=0.5 size=2008x1512 fps="29.6" switch_ms=381 switching=false capturing=false luma="15" exposure_us=33285 gain=16.0
+2026-12-23T17:20:42-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:20:42-03:00 marcus-phone omacam[29121]:  INFO state lens=Ultra wide zoom=0.5 size=2008x1512 fps="29.6" switch_ms=381 switching=true capturing=true luma="15" exposure_us=33285 gain=16.0
+2026-12-23T17:20:42-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(4s)
+2026-12-23T17:20:42-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=3 camera="/base/soc/usi@108900c0/i2c@10890000/camera@1a" purpose=Still asked=4032x3024 buffers=2 raw=false status=Adjusted co
+2026-12-23T17:20:42-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=3 camera="/base/soc/usi@108900c0/i2c@10890000/camera@1a" max_fps=Some(30.023718737802863)
+2026-12-23T17:20:42-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=3 count=2 asked=2 frame_bytes=48771072 total_mib="93.0"
+2026-12-23T17:20:43-03:00 marcus-phone omacam[29121]:  INFO stream started generation=3 camera="/base/soc/usi@108900c0/i2c@10890000/camera@1a" size=4024x3024 stride=16128 ms=300
+2026-12-23T17:20:43-03:00 marcus-phone omacam[29121]:  INFO still from Ultra wide: frame 3 after 92 ms (settled), exposure 33247 us, analog gain 16.00, digital gain 4.00, AE Converged
+2026-12-23T17:20:43-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=4 camera="/base/soc/usi@108900c0/i2c@10890000/camera@1a" purpose=Preview asked=2016x1512 buffers=4 raw=false status=Adjusted 
+2026-12-23T17:20:43-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=4 camera="/base/soc/usi@108900c0/i2c@10890000/camera@1a" max_fps=Some(60.222824450466724)
+2026-12-23T17:20:43-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=4 count=4 asked=4 frame_bytes=12386304 total_mib="47.2"
+2026-12-23T17:20:43-03:00 marcus-phone omacam[29121]:  INFO photo encoded lens=Ultra wide zoom=0.5 size=2902x3862 bytes=5133053 ms=109 color_gains=Some([1.0, 1.0]) exposure_us=Some(33247) gain=Some(16.0)
+2026-12-23T17:20:43-03:00 marcus-phone omacam[29121]:  INFO photo saved path=/var/lib/k-cam/run1/photos/IMG_20261223_172043.jpg
+2026-12-23T17:20:43-03:00 marcus-phone omacam[29121]:  INFO stream started generation=4 camera="/base/soc/usi@108900c0/i2c@10890000/camera@1a" size=2008x1512 stride=8192 ms=211
+2026-12-23T17:20:46-03:00 marcus-phone omacam[29121]:  INFO state lens=Ultra wide zoom=0.5 size=2008x1512 fps="29.7" switch_ms=345 switching=false capturing=false luma="16" exposure_us=33289 gain=16.0
+2026-12-23T17:20:46-03:00 marcus-phone omacam[29121]:  INFO script step=Shot("/var/lib/k-cam/run1/uw.png")
+2026-12-23T17:20:46-03:00 marcus-phone omacam[29121]:  INFO window saved path=/var/lib/k-cam/run1/uw.png
+2026-12-23T17:20:46-03:00 marcus-phone omacam[29121]:  INFO state lens=Ultra wide zoom=0.5 size=2008x1512 fps="29.7" switch_ms=345 switching=false capturing=false luma="16" exposure_us=33289 gain=16.0
+2026-12-23T17:20:46-03:00 marcus-phone omacam[29121]:  INFO script step=Zoom(1.0)
+2026-12-23T17:20:46-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2008x1512 fps="29.7" switch_ms=345 switching=true capturing=false luma="16" exposure_us=33289 gain=16.0
+2026-12-23T17:20:46-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(3s)
+2026-12-23T17:20:47-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=5 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=2032x1536 buffers=4 raw=false status=Adjusted 
+2026-12-23T17:20:47-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=5 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(60.01320290463902)
+2026-12-23T17:20:47-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=5 count=4 asked=4 frame_bytes=12582912 total_mib="48.0"
+2026-12-23T17:20:47-03:00 marcus-phone omacam[29121]:  INFO stream started generation=5 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=2024x1536 stride=8192 ms=901
+2026-12-23T17:20:49-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.0" switch_ms=957 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:20:49-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:20:49-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.0" switch_ms=957 switching=true capturing=true luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:20:49-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(4s)
+2026-12-23T17:20:50-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=6 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Still asked=4080x3072 buffers=2 raw=false status=Adjusted co
+2026-12-23T17:20:50-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=6 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:20:50-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=6 count=2 asked=2 frame_bytes=50331648 total_mib="96.0"
+2026-12-23T17:20:50-03:00 marcus-phone omacam[29121]:  INFO stream started generation=6 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=933
+2026-12-23T17:20:51-03:00 marcus-phone omacam[29121]:  INFO still from Main: frame 8 after 330 ms (settled), exposure 33284 us, analog gain 16.00, digital gain 4.00, AE Converged
+2026-12-23T17:20:51-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=7 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=2032x1536 buffers=4 raw=false status=Adjusted 
+2026-12-23T17:20:51-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=7 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(60.01320290463902)
+2026-12-23T17:20:51-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=7 count=4 asked=4 frame_bytes=12582912 total_mib="48.0"
+2026-12-23T17:20:51-03:00 marcus-phone omacam[29121]:  INFO photo encoded lens=Main zoom=1.0 size=3072x4072 bytes=3543654 ms=283 color_gains=Some([1.0, 1.0]) exposure_us=Some(33284) gain=Some(16.0)
+2026-12-23T17:20:51-03:00 marcus-phone omacam[29121]:  INFO photo saved path=/var/lib/k-cam/run1/photos/IMG_20261223_172051.jpg
+2026-12-23T17:20:52-03:00 marcus-phone omacam[29121]:  INFO stream started generation=7 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=2024x1536 stride=8192 ms=823
+2026-12-23T17:20:53-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.3" switch_ms=947 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:20:53-03:00 marcus-phone omacam[29121]:  INFO script step=Zoom(2.0)
+2026-12-23T17:20:53-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=2024x1536 fps="30.3" switch_ms=947 switching=true capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:20:53-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(3s)
+2026-12-23T17:20:54-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=8 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=4080x3072 buffers=4 raw=false status=Adjusted 
+2026-12-23T17:20:54-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=8 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:20:54-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=8 count=4 asked=4 frame_bytes=50331648 total_mib="192.0"
+2026-12-23T17:20:54-03:00 marcus-phone omacam[29121]:  INFO stream started generation=8 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=981
+2026-12-23T17:20:56-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="18.5" switch_ms=1121 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:20:56-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:20:56-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="18.5" switch_ms=1121 switching=true capturing=true luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:20:56-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(5s)
+2026-12-23T17:20:57-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=9 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Still asked=8160x6144 buffers=2 raw=true status=Adjusted con
+2026-12-23T17:20:57-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=9 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(24.002112185872356)
+2026-12-23T17:20:57-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=9 count=2 asked=2 frame_bytes=201326592 total_mib="384.0"
+2026-12-23T17:20:57-03:00 marcus-phone omacam[29121]:  INFO stream started generation=9 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=8152x6144 stride=32768 ms=276
+2026-12-23T17:20:58-03:00 marcus-phone omacam[29121]:  INFO still from Main: frame 1 after 0 ms (settled), exposure 33286 us, analog gain 16.00, digital gain 1.00, AE Idle
+2026-12-23T17:20:58-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=10 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=4080x3072 buffers=4 raw=false status=Adjusted
+2026-12-23T17:20:58-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=10 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:20:58-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=10 count=4 asked=4 frame_bytes=50331648 total_mib="192.0"
+2026-12-23T17:20:59-03:00 marcus-phone omacam[29121]:  INFO stream started generation=10 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=885
+2026-12-23T17:20:59-03:00 marcus-phone omacam[29121]:  INFO developed 4080x3072 of a 8160x6144 quad-Bayer frame in 1310 ms
+2026-12-23T17:21:00-03:00 marcus-phone omacam[29121]:  INFO photo encoded lens=Main zoom=2.0 size=3072x4080 bytes=3361538 ms=1479 color_gains=Some([1.0, 1.0]) exposure_us=Some(33286) gain=Some(16.0)
+2026-12-23T17:21:00-03:00 marcus-phone omacam[29121]:  INFO photo saved path=/var/lib/k-cam/run1/photos/IMG_20261223_172058.jpg
+2026-12-23T17:21:02-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="18.9" switch_ms=1187 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:02-03:00 marcus-phone omacam[29121]:  INFO script step=Shot("/var/lib/k-cam/run1/p2x.png")
+2026-12-23T17:21:02-03:00 marcus-phone omacam[29121]:  INFO window saved path=/var/lib/k-cam/run1/p2x.png
+2026-12-23T17:21:02-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="18.9" switch_ms=1187 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:02-03:00 marcus-phone omacam[29121]:  INFO script step=Zoom(3.0)
+2026-12-23T17:21:02-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=3.0 size=4072x3072 fps="18.9" switch_ms=1187 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:02-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(3s)
+2026-12-23T17:21:05-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=3.0 size=4072x3072 fps="18.8" switch_ms=1187 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:05-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:21:05-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=3.0 size=4072x3072 fps="18.8" switch_ms=1187 switching=true capturing=true luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:05-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(5s)
+2026-12-23T17:21:05-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=11 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Still asked=8160x6144 buffers=2 raw=true status=Adjusted co
+2026-12-23T17:21:05-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=11 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(24.002112185872356)
+2026-12-23T17:21:05-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=11 count=2 asked=2 frame_bytes=201326592 total_mib="384.0"
+2026-12-23T17:21:05-03:00 marcus-phone omacam[29121]:  INFO stream started generation=11 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=8152x6144 stride=32768 ms=285
+2026-12-23T17:21:06-03:00 marcus-phone omacam[29121]:  INFO still from Main: frame 1 after 0 ms (settled), exposure 33286 us, analog gain 16.00, digital gain 1.00, AE Idle
+2026-12-23T17:21:07-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=12 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=4080x3072 buffers=4 raw=false status=Adjusted
+2026-12-23T17:21:07-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=12 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:21:07-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=12 count=4 asked=4 frame_bytes=50331648 total_mib="192.0"
+2026-12-23T17:21:07-03:00 marcus-phone omacam[29121]:  INFO developed 2720x2048 of a 8160x6144 quad-Bayer frame in 586 ms
+2026-12-23T17:21:07-03:00 marcus-phone omacam[29121]:  INFO photo encoded lens=Main zoom=3.0 size=2048x2720 bytes=1457096 ms=732 color_gains=Some([1.0, 1.0]) exposure_us=Some(33286) gain=Some(16.0)
+2026-12-23T17:21:07-03:00 marcus-phone omacam[29121]:  INFO photo saved path=/var/lib/k-cam/run1/photos/IMG_20261223_172106.jpg
+2026-12-23T17:21:07-03:00 marcus-phone omacam[29121]:  INFO stream started generation=12 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=900
+2026-12-23T17:21:10-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=3.0 size=4072x3072 fps="19.9" switch_ms=1194 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:10-03:00 marcus-phone omacam[29121]:  INFO script step=Zoom(5.0)
+2026-12-23T17:21:10-03:00 marcus-phone omacam[29121]:  INFO state lens=Telephoto zoom=5.0 size=4072x3072 fps="19.9" switch_ms=1194 switching=true capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:10-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(3s)
+2026-12-23T17:21:10-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=13 camera="/base/soc/usi@108800c0/i2c@10880000/camera@33" purpose=Preview asked=2016x1512 buffers=4 raw=false status=Adjusted
+2026-12-23T17:21:10-03:00 marcus-phone libcamera[29121]:  WARN IPASoftAf af.cpp:104 No focus lens control available
+2026-12-23T17:21:10-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=13 camera="/base/soc/usi@108800c0/i2c@10880000/camera@33" max_fps=Some(60.222824450466724)
+2026-12-23T17:21:10-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=13 count=4 asked=4 frame_bytes=12386304 total_mib="47.2"
+2026-12-23T17:21:10-03:00 marcus-phone omacam[29121]:  INFO stream started generation=13 camera="/base/soc/usi@108800c0/i2c@10880000/camera@33" size=2008x1512 stride=8192 ms=222
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO state lens=Telephoto zoom=5.0 size=2008x1512 fps="29.8" switch_ms=431 switching=false capturing=false luma="9" exposure_us=33285 gain=16.0
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO state lens=Telephoto zoom=5.0 size=2008x1512 fps="29.8" switch_ms=431 switching=true capturing=true luma="9" exposure_us=33285 gain=16.0
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(5s)
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=14 camera="/base/soc/usi@108800c0/i2c@10880000/camera@33" purpose=Still asked=4032x3024 buffers=2 raw=false status=Adjusted c
+2026-12-23T17:21:13-03:00 marcus-phone libcamera[29121]:  WARN IPASoftAf af.cpp:104 No focus lens control available
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=14 camera="/base/soc/usi@108800c0/i2c@10880000/camera@33" max_fps=Some(30.023718737802863)
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=14 count=2 asked=2 frame_bytes=48771072 total_mib="93.0"
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO stream started generation=14 camera="/base/soc/usi@108800c0/i2c@10880000/camera@33" size=4024x3024 stride=16128 ms=242
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO still from Telephoto: frame 3 after 103 ms (settled), exposure 33247 us, analog gain 16.00, digital gain 4.00, AE Converged
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=15 camera="/base/soc/usi@108800c0/i2c@10880000/camera@33" purpose=Preview asked=2016x1512 buffers=4 raw=false status=Adjusted
+2026-12-23T17:21:13-03:00 marcus-phone libcamera[29121]:  WARN IPASoftAf af.cpp:104 No focus lens control available
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=15 camera="/base/soc/usi@108800c0/i2c@10880000/camera@33" max_fps=Some(60.222824450466724)
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=15 count=4 asked=4 frame_bytes=12386304 total_mib="47.2"
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO photo encoded lens=Telephoto zoom=5.0 size=3024x4024 bytes=3661093 ms=109 color_gains=Some([1.0, 1.0]) exposure_us=Some(33247) gain=Some(16.0)
+2026-12-23T17:21:13-03:00 marcus-phone omacam[29121]:  INFO photo saved path=/var/lib/k-cam/run1/photos/IMG_20261223_172113.jpg
+2026-12-23T17:21:14-03:00 marcus-phone omacam[29121]:  INFO stream started generation=15 camera="/base/soc/usi@108800c0/i2c@10880000/camera@33" size=2008x1512 stride=8192 ms=187
+2026-12-23T17:21:18-03:00 marcus-phone omacam[29121]:  INFO state lens=Telephoto zoom=5.0 size=2008x1512 fps="29.7" switch_ms=382 switching=false capturing=false luma="9" exposure_us=33289 gain=16.0
+2026-12-23T17:21:18-03:00 marcus-phone omacam[29121]:  INFO script step=Shot("/var/lib/k-cam/run1/p5x.png")
+2026-12-23T17:21:18-03:00 marcus-phone omacam[29121]:  INFO window saved path=/var/lib/k-cam/run1/p5x.png
+2026-12-23T17:21:18-03:00 marcus-phone omacam[29121]:  INFO state lens=Telephoto zoom=5.0 size=2008x1512 fps="29.7" switch_ms=382 switching=false capturing=false luma="9" exposure_us=33289 gain=16.0
+2026-12-23T17:21:18-03:00 marcus-phone omacam[29121]:  INFO script step=Zoom(1.0)
+2026-12-23T17:21:18-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2008x1512 fps="29.7" switch_ms=382 switching=true capturing=false luma="9" exposure_us=33289 gain=16.0
+2026-12-23T17:21:18-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(2s)
+2026-12-23T17:21:18-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=16 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=2032x1536 buffers=4 raw=false status=Adjusted
+2026-12-23T17:21:18-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=16 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(60.01320290463902)
+2026-12-23T17:21:18-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=16 count=4 asked=4 frame_bytes=12582912 total_mib="48.0"
+2026-12-23T17:21:19-03:00 marcus-phone omacam[29121]:  INFO stream started generation=16 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=2024x1536 stride=8192 ms=833
+2026-12-23T17:21:20-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.4" switch_ms=915 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:21:20-03:00 marcus-phone omacam[29121]:  INFO script step=Hdr(true)
+2026-12-23T17:21:20-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.4" switch_ms=915 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:21:20-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(2s)
+2026-12-23T17:21:22-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.0" switch_ms=915 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:21:22-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:21:22-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.0" switch_ms=915 switching=true capturing=true luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:21:22-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(8s)
+2026-12-23T17:21:22-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=17 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Still asked=4080x3072 buffers=2 raw=true status=Adjusted co
+2026-12-23T17:21:22-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=17 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:21:22-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=17 count=2 asked=2 frame_bytes=50331648 total_mib="96.0"
+2026-12-23T17:21:22-03:00 marcus-phone omacam[29121]:  INFO stream started generation=17 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=116
+2026-12-23T17:21:24-03:00 marcus-phone omacam[29121]:  INFO still from Main: frame 21 after 1314 ms (settled), exposure 11767 us, analog gain 16.00, digital gain 1.00, AE Idle
+2026-12-23T17:21:24-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=18 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=2032x1536 buffers=4 raw=false status=Adjusted
+2026-12-23T17:21:24-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=18 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(60.01320290463902)
+2026-12-23T17:21:24-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=18 count=4 asked=4 frame_bytes=12582912 total_mib="48.0"
+2026-12-23T17:21:25-03:00 marcus-phone omacam[29121]:  INFO stream started generation=18 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=2024x1536 stride=8192 ms=924
+2026-12-23T17:21:27-03:00 marcus-phone omacam[29121]:  INFO merged 8 raw frames in 2565 ms (59 ms to unpack), reference 0, MergeStats { frame_weights: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], noise_sigma: 4.0, timings: [("al
+2026-12-23T17:21:27-03:00 marcus-phone omacam[29121]:  INFO photo encoded lens=Main zoom=1.0 size=3072x4072 bytes=1729264 ms=106 color_gains=Some([1.0, 1.0]) exposure_us=Some(11767) gain=Some(16.0)
+2026-12-23T17:21:27-03:00 marcus-phone omacam[29121]:  INFO photo saved path=/var/lib/k-cam/run1/photos/IMG_20261223_172127.jpg
+2026-12-23T17:21:30-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.1" switch_ms=1029 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:21:30-03:00 marcus-phone omacam[29121]:  INFO script step=Zoom(2.0)
+2026-12-23T17:21:30-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=2024x1536 fps="30.1" switch_ms=1029 switching=true capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:21:30-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(2s)
+2026-12-23T17:21:30-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=19 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=4080x3072 buffers=4 raw=false status=Adjusted
+2026-12-23T17:21:30-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=19 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:21:30-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=19 count=4 asked=4 frame_bytes=50331648 total_mib="192.0"
+2026-12-23T17:21:31-03:00 marcus-phone omacam[29121]:  INFO stream started generation=19 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=948
+2026-12-23T17:21:32-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="10.8" switch_ms=1077 switching=false capturing=false luma="15" exposure_us=33284 gain=16.0
+2026-12-23T17:21:32-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:21:32-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="10.8" switch_ms=1077 switching=true capturing=true luma="15" exposure_us=33284 gain=16.0
+2026-12-23T17:21:32-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(8s)
+2026-12-23T17:21:32-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=20 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Still asked=4080x3072 buffers=2 raw=true status=Adjusted co
+2026-12-23T17:21:32-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=20 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:21:32-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=20 count=2 asked=2 frame_bytes=50331648 total_mib="96.0"
+2026-12-23T17:21:32-03:00 marcus-phone omacam[29121]:  INFO stream started generation=20 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=120
+2026-12-23T17:21:34-03:00 marcus-phone omacam[29121]:  INFO still from Main: frame 20 after 1254 ms (settled), exposure 11767 us, analog gain 16.00, digital gain 1.00, AE Idle
+2026-12-23T17:21:34-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=21 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=4080x3072 buffers=4 raw=false status=Adjusted
+2026-12-23T17:21:34-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=21 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:21:35-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=21 count=4 asked=4 frame_bytes=50331648 total_mib="192.0"
+2026-12-23T17:21:35-03:00 marcus-phone omacam[29121]:  INFO stream started generation=21 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=981
+2026-12-23T17:21:37-03:00 marcus-phone omacam[29121]:  INFO merged 8 raw frames in 2704 ms (91 ms to unpack), reference 0, MergeStats { frame_weights: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], noise_sigma: 4.0, timings: [("al
+2026-12-23T17:21:37-03:00 marcus-phone omacam[29121]:  INFO photo encoded lens=Main zoom=2.0 size=1536x2036 bytes=396458 ms=42 color_gains=Some([1.0, 1.0]) exposure_us=Some(11767) gain=Some(16.0)
+2026-12-23T17:21:37-03:00 marcus-phone omacam[29121]:  INFO photo saved path=/var/lib/k-cam/run1/photos/IMG_20261223_172137.jpg
+2026-12-23T17:21:40-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="18.7" switch_ms=1113 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:40-03:00 marcus-phone omacam[29121]:  INFO script step=Hdr(false)
+2026-12-23T17:21:40-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="18.7" switch_ms=1113 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:40-03:00 marcus-phone omacam[29121]:  INFO script step=Mode("night")
+2026-12-23T17:21:40-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="18.7" switch_ms=1113 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:40-03:00 marcus-phone omacam[29121]:  INFO script step=Zoom(1.0)
+2026-12-23T17:21:40-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=4072x3072 fps="18.7" switch_ms=1113 switching=true capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:40-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(3s)
+2026-12-23T17:21:40-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=22 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=2032x1536 buffers=4 raw=false status=Adjusted
+2026-12-23T17:21:40-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=22 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(60.01320290463902)
+2026-12-23T17:21:40-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=22 count=4 asked=4 frame_bytes=12582912 total_mib="48.0"
+2026-12-23T17:21:41-03:00 marcus-phone omacam[29121]:  INFO stream started generation=22 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=2024x1536 stride=8192 ms=896
+2026-12-23T17:21:43-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.4" switch_ms=1131 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:21:43-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:21:43-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.4" switch_ms=1131 switching=true capturing=true luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:21:43-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(12s)
+2026-12-23T17:21:43-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=23 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Still asked=4080x3072 buffers=2 raw=true status=Adjusted co
+2026-12-23T17:21:43-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=23 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:21:43-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=23 count=2 asked=2 frame_bytes=50331648 total_mib="96.0"
+2026-12-23T17:21:43-03:00 marcus-phone omacam[29121]:  INFO stream started generation=23 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=97
+2026-12-23T17:21:45-03:00 marcus-phone omacam[29121]:  INFO still from Main: frame 20 after 1278 ms (settled), exposure 33284 us, analog gain 16.00, digital gain 1.00, AE Idle
+2026-12-23T17:21:45-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=24 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=2032x1536 buffers=4 raw=false status=Adjusted
+2026-12-23T17:21:45-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=24 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(60.01320290463902)
+2026-12-23T17:21:45-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=24 count=4 asked=4 frame_bytes=12582912 total_mib="48.0"
+2026-12-23T17:21:46-03:00 marcus-phone omacam[29121]:  INFO stream started generation=24 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=2024x1536 stride=8192 ms=967
+2026-12-23T17:21:48-03:00 marcus-phone omacam[29121]:  INFO merged 12 raw frames in 2571 ms (83 ms to unpack), reference 0, MergeStats { frame_weights: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], noise_sigma
+2026-12-23T17:21:48-03:00 marcus-phone omacam[29121]:  INFO photo encoded lens=Main zoom=1.0 size=3072x4072 bytes=1318346 ms=96 color_gains=Some([1.0, 1.0]) exposure_us=Some(33284) gain=Some(16.0)
+2026-12-23T17:21:48-03:00 marcus-phone omacam[29121]:  INFO photo saved path=/var/lib/k-cam/run1/photos/IMG_20261223_172148.jpg
+2026-12-23T17:21:55-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.0" switch_ms=1099 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:21:55-03:00 marcus-phone omacam[29121]:  INFO script step=Zoom(2.0)
+2026-12-23T17:21:55-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=2024x1536 fps="30.0" switch_ms=1099 switching=true capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:21:55-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(2s)
+2026-12-23T17:21:55-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=25 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=4080x3072 buffers=4 raw=false status=Adjusted
+2026-12-23T17:21:55-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=25 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:21:55-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=25 count=4 asked=4 frame_bytes=50331648 total_mib="192.0"
+2026-12-23T17:21:56-03:00 marcus-phone omacam[29121]:  INFO stream started generation=25 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=900
+2026-12-23T17:21:57-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="9.4" switch_ms=1034 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:57-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:21:57-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="9.4" switch_ms=1034 switching=true capturing=true luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:21:57-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(12s)
+2026-12-23T17:21:57-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=26 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Still asked=4080x3072 buffers=2 raw=true status=Adjusted co
+2026-12-23T17:21:57-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=26 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:21:57-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=26 count=2 asked=2 frame_bytes=50331648 total_mib="96.0"
+2026-12-23T17:21:57-03:00 marcus-phone omacam[29121]:  INFO stream started generation=26 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=117
+2026-12-23T17:21:59-03:00 marcus-phone omacam[29121]:  INFO still from Main: frame 18 after 1099 ms (settled), exposure 33284 us, analog gain 16.00, digital gain 1.00, AE Idle
+2026-12-23T17:21:59-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=27 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=4080x3072 buffers=4 raw=false status=Adjusted
+2026-12-23T17:21:59-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=27 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:21:59-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=27 count=4 asked=4 frame_bytes=50331648 total_mib="192.0"
+2026-12-23T17:22:00-03:00 marcus-phone omacam[29121]:  INFO stream started generation=27 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=966
+2026-12-23T17:22:02-03:00 marcus-phone omacam[29121]:  INFO merged 12 raw frames in 2773 ms (82 ms to unpack), reference 1, MergeStats { frame_weights: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], noise_sigma
+2026-12-23T17:22:02-03:00 marcus-phone omacam[29121]:  INFO photo encoded lens=Main zoom=2.0 size=1536x2036 bytes=293559 ms=56 color_gains=Some([1.0, 1.0]) exposure_us=Some(33284) gain=Some(16.0)
+2026-12-23T17:22:02-03:00 marcus-phone omacam[29121]:  INFO photo saved path=/var/lib/k-cam/run1/photos/IMG_20261223_172202.jpg
+2026-12-23T17:22:09-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="19.7" switch_ms=1104 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:22:09-03:00 marcus-phone omacam[29121]:  INFO script step=Mode("photo")
+2026-12-23T17:22:09-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="19.7" switch_ms=1104 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:22:09-03:00 marcus-phone omacam[29121]:  INFO script step=Mode("video")
+2026-12-23T17:22:09-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="19.7" switch_ms=1104 switching=true capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:22:09-03:00 marcus-phone omacam[29121]:  INFO script step=Zoom(1.0)
+2026-12-23T17:22:09-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=4072x3072 fps="19.7" switch_ms=1104 switching=true capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:22:09-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(3s)
+2026-12-23T17:22:09-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=28 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=2032x1536 buffers=4 raw=false status=Adjusted
+2026-12-23T17:22:09-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=28 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(60.01320290463902)
+2026-12-23T17:22:09-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=28 count=4 asked=4 frame_bytes=12582912 total_mib="48.0"
+2026-12-23T17:22:10-03:00 marcus-phone omacam[29121]:  INFO stream started generation=28 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=2024x1536 stride=8192 ms=890
+2026-12-23T17:22:12-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="29.7" switch_ms=1074 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:12-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:22:12-03:00 marcus-phone omacam[29121]:  INFO gyroscope claimed rate=240
+2026-12-23T17:22:12-03:00 marcus-phone omacam[29121]:  INFO recording path=/var/lib/k-cam/run1/photos/VID_20261223_172212.mp4 codec=X264 size=1920x1080 kbps=11820 audio=PipeWire rotation=270 location=false
+2026-12-23T17:22:12-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="29.7" switch_ms=1074 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:12-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(5s)
+2026-12-23T17:22:17-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="29.9" switch_ms=1074 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:17-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:22:17-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="29.9" switch_ms=1074 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:17-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(4s)
+2026-12-23T17:22:17-03:00 marcus-phone omacam[29121]:  INFO recording saved path=/var/lib/k-cam/run1/photos/VID_20261223_172212.mp4 frames=149 ms=4907 fps="30.2"
+2026-12-23T17:22:21-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=1.0 size=2024x1536 fps="30.0" switch_ms=1074 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:21-03:00 marcus-phone omacam[29121]:  INFO script step=Zoom(2.0)
+2026-12-23T17:22:21-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=2024x1536 fps="30.0" switch_ms=1074 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:21-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(3s)
+2026-12-23T17:22:24-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=2024x1536 fps="29.8" switch_ms=1074 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:24-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:22:24-03:00 marcus-phone omacam[29121]:  INFO gyroscope claimed rate=240
+2026-12-23T17:22:24-03:00 marcus-phone omacam[29121]:  INFO recording path=/var/lib/k-cam/run1/photos/VID_20261223_172224.mp4 codec=X264 size=1920x1080 kbps=11820 audio=PipeWire rotation=270 location=false
+2026-12-23T17:22:24-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=2024x1536 fps="29.8" switch_ms=1074 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:24-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(5s)
+2026-12-23T17:22:29-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=2024x1536 fps="29.8" switch_ms=1074 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:29-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:22:29-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=2024x1536 fps="29.8" switch_ms=1074 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:29-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(4s)
+2026-12-23T17:22:29-03:00 marcus-phone omacam[29121]:  INFO recording saved path=/var/lib/k-cam/run1/photos/VID_20261223_172224.mp4 frames=149 ms=4913 fps="30.1"
+2026-12-23T17:22:33-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=2024x1536 fps="30.0" switch_ms=1074 switching=false capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:33-03:00 marcus-phone omacam[29121]:  INFO script step=Mode("photo")
+2026-12-23T17:22:33-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=2024x1536 fps="30.0" switch_ms=1074 switching=true capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:33-03:00 marcus-phone omacam[29121]:  INFO script step=Flip
+2026-12-23T17:22:33-03:00 marcus-phone omacam[29121]:  INFO state lens=Front zoom=1.0 size=2024x1536 fps="30.0" switch_ms=1074 switching=true capturing=false luma="12" exposure_us=33287 gain=16.0
+2026-12-23T17:22:33-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(4s)
+2026-12-23T17:22:33-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=29 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=4080x3072 buffers=4 raw=false status=Adjusted
+2026-12-23T17:22:33-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=29 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:22:34-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=29 count=4 asked=4 frame_bytes=50331648 total_mib="192.0"
+2026-12-23T17:22:34-03:00 marcus-phone omacam[29121]:  INFO stream started generation=29 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=972
+2026-12-23T17:22:34-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=30 camera="/base/soc/usi@108a00c0/i2c@108a0000/camera@1a" purpose=Preview asked=default buffers=4 raw=false status=Valid conf
+2026-12-23T17:22:34-03:00 marcus-phone libcamera[29121]:  WARN IPASoftAf af.cpp:104 No focus lens control available
+2026-12-23T17:22:34-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=30 camera="/base/soc/usi@108a00c0/i2c@108a0000/camera@1a" max_fps=Some(30.023718737802863)
+2026-12-23T17:22:35-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=30 count=4 asked=4 frame_bytes=42024960 total_mib="160.3"
+2026-12-23T17:22:35-03:00 marcus-phone omacam[29121]:  INFO stream started generation=30 camera="/base/soc/usi@108a00c0/i2c@108a0000/camera@1a" size=3832x2736 stride=15360 ms=351
+2026-12-23T17:22:37-03:00 marcus-phone omacam[29121]:  INFO state lens=Front zoom=1.0 size=3832x2736 fps="22.8" switch_ms=1514 switching=false capturing=false luma="141" exposure_us=33247 gain=16.0
+2026-12-23T17:22:37-03:00 marcus-phone omacam[29121]:  INFO script step=Shutter
+2026-12-23T17:22:37-03:00 marcus-phone omacam[29121]:  INFO state lens=Front zoom=1.0 size=3832x2736 fps="22.8" switch_ms=1514 switching=false capturing=true luma="141" exposure_us=33247 gain=16.0
+2026-12-23T17:22:37-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(4s)
+2026-12-23T17:22:38-03:00 marcus-phone omacam[29121]:  INFO photo encoded lens=Front zoom=1.0 size=2736x3832 bytes=3898625 ms=193 color_gains=Some([1.3660845, 1.931459]) exposure_us=Some(33247) gain=Some(16.0)
+2026-12-23T17:22:38-03:00 marcus-phone omacam[29121]:  INFO photo saved path=/var/lib/k-cam/run1/photos/IMG_20261223_172237.jpg
+2026-12-23T17:22:41-03:00 marcus-phone omacam[29121]:  INFO state lens=Front zoom=1.0 size=3832x2736 fps="22.8" switch_ms=1514 switching=false capturing=false luma="141" exposure_us=33247 gain=16.0
+2026-12-23T17:22:41-03:00 marcus-phone omacam[29121]:  INFO script step=Shot("/var/lib/k-cam/run1/front.png")
+2026-12-23T17:22:42-03:00 marcus-phone omacam[29121]:  INFO window saved path=/var/lib/k-cam/run1/front.png
+2026-12-23T17:22:42-03:00 marcus-phone omacam[29121]:  INFO state lens=Front zoom=1.0 size=3832x2736 fps="22.8" switch_ms=1514 switching=false capturing=false luma="141" exposure_us=33247 gain=16.0
+2026-12-23T17:22:42-03:00 marcus-phone omacam[29121]:  INFO script step=Flip
+2026-12-23T17:22:42-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=3832x2736 fps="22.8" switch_ms=1514 switching=true capturing=false luma="141" exposure_us=33247 gain=16.0
+2026-12-23T17:22:42-03:00 marcus-phone omacam[29121]:  INFO script step=Wait(2s)
+2026-12-23T17:22:42-03:00 marcus-phone omacam[29121]:  INFO configuration validated generation=31 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=4080x3072 buffers=4 raw=false status=Adjusted
+2026-12-23T17:22:42-03:00 marcus-phone omacam[29121]:  INFO frame rate generation=31 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(30.004800768122898)
+2026-12-23T17:22:42-03:00 marcus-phone omacam[29121]:  INFO buffers allocated generation=31 count=4 asked=4 frame_bytes=50331648 total_mib="192.0"
+2026-12-23T17:22:43-03:00 marcus-phone omacam[29121]:  INFO stream started generation=31 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" size=4072x3072 stride=16384 ms=975
+2026-12-23T17:22:44-03:00 marcus-phone omacam[29121]:  INFO state lens=Main zoom=2.0 size=4072x3072 fps="6.3" switch_ms=1228 switching=false capturing=false luma="12" exposure_us=33284 gain=16.0
+2026-12-23T17:22:44-03:00 marcus-phone omacam[29121]:  INFO script step=Quit
+2026-12-23T17:22:44-03:00 marcus-phone omacam[29121]:  INFO camera manager released

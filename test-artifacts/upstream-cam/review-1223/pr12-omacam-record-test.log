@@ -1,0 +1,28 @@
+x264enc ok
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.repository`
+warning: workspace (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.35s
+     Running unittests src/lib.rs (target/debug/build/omacam-record/2a2378d3081c3400/out/omacam_record-2a2378d3081c3400)
+
+running 1 test
+test tests::saving_requires_at_least_one_encoded_frame ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.86s
+
+=== full
+test tests::crop_takes_16_9_from_4_3_and_zooms_about_the_center ... ok
+test tests::bitrates_scale_with_size ... ok
+test tests::crops_follow_the_center_the_shift_and_the_coverage ... ok
+test tests::encoded_rate_needs_two_distinct_timestamps ... ok
+test tests::crops_are_even_and_inside_the_frame ... ok
+test tests::orientation_tags ... ok
+test tests::locations_read_as_phones_write_them ... ok
+test tests::elapsed_reads_like_a_clock ... ok
+test tests::the_location_box_goes_into_a_last_moov ... ok
+test tests::saving_requires_at_least_one_encoded_frame ... ok
+test tests::saved_frames_match_the_mp4_after_drops ... ok
+test tests::records_a_playable_file ... ok
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.38s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
