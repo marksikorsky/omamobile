@@ -1,4 +1,10 @@
-Thank you for the careful read. Two commits on top, no rebase yet (I'll rebase onto #567 once it is in):
+Thank you for the careful read, and for running the haptics start. Three commits on top, no rebase yet (I'll squash and rebase onto #567 and the board DT once they're in):
+
+2db62af1 (your second round):
+- Haptics: `find "$dt/"` now follows the `/proc/device-tree` symlink, and `test/haptics-start` uses a symlinked tree, so it would have caught this.
+- `/etc/omamobile/komodo-kernel-has-425` now lists kernel releases, one per line, and `omamobile-komodo-modem-up` requires the running `uname -r` there. `test/modem-up` checks that another listed release is refused. The README's Modem section describes the file.
+- The links that still said `derekross/` now say `omamobile/`.
+- The description no longer says L1 is on.
 
 d01a33d7:
 1. `10-komodo-no-start.conf` now has `ConditionPathExists=!/usr/bin/omamobile-komodo-modem-up`, and `test/all` checks that the negated path is one the package installs.
@@ -9,10 +15,10 @@ d01a33d7:
 Smaller ones, same commit: Wi-Fi ASPM L1 is opt-in (`OMAMOBILE_KOMODO_WIFI_L1=1`); `modem-boot` is ordered after `omamobile-aoc.service` and `omamobile-komodo-gpu.service`; `komodo-audio.conf` describes the protection firmware; no references to documents outside the repository; `sleep.conf.d` keeps s2idle; the README lists what is not there yet and is installed.
 
 e299b996:
-- `omamobile-komodo-modem-up` refuses before its latch unless the kernel is known to carry linux-omamobile#425. Nothing in the kernel shows the fix, so the person who built the kernel creates `/etc/omamobile/komodo-kernel-has-425`; a development kernel whose `pcie_gs201_cp` has `elbi_order` (default 2, the same order) also counts. `test/modem-up` covers both. If you'd rather key it on a release tag once #425 is in one, I'll switch to that.
+- `omamobile-komodo-modem-up` refuses before its latch unless the kernel is known to carry linux-omamobile#425 (the release list above; a development kernel whose `pcie_gs201_cp` has `elbi_order`, default 2, also counts).
 - Haptics: `cs40l26_vibra` is blacklisted and `omamobile-komodo-haptics.service` loads it behind a hang marker (`--retry` to try again), with `test/haptics-start`. This has not run on the phone yet; the motor was checked with the driver loading straight at boot.
 
-Cameras: the smoke report is from the combined boot, whose kernel had no camera nodes, so libcamera listed none. The four cameras were checked on the phone's camera kernel (linux-omamobile#465's tree) with libcamera from #1539. I'll correct that line in the commit message when I squash for the rebase.
+Cameras: the smoke report is from the combined boot (linux-omamobile #454 + #459 + #460 tree), whose kernel had no camera nodes, so libcamera listed none. The four cameras were checked on the phone's camera kernel (linux-omamobile#465's tree, `7.3.0-rc6-omamobile-komodo-tfp #2`) with libcamera 4.25 from #1539. I'll correct that line in the commit message when I squash for the rebase.
 
 @luisyr1, the sound card overlay here (`device/komodo/overlays/aoc-sound.dtso`) comes from patch 0021 in your https://github.com/luisyr1/komodo-postmarketos. Which name and address would you like in a Co-Authored-By line? Until you answer, the commit credits you by name in its message only.
 
