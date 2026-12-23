@@ -1,0 +1,162 @@
+# S4-STATUS 2026-12-23 00:04Z (read-only). Boot -1 = S4 boot 23:27Z (deep tests 23:50-23:56Z), boot 0 = after the reboot 23:57Z.
+# Summary: every systemd-suspend "failed" is an EBUSY returned by the kernel (cpif refusing in suspend_noirq, or a wakeup pending with no device);
+# sleepd logs "the suspend failed (last failed device: cpif)" and simply tries again at the next idle; sleeps go on after each failure.
+# Boot -1 before my inhibitors: 11 s2idle entries in 1.5 min, 2 failed (EBUSY); boot 0: 8 entries, 2 failed, real sleeps 49 s and 119 s.
+# Wi-Fi hook: 9+6 detached/restored pairs, 0 brcmfmac timeouts. No spontaneous reboot (last -x: only my reboots 20:27 and 20:57 -03).
+# Sleep is short now because SSH/my sessions keep waking it; no clean drain figure yet.
+===== boot -1
+2026-12-22T20:27:59-03:00 marcus-phone k
+-- systemd-suspend failures
+2026-12-22T20:29:22-03:00 marcus-phone systemd-sleep[5780]: Failed to put system to sleep. System resumed again: Device or resource busy
+2026-12-22T20:29:22-03:00 marcus-phone systemd[1]: systemd-suspend.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-22T20:29:22-03:00 marcus-phone systemd[1]: systemd-suspend.service: Failed with result 'exit-code'.
+2026-12-22T20:29:22-03:00 marcus-phone systemd[1]: Failed to start System Suspend.
+2026-12-22T20:30:29-03:00 marcus-phone systemd-sleep[8079]: Failed to put system to sleep. System resumed again: Device or resource busy
+2026-12-22T20:30:29-03:00 marcus-phone systemd[1]: systemd-suspend.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-22T20:30:29-03:00 marcus-phone systemd[1]: systemd-suspend.service: Failed with result 'exit-code'.
+2026-12-22T20:30:29-03:00 marcus-phone systemd[1]: Failed to start System Suspend.
+-- suspend entries/exits/aborts
+2026-12-22T20:28:56-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:28:56-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:29:03-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:29:04-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:29:11-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:29:11-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:29:21-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:29:22-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:29:22-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:29:22-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:29:50-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:29:51-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:29:58-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:30:00-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:30:08-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:30:13-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:30:20-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:30:21-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:30:29-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:30:29-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:30:29-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:30:29-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:50:43-03:00 marcus-phone kernel: PM: suspend entry (deep)
+2026-12-22T20:50:43-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:52:26-03:00 marcus-phone kernel: PM: suspend entry (deep)
+2026-12-22T20:52:26-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:52:37-03:00 marcus-phone kernel: PM: suspend entry (deep)
+2026-12-22T20:52:37-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:52:48-03:00 marcus-phone kernel: PM: suspend entry (deep)
+2026-12-22T20:52:48-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:53:57-03:00 marcus-phone kernel: PM: suspend entry (deep)
+2026-12-22T20:53:58-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:55:37-03:00 marcus-phone kernel: PM: suspend entry (deep)
+2026-12-22T20:56:07-03:00 marcus-phone kernel: PM: suspend exit
+-- wake sources
+-- sleep hooks
+      9 detached host
+      9 restored host
+-- brcmf timeouts: 0
+-- sleepd
+2026-12-22T20:50:21-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-work)
+2026-12-22T20:50:30-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-deep)
+2026-12-22T20:50:44-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: the suspend failed (last failed device: cpif)
+2026-12-22T20:52:09-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-deep)
+2026-12-22T20:52:25-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-deep)
+2026-12-22T20:52:27-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: the suspend failed (last failed device: cpif)
+2026-12-22T20:52:38-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: the suspend failed (last failed device: cpif)
+2026-12-22T20:52:50-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: the suspend failed (last failed device: cpif)
+2026-12-22T20:53:26-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-deep)
+2026-12-22T20:54:00-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: the suspend failed (last failed device: cpif)
+2026-12-22T20:54:30-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-deep)
+2026-12-22T20:55:08-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-deep)
+2026-12-22T20:56:14-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-deep)
+2026-12-22T20:56:47-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-deep)
+2026-12-22T20:57:14-03:00 marcus-phone omamobile-sleepd[2475]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-work)
+===== boot 0
+2026-12-22T20:57:47-03:00 marcus-phone k
+-- systemd-suspend failures
+2026-12-22T20:58:54-03:00 marcus-phone systemd-sleep[5112]: Failed to put system to sleep. System resumed again: Device or resource busy
+2026-12-22T20:58:55-03:00 marcus-phone systemd[1]: systemd-suspend.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-22T20:58:55-03:00 marcus-phone systemd[1]: systemd-suspend.service: Failed with result 'exit-code'.
+2026-12-22T20:58:55-03:00 marcus-phone systemd[1]: Failed to start System Suspend.
+2026-12-22T21:03:58-03:00 marcus-phone systemd-sleep[8693]: Failed to put system to sleep. System resumed again: Device or resource busy
+2026-12-22T21:03:58-03:00 marcus-phone systemd[1]: systemd-suspend.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-22T21:03:58-03:00 marcus-phone systemd[1]: systemd-suspend.service: Failed with result 'exit-code'.
+2026-12-22T21:03:58-03:00 marcus-phone systemd[1]: Failed to start System Suspend.
+-- suspend entries/exits/aborts
+2026-12-22T20:58:44-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:58:44-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:58:54-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:58:54-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T20:58:54-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T20:58:54-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T21:00:42-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T21:01:31-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T21:01:41-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T21:01:43-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T21:01:51-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T21:03:50-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T21:03:58-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T21:03:58-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T21:03:58-03:00 marcus-phone kernel: PM: suspend entry (s2idle)
+2026-12-22T21:03:58-03:00 marcus-phone kernel: PM: suspend exit
+-- wake sources
+-- sleep hooks
+      6 detached host
+      6 restored host
+-- brcmf timeouts: 0
+-- sleepd
+2026-12-22T20:58:55-03:00 marcus-phone omamobile-sleepd[2460]: omamobile-sleepd: the suspend failed (last failed device: )
+2026-12-22T20:59:07-03:00 marcus-phone omamobile-sleepd[2460]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-check)
+2026-12-22T21:00:10-03:00 marcus-phone omamobile-sleepd[2460]: omamobile-sleepd: not sleeping: a sleep inhibitor is held (k-check)
+2026-12-22T21:03:58-03:00 marcus-phone omamobile-sleepd[2460]: omamobile-sleepd: the suspend failed (last failed device: )
+===== suspend_stats now
+success=4
+fail=4
+failed_freeze=0
+failed_prepare=0
+failed_suspend=0
+failed_suspend_noirq=0
+failed_resume=0
+last_failed_dev=
+last_failed_errno=-16
+last_failed_step=
+===== last -x
+marcus   tty1                          Tue Dec 22 20:57   still logged in
+reboot   system boot  7.3.0-rc6-omamo* Tue Dec 22 20:57   still running
+shutdown system down  7.3.0-rc6-omamo* Tue Dec 22 20:57 - 20:57  (00:00)
+marcus   tty1                          Tue Dec 22 20:28 - down   (00:29)
+reboot   system boot  7.3.0-rc6-omamo* Tue Dec 22 20:27 - 20:57  (00:29)
+shutdown system down  7.3.0-rc6-omamo* Tue Dec 22 20:27 - 20:27  (00:00)
+marcus   tty1                          Tue Dec 22 19:57 - down   (00:30)
+reboot   system boot  7.3.0-rc6-omamo* Tue Dec 22 19:57 - 20:27  (00:30)
+===== now 00:04:13Z cap=77 charge_now=3752500 i=-521875 bat_t=324
+big-thermal=44000 mid-thermal=42000 little-thermal=42000 gpu-thermal=42000 max77779-battery=32400 
+# k-therm around D4 (TMU zones 10.0 °C after the wake at 20:56:08 -03):
+20:55:02 bat=329 i=-326562 cap=78 big-thermal=390 mid-thermal=390 little-thermal=390 gpu-thermal=390 max77779-battery=329 ln8411-charger=360
+20:55:05 bat=329 i=-303125 cap=78 big-thermal=390 mid-thermal=390 little-thermal=380 gpu-thermal=390 max77779-battery=329 ln8411-charger=355
+20:55:08 bat=329 i=-293750 cap=78 big-thermal=390 mid-thermal=390 little-thermal=390 gpu-thermal=390 max77779-battery=329 ln8411-charger=355
+20:55:12 bat=329 i=-383593 cap=78 big-thermal=390 mid-thermal=390 little-thermal=380 gpu-thermal=390 max77779-battery=329 ln8411-charger=355
+20:55:15 bat=329 i=-389843 cap=78 big-thermal=400 mid-thermal=400 little-thermal=390 gpu-thermal=390 max77779-battery=329 ln8411-charger=355
+20:55:18 bat=328 i=-384375 cap=78 big-thermal=390 mid-thermal=380 little-thermal=390 gpu-thermal=390 max77779-battery=328 ln8411-charger=355
+20:55:21 bat=328 i=-296875 cap=78 big-thermal=390 mid-thermal=390 little-thermal=380 gpu-thermal=390 max77779-battery=328 ln8411-charger=355
+20:55:24 bat=328 i=-413281 cap=78 big-thermal=390 mid-thermal=390 little-thermal=390 gpu-thermal=380 max77779-battery=328 ln8411-charger=355
+20:55:27 bat=328 i=-323437 cap=78 big-thermal=390 mid-thermal=380 little-thermal=380 gpu-thermal=390 max77779-battery=328 ln8411-charger=355
+20:55:31 bat=328 i=-432031 cap=78 big-thermal=390 mid-thermal=380 little-thermal=390 gpu-thermal=380 max77779-battery=328 ln8411-charger=355
+20:55:34 bat=328 i=-1006250 cap=78 big-thermal=420 mid-thermal=400 little-thermal=410 gpu-thermal=390 max77779-battery=328 ln8411-charger=355
+20:56:07 bat=327 i=-194531 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=327 ln8411-charger=340
+20:56:10 bat=326 i=-942968 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=345
+20:56:13 bat=326 i=-703125 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=355
+20:56:16 bat=326 i=-699218 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=360
+20:56:20 bat=326 i=-672656 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=365
+20:56:23 bat=326 i=-686718 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=365
+20:56:26 bat=326 i=-650000 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=370
+20:56:29 bat=326 i=-671093 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=370
+20:56:32 bat=326 i=-700000 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=375
+20:56:36 bat=326 i=-664062 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=375
+20:56:39 bat=326 i=-729687 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=375
+20:56:42 bat=326 i=-625781 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=375
+20:56:45 bat=326 i=-1071875 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=375
+20:56:48 bat=326 i=-292187 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=326 ln8411-charger=380
+20:56:51 bat=327 i=-300000 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=327 ln8411-charger=375
+20:56:55 bat=327 i=-282031 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=327 ln8411-charger=370
+20:56:58 bat=327 i=-335937 cap=78 big-thermal=100 mid-thermal=100 little-thermal=100 gpu-thermal=100 max77779-battery=327 ln8411-charger=370
