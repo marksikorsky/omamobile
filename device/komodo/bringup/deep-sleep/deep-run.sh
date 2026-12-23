@@ -34,6 +34,7 @@ for ((c = 1; c <= n; c++)); do
   $HOOK pre
   [[ $(cat /sys/power/mem_sleep) == *"[deep]"* ]] || fail "cycle $c: hook chose s2idle"
   cp2=$(awk '/cp2ap_wakeup/ {for(i=2;i<=9;i++) s+=$i} END {print s+0}' /proc/interrupts)
+  amp=$(awk '/cs35l41/ {for(i=2;i<=9;i++) s+=$i} END {print s+0}' /proc/interrupts)
   [[ $mode == rtc ]] && rtcwake -m no -s "$secs" >/dev/null
   n0=$(awk '/^suspends/ {print $2+0}' $D/status)
   t0=$(date +%s.%N)
@@ -52,6 +53,12 @@ for ((c = 1; c <= n; c++)); do
     refused=$((${refused:-0} + 1)); ((refused > 5)) && fail "cycle $c: refused 6 times"
     c=$((c - 1)); sleep 8; continue
   fi
+  sleep 2
+  ampb=$(awk '/cs35l41/ {for(i=2;i<=9;i++) s+=$i} END {print s+0}' /proc/interrupts)
+  say "cycle $c: amplifier IRQs +$((ampb - amp))"
+  # 12-22: the bottom amplifier came back reset and its IRQ stormed.
+  ((ampb - amp < 500)) || fail "cycle $c: amplifier IRQ storm (+$((ampb - amp)) in 2 s)"
+  ! dmesg | tail -50 | grep -q "nobody cared" || fail "cycle $c: an IRQ was disabled (nobody cared)"
   grep -qx "deep: ready" $D/status || fail "cycle $c: module latched an error"
   # The ACPM TMU must come back: errors 0 and every sensor above 10 C.
   read -r terr ta tb tc td < <(awk '/^tmu:/ {print $7, $(NF-4), $(NF-3), $(NF-2), $(NF-1)}' $D/status)

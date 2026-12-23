@@ -40,6 +40,17 @@ the module (below); D3 and D4 run again before D5. deep-run.sh fixes from
 that run are in (false PASS on a double cp2ap line, a refusal before the
 module counted as a pass).
 
+Second run (f8ded621, 12-23 00:5x): D3 3/3 with the TMU back each time;
+D4 slept 31.1 s, TMU back only after INIT (`reinits 1`: AP_RESUME alone
+is not enough), modem and data fine. Then an IRQ storm on IRQ 97, the
+bottom amplifier (cs35l41@1, gpa7-2 level high) until the kernel disabled
+it ("nobody cared", ~100k IRQs, big core 55 C): the amplifier came back
+reset. Fix: the amplifiers' reset lines (gpp6-3 top on PERIC0, gph2-1 bottom
+on HSI1) join the pins put back at syscore before the pads are released.
+`cp2: ... lost` bit 4 = top reset, bit 5 = bottom reset lost their
+register state. deep-run.sh stops on +500 amplifier IRQs in 2 s or a
+"nobody cared".
+
 ## The TMU across deep sleep
 
 The mainline gs101-acpm-tmu driver has no PM callbacks; Google's gs_tmu_v3

@@ -46,6 +46,7 @@ static struct km_gpio {
 	{ "/soc/pinctrl@154d0000", 0x154d0000 }, /* ALIVE, gpa7 */
 	{ "/soc/pinctrl@10840000", 0x10840000 }, /* PERIC0 */
 	{ "/soc/pinctrl@10c40000", 0x10c40000 }, /* PERIC1 */
+	{ "/soc/pinctrl@12040000", 0x12040000 }, /* HSI1 */
 };
 
 static struct km_output {
@@ -57,6 +58,14 @@ static struct km_output {
 	{ 2, 0x180, GENMASK(3, 2), GENMASK(3, 2) },	/* gpp12 */
 	{ 2, 0x220, GENMASK(3, 0), BIT(3) },		/* gpp16, AP_ACTIVE low */
 	{ 3, 0x040, BIT(6), BIT(6) },			/* gpp21 */
+	/*
+	 * The amplifiers' reset lines (AMP1/AMP2_RESET_L, high = running).
+	 * After the first deep sleep (12-22) the bottom amplifier came back
+	 * reset: its IRQ (gpa7-2, level high) stormed until the kernel
+	 * disabled it. Put both lines back before the pads are released.
+	 */
+	{ 2, 0x0c0, BIT(3), BIT(3) },			/* gpp6-3, top */
+	{ 4, 0x040, BIT(1), BIT(1) },			/* gph2-1, bottom */
 };
 
 static struct {
