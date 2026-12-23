@@ -168,16 +168,17 @@ from the next boot: a running service keeps its watchdog.
 S5, before modem sleep goes back on:
 1. Install 0.0.14, `systemctl reboot`. Check
    `systemctl show -p WatchdogUSec systemd-logind systemd-journald` reads 0.
-2. Modem sleep stays off for this step (no enable file); cable out, screen
-   off, k-therm on, then
-   `systemd-run --unit=k-long /path/long-sleep-test.sh 5 10 20`.
-   Pass: `PASS: stages 5 10 20 min` in `/var/lib/k-long/run-*.log`. It
-   stops on a watchdog timeout, a restarted journald/logind/networkd/
+2. Create `/etc/omamobile/modem-suspend-enable`, `systemctl reboot`, check
+   "no inhibitor this boot". Cable out, screen off, k-therm on, then
+   `systemd-run --unit=k-long /path/long-sleep-test.sh 5 10 20`
+   (it suspends with `--check-inhibitors=no`, so only with the policy's yes:
+   with the modem's inhibitor up it would go round it, which the rules
+   forbid). Pass: `PASS: stages 5 10 20 min` in `/var/lib/k-long/run-*.log`.
+   It stops on a watchdog timeout, a restarted journald/logind/networkd/
    resolved/sddm, an sddm autologin failure, no tty1 session, the modem
    not ONLINE, dead data or a zone at 55 C.
-3. Then create `/etc/omamobile/modem-suspend-enable`, `systemctl reboot`,
-   and run step 2 again with the modem sleeping (S4 again, now with
-   sleeps past 3 min).
+3. Pass: auto-sleep back on, watch one night; `journalctl -b | grep -c
+   'Watchdog timeout'` must stay 0.
 4. After any test, reboot with the inhibitor still held:
    `systemd-run --on-active=5 systemctl reboot`, so the phone can't fall
    asleep first and the reboot isn't tied to the SSH session.
