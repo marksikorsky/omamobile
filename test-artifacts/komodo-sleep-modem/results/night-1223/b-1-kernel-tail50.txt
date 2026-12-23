@@ -1,0 +1,50 @@
+2026-12-23T16:49:01-03:00 marcus-phone kernel: audit: type=1104 audit(1798055341.402:339996): pid=573597 uid=0 auid=1000 ses=47903 msg='op=PAM:setcred grantors=pam_shells,pam_permit,pam_faillock,pam_gnome_keyring acct="marcus" exe="/usr/lib/sddm/sddm-helper" hostname=marcus-phone addr=? terminal=/dev/tty1 res=success'
+2026-12-23T16:49:01-03:00 marcus-phone kernel: audit: type=1103 audit(1798055341.406:339997): pid=573643 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_permit,pam_faillock,pam_gnome_keyring acct="marcus" exe="/usr/lib/sddm/sddm-helper" hostname=? addr=? terminal=? res=success'
+2026-12-23T16:49:01-03:00 marcus-phone kernel: audit: type=1006 audit(1798055341.406:339998): pid=573643 uid=0 old-auid=4294967295 auid=1000 tty=(none) old-ses=4294967295 ses=47906 res=1
+2026-12-23T16:49:01-03:00 marcus-phone kernel: audit: type=1300 audit(1798055341.406:339998): arch=c00000b7 syscall=64 success=yes exit=4 a0=f a1=ffffeb9d9340 a2=4 a3=0 items=0 ppid=860 pid=573643 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=47906 comm="sddm-helper" exe="/usr/lib/sddm/sddm-helper" key=(null)
+2026-12-23T16:49:01-03:00 marcus-phone kernel: audit: type=1327 audit(1798055341.406:339998): proctitle=2F7573722F6C69622F7364646D2F7364646D2D68656C706572002D2D736F636B6574002F746D702F7364646D2D617574682D33623438653531332D343861632D343833362D623963332D353832666330336464623630002D2D6964003437383638002D2D7374617274007577736D207374617274202D67202D31202D65202D44
+2026-12-23T16:49:01-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+2026-12-23T16:49:01-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+2026-12-23T16:49:01-03:00 marcus-phone kernel: cpbc: off soc clk_mode 0x14 clk_sel 0x33
+2026-12-23T16:49:01-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+2026-12-23T16:49:01-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:01-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:01-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:02-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:02-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:02-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:02-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:03-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+2026-12-23T16:49:03-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: w wakeup work
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: a poweron
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: b gpio
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: c gpio done
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: d msi addr
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: e pcie poweron
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: 1 link_up
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: 3 phy_power_on
+2026-12-23T16:49:03-03:00 marcus-phone kernel: zuma-pcie-phy 12140000.phy: external PLL lock 1, PLL lock 1, CDR lock 1, OC done 1
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: 2 elbi (order 2)
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: 2s soc clk_mode 0x15 clk_sel 0x33
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: 2a type
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: 2b rst all
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: 2c rst pwr
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: 2d rst all
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: 2e nak
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: 4 phy on, dbi
+2026-12-23T16:49:03-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: DBI ID 0xa5a5144d
+2026-12-23T16:49:03-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link up: Gen3 x2 (target Gen3), try 1
+2026-12-23T16:49:03-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+2026-12-23T16:49:03-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: bus already registered, MSI re-armed, root port windows restored
+2026-12-23T16:49:03-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:03-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+2026-12-23T16:49:03-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+2026-12-23T16:49:03-03:00 marcus-phone kernel: cpbc: off soc clk_mode 0x14 clk_sel 0x33
+2026-12-23T16:49:03-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+2026-12-23T16:49:03-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:03-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:04-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:04-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:04-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.
+2026-12-23T16:49:05-03:00 marcus-phone kernel: exynos-acpm-protocol firmware:power-management: RX front can not keep up with TX front.

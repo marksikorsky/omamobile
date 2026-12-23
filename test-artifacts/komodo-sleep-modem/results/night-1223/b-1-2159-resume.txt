@@ -1,0 +1,300 @@
+2026-12-22T21:59:11-03:00 marcus-phone systemd-journald[16311]: Journal started
+2026-12-22T21:59:11-03:00 marcus-phone systemd-journald[16311]: System Journal (/var/log/journal/b00fee08adef48b0b5337b73d37e9a44) is 1.9G, max 4G, 2G free.
+2026-12-22T21:59:11-03:00 marcus-phone audit[10515]: ANOM_ABEND auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10515 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourcework" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone audit[548]: ANOM_ABEND auid=4294967295 uid=0 gid=0 ses=4294967295 pid=548 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone audit[755]: ANOM_ABEND auid=4294967295 uid=0 gid=0 ses=4294967295 pid=755 comm="systemd-logind" exe="/usr/lib/systemd/systemd-logind" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone audit[10516]: ANOM_ABEND auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10516 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourcework" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone audit[10519]: ANOM_ABEND auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10519 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourcework" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone audit[10555]: ANOM_ABEND auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10555 comm="systemd-journal" exe="/usr/lib/systemd/systemd-journald" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone audit[10523]: ANOM_ABEND auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10523 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourcework" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone audit[10524]: ANOM_ABEND auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10524 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourcework" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-nsresourced comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=23 op=UNLOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=189 op=LOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=190 op=LOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=191 op=LOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=115 op=UNLOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=114 op=UNLOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=113 op=UNLOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-logind comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=192 op=LOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=193 op=LOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=194 op=LOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit: CONFIG_CHANGE op=set audit_enabled=1 old=1 auid=4294967295 ses=4294967295 res=1
+2026-12-22T21:59:11-03:00 marcus-phone audit[16311]: SYSCALL arch=c00000b7 syscall=211 success=yes exit=60 a0=6 a1=ffffda7ea860 a2=4000 a3=0 items=0 ppid=1 pid=16311 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm="systemd-journal" exe="/usr/lib/systemd/systemd-journald" key=(null)
+2026-12-22T21:59:11-03:00 marcus-phone audit: PROCTITLE proctitle="/usr/lib/systemd/systemd-journald"
+2026-12-22T21:59:11-03:00 marcus-phone python3[3342]: SIT GET_SIM_STATUS: error=0 length=143
+2026-12-22T21:59:11-03:00 marcus-phone python3[3342]: SIT GET_RADIO_POWER: error=0 length=16
+2026-12-22T21:59:11-03:00 marcus-phone python3[3342]: SIT GET_PS_REG_STATE: error=0 length=87
+2026-12-22T21:59:11-03:00 marcus-phone python3[3342]: SIT GET_OPERATOR: error=0 length=119
+2026-12-22T21:59:11-03:00 marcus-phone audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-journald comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+2026-12-22T21:59:11-03:00 marcus-phone bluetoothd[810]: Controller resume with wake event 0x0
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-nsresourced.service: Watchdog timeout (limit 3min)!
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: Process 10555 (systemd-journal) of user 0 terminated abnormally with signal 6/ABRT, processing...
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=42 op=UNLOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=41 op=UNLOAD
+2026-12-22T21:59:11-03:00 marcus-phone audit: BPF prog-id=40 op=UNLOAD
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-nsresourced.service: Killing process 548 (systemd-nsresou) with signal SIGABRT.
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: Process 10555 (systemd-journal) of user 0 dumped core.
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: Coredump diverted to /var/lib/systemd/coredump/core.systemd-journal.0.74e788c350ee4501b3e497d7b02f794a.10555.1797987551559820.zst
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: Stack trace of thread 10555:
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: #0  0x0000ffff8c6c1c6c n/a (libc.so.6 + 0x91c6c)
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: #1  0x0000ffff8c6b5074 n/a (libc.so.6 + 0x85074)
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: #2  0x0000ffff8c6b50b8 n/a (libc.so.6 + 0x850b8)
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: #3  0x0000ffff8c71ea20 epoll_pwait (libc.so.6 + 0xeea20)
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: #4  0x0000ffff8cc3808c sd_event_wait (libsystemd-shared-262.2-1.so + 0x3d808c)
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: #5  0x0000ffff8cc3a294 sd_event_run (libsystemd-shared-262.2-1.so + 0x3da294)
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: #6  0x0000aaaad7f381dc n/a (systemd-journald + 0x81dc)
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: #7  0x0000ffff8c652d94 n/a (libc.so.6 + 0x22d94)
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: #8  0x0000ffff8c652ef8 __libc_start_main (libc.so.6 + 0x22ef8)
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: #9  0x0000aaaad7f38730 n/a (systemd-journald + 0x8730)
+2026-12-22T21:59:11-03:00 marcus-phone systemd-coredump[16266]: ELF object binary architecture: AARCH64
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-nsresourced.service: Killing process 10515 (systemd-nsresou) with signal SIGABRT.
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-nsresourced.service: Killing process 10516 (systemd-nsresou) with signal SIGABRT.
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-nsresourced.service: Killing process 10519 (systemd-nsresou) with signal SIGABRT.
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-nsresourced.service: Killing process 10523 (systemd-nsresou) with signal SIGABRT.
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-nsresourced.service: Killing process 10524 (systemd-nsresou) with signal SIGABRT.
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-logind.service: Watchdog timeout (limit 3min)!
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-logind.service: Killing process 755 (systemd-logind) with signal SIGABRT.
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-journald.service: Watchdog timeout (limit 3min)!
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-journald.service: Killing process 10555 (systemd-journal) with signal SIGABRT.
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16259]: Process 755 (systemd-logind) of user 0 terminated abnormally with signal 6/ABRT, processing...
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16257]: Process 548 (systemd-nsresou) of user 0 terminated abnormally with signal 6/ABRT, processing...
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16267]: Process 10523 (systemd-nsresou) of user 0 terminated abnormally with signal 6/ABRT, processing...
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16262]: Process 10516 (systemd-nsresou) of user 0 terminated abnormally with signal 6/ABRT, processing...
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16268]: Process 10524 (systemd-nsresou) of user 0 terminated abnormally with signal 6/ABRT, processing...
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16276]: Process 10515 (systemd-nsresou) of user 0 terminated abnormally with signal 6/ABRT, processing...
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16265]: Process 10519 (systemd-nsresou) of user 0 terminated abnormally with signal 6/ABRT, processing...
+2026-12-22T21:59:11-03:00 marcus-phone systemd-sleep[16216]: System returned from sleep operation 'suspend'.
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16257]: Process 548 (systemd-nsresou) of user 0 dumped core.
+                                                                 
+                                                                 Stack trace of thread 548:
+                                                                 #0  0x0000ffff869b5094 n/a (libc.so.6 + 0x85094)
+                                                                 #1  0x0000ffff869b50b8 n/a (libc.so.6 + 0x850b8)
+                                                                 #2  0x0000ffff86a1ea20 epoll_pwait (libc.so.6 + 0xeea20)
+                                                                 #3  0x0000ffff86f3808c sd_event_wait (libsystemd-shared-262.2-1.so + 0x3d808c)
+                                                                 #4  0x0000ffff86f3a294 sd_event_run (libsystemd-shared-262.2-1.so + 0x3da294)
+                                                                 #5  0x0000ffff86f3a43c sd_event_loop (libsystemd-shared-262.2-1.so + 0x3da43c)
+                                                                 #6  0x0000aaaadba72ea8 n/a (systemd-nsresourced + 0x2ea8)
+                                                                 #7  0x0000ffff86952d94 n/a (libc.so.6 + 0x22d94)
+                                                                 #8  0x0000ffff86952ef8 __libc_start_main (libc.so.6 + 0x22ef8)
+                                                                 #9  0x0000aaaadba72ff0 n/a (systemd-nsresourced + 0x2ff0)
+                                                                 ELF object binary architecture: AARCH64
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16262]: Process 10516 (systemd-nsresou) of user 0 dumped core.
+                                                                 
+                                                                 Stack trace of thread 10516:
+                                                                 #0  0x0000ffffac545094 n/a (libc.so.6 + 0x85094)
+                                                                 #1  0x0000ffffac5450b8 n/a (libc.so.6 + 0x850b8)
+                                                                 #2  0x0000ffffac5b0720 accept4 (libc.so.6 + 0xf0720)
+                                                                 #3  0x0000aaaadde64ee0 n/a (systemd-nsresourcework + 0x4ee0)
+                                                                 #4  0x0000ffffac4e2d94 n/a (libc.so.6 + 0x22d94)
+                                                                 #5  0x0000ffffac4e2ef8 __libc_start_main (libc.so.6 + 0x22ef8)
+                                                                 #6  0x0000aaaadde65570 n/a (systemd-nsresourcework + 0x5570)
+                                                                 ELF object binary architecture: AARCH64
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16268]: Process 10524 (systemd-nsresou) of user 0 dumped core.
+                                                                 
+                                                                 Stack trace of thread 10524:
+                                                                 #0  0x0000ffff80d35094 n/a (libc.so.6 + 0x85094)
+                                                                 #1  0x0000ffff80d350b8 n/a (libc.so.6 + 0x850b8)
+                                                                 #2  0x0000ffff80da0720 accept4 (libc.so.6 + 0xf0720)
+                                                                 #3  0x0000aaaada794ee0 n/a (systemd-nsresourcework + 0x4ee0)
+                                                                 #4  0x0000ffff80cd2d94 n/a (libc.so.6 + 0x22d94)
+                                                                 #5  0x0000ffff80cd2ef8 __libc_start_main (libc.so.6 + 0x22ef8)
+                                                                 #6  0x0000aaaada795570 n/a (systemd-nsresourcework + 0x5570)
+                                                                 ELF object binary architecture: AARCH64
+2026-12-22T21:59:11-03:00 marcus-phone udisksd[3244]: Partitions found on device '/dev/sda' but couldn't read partition table signature: Failed to assign the new context to disk '/dev/sda': No such file or directory
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16276]: Process 10515 (systemd-nsresou) of user 0 dumped core.
+                                                                 
+                                                                 Stack trace of thread 10515:
+                                                                 #0  0x0000ffffbbcf5094 n/a (libc.so.6 + 0x85094)
+                                                                 #1  0x0000ffffbbcf50b8 n/a (libc.so.6 + 0x850b8)
+                                                                 #2  0x0000ffffbbd60720 accept4 (libc.so.6 + 0xf0720)
+                                                                 #3  0x0000aaaab6b64ee0 n/a (systemd-nsresourcework + 0x4ee0)
+                                                                 #4  0x0000ffffbbc92d94 n/a (libc.so.6 + 0x22d94)
+                                                                 #5  0x0000ffffbbc92ef8 __libc_start_main (libc.so.6 + 0x22ef8)
+                                                                 #6  0x0000aaaab6b65570 n/a (systemd-nsresourcework + 0x5570)
+                                                                 ELF object binary architecture: AARCH64
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16265]: Process 10519 (systemd-nsresou) of user 0 dumped core.
+                                                                 
+                                                                 Stack trace of thread 10519:
+                                                                 #0  0x0000ffffaf305094 n/a (libc.so.6 + 0x85094)
+                                                                 #1  0x0000ffffaf3050b8 n/a (libc.so.6 + 0x850b8)
+                                                                 #2  0x0000ffffaf370720 accept4 (libc.so.6 + 0xf0720)
+                                                                 #3  0x0000aaaacdb34ee0 n/a (systemd-nsresourcework + 0x4ee0)
+                                                                 #4  0x0000ffffaf2a2d94 n/a (libc.so.6 + 0x22d94)
+                                                                 #5  0x0000ffffaf2a2ef8 __libc_start_main (libc.so.6 + 0x22ef8)
+                                                                 #6  0x0000aaaacdb35570 n/a (systemd-nsresourcework + 0x5570)
+                                                                 ELF object binary architecture: AARCH64
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16259]: Process 755 (systemd-logind) of user 0 dumped core.
+                                                                 
+                                                                 Stack trace of thread 755:
+                                                                 #0  0x0000ffffa9715094 n/a (libc.so.6 + 0x85094)
+                                                                 #1  0x0000ffffa97150b8 n/a (libc.so.6 + 0x850b8)
+                                                                 #2  0x0000ffffa977ea20 epoll_pwait (libc.so.6 + 0xeea20)
+                                                                 #3  0x0000ffffa9c9808c sd_event_wait (libsystemd-shared-262.2-1.so + 0x3d808c)
+                                                                 #4  0x0000ffffa9c9a294 sd_event_run (libsystemd-shared-262.2-1.so + 0x3da294)
+                                                                 #5  0x0000aaaacdeefd2c n/a (systemd-logind + 0xfd2c)
+                                                                 #6  0x0000ffffa96b2d94 n/a (libc.so.6 + 0x22d94)
+                                                                 #7  0x0000ffffa96b2ef8 __libc_start_main (libc.so.6 + 0x22ef8)
+                                                                 #8  0x0000aaaacdef2730 n/a (systemd-logind + 0x12730)
+                                                                 ELF object binary architecture: AARCH64
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16267]: Process 10523 (systemd-nsresou) of user 0 dumped core.
+                                                                 
+                                                                 Stack trace of thread 10523:
+                                                                 #0  0x0000ffff8ec65094 n/a (libc.so.6 + 0x85094)
+                                                                 #1  0x0000ffff8ec650b8 n/a (libc.so.6 + 0x850b8)
+                                                                 #2  0x0000ffff8ecd0720 accept4 (libc.so.6 + 0xf0720)
+                                                                 #3  0x0000aaaae99f4ee0 n/a (systemd-nsresourcework + 0x4ee0)
+                                                                 #4  0x0000ffff8ec02d94 n/a (libc.so.6 + 0x22d94)
+                                                                 #5  0x0000ffff8ec02ef8 __libc_start_main (libc.so.6 + 0x22ef8)
+                                                                 #6  0x0000aaaae99f5570 n/a (systemd-nsresourcework + 0x5570)
+                                                                 ELF object binary architecture: AARCH64
+2026-12-22T21:59:11-03:00 marcus-phone (coredump-worker)[16266]: Process 10555 (systemd-journal) of user 0 dumped core.
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpif: s5100_pm_notifier: Suspend prepare
+2026-12-22T21:59:11-03:00 marcus-phone kernel: Freezing user space processes
+2026-12-22T21:59:11-03:00 marcus-phone kernel: Freezing user space processes completed (elapsed 0.005 seconds)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: OOM killer disabled.
+2026-12-22T21:59:11-03:00 marcus-phone kernel: Freezing remaining freezable tasks
+2026-12-22T21:59:11-03:00 marcus-phone kernel: Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 75
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154d0000.pinctrl: wake enabled for irq 70
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154d0000.pinctrl: wake enabled for irq 64
+2026-12-22T21:59:11-03:00 marcus-phone kernel: tensor_sec_reg_write(): SMC failed: -22 (register 0x3a88)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: tensor_sec_reg_write(): SMC failed: -22 (register 0x3a88)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: tensor_sec_reg_write(): SMC failed: -22 (register 0x3a88)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: tensor_sec_reg_write(): SMC failed: -22 (register 0x3a88)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: tensor_sec_reg_write(): SMC failed: -22 (register 0x3a88)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: tensor_sec_reg_write(): SMC failed: -22 (register 0x3a88)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpif: modem_ctrl_set_kerneltime: time = 2437.699980
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cs35l41 spi2.1: Attempted to sync while suspend
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpif: modem_ctrl_set_kerneltime: time = 55.558362
+2026-12-22T21:59:11-03:00 marcus-phone kernel: s3c2410-wdt 10060000.watchdog: watchdog enabled
+2026-12-22T21:59:11-03:00 marcus-phone systemd-logind[16316]: New seat seat0.
+2026-12-22T21:59:11-03:00 marcus-phone kernel: s3c2410-wdt 10070000.watchdog: watchdog disabled
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154d0000.pinctrl: wake disabled for irq 64
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154d0000.pinctrl: wake disabled for irq 70
+2026-12-22T21:59:11-03:00 marcus-phone kernel: exynos-ufshc 13200000.ufs: Power mode changed to : FAST series_B G_4 L_2
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 75
+2026-12-22T21:59:11-03:00 marcus-phone kernel: ak7375 4-000c: ak7375_vcm_resume I2C failure: -6
+2026-12-22T21:59:11-03:00 marcus-phone kernel: ak7375 1-000f: ak7375_vcm_resume I2C failure: -6
+2026-12-22T21:59:11-03:00 marcus-phone kernel: OOM killer enabled.
+2026-12-22T21:59:11-03:00 marcus-phone kernel: Restarting tasks: Starting
+2026-12-22T21:59:11-03:00 marcus-phone kernel: kauditd_printk_skb: 45 callbacks suppressed
+2026-12-22T21:59:11-03:00 marcus-phone kernel: audit: type=1701 audit(1797987551.549:806): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10515 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourcework" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone kernel: Restarting tasks: Done
+2026-12-22T21:59:11-03:00 marcus-phone kernel: random: crng reseeded on system resumption
+2026-12-22T21:59:11-03:00 marcus-phone kernel: audit: type=1701 audit(1797987551.549:807): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=548 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourced" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone kernel: audit: type=1701 audit(1797987551.549:808): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=755 comm="systemd-logind" exe="/usr/lib/systemd/systemd-logind" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone kernel: audit: type=1701 audit(1797987551.553:809): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10516 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourcework" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone kernel: audit: type=1701 audit(1797987551.553:810): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10519 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourcework" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone kernel: audit: type=1701 audit(1797987551.553:811): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10555 comm="systemd-journal" exe="/usr/lib/systemd/systemd-journald" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone kernel: audit: type=1701 audit(1797987551.553:812): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10523 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourcework" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone kernel: audit: type=1701 audit(1797987551.553:813): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=10524 comm="systemd-nsresou" exe="/usr/lib/systemd/systemd-nsresourcework" sig=6 res=1
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpif: s5100_pm_notifier: Resume done
+2026-12-22T21:59:11-03:00 marcus-phone kernel: PM: suspend exit
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: t try-wakeup gpio
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: u try-wakeup done
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: w wakeup work
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: a poweron
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: b gpio
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: c gpio done
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: d msi addr
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: e pcie poweron
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 1 link_up
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 3 phy_power_on
+2026-12-22T21:59:11-03:00 marcus-phone kernel: zuma-pcie-phy 12140000.phy: external PLL lock 1, PLL lock 1, CDR lock 1, OC done 1
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2 elbi (order 2)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2s soc clk_mode 0x15 clk_sel 0x33
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2a type
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2b rst all
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2c rst pwr
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2d rst all
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2e nak
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 4 phy on, dbi
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: Started [systemd-run] /usr/bin/systemctl --user restart gvfs-daemon.service.
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: DBI ID 0xa5a5144d
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-nsresourced.service: Main process exited, code=dumped, status=6/ABRT
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link up: Gen3 x2 (target Gen3), try 1
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: bus already registered, MSI re-armed, root port windows restored
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpif: ipc_open: umts_router (opened 1) by python3
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpif: ipc_release: umts_router (opened 0) by python3
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: stage 0/5: resources (stop_after=5, trace=0, use_ia=1, cmu_acg_off=0)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: host bridge /soc/pcie@13120000 ranges:
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie:      MEM 0x0060000000..0x0060feffff -> 0x0060000000
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: stage 1/5: clocks
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: stage 1 done
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: stage 2/5: PHY isolation off, first PHY/ELBI access
+2026-12-22T21:59:11-03:00 marcus-phone kernel: zuma-pcie-phy 13160000.phy: PMU PHY control 0x4c1
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: Started [systemd-run] /usr/bin/systemctl --user restart gvfs-daemon.service.
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: ELBI QCH_SEL 0x577 SOFT_RESET 0xf DEVICE_TYPE 0x4
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: stage 2 done
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: stage 5/5: link
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-nsresourced.service: Failed with result 'watchdog'.
+2026-12-22T21:59:11-03:00 marcus-phone kernel: audit: type=1131 audit(1797987551.757:814): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-nsresourced comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+2026-12-22T21:59:11-03:00 marcus-phone kernel: audit: type=1334 audit(1797987551.829:815): prog-id=23 op=UNLOAD
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-journald.service: Main process exited, code=dumped, status=6/ABRT
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-journald.service: Failed with result 'watchdog'.
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-journald.service: Consumed 1.707s CPU time over 23min 9.542s wall clock time, 12.7M memory peak.
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 2.
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: off soc clk_mode 0x14 clk_sel 0x33
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: Starting Journal Service...
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-logind.service: Main process exited, code=dumped, status=6/ABRT
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-logind.service: Failed with result 'watchdog'.
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 1.
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+2026-12-22T21:59:11-03:00 marcus-phone kernel: zuma-pcie-phy 13160000.phy: external PLL lock 1, PLL lock 1, CDR lock 1, OC done 1
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: Starting User Login Management...
+2026-12-22T21:59:11-03:00 marcus-phone systemd-journald[16311]: Collecting audit messages is enabled.
+2026-12-22T21:59:11-03:00 marcus-phone systemd-journald[16311]: File /var/log/journal/b00fee08adef48b0b5337b73d37e9a44/system.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: DBI ID 0xa5a5144d, DWC version 0x3531302a
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: D-state 0, LTSSM 0x0
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: iATU: unroll T, 3 ob, 5 ib, align 4K, limit 4G
+2026-12-22T21:59:11-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: link up on try 1
+2026-12-22T21:59:11-03:00 marcus-phone systemd[1]: Started Journal Service.
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+2026-12-22T21:59:11-03:00 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: w wakeup work
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: a poweron
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: b gpio
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: c gpio done
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: d msi addr
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: e pcie poweron
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 1 link_up
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 3 phy_power_on
+2026-12-22T21:59:11-03:00 marcus-phone kernel: zuma-pcie-phy 12140000.phy: external PLL lock 1, PLL lock 1, CDR lock 1, OC done 1
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2 elbi (order 2)
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2s soc clk_mode 0x15 clk_sel 0x33
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2a type
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2b rst all
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2c rst pwr
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2d rst all
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 2e nak
+2026-12-22T21:59:11-03:00 marcus-phone kernel: cpbc: 4 phy on, dbi
+2026-12-22T21:59:11-03:00 marcus-phone systemd-logind[16316]: Watching system buttons on /dev/input/event2 (qbt_key_input)
+2026-12-22T21:59:11-03:00 marcus-phone systemd-logind[16316]: Watching system buttons on /dev/input/event1 (gpio-keys)
+2026-12-22T21:59:12-03:00 marcus-phone systemd-logind[16316]: New session '2' of user 'marcus' with class 'manager' and type 'unspecified'.
+2026-12-22T21:59:12-03:00 marcus-phone systemd-logind[16316]: New session '1' of user 'marcus' with class 'user' and type 'wayland'.
+2026-12-22T21:59:12-03:00 marcus-phone systemd[1]: Started User Login Management.
+2026-12-22T21:59:12-03:00 marcus-phone audit[1]: SERVICE_START pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=systemd-logind comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+2026-12-22T21:59:12-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: DBI ID 0xa5a5144d
+2026-12-22T21:59:12-03:00 marcus-phone omamobile-vendor-chroot[1851]: [smp] E -[111]: Unable to get detokenizer for modem traces most likely due to token database not available in radio.img
+2026-12-22T21:59:12-03:00 marcus-phone omamobile-vendor-chroot[1851]: [smp] E -[111]: Unable to get detokenizer for modem traces most likely due to token database not available in radio.img
+2026-12-22T21:59:12-03:00 marcus-phone omamobile-vendor-chroot[1851]: [smp] E -[111]: Unable to get detokenizer for modem traces most likely due to token database not available in radio.img
+2026-12-22T21:59:12-03:00 marcus-phone omamobile-vendor-chroot[1851]: [smp] E -[111]: Unable to get detokenizer for modem traces most likely due to token database not available in radio.img
+2026-12-22T21:59:12-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link up: Gen3 x2 (target Gen3), try 1
+2026-12-22T21:59:12-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+2026-12-22T21:59:12-03:00 marcus-phone omamobile-vendor-chroot[1851]: [smp] E -[111]: Unable to get detokenizer for modem traces most likely due to token database not available in radio.img
+2026-12-22T21:59:12-03:00 marcus-phone omamobile-vendor-chroot[1851]: [smp] E -[111]: Unable to get detokenizer for modem traces most likely due to token database not available in radio.img
+2026-12-22T21:59:12-03:00 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: bus already registered, MSI re-armed, root port windows restored
+2026-12-22T21:59:12-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: PCIe Gen.3 x1 link up
+2026-12-22T21:59:12-03:00 marcus-phone kernel: gs201-pcie 13120000.pcie: PCI host bridge to bus 0000:00
+2026-12-22T21:59:12-03:00 marcus-phone kernel: pci_bus 0000:00: root bus resource [bus 00-ff]
