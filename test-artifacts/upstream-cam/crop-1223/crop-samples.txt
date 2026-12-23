@@ -1,0 +1,191 @@
+== crop-a
+19:41:08 zones(b,m,l,g)= 41000 40000 40000 39000 bat=325 gpu=150000000
+19:41:10 zones(b,m,l,g)= 42000 42000 41000 43000 bat=325 gpu=723000000
+19:41:12 zones(b,m,l,g)= 44000 44000 43000 46000 bat=325 gpu=723000000
+19:41:14 zones(b,m,l,g)= 45000 44000 44000 45000 bat=325 gpu=302000000
+19:41:16 zones(b,m,l,g)= 45000 44000 44000 47000 bat=325 gpu=723000000
+19:41:18 zones(b,m,l,g)= 46000 45000 46000 47000 bat=325 gpu=723000000
+19:41:20 zones(b,m,l,g)= 47000 45000 47000 49000 bat=325 gpu=723000000
+19:41:22 zones(b,m,l,g)= 47000 46000 46000 48000 bat=325 gpu=723000000
+19:41:24 zones(b,m,l,g)= 46000 45000 45000 47000 bat=326 gpu=723000000
+19:41:26 zones(b,m,l,g)= 47000 46000 46000 48000 bat=326 gpu=723000000
+19:41:28 zones(b,m,l,g)= 47000 45000 46000 48000 bat=326 gpu=723000000
+19:41:30 zones(b,m,l,g)= 46000 45000 46000 46000 bat=326 gpu=150000000
+19:41:32 zones(b,m,l,g)= 48000 46000 47000 49000 bat=327 gpu=723000000
+19:41:34 zones(b,m,l,g)= 49000 46000 47000 48000 bat=327 gpu=723000000
+19:41:36 zones(b,m,l,g)= 48000 46000 47000 49000 bat=327 gpu=723000000
+19:41:38 zones(b,m,l,g)= 49000 47000 47000 49000 bat=328 gpu=723000000
+19:41:41 zones(b,m,l,g)= 48000 46000 46000 49000 bat=328 gpu=723000000
+19:41:43 zones(b,m,l,g)= 49000 47000 47000 49000 bat=328 gpu=302000000
+19:41:45 zones(b,m,l,g)= 49000 47000 48000 51000 bat=329 gpu=723000000
+19:41:47 zones(b,m,l,g)= 47000 46000 46000 49000 bat=329 gpu=723000000
+19:41:49 zones(b,m,l,g)= 50000 47000 48000 51000 bat=330 gpu=723000000
+19:41:51 zones(b,m,l,g)= 47000 46000 47000 47000 bat=330 gpu=723000000
+19:41:53 zones(b,m,l,g)= 49000 47000 49000 49000 bat=331 gpu=649000000
+19:41:55 zones(b,m,l,g)= 50000 47000 49000 52000 bat=331 gpu=723000000
+19:41:57 zones(b,m,l,g)= 69000 63000 62000 54000 bat=332 gpu=302000000
+== crop-b
+19:42:33 step=prev2x zones(b,m,l,g)= 42000 42000 42000 42000 bat=336 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1945000 2687000 gpu=150000000 load=1.2
+19:42:35 step=prev2x zones(b,m,l,g)= 44000 43000 44000 45000 bat=336 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 1745000 gpu=723000000 load=1.26
+19:42:37 step=prev2x zones(b,m,l,g)= 45000 44000 44000 44000 bat=336 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 1885000 gpu=150000000 load=1.24
+19:42:39 step=prev2x zones(b,m,l,g)= 46000 45000 45000 48000 bat=336 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 2687000 gpu=723000000 load=1.2
+19:42:41 step=prev2x zones(b,m,l,g)= 47000 47000 46000 49000 bat=336 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.54
+19:42:44 step=prev2x zones(b,m,l,g)= 48000 46000 47000 49000 bat=336 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.54
+19:42:46 step=prev2x zones(b,m,l,g)= 49000 46000 47000 50000 bat=336 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 700000 gpu=723000000 load=1.54
+19:42:48 step=prev2x zones(b,m,l,g)= 49000 48000 47000 51000 bat=336 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 700000 gpu=723000000 load=1.58
+19:42:50 step=prev2x zones(b,m,l,g)= 50000 48000 49000 51000 bat=337 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1197000 1795000 1885000 gpu=723000000 load=1.5
+19:42:52 step=prev2x zones(b,m,l,g)= 50000 48000 49000 51000 bat=337 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 1745000 gpu=723000000 load=1.69
+19:42:54 step=prev2x zones(b,m,l,g)= 51000 48000 49000 51000 bat=337 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=723000000 load=1.69
+19:42:56 step=prev2x zones(b,m,l,g)= 50000 49000 49000 51000 bat=337 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=1.69
+19:42:58 step=prev2x zones(b,m,l,g)= 51000 49000 50000 51000 bat=337 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.64
+19:43:01 step=prev2x zones(b,m,l,g)= 50000 49000 50000 52000 bat=338 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=1.64
+19:43:03 step=prev2x zones(b,m,l,g)= 50000 49000 50000 52000 bat=338 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 700000 gpu=723000000 load=1.82
+19:43:05 step=prev2x zones(b,m,l,g)= 50000 49000 50000 53000 bat=338 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.82
+19:43:07 step=prev2x zones(b,m,l,g)= 52000 49000 50000 53000 bat=339 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 578000 700000 gpu=723000000 load=1.76
+19:43:09 step=prev2x zones(b,m,l,g)= 51000 49000 50000 53000 bat=339 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 700000 gpu=723000000 load=1.76
+19:43:11 step=prev2x zones(b,m,l,g)= 52000 50000 51000 54000 bat=340 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1795000 700000 gpu=723000000 load=1.76
+19:43:13 step=prev2x zones(b,m,l,g)= 52000 50000 50000 53000 bat=340 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 2687000 gpu=723000000 load=1.86
+19:43:15 step=prev2x zones(b,m,l,g)= 52000 50000 51000 53000 bat=341 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=1.86
+19:43:18 step=prev2x zones(b,m,l,g)= 52000 50000 51000 53000 bat=341 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=1.95
+19:43:20 step=prev2x zones(b,m,l,g)= 52000 51000 51000 53000 bat=341 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 700000 gpu=723000000 load=1.95
+19:43:22 step=prev2x zones(b,m,l,g)= 52000 50000 51000 53000 bat=342 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 955000 357000 700000 gpu=723000000 load=2.03
+19:43:24 step=prev2x zones(b,m,l,g)= 52000 50000 51000 53000 bat=342 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1197000 357000 1885000 gpu=723000000 load=2.03
+19:43:26 step=prev2x zones(b,m,l,g)= 51000 50000 51000 53000 bat=343 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 700000 gpu=723000000 load=2.03
+19:43:28 step=prev2x zones(b,m,l,g)= 53000 50000 51000 53000 bat=343 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 2687000 gpu=723000000 load=1.87
+19:43:30 step=prev2x zones(b,m,l,g)= 53000 50000 51000 54000 bat=344 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 1885000 gpu=723000000 load=1.87
+19:43:32 step=prev2x zones(b,m,l,g)= 53000 51000 51000 54000 bat=344 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 357000 2687000 gpu=723000000 load=1.72
+19:43:35 step=prev2x zones(b,m,l,g)= 53000 50000 51000 54000 bat=345 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 700000 gpu=723000000 load=1.72
+19:43:37 step=prev2x zones(b,m,l,g)= 53000 51000 51000 54000 bat=345 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.58
+19:43:39 step=prev2x zones(b,m,l,g)= 53000 51000 52000 54000 bat=346 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 700000 gpu=723000000 load=1.58
+19:43:41 step=prev2x zones(b,m,l,g)= 53000 50000 51000 54000 bat=346 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=723000000 load=1.58
+19:43:43 step=prev2x zones(b,m,l,g)= 54000 51000 51000 54000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 700000 gpu=723000000 load=1.62
+19:43:45 step=prev2x zones(b,m,l,g)= 53000 51000 52000 54000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 357000 700000 gpu=723000000 load=1.62
+19:43:47 step=prev2x zones(b,m,l,g)= 53000 51000 53000 54000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 700000 gpu=723000000 load=1.73
+19:43:49 step=prev2x zones(b,m,l,g)= 53000 51000 52000 54000 bat=348 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.73
+19:43:52 step=prev2x zones(b,m,l,g)= 56000 53000 55000 56000 bat=348 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=1.75
+19:43:54 step=prev2x zones(b,m,l,g)= 54000 51000 52000 55000 bat=349 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.75
+19:43:56 step=prev2x zones(b,m,l,g)= 54000 51000 52000 54000 bat=349 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1328000 2687000 gpu=723000000 load=1.7
+19:43:58 step=prev2x zones(b,m,l,g)= 53000 51000 53000 55000 bat=350 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=1.69
+19:44:00 step=prev2x zones(b,m,l,g)= 54000 51000 52000 55000 bat=350 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=1.69
+19:44:02 step=prev2x zones(b,m,l,g)= 54000 51000 53000 55000 bat=351 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=723000000 load=1.95
+19:44:04 step=prev2x zones(b,m,l,g)= 54000 51000 52000 55000 bat=351 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=723000000 load=1.95
+19:44:07 step=prev2x zones(b,m,l,g)= 54000 52000 53000 55000 bat=351 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.96
+19:44:09 step=prev2x zones(b,m,l,g)= 54000 52000 53000 55000 bat=352 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=1.96
+19:44:11 step=prev2x zones(b,m,l,g)= 54000 53000 53000 55000 bat=352 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=723000000 load=1.96
+19:44:13 step=prev2x zones(b,m,l,g)= 55000 53000 54000 55000 bat=353 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=723000000 load=1.88
+19:44:15 step=prev2x zones(b,m,l,g)= 54000 52000 53000 55000 bat=353 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 955000 578000 2687000 gpu=723000000 load=1.88
+19:44:17 step=prev2x zones(b,m,l,g)= 54000 53000 53000 55000 bat=354 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=1.89
+19:44:19 step=prev2x zones(b,m,l,g)= 54000 52000 54000 55000 bat=354 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=1.89
+19:44:21 step=prev2x zones(b,m,l,g)= 54000 52000 53000 55000 bat=355 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=723000000 load=1.89
+19:44:23 step=prev2x zones(b,m,l,g)= 54000 53000 53000 55000 bat=355 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 700000 gpu=723000000 load=1.74
+19:44:26 step=prev2x zones(b,m,l,g)= 54000 53000 53000 55000 bat=355 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 700000 gpu=723000000 load=1.74
+19:44:28 step=prev2x zones(b,m,l,g)= 55000 53000 53000 56000 bat=356 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.92
+19:44:30 step=prev2x zones(b,m,l,g)= 54000 53000 54000 55000 bat=356 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 1164000 gpu=723000000 load=1.92
+19:44:32 step=prev2x zones(b,m,l,g)= 55000 53000 53000 55000 bat=357 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2130000 1745000 gpu=723000000 load=1.7
+19:44:34 step=prev2x zones(b,m,l,g)= 55000 53000 54000 56000 bat=357 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 700000 gpu=723000000 load=1.77
+19:44:36 step=prev2x zones(b,m,l,g)= 55000 53000 53000 56000 bat=357 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1795000 1885000 gpu=723000000 load=1.7
+19:44:38 step=prev2x zones(b,m,l,g)= 55000 53000 53000 55000 bat=358 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.87
+19:44:40 step=prev2x zones(b,m,l,g)= 54000 53000 53000 56000 bat=358 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1549000 700000 gpu=723000000 load=1.87
+19:44:42 step=prev2x zones(b,m,l,g)= 54000 53000 53000 55000 bat=358 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1795000 700000 gpu=723000000 load=2.28
+19:44:45 step=prev2x zones(b,m,l,g)= 54000 52000 54000 55000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 2687000 gpu=723000000 load=2.28
+19:44:47 step=prev2x zones(b,m,l,g)= 55000 53000 53000 56000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1098000 1549000 700000 gpu=723000000 load=2.34
+19:44:49 step=prev2x zones(b,m,l,g)= 54000 53000 53000 55000 bat=360 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=2.34
+19:44:51 step=prev2x zones(b,m,l,g)= 55000 52000 54000 55000 bat=360 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=2.34
+19:44:53 step=prev2x zones(b,m,l,g)= 55000 53000 54000 56000 bat=360 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=2.31
+19:44:55 step=prev2x zones(b,m,l,g)= 55000 53000 54000 56000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 2687000 gpu=723000000 load=2.31
+19:44:57 step=prev2x zones(b,m,l,g)= 55000 53000 53000 56000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1549000 700000 gpu=723000000 load=2.12
+19:44:59 step=prev2x zones(b,m,l,g)= 55000 53000 53000 56000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=723000000 load=2.12
+19:45:02 step=prev2x zones(b,m,l,g)= 55000 53000 54000 56000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=2.43
+19:45:04 step=prev2x zones(b,m,l,g)= 54000 53000 54000 56000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 700000 gpu=723000000 load=2.43
+19:45:06 step=prev2x zones(b,m,l,g)= 55000 53000 54000 57000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 2687000 gpu=723000000 load=2.43
+19:45:08 step=prev2x zones(b,m,l,g)= 54000 53000 54000 56000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=2.24
+19:45:10 step=prev2x zones(b,m,l,g)= 55000 53000 53000 56000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 955000 1549000 700000 gpu=723000000 load=2.24
+19:45:12 step=prev2x zones(b,m,l,g)= 54000 53000 54000 56000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 700000 gpu=723000000 load=2.22
+19:45:14 step=prev2x zones(b,m,l,g)= 55000 53000 53000 56000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 578000 2687000 gpu=723000000 load=2.22
+19:45:16 step=prev2x zones(b,m,l,g)= 55000 54000 54000 57000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1065000 2687000 gpu=723000000 load=2.2
+19:45:19 step=prev2x zones(b,m,l,g)= 55000 53000 55000 57000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=2.12
+19:45:21 step=prev2x zones(b,m,l,g)= 55000 53000 54000 56000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1795000 700000 gpu=723000000 load=2.12
+19:45:23 step=prev2x zones(b,m,l,g)= 55000 53000 54000 57000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 2687000 gpu=723000000 load=2.0
+19:45:25 step=prev2x zones(b,m,l,g)= 55000 53000 54000 56000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 1885000 gpu=723000000 load=2.03
+19:45:27 step=prev2x zones(b,m,l,g)= 55000 53000 54000 57000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 955000 648000 700000 gpu=723000000 load=2.03
+19:45:29 step=prev2x zones(b,m,l,g)= 55000 53000 54000 57000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1795000 700000 gpu=723000000 load=2.03
+19:45:31 step=prev2x zones(b,m,l,g)= 55000 53000 54000 56000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=2.03
+19:45:33 step=prev2x zones(b,m,l,g)= 56000 53000 54000 57000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 700000 gpu=723000000 load=2.11
+19:45:36 step=prev2x zones(b,m,l,g)= 55000 57000 54000 57000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 578000 2687000 gpu=723000000 load=2.11
+19:45:38 step=cooling zones(b,m,l,g)= 53000 52000 51000 53000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 700000 gpu=150000000 load=2.02
+19:45:40 step=cooling zones(b,m,l,g)= 50000 50000 49000 50000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 2687000 gpu=150000000 load=2.
+19:45:42 step=cooling zones(b,m,l,g)= 49000 49000 48000 49000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1549000 1885000 gpu=150000000 load=1.8
+19:45:44 step=cooling zones(b,m,l,g)= 48000 47000 47000 48000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1549000 2687000 gpu=150000000 load=1.
+19:45:46 step=cooling zones(b,m,l,g)= 47000 47000 47000 47000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 700000 gpu=150000000 load=1.8
+19:45:48 step=cooling zones(b,m,l,g)= 47000 47000 46000 47000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1795000 700000 gpu=150000000 load=1.71
+19:45:50 step=cooling zones(b,m,l,g)= 46000 46000 46000 46000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 2687000 gpu=150000000 load=1.
+19:45:53 step=cooling zones(b,m,l,g)= 46000 46000 46000 46000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 700000 gpu=150000000 load=1.5
+19:45:55 step=cooling zones(b,m,l,g)= 46000 45000 45000 46000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1795000 700000 gpu=150000000 load=1.5
+19:45:57 step=cooling zones(b,m,l,g)= 50000 47000 48000 47000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 910000 2687000 gpu=150000000 load=1.6
+19:45:59 step=cooling zones(b,m,l,g)= 46000 46000 45000 45000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1549000 700000 gpu=150000000 load=1.60
+19:46:01 step=cooling zones(b,m,l,g)= 46000 45000 45000 45000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1795000 2687000 gpu=150000000 load=1.6
+19:46:03 step=cooling zones(b,m,l,g)= 45000 45000 44000 45000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=150000000 load=1.48
+19:46:05 step=cooling zones(b,m,l,g)= 45000 46000 45000 45000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1795000 2687000 gpu=150000000 load=1.
+19:46:07 step=cooling zones(b,m,l,g)= 45000 45000 45000 44000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1418000 1999000 gpu=150000000 load=1.
+19:46:09 step=cooling zones(b,m,l,g)= 46000 45000 44000 45000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1795000 700000 gpu=150000000 load=1.3
+19:46:12 step=cooling zones(b,m,l,g)= 45000 45000 44000 44000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1549000 1745000 gpu=150000000 load=1.
+19:46:14 step=cooling zones(b,m,l,g)= 45000 44000 44000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1795000 2687000 gpu=150000000 load=1.
+19:46:16 step=cooling zones(b,m,l,g)= 45000 45000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 1745000 gpu=150000000 load=1.41
+19:46:18 step=cooling zones(b,m,l,g)= 47000 45000 46000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 2687000 gpu=150000000 load=1.3
+19:46:20 step=cooling zones(b,m,l,g)= 45000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 2687000 gpu=150000000 load=1.3
+19:46:22 step=cooling zones(b,m,l,g)= 45000 45000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1549000 2687000 gpu=150000000 load=1.
+19:46:24 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=150000000 load=1.1
+19:46:26 step=cooling zones(b,m,l,g)= 45000 44000 45000 44000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1795000 2687000 gpu=150000000 load=1.
+19:46:29 step=cooling zones(b,m,l,g)= 45000 45000 45000 44000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1945000 2687000 gpu=150000000 load=1.
+19:46:31 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 700000 gpu=150000000 load=1.1
+19:46:33 step=cooling zones(b,m,l,g)= 44000 44000 44000 43000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=150000000 load=1.0
+19:46:35 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1549000 700000 gpu=150000000 load=1.0
+19:46:37 step=cooling zones(b,m,l,g)= 46000 44000 44000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1795000 1885000 gpu=150000000 load=1.0
+19:46:39 step=cooling zones(b,m,l,g)= 45000 44000 44000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1795000 2687000 gpu=150000000 load=1.
+19:46:41 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 2687000 gpu=150000000 load=1.0
+19:46:44 step=cooling zones(b,m,l,g)= 44000 44000 43000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1549000 2687000 gpu=150000000 load=0.
+19:46:46 step=cooling zones(b,m,l,g)= 44000 44000 43000 43000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=150000000 load=0.9
+19:46:48 step=prev3x zones(b,m,l,g)= 45000 45000 44000 45000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 700000 gpu=723000000 load=0.91
+19:46:50 step=prev3x zones(b,m,l,g)= 49000 46000 46000 49000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=723000000 load=0.91
+19:46:52 step=prev3x zones(b,m,l,g)= 47000 46000 46000 46000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 357000 700000 gpu=723000000 load=0.92
+19:46:54 step=prev3x zones(b,m,l,g)= 49000 48000 49000 51000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1795000 700000 gpu=723000000 load=0.92
+19:46:56 step=prev3x zones(b,m,l,g)= 50000 49000 49000 52000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=0.92
+19:46:58 step=prev3x zones(b,m,l,g)= 51000 49000 50000 53000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 955000 1549000 2687000 gpu=723000000 load=0.92
+19:47:01 step=prev3x zones(b,m,l,g)= 53000 50000 51000 53000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=0.92
+19:47:03 step=prev3x zones(b,m,l,g)= 55000 51000 51000 53000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=723000000 load=1.01
+19:47:05 step=prev3x zones(b,m,l,g)= 53000 50000 51000 54000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.01
+19:47:07 step=prev3x zones(b,m,l,g)= 53000 50000 51000 54000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 1549000 700000 gpu=723000000 load=1.25
+19:47:09 step=prev3x zones(b,m,l,g)= 54000 51000 51000 54000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=1.25
+19:47:11 step=prev3x zones(b,m,l,g)= 53000 51000 52000 55000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.25
+19:47:13 step=prev3x zones(b,m,l,g)= 53000 51000 53000 55000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=1.39
+19:47:15 step=prev3x zones(b,m,l,g)= 54000 51000 53000 55000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 578000 2687000 gpu=723000000 load=1.39
+19:47:18 step=prev3x zones(b,m,l,g)= 54000 52000 53000 55000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 700000 gpu=723000000 load=1.36
+19:47:20 step=prev3x zones(b,m,l,g)= 54000 52000 54000 55000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=723000000 load=1.36
+19:47:22 step=prev3x zones(b,m,l,g)= 55000 53000 53000 56000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.73
+19:47:24 step=prev3x zones(b,m,l,g)= 54000 53000 53000 56000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 955000 357000 2687000 gpu=723000000 load=1.73
+19:47:26 step=prev3x zones(b,m,l,g)= 54000 53000 53000 55000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 700000 gpu=723000000 load=1.73
+19:47:28 step=prev3x zones(b,m,l,g)= 54000 53000 54000 55000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=1.75
+19:47:30 step=prev3x zones(b,m,l,g)= 55000 53000 54000 56000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 700000 gpu=723000000 load=1.75
+19:47:32 step=prev3x zones(b,m,l,g)= 56000 54000 54000 56000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 2687000 gpu=723000000 load=1.7
+19:47:35 step=prev3x zones(b,m,l,g)= 55000 53000 54000 56000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=1.77
+19:47:37 step=prev3x zones(b,m,l,g)= 55000 54000 54000 56000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1945000 2687000 gpu=723000000 load=2.1
+19:47:39 step=prev3x zones(b,m,l,g)= 55000 53000 53000 56000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 910000 700000 gpu=723000000 load=2.11
+19:47:41 step=prev3x zones(b,m,l,g)= 56000 53000 54000 56000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1328000 700000 gpu=723000000 load=2.11
+19:47:43 step=prev3x zones(b,m,l,g)= 55000 53000 54000 57000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 700000 gpu=723000000 load=2.02
+19:47:45 step=prev3x zones(b,m,l,g)= 55000 53000 54000 56000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1197000 357000 700000 gpu=723000000 load=2.02
+19:47:47 step=prev3x zones(b,m,l,g)= 55000 53000 54000 56000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=1.94
+19:47:49 step=prev3x zones(b,m,l,g)= 55000 53000 54000 57000 bat=370 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.94
+== crop-c
+19:49:55 step=p6 zones(b,m,l,g)= 45000 45000 45000 44000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 910000 1885000 gpu=302000000 load=0.54
+19:49:57 step=p6 zones(b,m,l,g)= 46000 46000 46000 47000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 2687000 gpu=723000000 load=0.73
+19:49:59 step=p6 zones(b,m,l,g)= 49000 47000 47000 50000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=0.73
+19:50:02 step=p6 zones(b,m,l,g)= 51000 47000 48000 52000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 2687000 gpu=723000000 load=0.73
+19:50:04 step=p6 zones(b,m,l,g)= 77000 67000 65000 58000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=0.76
+19:50:06 step=p6 zones(b,m,l,g)= 57000 55000 55000 57000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=0.76
+19:50:08 step=p6 zones(b,m,l,g)= 54000 53000 53000 55000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1328000 2687000 gpu=723000000 load=0.78
+19:50:10 step=p6 zones(b,m,l,g)= 54000 52000 53000 55000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 2687000 gpu=723000000 load=0.78
+19:50:12 step=p6 zones(b,m,l,g)= 54000 52000 53000 53000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1098000 357000 2687000 gpu=302000000 load=0.79
+19:50:14 step=p6 zones(b,m,l,g)= 53000 52000 53000 54000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1795000 700000 gpu=723000000 load=0.79
+19:50:16 step=p6 zones(b,m,l,g)= 56000 51000 53000 54000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1065000 2687000 gpu=723000000 load=0.79
+19:50:19 step=p6 zones(b,m,l,g)= 76000 65000 63000 56000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=150000000 load=0.73
+19:50:21 step=p6 zones(b,m,l,g)= 82000 74000 71000 64000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=0.73
