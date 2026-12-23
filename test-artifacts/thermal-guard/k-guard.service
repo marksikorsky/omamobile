@@ -1,0 +1,11 @@
+[Unit]
+Description=Thermal guard for test loads (k-guard)
+
+[Service]
+Type=notify
+NotifyAccess=all
+ExecStartPre=/bin/sh -c 'mkdir -p /run/k-guard/tests'
+ExecStart=/usr/local/bin/k-guard daemon
+WatchdogSec=10
+Restart=always
+RestartSec=2

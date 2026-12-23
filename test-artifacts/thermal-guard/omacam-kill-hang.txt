@@ -1,0 +1,234 @@
+# boot -1 (ended by hardware watchdog 2026-12-23 20:53:38Z), events from the guard start
+Dec 23 17:53:26.137000 marcus-phone audit: PROCTITLE proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+Dec 23 17:53:26.142227 marcus-phone kernel: audit: type=1006 audit(1798059206.137:1472): pid=56752 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=81 res=1
+Dec 23 17:53:26.142322 marcus-phone kernel: audit: type=1327 audit(1798059206.137:1472): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+Dec 23 17:53:26.171462 marcus-phone systemd[1]: Created slice User Slice of UID 0.
+Dec 23 17:53:26.173494 marcus-phone systemd[1]: Starting User Runtime Directory /run/user/0...
+Dec 23 17:53:26.248414 marcus-phone systemd[1]: Finished User Runtime Directory /run/user/0.
+Dec 23 17:53:26.250099 marcus-phone kernel: audit: type=1130 audit(1798059206.245:1473): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=user-runtime-dir@0 comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? ad
+Dec 23 17:53:26.254249 marcus-phone systemd[1]: Starting User Manager for UID 0...
+Dec 23 17:53:26.308023 marcus-phone (systemd)[56793]: pam_warn(systemd-user:setcred): function=[pam_sm_setcred] flags=0x8002 service=[systemd-user] terminal=[] user=[root] ruser=[<unknown>] rhost=[<unknown>]
+Dec 23 17:53:26.305000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.310146 marcus-phone kernel: audit: type=1103 audit(1798059206.305:1475): pid=56793 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=? acct="root" exe="/usr/lib/systemd/systemd-executor" h
+Dec 23 17:53:26.373000 marcus-phone audit: BPF prog-id=298 op=LOAD
+Dec 23 17:53:26.373000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.373000 marcus-phone audit: BPF prog-id=298 op=UNLOAD
+Dec 23 17:53:26.373000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.373000 marcus-phone audit: BPF prog-id=299 op=LOAD
+Dec 23 17:53:26.373000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.373000 marcus-phone audit: BPF prog-id=299 op=UNLOAD
+Dec 23 17:53:26.373000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.373000 marcus-phone audit: BPF prog-id=300 op=LOAD
+Dec 23 17:53:26.373000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.373000 marcus-phone audit: BPF prog-id=300 op=UNLOAD
+Dec 23 17:53:26.373000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.373000 marcus-phone audit: BPF prog-id=301 op=LOAD
+Dec 23 17:53:26.373000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.377000 marcus-phone audit: BPF prog-id=301 op=UNLOAD
+Dec 23 17:53:26.377000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.377000 marcus-phone audit: BPF prog-id=302 op=LOAD
+Dec 23 17:53:26.377000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.377000 marcus-phone audit: BPF prog-id=302 op=UNLOAD
+Dec 23 17:53:26.377000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.377000 marcus-phone audit: BPF prog-id=303 op=LOAD
+Dec 23 17:53:26.377000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.429000 marcus-phone audit: BPF prog-id=304 op=LOAD
+Dec 23 17:53:26.429000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=303 op=UNLOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=304 op=UNLOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=305 op=LOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=305 op=UNLOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=306 op=LOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=306 op=UNLOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=307 op=LOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=307 op=UNLOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=308 op=LOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=309 op=LOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=309 op=UNLOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.453000 marcus-phone audit: BPF prog-id=310 op=LOAD
+Dec 23 17:53:26.453000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.457000 marcus-phone audit: BPF prog-id=308 op=UNLOAD
+Dec 23 17:53:26.457000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.457000 marcus-phone audit: BPF prog-id=310 op=UNLOAD
+Dec 23 17:53:26.457000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.457000 marcus-phone audit: BPF prog-id=311 op=LOAD
+Dec 23 17:53:26.457000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.457000 marcus-phone audit: BPF prog-id=311 op=UNLOAD
+Dec 23 17:53:26.457000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.457000 marcus-phone audit: BPF prog-id=312 op=LOAD
+Dec 23 17:53:26.457000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.457000 marcus-phone audit: BPF prog-id=312 op=UNLOAD
+Dec 23 17:53:26.457000 marcus-phone audit: PROCTITLE proctitle="(systemd)"
+Dec 23 17:53:26.725706 marcus-phone systemd[56793]: Queued start job for default target Main User Target.
+Dec 23 17:53:26.753468 marcus-phone systemd[56793]: Created slice User Application Slice.
+Dec 23 17:53:26.753518 marcus-phone systemd[56793]: Reached target Paths.
+Dec 23 17:53:26.753599 marcus-phone systemd[56793]: Reached target Timers.
+Dec 23 17:53:26.755241 marcus-phone systemd[56793]: Starting D-Bus User Message Bus Socket...
+Dec 23 17:53:26.755321 marcus-phone systemd[56793]: Listening on GnuPG network certificate management daemon.
+Dec 23 17:53:26.755398 marcus-phone systemd[56793]: Listening on GNOME Keyring daemon.
+Dec 23 17:53:26.755453 marcus-phone systemd[56793]: Listening on GnuPG cryptographic agent and passphrase cache (access for web browsers).
+Dec 23 17:53:26.755505 marcus-phone systemd[56793]: Listening on GnuPG cryptographic agent and passphrase cache (restricted).
+Dec 23 17:53:26.755558 marcus-phone systemd[56793]: Listening on GnuPG cryptographic agent (ssh-agent emulation).
+Dec 23 17:53:26.755608 marcus-phone systemd[56793]: Listening on GnuPG cryptographic agent and passphrase cache.
+Dec 23 17:53:26.755657 marcus-phone systemd[56793]: Listening on GnuPG public key management service.
+Dec 23 17:53:26.755718 marcus-phone systemd[56793]: Listening on p11-kit server.
+Dec 23 17:53:26.755741 marcus-phone systemd[56793]: PipeWire PulseAudio skipped, unmet condition check ConditionUser=!root
+Dec 23 17:53:26.755753 marcus-phone systemd[56793]: PipeWire Multimedia System Sockets skipped, unmet condition check ConditionUser=!root
+Dec 23 17:53:26.756327 marcus-phone systemd[56793]: Listening on Query the User Interactively for a Password.
+Dec 23 17:53:26.756399 marcus-phone systemd[56793]: Listening on Disk Image Download Service Socket.
+Dec 23 17:53:26.756765 marcus-phone systemd[56793]: Listening on Journal Log Access Socket.
+Dec 23 17:53:26.756855 marcus-phone systemd[56793]: Listening on Virtual Machine and Container Registration Service Socket.
+Dec 23 17:53:26.757288 marcus-phone systemd[56793]: Listening on Simple File System Backed Storage Provider.
+Dec 23 17:53:26.810028 marcus-phone systemd[56793]: Listening on D-Bus User Message Bus Socket.
+Dec 23 17:53:26.810191 marcus-phone systemd[56793]: Reached target Sockets.
+Dec 23 17:53:26.810229 marcus-phone systemd[56793]: Reached target Basic System.
+Dec 23 17:53:26.810275 marcus-phone systemd[56793]: Reached target Main User Target.
+Dec 23 17:53:26.810344 marcus-phone systemd[56793]: Startup finished in 462ms.
+Dec 23 17:53:26.812235 marcus-phone systemd[1]: Started User Manager for UID 0.
+Dec 23 17:53:26.842794 marcus-phone systemd[1]: Started Session 81 of User root.
+Dec 23 17:53:26.955555 marcus-phone systemd[1]: Created slice Slice /k.
+Dec 23 17:53:26.956639 marcus-phone systemd[1]: Created slice Slice /k/guard.
+Dec 23 17:53:26.959885 marcus-phone systemd[1]: Started [systemd-run] /usr/bin/runuser -u marcus -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 /var/lib/k-cam/omacam-702501b --debug.
+Dec 23 17:53:27.005000 marcus-phone audit: PROCTITLE proctitle=2F7573722F62696E2F72756E75736572002D75006D6172637573002D2D00656E76005844475F52554E54494D455F4449523D2F72756E2F757365722F31303030005741594C414E445F444953504C4
+Dec 23 17:53:27.066879 marcus-phone systemd[1]: Started Session 83 of User marcus.
+Dec 23 17:53:27.324544 marcus-phone omacam[56831]:  INFO applying Omarchy theme colors mode=Dark
+Dec 23 17:53:27.343549 marcus-phone omacam[56831]:  INFO gyroscope has_gyro=true
+Dec 23 17:53:27.361573 marcus-phone omacam[56831]:  INFO accelerometer claimed
+Dec 23 17:53:27.444197 marcus-phone omacam-702501b[56831]: Vulkan: ../mesa-26.2.4/src/panfrost/vulkan/panvk_physical_device.c:409: WARNING: panvk is not well-tested on v11, pass PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 if you
+Dec 23 17:53:27.444311 marcus-phone omacam-702501b[56831]: Vulkan: Loader Message: setup_loader_term_phys_devs:  Failed to detect any valid GPUs in the current config
+Dec 23 17:53:27.444327 marcus-phone omacam-702501b[56831]: vkEnumeratePhysicalDevices(): Initialization of an object could not be completed for implementation-specific reasons. (VK_ERROR_INITIALIZATION_FAILED) (-3)
+Dec 23 17:53:27.464482 marcus-phone libcamera[56831]:  WARN CameraSensor camera_sensor_legacy.cpp:617 'imx858 2-001a': Rotation control not available, default to 0 degrees
+Dec 23 17:53:27.470654 marcus-phone omacam[56831]:  INFO camera controls camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" caps=Caps { ev: Some((-2.0, 2.0)), exposure_time: Some((3, 33284)), gain: Some((1.0, 16.0)),
+Dec 23 17:53:27.470718 marcus-phone omacam[56831]:  INFO camera controls camera="/base/soc/usi@108900c0/i2c@10890000/camera@1a" caps=Caps { ev: Some((-2.0, 2.0)), exposure_time: Some((8, 33247)), gain: Some((1.0, 16.0)),
+Dec 23 17:53:27.470745 marcus-phone omacam[56831]:  INFO camera controls camera="/base/soc/usi@108800c0/i2c@10880000/camera@33" caps=Caps { ev: Some((-2.0, 2.0)), exposure_time: Some((8, 33247)), gain: Some((1.0, 16.0)),
+Dec 23 17:53:27.470779 marcus-phone omacam[56831]:  INFO camera controls camera="/base/soc/usi@108a00c0/i2c@108a0000/camera@1a" caps=Caps { ev: Some((-2.0, 2.0)), exposure_time: Some((8, 33247)), gain: Some((1.0, 16.0)),
+Dec 23 17:53:27.470811 marcus-phone omacam[56831]:  INFO cameras found count=4
+Dec 23 17:53:27.483477 marcus-phone omacam[56831]:  INFO lens table path=/home/marcus/.config/omacam/lenses.toml
+Dec 23 17:53:27.483554 marcus-phone omacam[56831]:  INFO cameras count=4
+Dec 23 17:53:27.485176 marcus-phone omacam[56831]:  INFO configuration validated generation=1 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" purpose=Preview asked=2032x1536 buffers=4 raw=false status=Adjusted con
+Dec 23 17:53:27.485670 marcus-phone omacam[56831]:  INFO frame rate generation=1 camera="/base/soc/usi@108c00c0/i2c@108c0000/camera@3d" max_fps=Some(60.01320290463902)
+Dec 23 17:53:27.567175 marcus-phone omacam[56831]:  INFO buffers allocated generation=1 count=4 asked=4 frame_bytes=12582912 total_mib="48.0"
+Dec 23 17:53:27.642241 marcus-phone omarchy-shell[2127]:  DEBUG qml: omarchy idle 2026-12-23T20:53:27.641Z idle-monitor: active
+Dec 23 17:53:28.426782 marcus-phone systemd[1]: k-guard.slice: Killed unit cgroup '/k.slice/k-guard.slice' with SIGKILL on client request.
+Dec 23 17:53:28.437110 marcus-phone systemd[1]: Stopping [systemd-run] /usr/bin/runuser -u marcus -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 /var/lib/k-cam/omacam-702501b --debug...
+Dec 23 17:53:28.442103 marcus-phone kernel: gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+Dec 23 17:53:28.443832 marcus-phone kernel: kauditd_printk_skb: 104 callbacks suppressed
+Dec 23 17:53:28.444014 marcus-phone kernel: audit: type=1104 audit(1798059208.425:1517): pid=56827 uid=0 auid=1000 ses=83 msg='op=PAM:setcred grantors=pam_rootok acct="marcus" exe="/usr/bin/runuser" hostname=? addr=? ter
+Dec 23 17:53:30.441873 marcus-phone runuser[56827]: Session terminated, killing shell... ...killed.
+Dec 23 17:53:31.518171 marcus-phone kernel: cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+Dec 23 17:53:31.518780 marcus-phone kernel: cpbc: t try-wakeup gpio
+Dec 23 17:53:31.518865 marcus-phone kernel: cpbc: u try-wakeup done
+Dec 23 17:53:31.522063 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+Dec 23 17:53:31.524398 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+Dec 23 17:53:31.525308 marcus-phone kernel: cpbc: w wakeup work
+Dec 23 17:53:31.525388 marcus-phone kernel: cpbc: a poweron
+Dec 23 17:53:31.525466 marcus-phone kernel: cpbc: b gpio
+Dec 23 17:53:31.525544 marcus-phone kernel: cpbc: c gpio done
+Dec 23 17:53:31.525620 marcus-phone kernel: cpbc: d msi addr
+Dec 23 17:53:31.525695 marcus-phone kernel: cpbc: e pcie poweron
+Dec 23 17:53:31.525773 marcus-phone kernel: cpbc: 1 link_up
+Dec 23 17:53:31.525849 marcus-phone kernel: cpbc: 3 phy_power_on
+Dec 23 17:53:31.530091 marcus-phone kernel: zuma-pcie-phy 12140000.phy: external PLL lock 1, PLL lock 1, CDR lock 1, OC done 1
+Dec 23 17:53:31.531114 marcus-phone kernel: cpbc: 2 elbi (order 2)
+Dec 23 17:53:31.531194 marcus-phone kernel: cpbc: 2s soc clk_mode 0x15 clk_sel 0x33
+Dec 23 17:53:31.531273 marcus-phone kernel: cpbc: 2a type
+Dec 23 17:53:31.531353 marcus-phone kernel: cpbc: 2b rst all
+Dec 23 17:53:31.531425 marcus-phone kernel: cpbc: 2c rst pwr
+Dec 23 17:53:31.531521 marcus-phone kernel: cpbc: 2d rst all
+Dec 23 17:53:31.531590 marcus-phone kernel: cpbc: 2e nak
+Dec 23 17:53:31.531661 marcus-phone kernel: cpbc: 4 phy on, dbi
+Dec 23 17:53:31.570084 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: DBI ID 0xa5a5144d
+Dec 23 17:53:31.571066 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link up: Gen3 x2 (target Gen3), try 1
+Dec 23 17:53:31.571874 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+Dec 23 17:53:31.572741 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: bus already registered, MSI re-armed, root port windows restored
+Dec 23 17:53:31.582088 marcus-phone kernel: cpif: ipc_open: umts_router (opened 1) by python3
+Dec 23 17:53:31.586086 marcus-phone kernel: cpif: ipc_release: umts_router (opened 0) by python3
+Dec 23 17:53:31.638082 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+Dec 23 17:53:31.639097 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+Dec 23 17:53:31.686100 marcus-phone kernel: cpbc: off soc clk_mode 0x14 clk_sel 0x33
+Dec 23 17:53:31.686188 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+Dec 23 17:53:35.474429 marcus-phone systemd[1]: k-test-cam-a.service: State 'stop-post' timed out. Terminating.
+Dec 23 17:53:36.224354 marcus-phone systemd[1]: k-guard.service: Watchdog timeout (limit 10s)!
+Dec 23 17:53:36.224557 marcus-phone systemd[1]: k-guard.service: Killing process 55920 (k-guard) with signal SIGABRT.
+Dec 23 17:53:36.225030 marcus-phone systemd[1]: k-guard.service: Killing process 56901 (systemctl) with signal SIGABRT.
+Dec 23 17:53:36.226101 marcus-phone kernel: audit: type=1701 audit(1798059216.205:1518): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=55920 comm="k-guard" exe="/usr/bin/bash" sig=6 res=1
+Dec 23 17:53:36.226244 marcus-phone kernel: audit: type=1701 audit(1798059216.205:1519): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=56901 comm="systemctl" exe="/usr/bin/systemctl" sig=6 res=1
+Dec 23 17:53:36.228896 marcus-phone (coredump-worker)[56956]: Process 55920 (k-guard) of user 0 terminated abnormally with signal 6/ABRT, processing...
+Dec 23 17:53:36.229737 marcus-phone (coredump-worker)[56957]: Process 56901 (systemctl) of user 0 terminated abnormally with signal 6/ABRT, processing...
+
+# kernel lines of boot -1 from 17:53:20
+Dec 23 17:53:22.450865 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+Dec 23 17:53:22.453328 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+Dec 23 17:53:22.454278 marcus-phone kernel: cpbc: w wakeup work
+Dec 23 17:53:22.454357 marcus-phone kernel: cpbc: a poweron
+Dec 23 17:53:22.454434 marcus-phone kernel: cpbc: b gpio
+Dec 23 17:53:22.454507 marcus-phone kernel: cpbc: c gpio done
+Dec 23 17:53:22.454858 marcus-phone kernel: cpbc: d msi addr
+Dec 23 17:53:22.454930 marcus-phone kernel: cpbc: e pcie poweron
+Dec 23 17:53:22.455002 marcus-phone kernel: cpbc: 1 link_up
+Dec 23 17:53:22.455070 marcus-phone kernel: cpbc: 3 phy_power_on
+Dec 23 17:53:22.462124 marcus-phone kernel: zuma-pcie-phy 12140000.phy: external PLL lock 1, PLL lock 1, CDR lock 1, OC done 1
+Dec 23 17:53:22.463142 marcus-phone kernel: cpbc: 2 elbi (order 2)
+Dec 23 17:53:22.463216 marcus-phone kernel: cpbc: 2s soc clk_mode 0x15 clk_sel 0x33
+Dec 23 17:53:22.463288 marcus-phone kernel: cpbc: 2a type
+Dec 23 17:53:22.463369 marcus-phone kernel: cpbc: 2b rst all
+Dec 23 17:53:22.463439 marcus-phone kernel: cpbc: 2c rst pwr
+Dec 23 17:53:22.463507 marcus-phone kernel: cpbc: 2d rst all
+Dec 23 17:53:22.463573 marcus-phone kernel: cpbc: 2e nak
+Dec 23 17:53:22.463648 marcus-phone kernel: cpbc: 4 phy on, dbi
+Dec 23 17:53:22.486086 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: DBI ID 0xa5a5144d
+Dec 23 17:53:22.502155 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link up: Gen3 x2 (target Gen3), try 1
+Dec 23 17:53:22.503074 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+Dec 23 17:53:22.503937 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: bus already registered, MSI re-armed, root port windows restored
+Dec 23 17:53:22.555100 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+Dec 23 17:53:22.556048 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+Dec 23 17:53:22.610112 marcus-phone kernel: cpbc: off soc clk_mode 0x14 clk_sel 0x33
+Dec 23 17:53:22.610279 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+Dec 23 17:53:25.886201 marcus-phone kernel: [UFW BLOCK] IN=wlp1s0 OUT= MAC=xx:xx:08:00 SRC=<ip> DST=224.0.0.251 LEN=32 TOS=0x00 PREC=0x00 TTL=1 ID=50298 PROTO=2 
+Dec 23 17:53:28.442103 marcus-phone kernel: gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+Dec 23 17:53:31.518171 marcus-phone kernel: cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+Dec 23 17:53:31.518780 marcus-phone kernel: cpbc: t try-wakeup gpio
+Dec 23 17:53:31.518865 marcus-phone kernel: cpbc: u try-wakeup done
+Dec 23 17:53:31.522063 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+Dec 23 17:53:31.524398 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+Dec 23 17:53:31.525308 marcus-phone kernel: cpbc: w wakeup work
+Dec 23 17:53:31.525388 marcus-phone kernel: cpbc: a poweron
+Dec 23 17:53:31.525466 marcus-phone kernel: cpbc: b gpio
+Dec 23 17:53:31.525544 marcus-phone kernel: cpbc: c gpio done
+Dec 23 17:53:31.525620 marcus-phone kernel: cpbc: d msi addr
+Dec 23 17:53:31.525695 marcus-phone kernel: cpbc: e pcie poweron
+Dec 23 17:53:31.525773 marcus-phone kernel: cpbc: 1 link_up
+Dec 23 17:53:31.525849 marcus-phone kernel: cpbc: 3 phy_power_on
+Dec 23 17:53:31.530091 marcus-phone kernel: zuma-pcie-phy 12140000.phy: external PLL lock 1, PLL lock 1, CDR lock 1, OC done 1
+Dec 23 17:53:31.531114 marcus-phone kernel: cpbc: 2 elbi (order 2)
+Dec 23 17:53:31.531194 marcus-phone kernel: cpbc: 2s soc clk_mode 0x15 clk_sel 0x33
+Dec 23 17:53:31.531273 marcus-phone kernel: cpbc: 2a type
+Dec 23 17:53:31.531353 marcus-phone kernel: cpbc: 2b rst all
+Dec 23 17:53:31.531425 marcus-phone kernel: cpbc: 2c rst pwr
+Dec 23 17:53:31.531521 marcus-phone kernel: cpbc: 2d rst all
+Dec 23 17:53:31.531590 marcus-phone kernel: cpbc: 2e nak
+Dec 23 17:53:31.531661 marcus-phone kernel: cpbc: 4 phy on, dbi
+Dec 23 17:53:31.570084 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: DBI ID 0xa5a5144d
+Dec 23 17:53:31.571066 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link up: Gen3 x2 (target Gen3), try 1
+Dec 23 17:53:31.571874 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: iATU: config 0x0000000040ffe000 to bus 1, memory 0x40000000 to PCI 0x40000000 (16320 KiB)
+Dec 23 17:53:31.572741 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: bus already registered, MSI re-armed, root port windows restored
+Dec 23 17:53:31.582088 marcus-phone kernel: cpif: ipc_open: umts_router (opened 1) by python3
+Dec 23 17:53:31.586086 marcus-phone kernel: cpif: ipc_release: umts_router (opened 0) by python3
+Dec 23 17:53:31.638082 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake disabled for irq 94
+Dec 23 17:53:31.639097 marcus-phone kernel: samsung-pinctrl 154e0000.pinctrl: wake enabled for irq 94
+Dec 23 17:53:31.686100 marcus-phone kernel: cpbc: off soc clk_mode 0x14 clk_sel 0x33
+Dec 23 17:53:31.686188 marcus-phone kernel: gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+
+# bootconfig now
+androidboot.bootreason = "watchdog", "apc", "early"

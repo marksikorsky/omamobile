@@ -1,0 +1,176 @@
+===== a.txt
+### (a) SoC limit 42 C, current SoC 43000
+17:53:26.898405839
+Running as unit: k-test-cam-a.service; invocation ID: 49003a09ed704795890f5576fda59afc
+t+1 s unit=active procs=1
+t+2 s unit=deactivating procs=1
+t+3 s unit=deactivating procs=1
+t+4 s unit=deactivating procs=1
+t+5 s unit=deactivating procs=1
+t+6 s unit=deactivating procs=1
+t+7 s unit=deactivating procs=1
+t+8 s unit=deactivating procs=1
+t+9 s unit=deactivating procs=1
+t+10 s unit=deactivating procs=1
+pgrep omacam: 56805 bash -c P=/var/lib/k-guard-proof; mkdir -p $P; E="XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1"; cur=$(k-guard status | head -1 | sed -E "s/.*soc=([0-9]+).*/\1/"); th=$(( cur/1000 - 1 )); { echo "### (a) SoC limit ${th} C, current SoC $cur"; date +%T.%N; k-guard run cam-a --soc $th --bat 40 -- runuser -u marcus -- env $E /var/lib/k-cam/omacam-702501b --debug; for i in $(seq 1 10); do sleep 1; echo "t+$i s unit=$(systemctl is-active k-test-cam-a 2>/dev/null) procs=$(pgrep -x omacam-702501b | wc -l)"; done; echo "pgrep omacam: $(pgrep -a -f /var/lib/k-cam/omacam || echo none)"; echo "video users: $(fuser /dev/video* /dev/media* 2>/dev/null || true)"; echo "loadavg $(cat /proc/loadavg)"; grep -E "RUN cam-a|KILL" /var/log/omamobile/k-guard.log | tail -2; journalctl -u k-test-cam-a --no-pager -o short-precise | grep -E "Started|Stopp|Killed|omacam\]" | head -6 | cut -c1-140; } 2>&1 | tee $P/a.txt
+56815 bash -c P=/var/lib/k-guard-proof; mkdir -p $P; E="XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1"; cur=$(k-guard status | head -1 | sed -E "s/.*soc=([0-9]+).*/\1/"); th=$(( cur/1000 - 1 )); { echo "### (a) SoC limit ${th} C, current SoC $cur"; date +%T.%N; k-guard run cam-a --soc $th --bat 40 -- runuser -u marcus -- env $E /var/lib/k-cam/omacam-702501b --debug; for i in $(seq 1 10); do sleep 1; echo "t+$i s unit=$(systemctl is-active k-test-cam-a 2>/dev/null) procs=$(pgrep -x omacam-702501b | wc -l)"; done; echo "pgrep omacam: $(pgrep -a -f /var/lib/k-cam/omacam || echo none)"; echo "video users: $(fuser /dev/video* /dev/media* 2>/dev/null || true)"; echo "loadavg $(cat /proc/loadavg)"; grep -E "RUN cam-a|KILL" /var/log/omamobile/k-guard.log | tail -2; journalctl -u k-test-cam-a --no-pager -o short-precise | grep -E "Started|Stopp|Killed|omacam\]" | head -6 | cut -c1-140; } 2>&1 | tee $P/a.txt
+56976 bash -c P=/var/lib/k-guard-proof; mkdir -p $P; E="XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1"; cur=$(k-guard status | head -1 | sed -E "s/.*soc=([0-9]+).*/\1/"); th=$(( cur/1000 - 1 )); { echo "### (a) SoC limit ${th} C, current SoC $cur"; date +%T.%N; k-guard run cam-a --soc $th --bat 40 -- runuser -u marcus -- env $E /var/lib/k-cam/omacam-702501b --debug; for i in $(seq 1 10); do sleep 1; echo "t+$i s unit=$(systemctl is-active k-test-cam-a 2>/dev/null) procs=$(pgrep -x omacam-702501b | wc -l)"; done; echo "pgrep omacam: $(pgrep -a -f /var/lib/k-cam/omacam || echo none)"; echo "video users: $(fuser /dev/video* /dev/media* 2>/dev/null || true)"; echo "loadavg $(cat /proc/loadavg)"; grep -E "RUN cam-a|KILL" /var/log/omamobile/k-guard.log | tail -2; journalctl -u k-test-cam-a --no-pager -o short-precise | grep -E "Started|Stopp|Killed|omacam\]" | head -6 | cut -c1-140; } 2>&1 | tee $P/a.txt
+video users:   2562  2562  2562  2562  2562  2562  2562  2562
+loadavg 0.63 1.29 1.37 5/612 56980
+2026-12-23 17:53:26 RUN cam-a soc<42 bat<40: runuser -u marcus -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 /var/lib/k-cam/omacam-702501b --debug
+2026-12-23 17:53:28 KILL: SoC 45000 >= 42000 (bat 36200)
+Dec 23 17:53:26.959885 marcus-phone systemd[1]: Started [systemd-run] /usr/bin/runuser -u marcus -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLA
+Dec 23 17:53:28.437110 marcus-phone systemd[1]: Stopping [systemd-run] /usr/bin/runuser -u marcus -- env XDG_RUNTIME_DIR=/run/user/1000 WAYL
+===== c.txt
+### (c) stop the guard while a test runs
+Running as unit: k-test-sleep-c.service; invocation ID: 8c273ac1cc7040f4a348b1240d201386
+before: test=active sleep=4
+17:56:17.822371422
+t+1 s guard=inactive test=inactive sleep600=2
+t+2 s guard=inactive test=inactive sleep600=2
+t+3 s guard=inactive test=inactive sleep600=2
+Dec 23 17:56:17.838346 marcus-phone systemd[1]: Stopping [systemd-run] /usr/bin/sleep 600...
+Dec 23 17:56:17.904768 marcus-phone systemd[1]: k-test-sleep-c.service: Deactivated successfully.
+Dec 23 17:56:17.905816 marcus-phone systemd[1]: Stopped [systemd-run] /usr/bin/sleep 600.
+===== d.txt
+### (d) stale readings (test flag)
+Running as unit: k-test-sleep-d.service; invocation ID: 4437aaf95d21429b89bd5ef1e96a4cae
+before: test=active
+17:56:28.499832121
+t+1 s test=active sleep600=3
+t+2 s test=inactive sleep600=2
+t+3 s test=inactive sleep600=2
+t+4 s test=inactive sleep600=2
+t+5 s test=inactive sleep600=2
+t+6 s test=inactive sleep600=2
+t+7 s test=inactive sleep600=2
+grep: /var/log/omamobile/k-guard.log: binary file matches
+===== cd2.txt
+### (c) again with the async guard
+Running as unit: k-test-sleep-c2.service; invocation ID: 480078749bdb4f6f8e68a895dd7e263b
+before: active
+t+1 s guard=inactive test=inactive
+### (d) again
+Running as unit: k-test-sleep-d2.service; invocation ID: 17054c5cdc104d448336b8e6aec6688e
+t+1 s test=inactive
+t+2 s test=inactive
+t+3 s test=inactive
+t+4 s test=inactive
+t+5 s test=inactive
+t+6 s test=inactive
+t+7 s test=inactive
+t+8 s test=inactive
+2026-12-23 17:57:04 RUN sleep-d2 soc<55 bat<40: /usr/bin/sleep 600
+2026-12-23 17:57:05 KILL: SoC 57000 >= 55000 (bat 35700)
+2026-12-23 17:57:10 KILL done: units [k-test-sleep-d2.service], left 0, tails left 0
+guard=active restarts=0
+===== d3.txt
+### (d) stale flag only (soc limit 75)
+Running as unit: k-test-sleep-d3.service; invocation ID: e714232fb5a14f85afb3f272e05ffdb8
+before: active
+17:57:30
+t+1 s test=inactive
+t+2 s test=inactive
+t+3 s test=inactive
+t+4 s test=inactive
+t+5 s test=inactive
+t+6 s test=inactive
+t+7 s test=inactive
+t+8 s test=inactive
+t+9 s test=inactive
+2026-12-23 17:57:26 RUN sleep-d3 soc<75 bat<41: /usr/bin/sleep 600
+2026-12-23 17:57:31 KILL: invalid readings: readings stale (test flag)
+2026-12-23 17:57:36 KILL done: units [k-test-sleep-d3.service], left 0, tails left 0
+===== omacam-term.txt
+### omacam SIGTERM in steady preview
+video holders before: wireplumber 
+Running as unit: k-test-cam-term.service; invocation ID: 50669f254dfd498b88c06c505ccb8735
+t+14 s pid=6255 fps:  soc=49000
+17:58:05.144531916
+t+1 s alive=0 unit=active stat=Z    -
+t+2 s alive=0 unit=inactive stat=
+t+3 s alive=0 unit=inactive stat=
+t+4 s alive=0 unit=inactive stat=
+t+5 s alive=0 unit=inactive stat=
+t+6 s alive=0 unit=inactive stat=
+load 0.39 0.35 0.16 1/665 6846
+Dec 23 17:57:50.872955 marcus-phone systemd[1]: Started [systemd-run] /usr/bin/runuser -u marcus -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY
+Dec 23 17:57:50.957758 marcus-phone runuser[6252]: pam_unix(runuser:session): session opened for user marcus(uid=1000) by marcus(uid=0)
+Dec 23 17:58:05.166591 marcus-phone systemd[1]: k-test-cam-term.service: Sent signal SIGTERM to main process 6252 (runuser) on client request.
+Dec 23 17:58:07.233841 marcus-phone systemd[1]: k-test-cam-term.service: Deactivated successfully.
+[  200.057485] audit: type=1131 audit(1798059487.232:524): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=k-test-cam-term comm="system
+[  204.251532] komodo-boot-success: devinfo is /dev/sdd1 on /dev/sdd
+[  204.260613] komodo-boot-success: slot b already successful
+[  204.266189] audit: type=1130 audit(1798059491.440:525): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=komodo-boot-success comm="sy
+[  204.266234] audit: type=1131 audit(1798059491.440:526): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=komodo-boot-success comm="sy
+===== ab.txt
+### (a) SoC limit, omacam in steady preview
+Running as unit: k-test-cam-a.service; invocation ID: ccaa9f9b9805478ca5e0dcc15c451e04
+t+13 s omacam pid=7165 streams=1 last_state:  guard: soc=50000 bat=35500 load=0.51
+limit now: 48000 39500 at 17:58:38
+t+1 s omacam=0 unit=active
+t+2 s omacam=0 unit=active
+t+3 s omacam=0 unit=inactive
+t+4 s omacam=0 unit=inactive
+t+5 s omacam=0 unit=inactive
+t+6 s omacam=0 unit=inactive
+t+7 s omacam=0 unit=inactive
+t+8 s omacam=0 unit=inactive
+t+9 s omacam=0 unit=inactive
+t+10 s omacam=0 unit=inactive
+video holders: wireplumber  load=0.67 0.42 0.19 1/665 7682
+2026-12-23 17:58:25 RUN cam-a soc<70 bat<39.5: runuser -u marcus -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 /var/lib/k-cam/omacam-702501b --debug
+2026-12-23 17:58:38 KILL: SoC 49000 >= 48000 (bat 35500)
+2026-12-23 17:58:43 KILL done: units [k-test-cam-a.service], left 0, tails left 0
+### (b) battery limit, omacam in steady preview
+Running as unit: k-test-cam-b.service; invocation ID: abb4cffd91ec42499343c0ae6ab024c0
+t+13 s omacam pid=8112 streams=1 last_state:  guard: soc=49000 bat=35600 load=0.86
+limit now: 70000 35300 at 17:59:22
+t+1 s omacam=0 unit=active
+t+2 s omacam=0 unit=active
+t+3 s omacam=0 unit=inactive
+t+4 s omacam=0 unit=inactive
+t+5 s omacam=0 unit=inactive
+t+6 s omacam=0 unit=inactive
+t+7 s omacam=0 unit=inactive
+t+8 s omacam=0 unit=inactive
+t+9 s omacam=0 unit=inactive
+t+10 s omacam=0 unit=inactive
+video holders: wireplumber  load=0.87 0.49 0.22 1/665 8630
+2026-12-23 17:59:09 RUN cam-b soc<70 bat<39.5: runuser -u marcus -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 /var/lib/k-cam/omacam-702501b --debug
+2026-12-23 17:59:23 KILL: battery 35600 >= 35300 (soc 50000)
+2026-12-23 17:59:28 KILL done: units [k-test-cam-b.service], left 0, tails left 0
+===== throttle.txt
+### emul_temp big 82 C
+polling:  passive: 
+before policy7 max=2687000 cdev2=0
+t+1 big=82000 policy7 max=2499000 cdev2=1
+t+2 big=82000 policy7 max=2499000 cdev2=1
+t+3 big=82000 policy7 max=2499000 cdev2=1
+t+4 big=82000 policy7 max=2499000 cdev2=1
+t+5 big=82000 policy7 max=2499000 cdev2=1
+t+6 big=82000 policy7 max=2499000 cdev2=1
+release t+1 big=42000 policy7 max=2687000 cdev2=0
+release t+2 big=42000 policy7 max=2687000 cdev2=0
+release t+3 big=42000 policy7 max=2687000 cdev2=0
+release t+4 big=42000 policy7 max=2687000 cdev2=0
+release t+5 big=42000 policy7 max=2687000 cdev2=0
+release t+6 big=42000 policy7 max=2687000 cdev2=0
+release t+7 big=42000 policy7 max=2687000 cdev2=0
+release t+8 big=42000 policy7 max=2687000 cdev2=0
+### emul_temp gpu 86 C
+before gpu max=723000000 cdev3=0
+t+1 gpu=86000 gpu max=649000000 cdev3=1
+t+2 gpu=86000 gpu max=649000000 cdev3=1
+t+3 gpu=86000 gpu max=649000000 cdev3=1
+t+4 gpu=86000 gpu max=649000000 cdev3=1
+t+5 gpu=86000 gpu max=649000000 cdev3=1
+t+6 gpu=86000 gpu max=649000000 cdev3=1
+release t+1 gpu=42000 gpu max=723000000 cdev3=0
+release t+2 gpu=42000 gpu max=723000000 cdev3=0
+release t+3 gpu=42000 gpu max=723000000 cdev3=0
+release t+4 gpu=42000 gpu max=723000000 cdev3=0
+release t+5 gpu=42000 gpu max=723000000 cdev3=0
+release t+6 gpu=42000 gpu max=723000000 cdev3=0
+release t+7 gpu=42000 gpu max=723000000 cdev3=0
+release t+8 gpu=42000 gpu max=723000000 cdev3=0

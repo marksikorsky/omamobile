@@ -1,0 +1,125 @@
+#!/bin/bash
+# k-guard: thermal guard for test loads on the komodo phone.
+#   k-guard daemon                      (k-guard.service) read zones every 2 s, enforce limits
+#   k-guard run NAME [--soc C] [--bat C] -- CMD...   start CMD as k-test-NAME.service in k-guard.slice
+#   k-guard status | stop-all
+# Tests live in k-guard.slice and are BindsTo=k-guard.service: no guard, no test.
+# Limits in degrees C; defaults SoC/GPU 55, battery 40; hard caps SoC 75, battery 41.
+set -u
+RUN=/run/k-guard; LOG=/var/log/omamobile/k-guard.log
+SOC_DEF=55; BAT_DEF=40; SOC_CAP=75; BAT_CAP=41
+mkdir -p $RUN/tests /var/log/omamobile
+log() { echo "$(date +%F' '%T) $*" >> $LOG; }
+
+zones() {   # prints "type milliC" per thermal zone; fails if a SoC zone is unreadable
+  local z t v
+  for z in /sys/class/thermal/thermal_zone*; do
+    t=$(cat $z/type 2>/dev/null) || continue
+    v=$(cat $z/temp 2>/dev/null) || v=ERR
+    echo "$t $v"
+  done
+}
+
+active_tests() { timeout 3 systemctl list-units --no-legend --plain --state=active,activating,deactivating 'k-test-*' 2>/dev/null | awk '{print $1}'; }
+
+kill_async() {  # the loop's way to stop tests: a separate process, one at a time
+  [ -e $RUN/killing ] && [ $(( $(date +%s) - $(stat -c %Y $RUN/killing) )) -lt 30 ] && return
+  touch $RUN/killing
+  ( kill_tests "$1"; rm -f $RUN/killing ) </dev/null >/dev/null 2>&1 &
+}
+
+kill_tests() {  # $1 = reason. Never waits on a unit: TERM, 3 s, KILL, stop --no-block.
+  local u units
+  log "KILL: $1"
+  echo "$(date +%s) $1" > $RUN/last-kill
+  [ -w /sys/class/power_supply/ln8411-charger/charge_behaviour ] && echo inhibit-charge > /sys/class/power_supply/ln8411-charger/charge_behaviour
+  units=$(active_tests)
+  # SIGTERM first: a camera app closes its streams; a SIGKILL while it opens them hung the kernel once
+  for u in $units; do timeout 3 systemctl kill --kill-whom=all --signal=SIGTERM "$u"; done
+  pkill -TERM -f '^/var/lib/k-cam/omacam' 2>/dev/null
+  sleep 5
+  for u in $units; do
+    timeout 3 systemctl is-active -q "$u" && timeout 3 systemctl kill --kill-whom=all --signal=SIGKILL "$u"
+    timeout 3 systemctl stop --no-block "$u"
+  done
+  pkill -KILL -f '^/var/lib/k-cam/omacam' 2>/dev/null
+  rm -f $RUN/tests/*
+  log "KILL done: units [$units], left $(active_tests | wc -l), tails left $(pgrep -c -f '^/var/lib/k-cam/omacam')"
+}
+
+limits() {  # lowest limits over running tests, milliC: "soc bat"; a test with no file gets the defaults
+  local s=$((SOC_CAP*1000)) b=$((BAT_CAP*1000)) f ts tb u n
+  for u in $(active_tests); do
+    n=${u#k-test-}; n=${n%.service}
+    [ -e $RUN/tests/$n ] || { s=$((SOC_DEF*1000)); b=$((BAT_DEF*1000)); }
+  done
+  for f in $RUN/tests/*; do
+    [ -e "$f" ] || continue
+    read -r ts tb < "$f"
+    [ "$ts" -lt "$s" ] && s=$ts; [ "$tb" -lt "$b" ] && b=$tb
+  done
+  echo "$s $b"
+}
+
+daemon() {
+  local same=0 prev="" line soc bat die vals bad s b
+  log "guard started (pid $$)"; systemd-notify --pid=$$ --ready 2>/dev/null
+  while :; do
+    line=$(zones); soc=0; bat=-1; die=-1; bad=""; vals=""
+    while read -r t v; do
+      case $t in
+        big-thermal|mid-thermal|little-thermal|gpu-thermal)
+          [ "$v" = ERR ] && { bad="$t unreadable"; continue; }
+          [ "$v" -le 10000 ] && bad="$t reads $v (<=10 C)"
+          [ "$v" -gt "$soc" ] && soc=$v; vals="$vals $v";;
+        max77779-battery) [ "$v" != ERR ] && bat=$v;;
+        ln8411-charger) [ "$v" != ERR ] && die=$v;;
+      esac
+    done <<< "$line"
+    [ "$bat" -lt 0 ] && bad="${bad:-battery unreadable}"
+    [ -z "$vals" ] && bad="no SoC zones"
+    # all SoC zones identical and unchanged for 60 s = a frozen sensor
+    if [ "$vals" = "$prev" ] && [ "$(echo $vals | tr ' ' '\n' | sort -u | wc -l)" -eq 1 ]; then same=$((same+1)); else same=0; fi
+    prev=$vals
+    [ $same -ge 30 ] && bad="SoC zones frozen at$vals for 60 s"
+    [ -e $RUN/fake-stale ] && bad="readings stale (test flag)"
+    printf '%s soc=%s bat=%s die=%s zones=%s\n' "$(date +%s)" "$soc" "$bat" "$die" "$(echo $line | tr ' ' ':' )" > $RUN/state
+    read -r s b <<< "$(limits)"
+    if [ -n "$(active_tests)" ] || ls $RUN/tests/* >/dev/null 2>&1; then
+      echo "$(date +%T) soc=$soc bat=$bat die=$die limits=$s/$b" >> $LOG
+      if [ -n "$bad" ]; then kill_async "invalid readings: $bad"
+      elif [ "$soc" -ge "$s" ]; then kill_async "SoC $soc >= $s (bat $bat)"
+      elif [ "$bat" -ge "$b" ]; then kill_async "battery $bat >= $b (soc $soc)"
+      elif [ "$die" -ge 80000 ]; then kill_async "LN8411 die $die >= 80000"
+      fi
+    fi
+    systemd-notify --pid=$$ WATCHDOG=1 2>/dev/null
+    sleep 2
+  done
+}
+
+run() {
+  local name=$1; shift; local soc=$SOC_DEF bat=$BAT_DEF
+  while [ $# -gt 0 ] && [ "$1" != -- ]; do
+    case $1 in --soc) soc=$2; shift 2;; --bat) bat=$2; shift 2;; *) echo "k-guard: unknown $1" >&2; return 64;; esac
+  done
+  [ "${1:-}" = -- ] && shift
+  [ $# -gt 0 ] || { echo "k-guard: no command" >&2; return 64; }
+  [ "${soc%.*}" -gt $SOC_CAP ] && soc=$SOC_CAP; [ "${bat%.*}" -gt $BAT_CAP ] && bat=$BAT_CAP
+  systemctl is-active -q k-guard.service || { echo "k-guard: guard not running, refusing" >&2; return 1; }
+  local age=$(( $(date +%s) - $(cut -d' ' -f1 $RUN/state 2>/dev/null || echo 0) ))
+  [ $age -le 10 ] || { echo "k-guard: guard readings ${age}s old, refusing" >&2; return 1; }
+  awk -v s="$soc" -v b="$bat" 'BEGIN{printf "%d %d\n", s*1000, b*1000}' > $RUN/tests/$name
+  log "RUN $name soc<$soc bat<$bat: $*"
+  systemd-run --unit=k-test-$name --slice=k-guard --collect \
+    -p BindsTo=k-guard.service -p After=k-guard.service -p TimeoutStopSec=6 \
+    -p ExecStopPost="/bin/rm -f $RUN/tests/$name" "$@"
+}
+
+case ${1:-} in
+  daemon) daemon;;
+  run) shift; run "$@";;
+  status) cat $RUN/state 2>/dev/null; ls $RUN/tests 2>/dev/null; tail -3 $LOG;;
+  stop-all) kill_tests "stop-all by hand";;
+  *) echo "usage: k-guard daemon | run NAME [--soc C] [--bat C] -- CMD... | status | stop-all" >&2; exit 64;;
+esac
