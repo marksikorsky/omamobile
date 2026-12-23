@@ -1,0 +1,155 @@
+20:08:44 step=hdr1 zones(b,m,l,g)= 42000 44000 42000 42000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 700000 gpu=150000000 load=0.45
+20:08:47 step=hdr1 zones(b,m,l,g)= 46000 44000 44000 46000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1098000 1549000 2687000 gpu=723000000 load=0.45
+20:08:49 step=hdr1 zones(b,m,l,g)= 47000 45000 46000 48000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=0.58
+20:08:51 step=hdr1 zones(b,m,l,g)= 46000 45000 45000 47000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=302000000 load=0.58
+20:08:53 step=hdr1 zones(b,m,l,g)= 53000 63000 54000 49000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=302000000 load=1.25
+20:08:55 step=hdr1 zones(b,m,l,g)= 68000 65000 62000 55000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=1.25
+20:08:57 step=hdr1 zones(b,m,l,g)= 54000 53000 53000 55000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 2687000 gpu=723000000 load=1.25
+20:08:59 step=hdr1 zones(b,m,l,g)= 53000 50000 51000 53000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=1.23
+20:09:01 step=cooling zones(b,m,l,g)= 49000 47000 48000 48000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 2687000 gpu=150000000 load=1.
+20:09:03 step=cooling zones(b,m,l,g)= 47000 46000 46000 47000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1795000 700000 gpu=150000000 load=1.21
+20:09:06 step=plain2x zones(b,m,l,g)= 47000 46000 46000 46000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1418000 1745000 gpu=376000000 load=1.
+20:09:08 step=plain2x zones(b,m,l,g)= 49000 47000 48000 50000 bat=347 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.21
+20:09:10 step=plain2x zones(b,m,l,g)= 48000 47000 47000 47000 bat=348 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 787000 700000 gpu=723000000 load=1.28
+20:09:12 step=plain2x zones(b,m,l,g)= 60000 49000 51000 50000 bat=348 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 2687000 gpu=302000000 load=1.2
+20:09:14 step=plain2x zones(b,m,l,g)= 53000 50000 51000 57000 bat=348 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 648000 2687000 gpu=723000000 load=1.2
+20:09:16 step=plain2x zones(b,m,l,g)= 77000 68000 67000 57000 bat=349 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=1.
+20:09:18 step=plain2x zones(b,m,l,g)= 56000 56000 55000 55000 bat=349 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 2130000 700000 gpu=723000000 load=1.3
+20:09:20 step=cooling zones(b,m,l,g)= 53000 51000 51000 52000 bat=350 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 1885000 gpu=302000000 load=1.3
+20:09:22 step=cooling zones(b,m,l,g)= 49000 49000 49000 49000 bat=350 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1418000 1557000 gpu=302000000 load=1.
+20:09:25 step=cooling zones(b,m,l,g)= 47000 47000 47000 47000 bat=350 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1221000 2294000 gpu=302000000 load=1.
+20:09:27 step=hdr2x5 zones(b,m,l,g)= 47000 47000 47000 48000 bat=351 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 2147000 gpu=723000000 load=1.2
+20:09:29 step=hdr2x5 zones(b,m,l,g)= 51000 51000 51000 50000 bat=351 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 910000 700000 gpu=302000000 load=1.27
+20:09:31 step=hdr2x5 zones(b,m,l,g)= 50000 49000 50000 52000 bat=351 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=723000000 load=1.27
+20:09:33 step=hdr2x5 zones(b,m,l,g)= 51000 49000 50000 53000 bat=352 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1795000 2687000 gpu=723000000 load=1.2
+20:09:35 step=hdr2x5 zones(b,m,l,g)= 59000 58000 56000 55000 bat=352 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=337000000 load=1.2
+20:09:37 step=hdr2x5 zones(b,m,l,g)= 60000 63000 60000 57000 bat=353 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 700000 gpu=723000000 load=1.25
+20:09:39 step=hdr2x5 zones(b,m,l,g)= 57000 56000 56000 58000 bat=353 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1549000 700000 gpu=723000000 load=1.79
+20:09:41 step=hdr2x5 zones(b,m,l,g)= 55000 53000 53000 56000 bat=353 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.79
+20:09:44 step=hdr2x5 zones(b,m,l,g)= 54000 52000 53000 56000 bat=354 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 2687000 gpu=723000000 load=1.65
+20:09:46 step=hdr2x5 zones(b,m,l,g)= 63000 69000 63000 55000 bat=354 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=150000000 load=1.6
+20:09:48 step=hdr2x5 zones(b,m,l,g)= 66000 72000 67000 61000 bat=355 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=1.6
+20:09:50 step=hdr2x5 zones(b,m,l,g)= 59000 56000 57000 58000 bat=355 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=2.32
+20:09:52 step=hdr2x5 zones(b,m,l,g)= 55000 54000 54000 55000 bat=356 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1549000 700000 gpu=150000000 load=2.32
+20:09:54 step=hdr2x5 zones(b,m,l,g)= 56000 54000 54000 58000 bat=356 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=2.29
+20:09:56 step=hdr2x5 zones(b,m,l,g)= 69000 67000 63000 58000 bat=357 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=2.2
+20:09:58 step=hdr2x5 zones(b,m,l,g)= 73000 74000 68000 61000 bat=357 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=2.7
+20:10:00 step=hdr2x5 zones(b,m,l,g)= 58000 56000 56000 59000 bat=358 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 1549000 700000 gpu=723000000 load=2.75
+20:10:02 step=hdr2x5 zones(b,m,l,g)= 55000 53000 54000 53000 bat=358 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 2687000 gpu=150000000 load=2.7
+20:10:05 step=hdr2x5 zones(b,m,l,g)= 57000 54000 55000 59000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 1549000 2687000 gpu=723000000 load=2.6
+20:10:07 step=hdr2x5 zones(b,m,l,g)= 73000 70000 67000 61000 bat=360 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=2.6
+20:10:09 step=hdr2x5 zones(b,m,l,g)= 63000 61000 62000 62000 bat=360 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=3.12
+20:10:11 step=hdr2x5 zones(b,m,l,g)= 58000 56000 57000 59000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 700000 gpu=723000000 load=3.12
+20:10:13 step=hdr2x5 zones(b,m,l,g)= 56000 55000 55000 58000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1795000 2687000 gpu=723000000 load=3.1
+20:10:15 step=hdr2x5 zones(b,m,l,g)= 67000 58000 60000 58000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 1164000 gpu=150000000 load=3.1
+20:10:17 step=hdr2x5 zones(b,m,l,g)= 64000 70000 65000 61000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=3.1
+20:10:19 step=hdr2x5 zones(b,m,l,g)= 60000 59000 59000 61000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 700000 gpu=723000000 load=3.82
+20:10:21 step=hdr2x5 zones(b,m,l,g)= 61000 56000 58000 59000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1795000 1164000 gpu=723000000 load=3.8
+20:10:24 step=hdr2x5 zones(b,m,l,g)= 59000 56000 57000 59000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=3.52
+20:10:26 step=hdr2x5 zones(b,m,l,g)= 58000 55000 56000 58000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 700000 gpu=723000000 load=3.52
+== affinity
+20:08:54 omacam-merge-0 0-6
+20:08:54 omacam-merge-1 0-6
+20:08:54 omacam-merge-2 0-6
+20:08:54 omacam-merge-3 0-6
+20:08:54 omacam-merge-4 0-6
+20:08:54 omacam-merge-5 0-6
+20:08:54 omacam-merge-6 0-6
+20:08:55 omacam-merge-0 0-6
+20:08:55 omacam-merge-1 0-6
+20:08:55 omacam-merge-2 0-6
+20:08:55 omacam-merge-3 0-6
+20:08:55 omacam-merge-4 0-6
+20:08:55 omacam-merge-5 0-6
+20:08:55 omacam-merge-6 0-6
+20:09:16 omacam-merge-0 0-7
+20:09:16 omacam-merge-1 0-7
+20:09:16 omacam-merge-2 0-7
+20:09:16 omacam-merge-3 0-7
+20:09:16 omacam-merge-4 0-7
+20:09:16 omacam-merge-5 0-7
+20:09:16 omacam-merge-6 0-7
+20:09:36 omacam-merge-0 0-6
+20:09:36 omacam-merge-1 0-6
+20:09:36 omacam-merge-2 0-6
+20:09:36 omacam-merge-3 0-6
+20:09:36 omacam-merge-4 0-6
+20:09:36 omacam-merge-5 0-6
+20:09:36 omacam-merge-6 0-6
+20:09:37 omacam-merge-0 0-6
+20:09:37 omacam-merge-1 0-6
+20:09:37 omacam-merge-2 0-6
+20:09:37 omacam-merge-3 0-6
+20:09:37 omacam-merge-4 0-6
+20:09:37 omacam-merge-5 0-6
+20:09:37 omacam-merge-6 0-6
+20:09:45 omacam-merge-0 0-6
+20:09:46 omacam-merge-1 0-6
+20:09:46 omacam-merge-2 0-6
+20:09:46 omacam-merge-3 0-6
+20:09:46 omacam-merge-4 0-6
+20:09:46 omacam-merge-5 0-6
+20:09:46 omacam-merge-6 0-6
+20:09:47 omacam-merge-0 0-6
+20:09:47 omacam-merge-1 0-6
+20:09:47 omacam-merge-2 0-6
+20:09:47 omacam-merge-3 0-6
+20:09:47 omacam-merge-4 0-6
+20:09:47 omacam-merge-5 0-6
+20:09:47 omacam-merge-6 0-6
+20:09:48 omacam-merge-0 0-6
+20:09:48 omacam-merge-1 0-6
+20:09:48 omacam-merge-2 0-6
+20:09:48 omacam-merge-3 0-6
+20:09:48 omacam-merge-4 0-6
+20:09:48 omacam-merge-5 0-6
+20:09:48 omacam-merge-6 0-6
+20:09:56 omacam-merge-0 0-6
+20:09:56 omacam-merge-1 0-6
+20:09:56 omacam-merge-2 0-6
+20:09:56 omacam-merge-3 0-6
+20:09:56 omacam-merge-4 0-6
+20:09:56 omacam-merge-5 0-6
+20:09:56 omacam-merge-6 0-6
+20:09:57 omacam-merge-0 0-6
+20:09:57 omacam-merge-1 0-6
+20:09:57 omacam-merge-2 0-6
+20:09:57 omacam-merge-3 0-6
+20:09:57 omacam-merge-4 0-6
+20:09:57 omacam-merge-5 0-6
+20:09:57 omacam-merge-6 0-6
+20:10:05 omacam-merge-0 0-6
+20:10:05 omacam-merge-1 0-6
+20:10:05 omacam-merge-2 0-6
+20:10:05 omacam-merge-3 0-6
+20:10:06 omacam-merge-4 0-6
+20:10:06 omacam-merge-5 0-6
+20:10:06 omacam-merge-6 0-6
+20:10:07 omacam-merge-0 0-6
+20:10:07 omacam-merge-1 0-6
+20:10:07 omacam-merge-2 0-6
+20:10:07 omacam-merge-3 0-6
+20:10:07 omacam-merge-4 0-6
+20:10:07 omacam-merge-5 0-6
+20:10:07 omacam-merge-6 0-6
+20:10:08 omacam-merge-0 0-6
+20:10:08 omacam-merge-1 0-6
+20:10:08 omacam-merge-2 0-6
+20:10:08 omacam-merge-3 0-6
+20:10:08 omacam-merge-4 0-6
+20:10:08 omacam-merge-5 0-6
+20:10:08 omacam-merge-6 0-6
+20:10:16 omacam-merge-0 0-6
+20:10:16 omacam-merge-1 0-6
+20:10:16 omacam-merge-2 0-6
+20:10:16 omacam-merge-3 0-6
+20:10:16 omacam-merge-4 0-6
+20:10:16 omacam-merge-5 0-6
+20:10:16 omacam-merge-6 0-6
+20:10:17 omacam-merge-0 0-6
+20:10:17 omacam-merge-1 0-6
+20:10:17 omacam-merge-2 0-6
+20:10:17 omacam-merge-3 0-6
+20:10:17 omacam-merge-4 0-6
+20:10:17 omacam-merge-5 0-6
+20:10:17 omacam-merge-6 0-6

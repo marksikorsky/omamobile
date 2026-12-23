@@ -60,3 +60,16 @@ The peaks are single readings, but they grew shot by shot (74 → 82 → 78 → 
 - B, during its merges: every `omacam-merge-0…6` thread had `Cpus_allowed_list 0-6` (59 samples, photo-cool-samples.txt).
 - B takes the big-core peak off HDR and Night: big 75 → 63 and 86 → 65, with mid and little 1-4 °C hotter. The merges take about 23-26 % longer (2547 → 3114 ms, 2533 → 3198 ms).
 - Plain 2×/3× shots peak lower than HDR shots on both builds (57-72 °C). There B was not cooler: the develop step seems not to be the pinned pool, and it was 30 % slower. One run each, so the 2-6 °C differences there are within noise.
+
+## Cool 2 (cool3.sh, cool2-samples.txt): omacam e5c5077, now the test build (/var/lib/k-cam/omacam-test → omacam-e5c5077)
+e5c5077 = 17a263c plus the merge pool kept off the prime core for HDR/Night bursts only. A single develop uses every core again. Guard `--soc 70 --soc-hold 3 --burst-cap 85 --bat 39.5`, charging inhibited, start at SoC ≤ 50, HDR set explicitly in each step. The guard stopped nothing.
+
+| Step | Peak big/mid/little, °C | Time | Threads |
+| --- | --- | --- | --- |
+| HDR 1× | 68 / 65 / 62, no reading ≥ 70 | merged 8 frames in 3150 ms, file after 12 s | omacam-merge-0…6: Cpus_allowed_list 0-6 |
+| plain 2× (HDR off) | 77 / 68 / 67, one sample ≥ 70 | developed 4080x3072 of 8160x6144 in 1396 ms, file after 12 s | omacam-merge-*: 0-7 |
+| HDR 2× series, five shots 10 s apart | #1 60/63/60, #2 66/72/67, #3 73/74/68, #4 73/70/67, #5 67/70/65 (guard: 69, 66, 69/74, 73, 70) | merged 8 frames in 3301 / 3093 / 3171 / 3207 / 3132 ms; all 5 files | merge on 0-6 |
+
+- HDR 1× on e5c5077 peaks 68/65/62. That is 17a263c's 75/68/67 without the big-core spike, as with 86634e2.
+- The plain shot is back on all cores and is quick again: 1396 ms against 1301 on 17a263c and 1732 on 86634e2. Its big-core peak is 77 for one reading, the guard saw 70.
+- HDR 2× five times in a row: it builds up slowly to shot 3 (60 → 73) and then levels off at 70-74. No two readings in a row at 70 or above came close to the hold of 3. The battery went 35.0 → 36.5. On 17a263c the same series climbed to 86 and was stopped at shot 5.
