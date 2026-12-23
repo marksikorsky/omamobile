@@ -52,6 +52,8 @@ package() {
     "$pkgdir/usr/lib/udev/rules.d/72-omamobile-feedbackd.rules"
   install -Dm644 "$startdir/vendor/systemd/system.conf.d/10-komodo-watchdog.conf" \
     "$pkgdir/usr/lib/systemd/system.conf.d/10-komodo-watchdog.conf"
+  install -Dm644 "$startdir/vendor/systemd/system/service.d/10-omamobile-komodo-sleep-watchdog.conf" \
+    "$pkgdir/usr/lib/systemd/system/service.d/10-omamobile-komodo-sleep-watchdog.conf"
   install -Dm755 "$startdir/vendor/systemd/system-sleep/omamobile-komodo-nfc" \
     "$pkgdir/usr/lib/systemd/system-sleep/omamobile-komodo-nfc"
   # The modem, the AoC sound card and the GPU clock: bring-up files that

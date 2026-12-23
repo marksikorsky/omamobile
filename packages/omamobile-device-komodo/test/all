@@ -67,6 +67,7 @@ for path in \
   usr/lib/udev/rules.d/72-omamobile-feedbackd.rules \
   usr/lib/modprobe.d/omamobile-komodo-haptics.conf \
   usr/lib/systemd/system.conf.d/10-komodo-watchdog.conf \
+  usr/lib/systemd/system/service.d/10-omamobile-komodo-sleep-watchdog.conf \
   usr/lib/systemd/system-sleep/omamobile-komodo-nfc \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-root-ready.service \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-gpu.service \
@@ -77,6 +78,13 @@ for path in \
   usr/share/licenses/omamobile-device-komodo/LICENSE; do
   [[ -e "$tmp/pkg/$path" ]] || fail "package installs $path"
 done
+# The sleep runs with the kernel's clock ticking, so no service watchdog may
+# outlast it: one drop-in for every service, and nothing else in it.
+wd=$tmp/pkg/usr/lib/systemd/system/service.d/10-omamobile-komodo-sleep-watchdog.conf
+[[ $(grep -v '^#' "$wd" | grep -c .) == 2 && $(grep -v '^#' "$wd" | paste -sd' ') == "[Service] WatchdogSec=0" ]] \
+  || fail "the service drop-in turns the watchdogs off and does nothing else"
+[[ $(find "$tmp/pkg/usr/lib/systemd/system/service.d" -type f | wc -l) == 1 ]] || fail "one drop-in for all services, no more"
+! grep -rl '^WatchdogSec=' vendor/systemd/system systemd --include='*.service' || fail "a unit of this package sets a watchdog the sleep would trip"
 pass "package() stages every declared runtime file"
 
 feedback_rule="$tmp/pkg/usr/lib/udev/rules.d/72-omamobile-feedbackd.rules"

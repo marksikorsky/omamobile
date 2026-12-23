@@ -149,6 +149,40 @@ than A. Then the device package can ship `suspend-verified` (as
 device-cheetah 0.1.60) in its own version; otherwise the inhibitor stays
 and this plan records why.
 
+## S4 night (2026-12-22/23) and S5: long sleeps
+
+S4 ran one night and failed, not on the modem: CLOCK_MONOTONIC runs
+through s2idle on komodo (no idle state is entered through s2idle, so no
+`tick_freeze()`; the Pixel 9a's #765), so every sleep longer than 3 min
+tripped systemd's service watchdogs at the thaw (247 timeouts). After a
+20 min sleep systemd aborted logind and journald; the autologin session
+then failed to take tty1 in a loop (48,030 times) until a forced restart.
+S2 and S3 missed it: their sleeps were a minute long. Report:
+`/mnt/project-files/komodo-sleep-modem/results/night-1223/NIGHT.md`.
+
+Fix: omamobile-device-komodo 0.0.14 installs
+`/usr/lib/systemd/system/service.d/10-omamobile-komodo-sleep-watchdog.conf`
+(`WatchdogSec=0` for every system service, the 9a's drop-in). It works only
+from the next boot: a running service keeps its watchdog.
+
+S5, before modem sleep goes back on:
+1. Install 0.0.14, `systemctl reboot`. Check
+   `systemctl show -p WatchdogUSec systemd-logind systemd-journald` reads 0.
+2. Modem sleep stays off for this step (no enable file); cable out, screen
+   off, k-therm on, then
+   `systemd-run --unit=k-long /path/long-sleep-test.sh 5 10 20`.
+   Pass: `PASS: stages 5 10 20 min` in `/var/lib/k-long/run-*.log`. It
+   stops on a watchdog timeout, a restarted journald/logind/networkd/
+   resolved/sddm, an sddm autologin failure, no tty1 session, the modem
+   not ONLINE, dead data or a zone at 55 C.
+3. Then create `/etc/omamobile/modem-suspend-enable`, `systemctl reboot`,
+   and run step 2 again with the modem sleeping (S4 again, now with
+   sleeps past 3 min).
+4. After any test, reboot with the inhibitor still held:
+   `systemd-run --on-active=5 systemctl reboot`, so the phone can't fall
+   asleep first and the reboot isn't tied to the SSH session.
+Rollback: `rm /etc/omamobile/modem-suspend-enable`, `systemctl reboot`.
+
 ## Results
 
 All on one phone, kernel tfp #2, package 0.0.13, data-only eSIM in LTE
