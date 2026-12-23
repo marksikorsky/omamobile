@@ -34,3 +34,11 @@ Short single-reading spikes on big (71 °C in R3 (b), 86 °C in R2) stopped ever
 - (f) the same, two readings at 71: over=1, over=2, `KILL: SoC 71000 >= 70000, 2 reading(s) in a row`; test gone at once.
 - (g) limit 70, hold 2, one reading at 75: `KILL: SoC 75000 >= cap 75000 (one reading)` on that reading; test gone.
 - Afterwards big back at 44 °C, every cooling device at 0.
+
+## Burst cap for capture tests (`--burst-cap C`, added 2026-12-23 22:48Z)
+Processing a still (1× included) lifts big from about 54 to 78 °C for one reading, and it falls back to about 51 within 2-4 s. The 75 °C one-reading cap stopped every photo. With `--burst-cap C` (75 to 85, only together with `--soc-hold 2` or more) the one-reading stop is at C instead of 75. The SoC limit (at most 75) still needs `hold` readings in a row, and the battery limits do not change. Without the flag nothing changes. Proof with emul_temp on big-thermal and empty sleep tests (burst-proof.sh, burst-proof-output.txt):
+- (h) `--soc 70 --soc-hold 2 --burst-cap 85`, one reading at 80: over=1, then over=0; the test stayed active.
+- (i) the same, two readings at 71: over=2, `KILL: SoC 71000 >= 70000, 2 reading(s) in a row`.
+- (j) the same, one reading at 85: `KILL: SoC 85000 >= cap 85000 (one reading)`.
+- (k) without the flag, one reading at 75: `KILL: SoC 75000 >= cap 75000 (one reading)`.
+- (l) `--burst-cap 90` and `--burst-cap 85` without a hold are refused (rc 64).

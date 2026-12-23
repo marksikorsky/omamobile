@@ -1,0 +1,35 @@
+### (h) --burst-cap 85, limit 70 hold 2: one reading at 80 -> test survives
+Running as unit: k-test-bc-h.service; invocation ID: b4726ff051f84fee9c31a90b00175be0
+  19:48:42 test=active
+  guard: 19:48:42 soc=80000 bat=37000 die=-1 limits=70000/41000 hold=2 cap=85000 over=1
+  guard: 19:48:44 soc=44000 bat=37000 die=-1 limits=70000/41000 hold=2 cap=85000 over=0
+  19:48:48 test=active
+### (i) --burst-cap 85: two readings in a row at 71 -> killed
+Running as unit: k-test-bc-i.service; invocation ID: 5d00487efa864668934421308de8c194
+  19:48:56 test=active
+  guard: 19:48:58 soc=71000 bat=36800 die=-1 limits=70000/41000 hold=2 cap=85000 over=1
+  guard: 19:49:00 soc=71000 bat=36800 die=-1 limits=70000/41000 hold=2 cap=85000 over=2
+  19:49:07 test=inactive
+2026-12-23 19:49:05 KILL done: units [k-test-bc-i.service], left 0, tails left 0
+### (j) --burst-cap 85: one reading at 85 -> killed at once
+Running as unit: k-test-bc-j.service; invocation ID: 00997bebbe2745f6bc73cdbf1557686c
+  19:49:15 test=active
+  guard: 19:49:15 soc=85000 bat=36700 die=-1 limits=70000/41000 hold=2 cap=85000 over=1
+  19:49:22 test=inactive
+2026-12-23 19:49:21 KILL done: units [k-test-bc-j.service], left 0, tails left 0
+### (k) no flag (cap 75), limit 70 hold 2: one reading at 75 -> killed at once
+Running as unit: k-test-bc-k.service; invocation ID: 82e775ad1e09457ca75ec0ebaad8e3b7
+  19:49:30 test=active
+  guard: 19:49:31 soc=75000 bat=36500 die=-1 limits=70000/41000 hold=2 cap=75000 over=1
+  19:49:38 test=inactive
+2026-12-23 19:49:36 KILL done: units [k-test-bc-k.service], left 0, tails left 0
+### (l) refused: --burst-cap 90, and --burst-cap 85 without hold
+k-guard: --burst-cap 75..85
+  rc=64
+k-guard: --burst-cap needs --soc-hold 2 or more
+  rc=64
+### after: big=44000 cdev=0000
+### guard log reasons
+2026-12-23 19:49:00 KILL: SoC 71000 >= 70000, 2 reading(s) in a row (hold 2, bat 36800)
+2026-12-23 19:49:15 KILL: SoC 85000 >= cap 85000 (one reading)
+2026-12-23 19:49:31 KILL: SoC 75000 >= cap 75000 (one reading)

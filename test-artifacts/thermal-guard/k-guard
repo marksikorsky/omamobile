@@ -1,13 +1,13 @@
 #!/bin/bash
 # k-guard: thermal guard for test loads on the komodo phone.
 #   k-guard daemon                      (k-guard.service) read zones every 2 s, enforce limits
-#   k-guard run NAME [--soc C] [--soc-hold N] [--bat C] -- CMD...   start CMD as k-test-NAME.service in k-guard.slice
+#   k-guard run NAME [--soc C] [--soc-hold N] [--burst-cap C] [--bat C] -- CMD...   start CMD as k-test-NAME.service in k-guard.slice
 #   k-guard status | stop-all
 # Tests live in k-guard.slice and are BindsTo=k-guard.service: no guard, no test.
 # Limits in degrees C; defaults SoC/GPU 55, battery 40; hard caps SoC 75, battery 41.
 set -u
 RUN=/run/k-guard; LOG=/var/log/omamobile/k-guard.log
-SOC_DEF=55; BAT_DEF=40; SOC_CAP=75; BAT_CAP=41
+SOC_DEF=55; BAT_DEF=40; SOC_CAP=75; BAT_CAP=41; BURST_MAX=85
 mkdir -p $RUN/tests /var/log/omamobile
 log() { echo "$(date +%F' '%T) $*" >> $LOG; }
 
@@ -44,26 +44,29 @@ kill_tests() {  # $1 = reason. Never waits on a unit: TERM, 3 s, KILL, stop --no
   done
   pkill -KILL -f '^/var/lib/k-cam/omacam' 2>/dev/null
   rm -f $RUN/tests/*
+  # tests may have turned the panel on: turn it off again (the shell's idle does not, screensaver-off)
+  timeout 5 su - marcus -c 'export XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$(ls /run/user/1000/hypr | head -1); hyprctl dispatch "hl.dsp.dpms({ action = \"disable\" })"' >/dev/null 2>&1
   log "KILL done: units [$units], left $(active_tests | wc -l), tails left $(pgrep -c -f '^/var/lib/k-cam/omacam')"
 }
 
 limits() {  # lowest limits over running tests, milliC: "soc bat hold"; a test with no file gets the defaults
-  local s=$((SOC_CAP*1000)) b=$((BAT_CAP*1000)) h=9 f ts tb th u n
+  local s=$((SOC_CAP*1000)) b=$((BAT_CAP*1000)) h=9 c=$((BURST_MAX*1000)) f ts tb th tc u n
   for u in $(active_tests); do
     n=${u#k-test-}; n=${n%.service}
-    [ -e $RUN/tests/$n ] || { s=$((SOC_DEF*1000)); b=$((BAT_DEF*1000)); h=1; }
+    [ -e $RUN/tests/$n ] || { s=$((SOC_DEF*1000)); b=$((BAT_DEF*1000)); h=1; c=$((SOC_CAP*1000)); }
   done
   for f in $RUN/tests/*; do
     [ -e "$f" ] || continue
-    read -r ts tb th < "$f"
+    read -r ts tb th tc < "$f"
     [ "$ts" -lt "$s" ] && s=$ts; [ "$tb" -lt "$b" ] && b=$tb; [ "${th:-1}" -lt "$h" ] && h=${th:-1}
+    tc=${tc:-$((SOC_CAP*1000))}; [ "$tc" -lt "$c" ] && c=$tc
   done
   [ $h = 9 ] && h=1
-  echo "$s $b $h"
+  echo "$s $b $h $c"
 }
 
 daemon() {
-  local same=0 prev="" line soc bat die vals bad s b h over=0
+  local same=0 prev="" line soc bat die vals bad s b h c over=0
   log "guard started (pid $$)"; systemd-notify --pid=$$ --ready 2>/dev/null
   while :; do
     line=$(zones); soc=0; bat=-1; die=-1; bad=""; vals=""
@@ -85,12 +88,12 @@ daemon() {
     [ $same -ge 30 ] && bad="SoC zones frozen at$vals for 60 s"
     [ -e $RUN/fake-stale ] && bad="readings stale (test flag)"
     printf '%s soc=%s bat=%s die=%s zones=%s\n' "$(date +%s)" "$soc" "$bat" "$die" "$(echo $line | tr ' ' ':' )" > $RUN/state
-    read -r s b h <<< "$(limits)"
+    read -r s b h c <<< "$(limits)"
     if [ -n "$(active_tests)" ] || ls $RUN/tests/* >/dev/null 2>&1; then
       if [ "$soc" -ge "$s" ]; then over=$((over+1)); else over=0; fi
-      echo "$(date +%T) soc=$soc bat=$bat die=$die limits=$s/$b hold=$h over=$over" >> $LOG
+      echo "$(date +%T) soc=$soc bat=$bat die=$die limits=$s/$b hold=$h cap=$c over=$over" >> $LOG
       if [ -n "$bad" ]; then kill_async "invalid readings: $bad"
-      elif [ "$soc" -ge $((SOC_CAP*1000)) ]; then kill_async "SoC $soc >= cap $((SOC_CAP*1000)) (one reading)"
+      elif [ "$soc" -ge "$c" ]; then kill_async "SoC $soc >= cap $c (one reading)"
       elif [ "$over" -ge "$h" ]; then kill_async "SoC $soc >= $s, $over reading(s) in a row (hold $h, bat $bat)"
       elif [ "$bat" -ge "$b" ]; then kill_async "battery $bat >= $b (soc $soc)"
       elif [ "$die" -ge 80000 ]; then kill_async "LN8411 die $die >= 80000"
@@ -103,9 +106,9 @@ daemon() {
 }
 
 run() {
-  local name=$1; shift; local soc=$SOC_DEF bat=$BAT_DEF hold=1
+  local name=$1; shift; local soc=$SOC_DEF bat=$BAT_DEF hold=1 burst=$SOC_CAP
   while [ $# -gt 0 ] && [ "$1" != -- ]; do
-    case $1 in --soc) soc=$2; shift 2;; --bat) bat=$2; shift 2;; --soc-hold) hold=$2; shift 2;; *) echo "k-guard: unknown $1" >&2; return 64;; esac
+    case $1 in --soc) soc=$2; shift 2;; --bat) bat=$2; shift 2;; --soc-hold) hold=$2; shift 2;; --burst-cap) burst=$2; shift 2;; *) echo "k-guard: unknown $1" >&2; return 64;; esac
   done
   [ "${1:-}" = -- ] && shift
   [ $# -gt 0 ] || { echo "k-guard: no command" >&2; return 64; }
@@ -114,8 +117,10 @@ run() {
   local age=$(( $(date +%s) - $(cut -d' ' -f1 $RUN/state 2>/dev/null || echo 0) ))
   [ $age -le 10 ] || { echo "k-guard: guard readings ${age}s old, refusing" >&2; return 1; }
   case $hold in 1|2|3) ;; *) echo "k-guard: --soc-hold 1..3" >&2; return 64;; esac
-  awk -v s="$soc" -v b="$bat" -v h="$hold" 'BEGIN{printf "%d %d %d\n", s*1000, b*1000, h}' > $RUN/tests/$name
-  log "RUN $name soc<$soc (hold $hold) bat<$bat: $*"
+  [ "${burst%.*}" -ge $SOC_CAP ] && [ "${burst%.*}" -le $BURST_MAX ] || { echo "k-guard: --burst-cap $SOC_CAP..$BURST_MAX" >&2; return 64; }
+  [ "$burst" != $SOC_CAP ] && [ "$hold" -lt 2 ] && { echo "k-guard: --burst-cap needs --soc-hold 2 or more" >&2; return 64; }
+  awk -v s="$soc" -v b="$bat" -v h="$hold" -v c="$burst" 'BEGIN{printf "%d %d %d %d\n", s*1000, b*1000, h, c*1000}' > $RUN/tests/$name
+  log "RUN $name soc<$soc (hold $hold, one-reading cap $burst) bat<$bat: $*"
   systemd-run --unit=k-test-$name --slice=k-guard --collect \
     -p BindsTo=k-guard.service -p After=k-guard.service -p TimeoutStopSec=6 \
     -p ExecStopPost="/bin/rm -f $RUN/tests/$name" "$@"
