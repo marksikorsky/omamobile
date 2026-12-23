@@ -1,0 +1,29 @@
+20:19:35.440 run 18 tool=cam trig=rand kernel=7.3.0-rc6-omamobile-komodo-tfp
+20:19:35.770 started pid=10300
+20:19:37.560 random delay 1.76 s
+20:19:37.570 TERM sent
+== t+0.2 s
+20:19:37.921 pid 10300 gone at t+0.4 s
+== PID 1
+-- 1/1 systemd S (sleeping) wchan=do_epoll_wait
+[<0>] do_epoll_wait+0x3e4/0x500
+[<0>] __arm64_sys_epoll_pwait2+0x88/0x158
+[<0>] invoke_syscall+0x50/0x108
+[<0>] el0_svc_common+0x94/0xe8
+[<0>] do_el0_svc+0x24/0x38
+[<0>] el0_svc+0x3c/0x98
+[<0>] el0t_64_sync_handler+0x68/0xe0
+[<0>] el0t_64_sync+0x198/0x1a0
+[  184.771214] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000; LOCH_EN 0x00000001
+[  184.772019] gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x1, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+[  184.773583] gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+[  185.622754] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11270, exposure 11254, analogue gain 0x200
+[  185.622944] gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000008/0x00000000 FRM_CNT 0x000
+[  186.397770] gs201-csis 1c040000.csis: LoCH 0 at stop: frame 24, done frame 24, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+[  186.397856] gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000019 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 50 link interrupts
+[  186.400069] gs201-csis 1c040000.csis: stopped: FS 25 FE 25 link errors 0 (last 0x00000000), WDMA done 24 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  186.400093] gs201-csis 1c040000.csis: link FS by VC: b0 x25
+[  186.400106] gs201-csis 1c040000.csis: link FE by VC: b0 x25
+[  186.400117] gs201-csis 1c040000.csis: WDMA FS by channel: b0 x25
+[  186.400129] gs201-csis 1c040000.csis: WDMA FE by channel: b0 x25
+20:19:38.995 cam rc/out: 186.317543 (29.98 fps) cam0-stream0 seq: 000021 bytesused: 12582912 186.350853 (30.02 fps) cam0-stream0 seq: 000022 bytesused: 12582912 

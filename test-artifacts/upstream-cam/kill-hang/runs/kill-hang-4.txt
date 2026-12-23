@@ -1,0 +1,158 @@
+20:18:15.472 run 4 tool=cam trig=loch kernel=7.3.0-rc6-omamobile-komodo-tfp
+20:18:15.805 started pid=5557
+20:18:16.071 LoCH seen=1 after 0.25 s
+20:18:16.083 TERM sent
+== t+0.2 s
+-- 5557/5557 cam Z (zombie) wchan=0
+-- 5557/5571 CameraManager D (disk sleep) wchan=0
+[<0>] exynos5_i2c_xfer+0x504/0x630
+[<0>] __i2c_transfer+0x38c/0x950
+[<0>] i2c_transfer+0xa0/0x100
+[<0>] i2c_transfer_buffer_flags+0x60/0xa0
+[<0>] regmap_i2c_write+0x28/0x58
+[<0>] _regmap_raw_write_impl+0x6ac/0x980
+[<0>] regmap_raw_write+0x15c/0x178
+[<0>] regmap_bulk_write+0xd0/0x2a8
+[<0>] cci_write+0x120/0x1c0 [v4l2_cci]
+[<0>] s5kgn1_enable_streams+0x1b8/0x6d8 [s5kgn1]
+[<0>] v4l2_subdev_enable_streams+0x27c/0x400 [videodev]
+[<0>] gs201_csis_enable_streams+0x390/0x630 [gs201_csis]
+[<0>] v4l2_subdev_enable_streams+0x27c/0x400 [videodev]
+[<0>] gs201_csis_start_streaming+0x8a0/0xc00 [gs201_csis]
+[<0>] vb2_start_streaming+0x68/0x170 [videobuf2_common]
+[<0>] vb2_core_qbuf+0x1a4/0x548 [videobuf2_common]
+[<0>] vb2_qbuf+0xbc/0x168 [videobuf2_v4l2]
+[<0>] vb2_ioctl_qbuf+0x58/0x70 [videobuf2_v4l2]
+[<0>] v4l_qbuf+0x4c/0x68 [videodev]
+[<0>] __video_do_ioctl+0x334/0x3a0 [videodev]
+[<0>] video_usercopy+0x358/0x638 [videodev]
+[<0>] video_ioctl2+0x20/0x38 [videodev]
+[<0>] v4l2_ioctl+0x54/0x70 [videodev]
+[<0>] __arm64_sys_ioctl+0x90/0xe0
+[<0>] invoke_syscall+0x50/0x108
+[<0>] el0_svc_common+0x88/0xe8
+[<0>] do_el0_svc+0x24/0x38
+[<0>] el0_svc+0x3c/0x98
+[<0>] el0t_64_sync_handler+0x68/0xe0
+[<0>] el0t_64_sync+0x198/0x1a0
+D-task /proc/5557/task/5571 CameraManager wchan=exynos5_i2c_xfer
+[<0>] exynos5_i2c_xfer+0x504/0x630
+[<0>] __i2c_transfer+0x38c/0x950
+[<0>] i2c_transfer+0xa0/0x100
+[<0>] i2c_transfer_buffer_flags+0x60/0xa0
+[<0>] regmap_i2c_write+0x28/0x58
+[<0>] _regmap_raw_write_impl+0x6ac/0x980
+[<0>] regmap_raw_write+0x15c/0x178
+[<0>] regmap_bulk_write+0xd0/0x2a8
+[<0>] cci_write+0x120/0x1c0 [v4l2_cci]
+[<0>] s5kgn1_enable_streams+0x1b8/0x6d8 [s5kgn1]
+[<0>] v4l2_subdev_enable_streams+0x27c/0x400 [videodev]
+[<0>] gs201_csis_enable_streams+0x390/0x630 [gs201_csis]
+[<0>] v4l2_subdev_enable_streams+0x27c/0x400 [videodev]
+[<0>] gs201_csis_start_streaming+0x8a0/0xc00 [gs201_csis]
+[<0>] vb2_start_streaming+0x68/0x170 [videobuf2_common]
+[<0>] vb2_core_qbuf+0x1a4/0x548 [videobuf2_common]
+[<0>] vb2_qbuf+0xbc/0x168 [videobuf2_v4l2]
+[<0>] vb2_ioctl_qbuf+0x58/0x70 [videobuf2_v4l2]
+[<0>] v4l_qbuf+0x4c/0x68 [videodev]
+[<0>] __video_do_ioctl+0x334/0x3a0 [videodev]
+[<0>] video_usercopy+0x358/0x638 [videodev]
+[<0>] video_ioctl2+0x20/0x38 [videodev]
+[<0>] v4l2_ioctl+0x54/0x70 [videodev]
+[<0>] __arm64_sys_ioctl+0x90/0xe0
+[<0>] invoke_syscall+0x50/0x108
+[<0>] el0_svc_common+0x88/0xe8
+[<0>] do_el0_svc+0x24/0x38
+[<0>] el0_svc+0x3c/0x98
+[<0>] el0t_64_sync_handler+0x68/0xe0
+[<0>] el0t_64_sync+0x198/0x1a0
+== t+0.4 s
+-- 5557/5557 cam Z (zombie) wchan=0
+-- 5557/5571 CameraManager D (disk sleep) wchan=exynos5_i2c_xfer
+[<0>] exynos5_i2c_xfer+0x504/0x630
+[<0>] __i2c_transfer+0x38c/0x950
+[<0>] i2c_transfer+0xa0/0x100
+[<0>] i2c_transfer_buffer_flags+0x60/0xa0
+[<0>] regmap_i2c_write+0x28/0x58
+[<0>] _regmap_raw_write_impl+0x6ac/0x980
+[<0>] regmap_raw_write+0x15c/0x178
+[<0>] regmap_bulk_write+0xd0/0x2a8
+[<0>] cci_write+0x120/0x1c0 [v4l2_cci]
+[<0>] s5kgn1_enable_streams+0x1b8/0x6d8 [s5kgn1]
+[<0>] v4l2_subdev_enable_streams+0x27c/0x400 [videodev]
+[<0>] gs201_csis_enable_streams+0x390/0x630 [gs201_csis]
+[<0>] v4l2_subdev_enable_streams+0x27c/0x400 [videodev]
+[<0>] gs201_csis_start_streaming+0x8a0/0xc00 [gs201_csis]
+[<0>] vb2_start_streaming+0x68/0x170 [videobuf2_common]
+[<0>] vb2_core_qbuf+0x1a4/0x548 [videobuf2_common]
+[<0>] vb2_qbuf+0xbc/0x168 [videobuf2_v4l2]
+[<0>] vb2_ioctl_qbuf+0x58/0x70 [videobuf2_v4l2]
+[<0>] v4l_qbuf+0x4c/0x68 [videodev]
+[<0>] __video_do_ioctl+0x334/0x3a0 [videodev]
+[<0>] video_usercopy+0x358/0x638 [videodev]
+[<0>] video_ioctl2+0x20/0x38 [videodev]
+[<0>] v4l2_ioctl+0x54/0x70 [videodev]
+[<0>] __arm64_sys_ioctl+0x90/0xe0
+[<0>] invoke_syscall+0x50/0x108
+[<0>] el0_svc_common+0x88/0xe8
+[<0>] do_el0_svc+0x24/0x38
+[<0>] el0_svc+0x3c/0x98
+[<0>] el0t_64_sync_handler+0x68/0xe0
+[<0>] el0t_64_sync+0x198/0x1a0
+D-task /proc/5557/task/5571 CameraManager wchan=exynos5_i2c_xfer
+[<0>] exynos5_i2c_xfer+0x504/0x630
+[<0>] __i2c_transfer+0x38c/0x950
+[<0>] i2c_transfer+0xa0/0x100
+[<0>] i2c_transfer_buffer_flags+0x60/0xa0
+[<0>] regmap_i2c_write+0x28/0x58
+[<0>] _regmap_raw_write_impl+0x6ac/0x980
+[<0>] regmap_raw_write+0x15c/0x178
+[<0>] regmap_bulk_write+0xd0/0x2a8
+[<0>] cci_write+0x120/0x1c0 [v4l2_cci]
+[<0>] s5kgn1_enable_streams+0x1b8/0x6d8 [s5kgn1]
+[<0>] v4l2_subdev_enable_streams+0x27c/0x400 [videodev]
+[<0>] gs201_csis_enable_streams+0x390/0x630 [gs201_csis]
+[<0>] v4l2_subdev_enable_streams+0x27c/0x400 [videodev]
+[<0>] gs201_csis_start_streaming+0x8a0/0xc00 [gs201_csis]
+[<0>] vb2_start_streaming+0x68/0x170 [videobuf2_common]
+[<0>] vb2_core_qbuf+0x1a4/0x548 [videobuf2_common]
+[<0>] vb2_qbuf+0xbc/0x168 [videobuf2_v4l2]
+[<0>] vb2_ioctl_qbuf+0x58/0x70 [videobuf2_v4l2]
+[<0>] v4l_qbuf+0x4c/0x68 [videodev]
+[<0>] __video_do_ioctl+0x334/0x3a0 [videodev]
+[<0>] video_usercopy+0x358/0x638 [videodev]
+[<0>] video_ioctl2+0x20/0x38 [videodev]
+[<0>] v4l2_ioctl+0x54/0x70 [videodev]
+[<0>] __arm64_sys_ioctl+0x90/0xe0
+[<0>] invoke_syscall+0x50/0x108
+[<0>] el0_svc_common+0x88/0xe8
+[<0>] do_el0_svc+0x24/0x38
+[<0>] el0_svc+0x3c/0x98
+[<0>] el0t_64_sync_handler+0x68/0xe0
+[<0>] el0t_64_sync+0x198/0x1a0
+== t+0.6 s
+-- 5557/5557 cam Z (zombie) wchan=
+20:18:17.194 pid 5557 gone at t+0.8 s
+== PID 1
+-- 1/1 systemd S (sleeping) wchan=do_epoll_wait
+[<0>] do_epoll_wait+0x3e4/0x500
+[<0>] __arm64_sys_epoll_pwait2+0x88/0x158
+[<0>] invoke_syscall+0x50/0x108
+[<0>] el0_svc_common+0x94/0xe8
+[<0>] do_el0_svc+0x24/0x38
+[<0>] el0_svc+0x3c/0x98
+[<0>] el0t_64_sync_handler+0x68/0xe0
+[<0>] el0t_64_sync+0x198/0x1a0
+[  104.839910] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000; LOCH_EN 0x00000001
+[  104.840679] gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x1, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+[  104.842227] gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+[  105.674615] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11270, exposure 11254, analogue gain 0x20
+[  105.674778] gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000000/0x00000000 FRM_CNT 0x000
+[  105.690672] gs201-csis 1c040000.csis: LoCH 0 at stop: frame 1, done frame 1, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+[  105.690752] gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000002 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 4 link interrupts
+[  105.692380] gs201-csis 1c040000.csis: stopped: FS 2 FE 2 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  105.692407] gs201-csis 1c040000.csis: link FS by VC: b0 x2
+[  105.692417] gs201-csis 1c040000.csis: link FE by VC: b0 x2
+[  105.692428] gs201-csis 1c040000.csis: WDMA FS by channel: b0 x2
+[  105.692439] gs201-csis 1c040000.csis: WDMA FE by channel: b0 x2
+20:18:18.270 cam rc/out: [0:01:44.803392750] [5587]  INFO eGL egl.cpp:456 EGL: GL_RENDERER: Mali-G715 MC7 (Panfrost) [0:01:44.803470305] [5587]  INFO eGL egl.cpp:457 EGL: GL_VERSION: OpenGL ES 3.1 Mesa 26.2.4-arch1.1.4.omamob

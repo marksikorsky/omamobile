@@ -1,0 +1,500 @@
+/soc/usi@108800c0/i2c@10880000/camera@33: Fixed dependency cycle(s) with /soc/csis@1c060000
+/soc/csis@1c060000: Fixed dependency cycle(s) with /soc/usi@108800c0/i2c@10880000/camera@33
+/soc/csis@1c050000: Fixed dependency cycle(s) with /soc/usi@108900c0/i2c@10890000/camera@1a
+/soc/usi@108900c0/i2c@10890000/camera@1a: Fixed dependency cycle(s) with /soc/csis@1c050000
+/soc/csis@1c0a0000: Fixed dependency cycle(s) with /soc/usi@108a00c0/i2c@108a0000/camera@1a
+/soc/usi@108a00c0/i2c@108a0000/camera@1a: Fixed dependency cycle(s) with /soc/csis@1c0a0000
+/soc/csis@1c040000: Fixed dependency cycle(s) with /soc/usi@108c00c0/i2c@108c0000/camera@3d
+/soc/usi@108c00c0/i2c@108c0000/camera@3d: Fixed dependency cycle(s) with /soc/csis@1c040000
+gs201-csis 1c060000.csis: link 2 -> WDMA context 0, 2 C-PHY trios, LRTE packet delimiters
+ DEVICE=+platform:1c060000.csis
+gs201-csis 1c040000.csis: link 0 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c050000.csis: link 1 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+ DEVICE=+platform:1c050000.csis
+gs201-csis 1c0a0000.csis: link 6 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+ DEVICE=+platform:1c0a0000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: PHY settings from omamobile/camera/zumapro-dcphy.bin: D-PHY 26 writes, 92 rate ranges
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 1, done frame 1, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000002 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 4 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 2 FE 2 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 1, done frame 1, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000002 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 4 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 2 FE 2 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 1, done frame 1, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000002 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 4 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 2 FE 2 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 1, done frame 1, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000002 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 4 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 2 FE 2 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 1, done frame 1, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000002 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 4 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 2 FE 2 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 2, done frame 2, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000003 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 6 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 3 FE 3 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 2, done frame 2, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000003 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 6 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 3 FE 3 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 2, done frame 2, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000003 SRC0/1 0x00000008/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 5 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 3 FE 2 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 1, done frame 1, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000002 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 4 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 2 FE 2 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 2, done frame 2, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000003 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 6 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 3 FE 3 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 31, done frame 31, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000020 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 64 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 32 FE 32 link errors 0 (last 0x00000000), WDMA done 31 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x32
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x32
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x32
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x32
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 2, done frame 2, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000003 SRC0/1 0x00000008/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 5 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 3 FE 2 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 33, done frame 33, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000022 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 68 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 34 FE 34 link errors 0 (last 0x00000000), WDMA done 33 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x34
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x34
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x34
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x34
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 34, done frame 34, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000023 SRC0/1 0x00000008/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 69 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 35 FE 35 link errors 0 (last 0x00000000), WDMA done 34 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x35
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x35
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x35
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x35
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 36, done frame 36, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000025 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 74 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 37 FE 37 link errors 0 (last 0x00000000), WDMA done 36 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x37
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x37
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x37
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x37
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 13, done frame 13, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x0000000e SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 28 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 14 FE 14 link errors 0 (last 0x00000000), WDMA done 13 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x14
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x14
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x14
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x14
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 7, done frame 7, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000008 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 16 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 8 FE 8 link errors 0 (last 0x00000000), WDMA done 7 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x8
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x8
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x8
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x8
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 24, done frame 24, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000019 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 50 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 25 FE 25 link errors 0 (last 0x00000000), WDMA done 24 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x25
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x25
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x25
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x25
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 9, done frame 9, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x0000000a SRC0/1 0x00000008/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 19 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 10 FE 9 link errors 0 (last 0x00000000), WDMA done 9 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x10
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x9
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x10
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x10
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:9b500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 24, done frame 24, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000019 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 50 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 26 FE 25 link errors 0 (last 0x00000000), WDMA done 24 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x26
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x25
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x25
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x25
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 2, done frame 2, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000003 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 6 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 3 FE 3 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 1, done frame 1, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000002 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 4 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 3 FE 2 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x2
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000
+ DEVICE=+platform:1c040000.csis
+gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0
+gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: LoCH 0 at stop: frame 2, done frame 2, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000003 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 6 link interrupts
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: stopped: FS 3 FE 3 link errors 0 (last 0x00000000), WDMA done 2 errors 0 (last 0x00000000), dropped 2, missed frame ends 0
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FS by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: link FE by VC: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FS by channel: b0 x3
+ DEVICE=+platform:1c040000.csis
+gs201-csis 1c040000.csis: WDMA FE by channel: b0 x3
+ DEVICE=+platform:1c040000.csis

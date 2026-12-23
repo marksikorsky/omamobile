@@ -1,0 +1,38 @@
+20:19:21.037 run 15 tool=omacam trig=rand kernel=7.3.0-rc6-omamobile-komodo-tfp
+20:19:21.584 started pid=9655
+20:19:24.029 random delay 2.42 s
+20:19:24.039 TERM sent
+== t+0.2 s
+-- 9655/9655 omacam-test  wchan=
+D-task /proc/12/task/12 kworker/u32:0-panthor-csf-sched wchan=worker_thread
+[<0>] worker_thread+0x35c/0x3f8
+[<0>] kthread+0x10c/0x140
+[<0>] ret_from_fork+0x10/0x20
+D-task /proc/76/task/76 kworker/u32:6+events_unbound wchan=drm_atomic_helper_wait_for_flip_done
+[<0>] worker_thread+0x35c/0x3f8
+[<0>] kthread+0x10c/0x140
+[<0>] ret_from_fork+0x10/0x20
+20:19:24.409 pid 9655 gone at t+0.4 s
+== PID 1
+-- 1/1 systemd S (sleeping) wchan=do_epoll_wait
+[<0>] do_epoll_wait+0x3e4/0x500
+[<0>] __arm64_sys_epoll_pwait2+0x88/0x158
+[<0>] invoke_syscall+0x50/0x108
+[<0>] el0_svc_common+0x94/0xe8
+[<0>] do_el0_svc+0x24/0x38
+[<0>] el0_svc+0x3c/0x98
+[<0>] el0t_64_sync_handler+0x68/0xe0
+[<0>] el0t_64_sync+0x198/0x1a0
+[  170.890839] gs201-csis 1c040000.csis: LoCH 0 on: link 0, CTL 0x00000200 RESOL 0x060007f0, 2560 bytes a line, format 4, slot 0 0x0:98500000; LOCH_EN 0x00000001
+[  170.891798] gs201-mipi-dcphy-rx 1c100000.phy: link 0: C-PHY 3 trios at 2719744000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x1, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+[  170.893378] gs201-csis 1c040000.csis: link 0 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+[  171.703155] s5kgn1 4-003d: streaming 2032x1536: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 11270, exposure 11254, analogue gain 0x200
+[  171.703252] gs201-csis 1c040000.csis: link 0 on: 2032x1536 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000000/0x00000000 FRM_CNT 0x000
+[  172.873119] gs201-csis 1c040000.csis: LoCH 0 at stop: frame 36, done frame 36, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+[  172.873182] gs201-csis 1c040000.csis: link 0 off: FRM_CNT 0x00000025 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 74 link interrupts
+[  172.875120] gs201-csis 1c040000.csis: stopped: FS 37 FE 37 link errors 0 (last 0x00000000), WDMA done 36 errors 0 (last 0x00000000), dropped 1, missed frame ends 0
+[  172.875155] gs201-csis 1c040000.csis: link FS by VC: b0 x37
+[  172.875168] gs201-csis 1c040000.csis: link FE by VC: b0 x37
+[  172.875180] gs201-csis 1c040000.csis: WDMA FS by channel: b0 x37
+[  172.875191] gs201-csis 1c040000.csis: WDMA FE by channel: b0 x37
+20:19:25.472 cam rc/out: (omacam-test:9655): Gdk-WARNING **: 20:19:21.756: vkEnumeratePhysicalDevices(): Initialization of an object could not be completed for implementation-specific reasons. (VK_ERROR_INITIALIZATION_FAILED)
