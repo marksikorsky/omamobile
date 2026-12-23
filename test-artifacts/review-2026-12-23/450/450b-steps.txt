@@ -1,0 +1,15 @@
+17:01:27 before: chg=Not charging cv=4480000 cvmax=4480000 cc=4000000 beh=auto [inhibit-charge] force-discharge bat_t=353 i=-2343 off=
+17:01:35 step1 offset0: chg=Charging cv=4350000 cvmax= cc=4000000 beh=[auto] inhibit-charge bat_t=352 i=1051562 off=0
+17:02:05 restored normal: chg=Charging cv=4350000 cvmax=4480000 beh=[auto] inhibit-charge force-discharge bat_t=352 i=1089843
+
+# Result (2026-12-23 20:01Z, tfp #2, PD from the Mac, battery 35.3 °C, 79 %):
+# Step 1 cannot pass on tfp #2: the module probes, but its DT battery node has no
+# constant-charge-current-max-microamp (only constant-charge-voltage-max-microvolt 4480000,
+# charge-full-design, alert/operating ranges), so it says "monitored battery incomplete or
+# charge voltage unreadable: charge voltage left as found" and keeps the found 4.35 V
+# (cv=4350000, Charging). That is the intended behaviour for an incomplete node, and the same
+# reason the first run (2026-12-21) was done in the #454 boot. Steps 2-3 (hold-end order,
+# probe at 4.48 V) need a DT with that property: the #454 kernel (kexec) or a tfp DT update.
+# Stopped after step 1; normal updates/ module back (modprobe), Charging. rmmod printed the
+# known power_supply_unregister WARN. Note: after the swap the normal module also shows
+# constant_charge_voltage 4350000 (cvmax 4480000) until the next boot.

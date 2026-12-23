@@ -1,0 +1,11 @@
+[  721.097386] WARNING: drivers/power/supply/power_supply_core.c:1916 at power_supply_unregister+0xd0/0xd8, CPU#5: rmmod/14490
+[  721.097480] Modules linked in: rfcomm sg snd_soc_cs35l41_spi snd_soc_cs35l41 snd_soc_wm_adsp snd_soc_cs35l41_lib algif_hash algif_skcipher af_alg brcmfmac_wcc f2fs cpif shm_ipc pcie_gs201_cp aoc_ch
+[  721.097702] pc : power_supply_unregister+0xd0/0xd8
+[  721.097821] Call trace:
+[  721.097831]  power_supply_unregister+0xd0/0xd8 (P)
+[  721.098100]  cleanup_module+0x18/0x678 [max77779_charger]
+[  721.193772] max77779-charger 5-0069: charge voltage 4350000 uV as found, JEITA on
+[  721.194424] max77779-charger 5-0069: monitored battery incomplete or charge voltage unreadable: charge voltage left as found
+[  721.202571] max77779-battery 5-0036: Read-only fuel gauge; firmware model retained; temperature reported
+[  751.393900] max77779-charger 5-0069: charge voltage 4350000 uV as found, JEITA on
+[  751.401650] max77779-battery 5-0036: Read-only fuel gauge; firmware model retained; temperature reported
