@@ -11,8 +11,8 @@
 # - Wi-Fi's PCIe link never leaves L0: the root port says its L1 exit latency
 #   is unlimited, so the kernel's ASPM leaves the link alone. L1 on both ends
 #   of that link (about 25 mA less, twice each way; SSH over it kept working).
-#   OMAMOBILE_KOMODO_WIFI_L1=0 in /etc/omamobile/komodo-idle-power.conf
-#   leaves the link as it is.
+#   Opt-in while that is all the evidence: OMAMOBILE_KOMODO_WIFI_L1=1 in
+#   /etc/omamobile/komodo-idle-power.conf turns it on.
 # - The built-in gs_decon can stop sending black frames on DPMS off.
 #   Mode 1 masks the frame trigger. The panel stays initialized.
 set -u
@@ -25,7 +25,7 @@ setpci=${OMAMOBILE_KOMODO_SETPCI:-setpci}
 low=421000
 say() { echo "omamobile-komodo-idle-power: $*"; }
 
-OMAMOBILE_KOMODO_WIFI_L1=1
+OMAMOBILE_KOMODO_WIFI_L1=0
 OMAMOBILE_KOMODO_STOP_FRAMES=1
 # shellcheck disable=SC1090
 [[ -r $conf ]] && . "$conf"

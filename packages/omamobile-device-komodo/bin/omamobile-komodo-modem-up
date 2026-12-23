@@ -223,7 +223,7 @@ $CHROOT modem check
 # channels exist then): a failure there leaves the modem's start alone.
 # Off unless the owner has created $SVC_ENABLE.
 if [[ ! -e $SVC_ENABLE ]]; then
-  say "the modem service platform is off (opt-in: $SVC_ENABLE): the modem's capability requests go unanswered, and the eSIM didn't register without it (device/stallion/MODEM-PLAN.md, 2026-12-03)"
+  say "the modem service platform is off (opt-in: $SVC_ENABLE): the modem's capability requests go unanswered, and the eSIM didn't register without it (2026-12-03)"
 elif [[ -x $SVC_IMAGE/vendor/bin/shared_modem_platform ]]; then
   systemctl start --no-block omamobile-komodo-modem-svc.service ||
     say "the modem service platform didn't start: the modem's capability requests go unanswered"

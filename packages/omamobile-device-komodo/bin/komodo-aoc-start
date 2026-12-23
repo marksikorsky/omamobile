@@ -6,8 +6,7 @@
 # Omamobile contributors), https://github.com/derekross/omamobile
 # The MIT permission notice is the one in this repository's LICENSE.
 #
-# Runs ON THE PHONE, as root. Read docs/MILESTONE-6.md and docs/SAFETY.md
-# first. NO WARRANTY. An earlier draft of this script (same logic) ran on our
+# Runs ON THE PHONE, as root. NO WARRANTY. An earlier draft of this script (same logic) ran on our
 # unit on 2026-11-25: stages amps, aoc and card, once per boot. Experimental.
 #
 #   komodo-aoc-start amps     the two CS35L41 only (ID and revision in

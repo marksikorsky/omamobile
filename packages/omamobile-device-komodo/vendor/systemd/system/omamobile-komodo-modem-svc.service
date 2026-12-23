@@ -4,7 +4,7 @@
 # managers). omamobile-komodo-modem-up starts it after CPIF's drivers load,
 # before the CP boots, as stock starts it at boot. Restarting it leaves the
 # CP alone (stock restarts it after a modem crash); it never powers the modem
-# or writes an NV partition. device/stallion/MODEM-PLAN.md M6.1.
+# or writes an NV partition. As the Pixel 10a's (#1184).
 # Opt-in, off by default (a closed daemon run as root, as on the 7 Pro,
 # derekross/omamobile#1189): it runs only once the owner has created
 # /etc/omamobile/modem-svc-enable.

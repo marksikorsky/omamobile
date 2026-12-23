@@ -9,7 +9,7 @@
 # doesn't suspend (the modem blocks sleep until suspend with the CP up is
 # qualified on the 10a), so the battery drains as if awake.
 #
-# Opt-in because the 9 Pro XL's modem is in bring-up (device/stallion/MODEM-PLAN.md)
+# Opt-in because the 9 Pro XL's modem is in bring-up
 # and because of slot B: marking B successful is on hold, so every reset with
 # the modem up spends one of ABL's tries.
 #
@@ -23,8 +23,8 @@
 # holds after a second.
 [Unit]
 Description=Start the Pixel 9 Pro XL's modem and phone service (opt-in)
-Documentation=file:///usr/share/doc/omamobile-device-stallion/README.md
-After=omamobile-komodo-aoc.service omamobile-komodo-graphics.service network.target
+Documentation=file:///usr/share/doc/omamobile-device-komodo/README.md
+After=omamobile-aoc.service omamobile-komodo-gpu.service network.target
 Wants=network.target
 ConditionPathExists=/usr/lib/omamobile-vendor/omamobile-vendor-chroot
 ConditionPathExists=/usr/lib/omamobile-vendor/modem/root

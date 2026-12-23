@@ -66,6 +66,8 @@ for path in \
   usr/lib/udev/rules.d/72-omamobile-feedbackd.rules \
   usr/lib/modprobe.d/omamobile-komodo-haptics.conf \
   usr/lib/systemd/system.conf.d/10-komodo-watchdog.conf \
+  usr/lib/systemd/sleep.conf.d/10-omamobile-komodo.conf \
+  usr/share/doc/omamobile-device-komodo/README.md \
   usr/lib/systemd/system-sleep/omamobile-komodo-nfc \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-root-ready.service \
   usr/lib/systemd/system/multi-user.target.wants/omamobile-komodo-gpu.service \
@@ -77,6 +79,10 @@ for path in \
   [[ -e "$tmp/pkg/$path" ]] || fail "package installs $path"
 done
 pass "package() stages every declared runtime file"
+nostart=$tmp/pkg/usr/lib/systemd/system/omamobile-modem.service.d/10-komodo-no-start.conf
+guard=$(sed -n 's/^ConditionPathExists=!//p' "$nostart")
+[[ $guard == /* && -e $tmp/pkg$guard ]] || fail "the generic modem unit's guard negates a path the package installs ($guard)"
+grep -Fxq 'MemorySleepMode=s2idle' "$tmp/pkg/usr/lib/systemd/sleep.conf.d/10-omamobile-komodo.conf" || fail "suspend stays on s2idle"
 
 feedback_rule="$tmp/pkg/usr/lib/udev/rules.d/72-omamobile-feedbackd.rules"
 [[ $(grep -Ec 'TAG[+]=|FEEDBACKD_TYPE' "$feedback_rule") == 1 ]] || fail "one haptics access rule"
@@ -119,8 +125,7 @@ for unit in vendor/systemd/system/*.service; do
   exe=$(sed -n 's/^ExecStart=\([^ ]*\).*/\1/p' "$unit" | sed -n '1p')
   [[ $exe != /usr/local/* && $exe != /etc/* ]] || fail "$unit starts a packaged program, not a hand-copied one"
 done
-grep -qxF 'options cpif keep_link_up=0' vendor/modprobe.d/komodo-modem.conf || fail "the modem link follows the CP's idle power-off"
-grep -qxF 'options pcie_gs201_cp elbi_order=2' vendor/modprobe.d/komodo-modem.conf || fail "the ELBI reset comes after the PHY is on"
+! grep -q '^options' vendor/modprobe.d/komodo-modem.conf || fail "no modem module options: the link driver's defaults (#425) are the tested order"
 grep -qE '^follow_screen = yes$' vendor/omamobile/modem-sit.conf.d/50-komodo.conf || fail "the modem is told when the panel goes off"
 pass "the modem's link options and screen state, and the units' programs, are the package's"
 
@@ -133,6 +138,8 @@ idle_run() { OMAMOBILE_KOMODO_ACPM=$idle/acpm OMAMOBILE_KOMODO_DRM=$idle/drm OMA
   OMAMOBILE_KOMODO_SETPCI=$idle/setpci OMAMOBILE_KOMODO_IDLE_CONF=$idle/conf XDG_RUNTIME_DIR=$idle \
   OMAMOBILE_KOMODO_IDLE_ONCE=1 bin/omamobile-komodo-idle-power >/dev/null; }
 echo 2028000 > "$idle/acpm/mif_khz"; echo Off > "$idle/drm/card0-DSI-1/dpms"; idle_run
+[[ ! -s $idle/setpci.log ]] || fail "Wi-Fi ASPM L1 is opt-in"
+echo OMAMOBILE_KOMODO_WIFI_L1=1 > "$idle/conf"; echo 2028000 > "$idle/acpm/mif_khz"; idle_run
 [[ $(<"$idle/acpm/mif_khz") == 421000 ]] || fail "memory interface goes to 421 MHz with every panel off"
 echo On > "$idle/drm/card0-DSI-1/dpms"; idle_run
 [[ $(<"$idle/acpm/mif_khz") == 2028000 ]] || fail "memory interface is back at the boot rate with a panel on"
@@ -142,7 +149,7 @@ echo On > "$idle/drm/card0-DSI-1/dpms"; idle_run
 [[ ! -s $idle/setpci.log ]] || fail "OMAMOBILE_KOMODO_WIFI_L1=0 leaves the link alone"
 rm -r "$idle/drm/card0-DSI-1"; echo 2028000 > "$idle/acpm/mif_khz"; idle_run
 [[ $(<"$idle/acpm/mif_khz") == 2028000 ]] || fail "no panel to read keeps the memory fast"
-pass "idle power follows the panels and sets ASPM L1 upstream first"
+pass "idle power follows the panels; opt-in ASPM L1 goes upstream first"
 
 [[ ! -e $idle/screen_off ]] || fail "no display parameter on older kernels"
 echo 0 > "$idle/screen_off"; idle_run

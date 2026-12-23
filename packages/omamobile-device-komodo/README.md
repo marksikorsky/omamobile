@@ -19,11 +19,26 @@ kernel's board device tree (BCM4390 on pcie_1 through brcmfmac).
 The package installs the device descriptor, USB networking configuration,
 and the guarded GPU/root-ready services used by the one-device bring-up. It
 contains no firmware, raw captures, phone identifiers, or per-device data.
-`device/komodo/NOTES.md` and `device/komodo/BRINGUP-M1.md` record hardware
-evidence and remaining work. The descriptor's NV partitions are for read-only
-backup/check tooling; they are never placed on Linux's write allow-list.
+The descriptor's NV partitions are for read-only backup/check tooling; they
+are never placed on Linux's write allow-list.
+
+## Not in this package yet
+
+- Calls, SMS and IMS (data-only modem bring-up; the modem start is opt-in).
+- Suspend with the modem up; suspend stays on s2idle
+  (`/usr/lib/systemd/sleep.conf.d/10-omamobile-komodo.conf`).
+- Cameras: the kernel camera support and libcamera's komodo tuning are
+  separate pull requests.
+- Fingerprint: `omamobile-fingerprint`, separately.
+- Sensors beyond what the AoC's USF serves; GNSS fix unverified.
+- The fuel gauge's model, so the battery percentage is an estimate after the
+  gauge's power-on reset.
+- Wi-Fi ASPM L1 is opt-in (see Idle power).
 
 ## Idle power
+
+Needs `clk_acpm`'s `mif_khz` (omamobile/linux-omamobile#466) for the memory
+rate; without it only the frame and Wi-Fi parts run.
 
 The idle power service sets `gs_decon.screen_off=1` when the built-in
 display driver exposes the parameter and its current value is zero.
@@ -31,7 +46,10 @@ On the next DPMS off the controller stops sending black frames. DPMS on
 restarts them. This leaves the panel initialized, the modem online and
 Wi-Fi connected. It does not enable system suspend.
 
-To opt out, set `OMAMOBILE_KOMODO_STOP_FRAMES=0` in
+Wi-Fi's PCIe link to L1 is opt-in: set `OMAMOBILE_KOMODO_WIFI_L1=1` in
+`/etc/omamobile/komodo-idle-power.conf` (about 25 mA less, two runs each way).
+
+To opt out of the frame stop, set `OMAMOBILE_KOMODO_STOP_FRAMES=0` in
 `/etc/omamobile/komodo-idle-power.conf` and restart
 `omamobile-komodo-idle-power.service`. Stopping the service restores the
 default if the service changed it. The setting applies on the next blank.
@@ -63,6 +81,17 @@ without neard or with the adapter off. Powering the adapter off across the
 sleep runs only while `/etc/omamobile/nfc-power-off-across-sleep` exists.
 Log: `/var/log/omamobile/nfc-sleep.log`. A sleep with NFC on has not been
 tried on this phone yet.
+
+## Modem
+
+`omamobile-komodo-modem-up` brings up mobile data only (no calls or SMS).
+It is opt-in: enable `omamobile-komodo-modem-boot.service`. It needs a
+kernel with the gs201-cp Zumapro reset after PHY power-on
+(omamobile/linux-omamobile#425): without it the link's power reset hung
+this phone. The kernel exposes nothing the script can check, so the
+service is left to the person who built that kernel. The generic
+`omamobile-modem.service` stays off on komodo while this script is
+installed.
 
 ## Offline package checks
 
