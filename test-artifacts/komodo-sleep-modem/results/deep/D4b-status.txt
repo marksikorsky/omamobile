@@ -1,0 +1,12 @@
+suspends 4, the SoC slept 1, stayed up 3
+last: SoC down count 0 -> 1, memory down count 0 -> 0
+last: wake-up status 0x0 0x40000, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40
+cycle: down 0x7ffcf stuck 0x0 up 0x7ffcf refused 0x0 waits 0 last 0x0 plane restored 1
+now: SoC down count 1, memory down count 0, firmware buffer found
+restored interfaces: 0x1fff
+tmu: suspends 4 resumes 4 errors 0 (last 0) reinits 1, after the last wake 40 34 34 34 C
+cp2-core: guard 0 smc errors 0 cycles 4 pins restored 4
+deep: ready
+cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0xf errors 0x0 top 0x8573 -> 0xfff3
+now: wake-up enables 0x0 0x0, status 0x0 0x40000, EINT masks 0xfffbffff 0x2a7ffde 0x0
+now: CPU hints 0 0 0 0 0 0 0 0

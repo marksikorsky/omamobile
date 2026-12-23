@@ -1,0 +1,74 @@
+21:37:21.343 start mode=rtc n=1 secs=30 kernel=7.3.0-rc6-omamobile-komodo-tfp
+komodo-deep-sleep: deep sleep (modem online)
+komodo-deep-sleep: suspends 4, the SoC slept 1, stayed up 3;last: wake-up status 0x0 0x40000, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40;tmu: suspends 4 resumes 4 errors 0 (last 0) reinits 1, after the last wake 40 34 34 34 C;cp2-core: guard 0 smc errors 0 cycles 4 pins restored 4;deep: ready;cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0xf errors 0x0 top 0x8573 -> 0xfff3;
+21:37:55.108 cycle 1: state rc=0, 31.1 s, cp2ap +0
+    suspends 4, the SoC slept 1, stayed up 3
+    last: wake-up status 0x0 0x40000, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40
+    tmu: suspends 4 resumes 4 errors 0 (last 0) reinits 1, after the last wake 40 34 34 34 C
+    cp2-core: guard 0 smc errors 0 cycles 4 pins restored 4
+    deep: ready
+    cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0xf errors 0x0 top 0x8573 -> 0xfff3
+    [ 2378.469914] zuma-sleep: TOP_OUT 0xfff3 before, 0x8573 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+    [ 2378.469939] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+    [ 2378.612238] zuma-sleep: TMU back, 40 34 34 34 C (big mid little gpu), 0 errors
+21:37:55.332 cycle 1: TMU back, 40 34 34 34 C
+21:37:55.809 cycle 1: modem ONLINE, data ok
+21:38:03.829 PASS 1/1
+21:36:24.335 start mode=core n=3 secs=30 kernel=7.3.0-rc6-omamobile-komodo-tfp
+komodo-deep-sleep: deep sleep (modem online)
+/var/lib/k-deep/deep-run.sh: line 40: echo: write error: Device or resource busy
+komodo-deep-sleep: suspends 0, the SoC slept 0, stayed up 0;last: wake-up status 0x0 0x0, EINT masks 0x0 0x0 0x0, clock gates handed back 0;tmu: suspends 0 resumes 0 errors 0 (last 0) reinits 0, after the last wake 0 0 0 0 C;cp2-core: guard 0 smc errors 0 cycles 0 pins restored 0;deep: ready;cp2: in 0x0 wake 0x0 ready 0x0 released 0x0 final 0x0 lost 0x0 errors 0x0 top 0x0 -> 0x0;
+21:36:27.023 cycle 1: state rc=1, 0.1 s, cp2ap +0
+    suspends 0, the SoC slept 0, stayed up 0
+    last: wake-up status 0x0 0x0, EINT masks 0x0 0x0 0x0, clock gates handed back 0
+    tmu: suspends 0 resumes 0 errors 0 (last 0) reinits 0, after the last wake 0 0 0 0 C
+    cp2-core: guard 0 smc errors 0 cycles 0 pins restored 0
+    deep: ready
+    cp2: in 0x0 wake 0x0 ready 0x0 released 0x0 final 0x0 lost 0x0 errors 0x0 top 0x0 -> 0x0
+21:36:27.214 cycle 1: refused before the module:   -16
+komodo-deep-sleep: deep sleep (modem online)
+/var/lib/k-deep/deep-run.sh: line 40: echo: write error: Device or resource busy
+komodo-deep-sleep: suspends 1, the SoC slept 0, stayed up 1;last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40;tmu: suspends 1 resumes 1 errors 0 (last 0) reinits 0, after the last wake 37 37 36 37 C;cp2-core: guard 1 smc errors 0 cycles 1 pins restored 0;deep: ready;cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3;
+21:36:37.951 cycle 1: state rc=1, 0.4 s, cp2ap +0
+    suspends 1, the SoC slept 0, stayed up 1
+    last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40
+    tmu: suspends 1 resumes 1 errors 0 (last 0) reinits 0, after the last wake 37 37 36 37 C
+    cp2-core: guard 1 smc errors 0 cycles 1 pins restored 0
+    deep: ready
+    cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3
+    [ 2332.070429] zuma-sleep: TOP_OUT 0xfff3 before, 0xfff3 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+    [ 2332.070458] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+    [ 2332.187437] zuma-sleep: TMU back, 37 37 36 37 C (big mid little gpu), 0 errors
+21:36:38.163 cycle 1: TMU back, 37 37 36 37 C
+21:36:38.648 cycle 1: modem ONLINE, data ok
+komodo-deep-sleep: deep sleep (modem online)
+/var/lib/k-deep/deep-run.sh: line 40: echo: write error: Device or resource busy
+komodo-deep-sleep: suspends 2, the SoC slept 0, stayed up 2;last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40;tmu: suspends 2 resumes 2 errors 0 (last 0) reinits 0, after the last wake 43 37 38 37 C;cp2-core: guard 1 smc errors 0 cycles 2 pins restored 0;deep: ready;cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3;
+21:36:49.252 cycle 2: state rc=1, 0.4 s, cp2ap +0
+    suspends 2, the SoC slept 0, stayed up 2
+    last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40
+    tmu: suspends 2 resumes 2 errors 0 (last 0) reinits 0, after the last wake 43 37 38 37 C
+    cp2-core: guard 1 smc errors 0 cycles 2 pins restored 0
+    deep: ready
+    cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3
+    [ 2343.342312] zuma-sleep: TOP_OUT 0xfff3 before, 0xfff3 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+    [ 2343.342334] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+    [ 2343.455378] zuma-sleep: TMU back, 43 37 38 37 C (big mid little gpu), 0 errors
+21:36:49.507 cycle 2: TMU back, 43 37 38 37 C
+21:36:49.968 cycle 2: modem ONLINE, data ok
+komodo-deep-sleep: deep sleep (modem online)
+/var/lib/k-deep/deep-run.sh: line 40: echo: write error: Device or resource busy
+komodo-deep-sleep: suspends 3, the SoC slept 0, stayed up 3;last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40;tmu: suspends 3 resumes 3 errors 0 (last 0) reinits 0, after the last wake 42 37 38 37 C;cp2-core: guard 1 smc errors 0 cycles 3 pins restored 0;deep: ready;cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3;
+21:37:00.532 cycle 3: state rc=1, 0.4 s, cp2ap +0
+    suspends 3, the SoC slept 0, stayed up 3
+    last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40
+    tmu: suspends 3 resumes 3 errors 0 (last 0) reinits 0, after the last wake 42 37 38 37 C
+    cp2-core: guard 1 smc errors 0 cycles 3 pins restored 0
+    deep: ready
+    cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3
+    [ 2354.683966] zuma-sleep: TOP_OUT 0xfff3 before, 0xfff3 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+    [ 2354.683986] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+    [ 2354.791157] zuma-sleep: TMU back, 42 37 38 37 C (big mid little gpu), 0 errors
+21:37:00.715 cycle 3: TMU back, 42 37 38 37 C
+21:37:01.188 cycle 3: modem ONLINE, data ok
+21:37:09.207 PASS 3/3

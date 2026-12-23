@@ -1,0 +1,73 @@
+[ 2416.687581] cpbc: off soc clk_mode 0x14 clk_sel 0x33
+[ 2416.687613] gs201-pcie-cp 12100000.pcie: link down, PHY powered down
+[ 2417.411535] irq 97: nobody cared (try booting with the "irqpoll" option)
+[ 2417.411678] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Tainted: G S      W  O        7.3.0-rc6-omamobile-komodo-tfp #2 PREEMPT 
+[ 2417.411715] Tainted: [S]=CPU_OUT_OF_SPEC, [W]=WARN, [O]=OOT_MODULE
+[ 2417.411723] Hardware name: Google Pixel 9 Pro XL (DT)
+[ 2417.411735] Call trace:
+[ 2417.411749]  show_stack+0x20/0x38 (C)
+[ 2417.411828]  __dump_stack+0x28/0x38
+[ 2417.411851]  dump_stack_lvl+0x54/0x70
+[ 2417.411864]  dump_stack+0x18/0x24
+[ 2417.411881]  __report_bad_irq+0x54/0xf0
+[ 2417.411897]  note_interrupt+0x1d0/0x238
+[ 2417.411922]  handle_irq_event+0x6c/0xf8
+[ 2417.411935]  handle_level_irq+0xf8/0x168
+[ 2417.411946]  generic_handle_domain_irq+0x44/0x70
+[ 2417.411967]  exynos_irq_eint0_15+0x64/0x98
+[ 2417.411995]  generic_handle_domain_irq+0x44/0x70
+[ 2417.412009]  gic_handle_irq+0x50/0x118
+[ 2417.412019]  call_on_irq_stack+0x30/0x48
+[ 2417.412029]  do_interrupt_handler+0x54/0x80
+[ 2417.412043]  el1_interrupt+0x3c/0x60
+[ 2417.412074]  el1h_64_irq_handler+0x18/0x28
+[ 2417.412084]  el1h_64_irq+0x6c/0x70
+[ 2417.412093]  default_idle_call+0x44/0x58 (P)
+[ 2417.412112]  do_idle+0x108/0x308
+[ 2417.412132]  cpu_startup_entry+0x3c/0x48
+[ 2417.412145]  rest_init+0xf4/0x100
+[ 2417.412158]  start_kernel+0x334/0x3d8
+[ 2417.412185]  __primary_switched+0x88/0x98
+[ 2417.412226] handlers:
+[ 2417.412416] [<000000008bcdac26>] irq_default_primary_handler threaded [<00000000ce983765>] cs35l41_irq [snd_soc_cs35l41]
+[ 2417.412525] Disabling IRQ #97
+[ 2417.506014] audit: type=1106 audit(1797986313.393:751): pid=15399 uid=0 auid=0 ses=24 msg='op=PAM:session_close grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ip> addr=<ip> terminal=ssh res=success'
+[ 2417.506335] audit: type=1104 audit(1797986313.393:752): pid=15399 uid=0 auid=0 ses=24 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ip> addr=<ip> terminal=ssh res=success'
+[ 2422.562741] audit: type=1101 audit(1797986318.449:753): pid=15690 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting grantors=pam_access,pam_unix,pam_permit,pam_time acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ip> addr=<ip> terminal=ssh res=success'
+[ 2422.566013] audit: type=1103 audit(1797986318.453:754): pid=15690 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ip> addr=<ip> terminal=ssh res=success'
+[ 2422.566283] audit: type=1006 audit(1797986318.453:755): pid=15690 uid=0 old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=25 res=1
+[ 2422.566314] audit: type=1300 audit(1797986318.453:755): arch=c00000b7 syscall=64 success=yes exit=1 a0=6 a1=ffffe4cddd70 a2=1 a3=0 items=0 ppid=841 pid=15690 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=25 comm="sshd-session" exe="/usr/lib/ssh/sshd-session" key=(null)
+[ 2422.566344] audit: type=1327 audit(1797986318.453:755): proctitle=737368642D73657373696F6E3A20726F6F74205B706F7374617574685D
+[ 2422.633981] audit: type=1105 audit(1797986318.521:756): pid=15690 uid=0 auid=0 ses=25 msg='op=PAM:session_open grantors=pam_loginuid,pam_keyinit,pam_systemd_home,pam_limits,pam_unix,pam_permit,pam_lastlog2,pam_mail,pam_umask,pam_systemd,pam_env acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ip> addr=<ip> terminal=ssh res=success'
+[ 2422.637069] audit: type=1103 audit(1797986318.521:757): pid=15710 uid=0 auid=0 ses=25 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ip> addr=<ip> terminal=ssh res=success'
+[ 2422.657161] audit: type=1103 audit(1797986318.541:758): pid=15711 uid=0 auid=0 ses=25 msg='op=PAM:setcred grantors=pam_shells,pam_faillock,pam_permit,pam_env,pam_faillock acct="root" exe="/usr/lib/ssh/sshd-session" hostname=<ip> addr=<ip> terminal=ssh res=success'
+...
+[ 2332.059616] zuma-sleep: window 5, DECON 0x133, DSIM 0x4887cff, PLL 0x1201, reset 0x1
+[ 2332.065537] zuma-sleep: the memory interface stayed up, its users 0x3 before, 0x3 after (flags 0x2030000 0x2030000), always-on flag was 1
+[ 2332.069924] zuma-sleep: wake DECON 0x133 DSIM 0x4887cff reset 0x1
+[ 2332.070408] zuma-sleep: the SoC stayed up, wake-up status 0x0 0x0, SoC down count 0 -> 0, memory 0 -> 0
+[ 2332.070429] zuma-sleep: TOP_OUT 0xfff3 before, 0xfff3 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+[ 2332.070458] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+[ 2332.187437] zuma-sleep: TMU back, 37 37 36 37 C (big mid little gpu), 0 errors
+[ 2343.331515] zuma-sleep: window 5, DECON 0x133, DSIM 0x4887cff, PLL 0x1201, reset 0x1
+[ 2343.337412] zuma-sleep: the memory interface stayed up, its users 0x3 before, 0x3 after (flags 0x2030000 0x2030000), always-on flag was 1
+[ 2343.341804] zuma-sleep: wake DECON 0x133 DSIM 0x4887cff reset 0x1
+[ 2343.342288] zuma-sleep: the SoC stayed up, wake-up status 0x0 0x0, SoC down count 0 -> 0, memory 0 -> 0
+[ 2343.342312] zuma-sleep: TOP_OUT 0xfff3 before, 0xfff3 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+[ 2343.342334] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+[ 2343.455378] zuma-sleep: TMU back, 43 37 38 37 C (big mid little gpu), 0 errors
+[ 2354.673364] zuma-sleep: window 5, DECON 0x133, DSIM 0x4887cff, PLL 0x1201, reset 0x1
+[ 2354.679154] zuma-sleep: the memory interface stayed up, its users 0x3 before, 0x3 after (flags 0x2030000 0x2030000), always-on flag was 1
+[ 2354.683473] zuma-sleep: wake DECON 0x133 DSIM 0x4887cff reset 0x1
+[ 2354.683954] zuma-sleep: the SoC stayed up, wake-up status 0x0 0x0, SoC down count 0 -> 0, memory 0 -> 0
+[ 2354.683966] zuma-sleep: TOP_OUT 0xfff3 before, 0xfff3 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+[ 2354.683986] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+[ 2354.791157] zuma-sleep: TMU back, 42 37 38 37 C (big mid little gpu), 0 errors
+[ 2378.458583] zuma-sleep: window 5, DECON 0x133, DSIM 0x4887cff, PLL 0x1201, reset 0x1
+[ 2378.464640] zuma-sleep: the memory interface stayed up, its users 0x3 before, 0x3 after (flags 0x2030000 0x2030000), always-on flag was 1
+[ 2378.469410] zuma-sleep: wake DECON 0x133 DSIM 0x4887cff reset 0x1
+[ 2378.469894] zuma-sleep: the SoC slept, wake-up status 0x0 0x40000, SoC down count 0 -> 1, memory 0 -> 0
+[ 2378.469914] zuma-sleep: TOP_OUT 0xfff3 before, 0x8573 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+[ 2378.469939] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+[ 2378.612238] zuma-sleep: TMU back, 40 34 34 34 C (big mid little gpu), 0 errors
+[ 2417.412416] [<000000008bcdac26>] irq_default_primary_handler threaded [<00000000ce983765>] cs35l41_irq [snd_soc_cs35l41]
