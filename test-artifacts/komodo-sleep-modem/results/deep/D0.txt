@@ -1,0 +1,100 @@
+== kernel
+Linux marcus-phone 7.3.0-rc6-omamobile-komodo-tfp #2 SMP PREEMPT Mon Dec 21 19:18:53 UTC 2026 aarch64 GNU/Linux
+fbcon=font:TER16x32
+gs_decon.stage=1
+clk_ignore_unused
+pd_ignore_unused
+panic=10
+mem_sleep_default=s2idle
+clk_ignore_unused
+pd_ignore_unused
+printk.devkmsg=on
+bootconfig
+reboot=warm
+gs_decon.stage=2
+gs_decon.fbdev=1
+gs_dsim_cmd.allow_tx=1
+console=null
+exynos_drm.panel_name=google-km4.20a8a00a
+tcpci_max77759.conf_sbu=0
+arm64.nomte
+ufs_pixel_fips140.fips_first_lba=151942
+ufs_pixel_fips140.fips_last_lba=152453
+ufs_pixel_fips140.fips_lu=0
+ufs_pixel_fips140.use_hw_keys=true
+id_aa64mmfr1.vh=0
+
+bootconfig
+7.3.0-rc6-omamobile-komodo-tfp SMP preempt mod_unload aarch64
+CONFIG_LOCALVERSION="-omamobile-komodo-tfp"
+CONFIG_SUSPEND=y
+CONFIG_PM_DEBUG=y
+CONFIG_PM_SLEEP_DEBUG=y
+CONFIG_ARM_PSCI_FW=y
+CONFIG_DEBUG_FS=y
+== sleep
+[s2idle] deep
+freeze mem disk
+[none] core processors platform devices freezer
+== display
+/sys/bus/platform/devices/19470000.display-controller -> gs-decon
+drm drm_client_lib drm_exec drm_gpuvm drm_kms_helper gs_decon panel_google_km4 simpledrm 
+Y
+120
+1
+2
+== wifi / bt
+13120000.pcie
+bind
+module
+uevent
+unbind
+/sys/bus/platform/devices/13120000.pcie
+/sys/bus/platform/drivers/gs201-pcie
+nfc       unblocked unblocked
+bluetooth unblocked unblocked
+wlan      unblocked unblocked
+/usr/lib/systemd/system-sleep/:
+komodo-wifi-sleep
+omamobile-fprintd-resume
+omamobile-komodo-nfc
+omamobile-modem-sit
+unmount-fuse
+== modem
+ONLINE
+elbi_order=2
+keep_in_suspend=
+keep_link_up=0
+modem lines: owned by the modem driver
+perst (asserted)     1
+PMU 0x3ec4: 0x4c1 (bit 0: 0 = PHY isolated)
+state: cp -, phy 1/0, link 0, atu 0
+faults: 0x0, ctrl irq off
+MSI ready, irqs off, queue blocks 4, registered 0x1e
+  89:          0          0          0          0          0          0          0          0  GICv3                    
+  90:          8          0          0          0          0          0          0          0  GICv3                    
+  91:          8          0          0          0          0          0          0          0  GICv3                    
+  92:          0          0          0          0          0          0          0          0  GICv3                    
+  93:          0          0          0          0          0          0          0          0  GICv3                    
+  94:        325          0          0          0          0          0          0          0  gpa5                     
+ 100:       3336          0          0          0          0          0          0          0  DW-PCI-MSI-0001:01:00.0  
+ 109:       2447          0          0          0          0          0          0          0  gs201-pcie-intx          
+unknown
+down
+down
+== other
+50-komodo.conf
+SUMS
+ak7375.ko
+aocq.py
+aocsh.py
+aocvotes.py
+aspm.log
+aspm.sh
+attempt11.log
+attempt12.log
+komodo_ln8411_ov       12288  0
+not attached
+0 0 0 
+inactive
+inactive

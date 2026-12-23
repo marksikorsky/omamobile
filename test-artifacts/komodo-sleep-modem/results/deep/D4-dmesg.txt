@@ -1,0 +1,57 @@
+[ 1491.143815] PM: suspend entry (deep)
+[ 1491.231514] cpif: s5100_pm_notifier: Suspend prepare
+[ 1491.307485] cpif: modem_ctrl_set_kerneltime: time = 1491.301489
+[ 1491.371016] zuma-sleep: window 5, DECON 0x133, DSIM 0x4887cff, PLL 0x1201, reset 0x1
+[ 1491.376977] zuma-sleep: the memory interface stayed up, its users 0x3 before, 0x3 after (flags 0x2030000 0x2030000), always-on flag was 1
+[ 1491.381361] zuma-sleep: wake DECON 0x133 DSIM 0x4887cff reset 0x1
+[ 1491.381844] zuma-sleep: the SoC stayed up, wake-up status 0x0 0x0, SoC down count 0 -> 0, memory 0 -> 0
+[ 1491.381861] zuma-sleep: TOP_OUT 0xfff3 before, 0xfff3 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+[ 1491.381884] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+[ 1491.407413] cpif: modem_ctrl_set_kerneltime: time = 1491.401457
+[ 1491.517046] cpif: s5100_pm_notifier: Resume done
+[ 1491.517069] PM: suspend exit
+[ 1492.172073] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1498.099609] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1498.172483] cpif: ipc_open: umts_router (opened 1) by python3
+[ 1498.176595] cpif: ipc_release: umts_router (opened 0) by python3
+[ 1528.146077] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1528.206550] cpif: ipc_open: umts_router (opened 1) by python3
+[ 1528.209594] cpif: ipc_release: umts_router (opened 0) by python3
+[ 1537.248589] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1558.199876] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1558.259367] cpif: ipc_open: umts_router (opened 1) by python3
+[ 1558.262583] cpif: ipc_release: umts_router (opened 0) by python3
+[ 1558.785819] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1560.770835] PM: suspend entry (deep)
+[ 1560.901834] PM: suspend exit
+[ 1564.600990] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1564.661407] cpif: ipc_open: umts_router (opened 1) by python3
+[ 1564.664419] cpif: ipc_release: umts_router (opened 0) by python3
+[ 1594.646949] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1594.708179] cpif: ipc_open: umts_router (opened 1) by python3
+[ 1594.711134] cpif: ipc_release: umts_router (opened 0) by python3
+[ 1624.687287] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1624.749211] cpif: ipc_open: umts_router (opened 1) by python3
+[ 1624.752255] cpif: ipc_release: umts_router (opened 0) by python3
+[ 1654.740762] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1654.801427] cpif: ipc_open: umts_router (opened 1) by python3
+[ 1654.804490] cpif: ipc_release: umts_router (opened 0) by python3
+[ 1657.825834] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1659.884304] PM: suspend entry (deep)
+[ 1660.007280] cpif: s5100_pm_notifier: Suspend prepare
+[ 1660.082958] cpif: modem_ctrl_set_kerneltime: time = 1660.077014
+[ 1660.152257] zuma-sleep: window 5, DECON 0x133, DSIM 0x4887cff, PLL 0x1201, reset 0x1
+[ 1660.158335] zuma-sleep: the memory interface stayed up, its users 0x3 before, 0x3 after (flags 0x2030000 0x2030000), always-on flag was 1
+[ 1660.163106] zuma-sleep: wake DECON 0x133 DSIM 0x4887cff reset 0x1
+[ 1660.163586] zuma-sleep: the SoC slept, wake-up status 0x0 0x40000, SoC down count 0 -> 1, memory 0 -> 0
+[ 1660.163602] zuma-sleep: TOP_OUT 0xfff3 before, 0x8573 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+[ 1660.163622] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+[ 1660.197064] cpif: modem_ctrl_set_kerneltime: time = 1660.191479
+[ 1660.317460] cpif: s5100_pm_notifier: Resume done
+[ 1660.317473] PM: suspend exit
+[ 1684.788225] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1684.848854] cpif: ipc_open: umts_router (opened 1) by python3
+[ 1684.852023] cpif: ipc_release: umts_router (opened 0) by python3
+[ 1714.834968] cpif: pcie_send_ap2cp_irq: Reserve doorbell interrupt: PCI not powered on
+[ 1714.903668] cpif: ipc_open: umts_router (opened 1) by python3
+[ 1714.917986] cpif: ipc_release: umts_router (opened 0) by python3

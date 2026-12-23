@@ -1,0 +1,77 @@
+20:50:41.452 start mode=core n=3 secs=30 kernel=7.3.0-rc6-omamobile-komodo-tfp
+komodo-deep-sleep: deep sleep (modem online)
+/var/lib/k-deep/deep-run.sh: line 39: echo: write error: Device or resource busy
+komodo-deep-sleep: suspends 1, the SoC slept 0, stayed up 1;last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40;cp2-core: guard 1 smc errors 0 cycles 1 pins restored 0;deep: ready;cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3;
+/var/lib/k-deep/deep-run.sh: line 45: 337
+3353: arithmetic syntax error in expression (error token is "3353")
+20:50:44.395 PASS 3/3
+20:52:24.218 start mode=core n=3 secs=30 kernel=7.3.0-rc6-omamobile-komodo-tfp
+komodo-deep-sleep: deep sleep (modem online)
+/var/lib/k-deep/deep-run.sh: line 39: echo: write error: Device or resource busy
+komodo-deep-sleep: suspends 1, the SoC slept 0, stayed up 1;last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40;cp2-core: guard 1 smc errors 0 cycles 1 pins restored 0;deep: ready;cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3;
+20:52:26.770 cycle 1: state rc=1, 0.1 s, cp2ap +0
+    suspends 1, the SoC slept 0, stayed up 1
+    last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40
+    cp2-core: guard 1 smc errors 0 cycles 1 pins restored 0
+    deep: ready
+    cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3
+    [ 1366.548334] zuma-sleep: the SoC stayed up, wake-up status 0x0 0x0, SoC down count 0 -> 0, memory 0 -> 0
+    [ 1366.548353] zuma-sleep: TOP_OUT 0xfff3 before, 0xfff3 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+    [ 1366.548377] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+20:52:27.521 cycle 1: modem ONLINE, data ok
+komodo-deep-sleep: deep sleep (modem online)
+/var/lib/k-deep/deep-run.sh: line 39: echo: write error: Device or resource busy
+komodo-deep-sleep: suspends 2, the SoC slept 0, stayed up 2;last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40;cp2-core: guard 1 smc errors 0 cycles 2 pins restored 0;deep: ready;cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3;
+20:52:38.133 cycle 2: state rc=1, 0.4 s, cp2ap +0
+    suspends 2, the SoC slept 0, stayed up 2
+    last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40
+    cp2-core: guard 1 smc errors 0 cycles 2 pins restored 0
+    deep: ready
+    cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3
+    [ 1480.313085] zuma-sleep: the SoC stayed up, wake-up status 0x0 0x0, SoC down count 0 -> 0, memory 0 -> 0
+    [ 1480.313101] zuma-sleep: TOP_OUT 0xfff3 before, 0xfff3 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+    [ 1480.313117] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+20:52:38.656 cycle 2: modem ONLINE, data ok
+komodo-deep-sleep: deep sleep (modem online)
+/var/lib/k-deep/deep-run.sh: line 39: echo: write error: Device or resource busy
+komodo-deep-sleep: suspends 3, the SoC slept 0, stayed up 3;last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40;cp2-core: guard 1 smc errors 0 cycles 3 pins restored 0;deep: ready;cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3;
+20:52:49.224 cycle 3: state rc=1, 0.4 s, cp2ap +0
+    suspends 3, the SoC slept 0, stayed up 3
+    last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40
+    cp2-core: guard 1 smc errors 0 cycles 3 pins restored 0
+    deep: ready
+    cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3
+    [ 1491.381844] zuma-sleep: the SoC stayed up, wake-up status 0x0 0x0, SoC down count 0 -> 0, memory 0 -> 0
+    [ 1491.381861] zuma-sleep: TOP_OUT 0xfff3 before, 0xfff3 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+    [ 1491.381884] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+20:52:49.771 cycle 3: modem ONLINE, data ok
+20:52:57.796 PASS 3/3
+20:53:55.936 start mode=rtc n=1 secs=30 kernel=7.3.0-rc6-omamobile-komodo-tfp
+komodo-deep-sleep: deep sleep (modem online)
+/var/lib/k-deep/deep-run.sh: line 39: echo: write error: Device or resource busy
+komodo-deep-sleep: suspends 3, the SoC slept 0, stayed up 3;last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40;cp2-core: guard 1 smc errors 0 cycles 3 pins restored 0;deep: ready;cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3;
+20:53:58.610 cycle 1: state rc=1, 0.1 s, cp2ap +0
+    suspends 3, the SoC slept 0, stayed up 3
+    last: wake-up status 0x0 0x0, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40
+    cp2-core: guard 1 smc errors 0 cycles 3 pins restored 0
+    deep: ready
+    cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0x0 errors 0x0 top 0xfff3 -> 0xfff3
+    [ 1491.381844] zuma-sleep: the SoC stayed up, wake-up status 0x0 0x0, SoC down count 0 -> 0, memory 0 -> 0
+    [ 1491.381861] zuma-sleep: TOP_OUT 0xfff3 before, 0xfff3 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+    [ 1491.381884] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+20:53:59.046 cycle 1: modem ONLINE, data ok
+20:54:07.064 PASS 1/1
+20:55:34.978 start mode=rtc n=1 secs=30 kernel=7.3.0-rc6-omamobile-komodo-tfp
+komodo-deep-sleep: deep sleep (modem online)
+komodo-deep-sleep: suspends 4, the SoC slept 1, stayed up 3;last: wake-up status 0x0 0x40000, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40;cp2-core: guard 0 smc errors 0 cycles 4 pins restored 4;deep: ready;cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0xf errors 0x0 top 0x8573 -> 0xfff3;
+20:56:08.040 cycle 1: state rc=0, 30.4 s, cp2ap +0
+    suspends 4, the SoC slept 1, stayed up 3
+    last: wake-up status 0x0 0x40000, EINT masks 0xfffbffff 0x2a7ffde 0x0, clock gates handed back 40
+    cp2-core: guard 0 smc errors 0 cycles 4 pins restored 4
+    deep: ready
+    cp2: in 0xd wake 0xd ready 0xd released 0xd final 0xd lost 0xf errors 0x0 top 0x8573 -> 0xfff3
+    [ 1660.163586] zuma-sleep: the SoC slept, wake-up status 0x0 0x40000, SoC down count 0 -> 1, memory 0 -> 0
+    [ 1660.163602] zuma-sleep: TOP_OUT 0xfff3 before, 0x8573 at the wake-up, 0xfff3 now; 0 firmware writes refused (last 0x0); 40 clock gates handed back; 13 memory protection units opened (0x1fff)
+    [ 1660.163622] zuma-sleep: blocks taken down 0x7ffcf (still on after it 0x0), up again 0x7ffcf, access control refused 0x0, 0 waits timed out (last 0x0)
+20:56:08.672 cycle 1: modem ONLINE, data ok
+20:56:16.695 PASS 1/1
