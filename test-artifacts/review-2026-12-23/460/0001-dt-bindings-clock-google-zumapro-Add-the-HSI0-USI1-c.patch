@@ -1,0 +1,37 @@
+From 96671b55cdf7052873baaac9a335f4de9e19c076 Mon Sep 17 00:00:00 2001
+From: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 22:36:42 +0000
+Subject: [PATCH 1/4] dt-bindings: clock: google,zumapro: Add the HSI0 USI1
+ clocks
+
+HSI0's USI1 is the SPI controller of the speaker amplifiers on the Pixel
+9 Pro XL (komodo). Add the IDs of its local mux, divider and gates.
+
+Based on Luisyr's patch for the Pixel 9 Pro XL, which was never sent as
+a pull request.
+
+Assisted-by: LLM
+Signed-off-by: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
+---
+ include/dt-bindings/clock/google,zumapro.h | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/include/dt-bindings/clock/google,zumapro.h b/include/dt-bindings/clock/google,zumapro.h
+index b46da728a..408c82653 100644
+--- a/include/dt-bindings/clock/google,zumapro.h
++++ b/include/dt-bindings/clock/google,zumapro.h
+@@ -108,6 +108,11 @@
+ #define CLK_DOUT_HSI0_USI4		30
+ #define CLK_GOUT_HSI0_USI4_IP		31
+ #define CLK_GOUT_HSI0_USI4_PCLK		32
++#define CLK_MOUT_HSI0_USI1_LOCAL	33
++#define CLK_GOUT_HSI0_USI1_SOURCE	34
++#define CLK_DOUT_HSI0_USI1		35
++#define CLK_GOUT_HSI0_USI1_IP		36
++#define CLK_GOUT_HSI0_USI1_PCLK		37
+ 
+ /* CMU_G3D. */
+ #define CLK_FOUT_G3D			1
+-- 
+2.43.0
+

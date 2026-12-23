@@ -1,0 +1,89 @@
+From 40aba8896fc2ec3c034cf1d45743747057bf4abd Mon Sep 17 00:00:00 2001
+From: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 22:36:42 +0000
+Subject: [PATCH 2/4] clk: samsung: zumapro: Add the HSI0 USI1 clocks
+
+HSI0's USI1 is the SPI controller of the speaker amplifiers on the Pixel
+9 Pro XL (komodo): Google's spi_19 at 0x111c0000, USI offset 0x1018 in
+the HSI0 sysreg. Describe its local mux, divider and three gates.
+
+The offsets and parents are those of Google's cal-if/zuma/cmucal-sfr.c
+and cmucal-node.c (mux 0x1018, divider 0x1818, gates 0x211c, 0x20f4 and
+0x20f8), the same as on zuma.
+
+The bootloader leaves the three gates on, so they are read-only gates,
+as USI4's are for the Pixel 9a's amplifiers: nothing here opens or
+closes them, and they stay out of the registers this CMU saves. The
+Pixel 9a, which shares this table and doesn't use USI1, is not changed.
+The function clock keeps CLK_SET_RATE_PARENT, so the SPI driver can
+still set its rate through the divider.
+
+Based on Luisyr's patch of the same name for this phone (not sent as a pull
+request), whose mux, divider and gate entries are carried over; that
+version kept the gates in manual mode, which would also have switched
+them on the Pixel 9a.
+
+Assisted-by: LLM
+Signed-off-by: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
+---
+ drivers/clk/samsung/clk-zumapro.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/clk/samsung/clk-zumapro.c b/drivers/clk/samsung/clk-zumapro.c
+index 56dd307be..e43c73c1f 100644
+--- a/drivers/clk/samsung/clk-zumapro.c
++++ b/drivers/clk/samsung/clk-zumapro.c
+@@ -619,6 +619,7 @@ PNAME(mout_hsi0_noc_user_parents) = { "oscclk", "zumapro_dout_hsi0_noc" };
+ PNAME(mout_hsi0_alt_user_parents) = { "oscclk", "zumapro_gout_hsi0_alt" };
+ PNAME(mout_hsi0_noc_local_parents) = { "zumapro_mout_hsi0_noc_user", "zumapro_mout_hsi0_alt_user" };
+ PNAME(mout_hsi0_peri_user_parents) = { "oscclk", "zumapro_dout_hsi0_peri" };
++PNAME(mout_hsi0_usi1_local_parents) = { "zumapro_mout_hsi0_peri_user", "oscclk" };
+ PNAME(mout_hsi0_usi2_local_parents) = { "zumapro_mout_hsi0_peri_user", "oscclk" };
+ PNAME(mout_hsi0_usi3_local_parents) = { "zumapro_mout_hsi0_peri_user", "oscclk" };
+ PNAME(mout_hsi0_usi4_local_parents) = { "zumapro_mout_hsi0_peri_user", "oscclk" };
+@@ -641,6 +642,9 @@ static const struct samsung_mux_clock hsi0_muxes[] __initconst = {
+ 	      0x1000, 0, 1, 0, CLK_MUX_READ_ONLY),
+ 	MUX_F(CLK_MOUT_HSI0_PERI_USER, "zumapro_mout_hsi0_peri_user", mout_hsi0_peri_user_parents,
+ 	      0x680, 4, 1, 0, CLK_MUX_READ_ONLY),
++	MUX_F(CLK_MOUT_HSI0_USI1_LOCAL, "zumapro_mout_hsi0_usi1_local",
++	      mout_hsi0_usi1_local_parents,
++	      0x1018, 0, 1, 0, CLK_MUX_READ_ONLY),
+ 	MUX_F(CLK_MOUT_HSI0_USI2_LOCAL, "zumapro_mout_hsi0_usi2_local",
+ 	      mout_hsi0_usi2_local_parents,
+ 	      0x101c, 0, 1, 0, CLK_MUX_READ_ONLY),
+@@ -656,6 +660,8 @@ static const struct samsung_div_clock hsi0_dividers[] __initconst = {
+ 	      0x1804, 0, 6, 0, CLK_DIVIDER_READ_ONLY),
+ 	DIV_F(CLK_DOUT_HSI0_EUSB, "zumapro_dout_hsi0_eusb", "zumapro_mout_hsi0_noc_local",
+ 	      0x180c, 0, 2, 0, CLK_DIVIDER_READ_ONLY),
++	DIV_F(CLK_DOUT_HSI0_USI1, "zumapro_dout_hsi0_usi1", "zumapro_gout_hsi0_usi1_source",
++	      0x1818, 0, 4, 0, 0),
+ 	DIV_F(CLK_DOUT_HSI0_USI2, "zumapro_dout_hsi0_usi2", "zumapro_gout_hsi0_usi2_source",
+ 	      0x181c, 0, 4, 0, 0),
+ 	DIV_F(CLK_DOUT_HSI0_USI3, "zumapro_dout_hsi0_usi3", "zumapro_gout_hsi0_usi3_source",
+@@ -694,6 +700,14 @@ static const struct samsung_gate_clock hsi0_gates[] __initconst = {
+  * and power-off remain outside this firmware-on handoff.
+  */
+ static const struct samsung_gate_clock hsi0_ro_gates[] __initconst = {
++	GATE(CLK_GOUT_HSI0_USI1_SOURCE, "zumapro_gout_hsi0_usi1_source",
++	     "zumapro_mout_hsi0_usi1_local",
++	     0x211c, 21, CLK_IGNORE_UNUSED, 0),
++	GATE(CLK_GOUT_HSI0_USI1_IP, "zumapro_gout_hsi0_usi1_ip", "zumapro_dout_hsi0_usi1",
++	     0x20f4, 21, CLK_IGNORE_UNUSED | CLK_SET_RATE_PARENT, 0),
++	GATE(CLK_GOUT_HSI0_USI1_PCLK, "zumapro_gout_hsi0_usi1_pclk",
++	     "zumapro_mout_hsi0_noc_local",
++	     0x20f8, 21, CLK_IGNORE_UNUSED, 0),
+ 	GATE(CLK_GOUT_HSI0_USI4_SOURCE, "zumapro_gout_hsi0_usi4_source",
+ 	     "zumapro_mout_hsi0_usi4_local",
+ 	     0x2128, 21, CLK_IGNORE_UNUSED, 0),
+@@ -738,7 +752,7 @@ static const struct samsung_cmu_info hsi0_cmu __initconst = {
+ 	.nr_gate_clks = ARRAY_SIZE(hsi0_gates),
+ 	.ro_gate_clks = hsi0_ro_gates,
+ 	.nr_ro_gate_clks = ARRAY_SIZE(hsi0_ro_gates),
+-	.nr_clk_ids = CLK_GOUT_HSI0_USI4_PCLK + 1,
++	.nr_clk_ids = CLK_GOUT_HSI0_USI1_PCLK + 1,
+ 	.clk_regs = hsi0_regs,
+ 	.nr_clk_regs = ARRAY_SIZE(hsi0_regs),
+ 	.clk_name = "bus",
+-- 
+2.43.0
+
