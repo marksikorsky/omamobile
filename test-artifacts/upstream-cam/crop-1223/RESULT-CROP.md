@@ -33,3 +33,30 @@ The 2× preview now heats like 1×: it settles at 54-57 °C. The battery still c
 ## Open
 - p. 2 and 4 need a lit scene with text.
 - 2× and 3× photos, the five 2× shots, video, HDR 2× and Night 1× need a decision on the limit for the capture moment (for example hold 3, or a short window after `shutter` where the 85 cap alone applies).
+
+## Photos 2 (crop-d.sh), 17a263c, k-guard `--soc 70 --soc-hold 3 --burst-cap 85 --bat 39.5`, start at SoC ≤ 46 °C
+| Step | Peak, sampler / guard, °C | Readings ≥ 70 | Below 60 after | Battery, °C | File |
+| --- | --- | --- | --- | --- | --- |
+| photo 3× | 76 / 74 | 1 | ≤ 2 s | 36.1 | yes, 13 s (merge of 8 frames, 2498 ms) |
+| video 2×, 5 s | 63 / 61 | 0 | — | 36.2 → 36.4 | yes, 150 frames, 30.3 fps, 1920x1080 x264, 7.6 MB |
+| five 2× shots, 10 s apart: #1 | 79 / 74 | 1 | ≤ 2 s | 36.5 | yes |
+| #2 | 79 / 82 | 1 | ≤ 2 s | 36.5 | yes |
+| #3 | 75 / 78 | 1 | ≤ 4 s | 36.7 | yes |
+| #4 | 84 / 77 | 1 | ≤ 2 s | 36.9 | yes |
+| #5 | — / 86 | 1 | — | 37.2 | no: stopped by the 85 cap on one reading (22:54:43Z) |
+| HDR 2×, Night 1× | — | — | — | — | not reached |
+
+The peaks are single readings, but they grew shot by shot (74 → 82 → 78 → 77 → 86). Note: these shots, like the 3× one, logged `merged 8 raw frames`, the multi-frame path. HDR had stayed on from the stopped crop-a run, so they were HDR shots, not plain 2×/3× shots (see below).
+
+## Cool A/B (cool.sh, cool2.sh): A = omacam 17a263c, B = 86634e2 (merge threads off the prime core), same guard rule, each step from a cold start (SoC ≤ 50), charging inhibited
+| Step | A peak big/mid/little, °C | A time | B peak big/mid/little, °C | B time |
+| --- | --- | --- | --- | --- |
+| photo 2× (plain, HDR off) | 60 / 58 / 58 | developed 4080x3072 of 8160x6144 in 1301 ms; file after 11 s | 66 / 68 / 64 | 1732 ms; file after 10 s |
+| photo 3× (plain) | 57 / 54 / 55 | 2720x2048 in 579 ms; 11 s | 72 / 62 / 61 (one reading) | 740 ms; 11 s |
+| HDR 1× | 75 / 68 / 67 (2 samples ≥ 70) | merged 8 frames in 2547 ms; file after 11 s | 63 / 65 / 63 | 3114 ms; 11 s |
+| Night 1× | 86 / 70 / 69 (1 sample ≥ 70; guard 73) | merged 12 frames in 2533 ms; 13 s | 65 / 69 / 65 | 3198 ms; 13 s |
+
+- The guard stopped nothing in the A/B runs.
+- B, during its merges: every `omacam-merge-0…6` thread had `Cpus_allowed_list 0-6` (59 samples, photo-cool-samples.txt).
+- B takes the big-core peak off HDR and Night: big 75 → 63 and 86 → 65, with mid and little 1-4 °C hotter. The merges take about 23-26 % longer (2547 → 3114 ms, 2533 → 3198 ms).
+- Plain 2×/3× shots peak lower than HDR shots on both builds (57-72 °C). There B was not cooler: the develop step seems not to be the pinned pool, and it was 30 % slower. One run each, so the 2-6 °C differences there are within noise.

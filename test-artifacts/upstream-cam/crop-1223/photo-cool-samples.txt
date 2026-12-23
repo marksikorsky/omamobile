@@ -1,0 +1,257 @@
+== crop-d
+19:52:19 step=p3x zones(b,m,l,g)= 45000 44000 44000 43000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1795000 700000 gpu=150000000 load=0.15
+19:52:21 step=p3x zones(b,m,l,g)= 47000 45000 45000 48000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 700000 gpu=723000000 load=0.15
+19:52:23 step=p3x zones(b,m,l,g)= 47000 46000 46000 46000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 1745000 gpu=302000000 load=0.38
+19:52:25 step=p3x zones(b,m,l,g)= 49000 47000 48000 50000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 1945000 2687000 gpu=723000000 load=0.38
+19:52:27 step=p3x zones(b,m,l,g)= 49000 47000 49000 51000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 955000 357000 700000 gpu=723000000 load=0.43
+19:52:30 step=p3x zones(b,m,l,g)= 76000 68000 63000 55000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=302000000 load=0.43
+19:52:32 step=p3x zones(b,m,l,g)= 63000 62000 63000 60000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1065000 2687000 gpu=723000000 load=0.43
+19:52:34 step=p3x zones(b,m,l,g)= 56000 53000 54000 56000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1549000 700000 gpu=723000000 load=0.63
+19:52:36 step=cooling zones(b,m,l,g)= 53000 51000 52000 53000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=150000000 load=0.63
+19:52:38 step=cooling zones(b,m,l,g)= 49000 48000 48000 49000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 2687000 gpu=150000000 load=0.
+19:52:40 step=cooling zones(b,m,l,g)= 47000 47000 47000 47000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1549000 2687000 gpu=150000000 load=0.6
+19:52:42 step=cooling zones(b,m,l,g)= 46000 46000 46000 46000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 1745000 gpu=150000000 load=0.61
+19:52:44 step=cooling zones(b,m,l,g)= 45000 45000 45000 46000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=150000000 load=0.6
+19:52:47 step=vid2x zones(b,m,l,g)= 59000 48000 49000 48000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 1945000 1557000 gpu=150000000 load=0.61
+19:52:49 step=vid2x zones(b,m,l,g)= 49000 47000 48000 51000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1197000 357000 700000 gpu=723000000 load=0.72
+19:52:51 step=vid2x zones(b,m,l,g)= 50000 49000 50000 52000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 700000 gpu=723000000 load=0.72
+19:52:53 step=vid2x zones(b,m,l,g)= 56000 55000 54000 54000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 2687000 gpu=723000000 load=0.82
+19:52:55 step=vid2x zones(b,m,l,g)= 63000 55000 57000 56000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1328000 2687000 gpu=723000000 load=0.82
+19:52:57 step=vid2x zones(b,m,l,g)= 63000 56000 58000 57000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1945000 2687000 gpu=723000000 load=1.16
+19:52:59 step=vid2x zones(b,m,l,g)= 55000 53000 54000 56000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.16
+19:53:01 step=vid2x zones(b,m,l,g)= 54000 53000 53000 55000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 357000 700000 gpu=723000000 load=1.16
+19:53:04 step=vid2x zones(b,m,l,g)= 54000 52000 53000 55000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=1.15
+19:53:06 step=vid2x zones(b,m,l,g)= 53000 51000 52000 54000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 578000 700000 gpu=723000000 load=1.15
+19:53:08 step=cooling zones(b,m,l,g)= 50000 49000 49000 50000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=150000000 load=1.05
+19:53:10 step=cooling zones(b,m,l,g)= 48000 47000 48000 48000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 357000 2687000 gpu=150000000 load=1.0
+19:53:12 step=cooling zones(b,m,l,g)= 47000 46000 46000 47000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=150000000 load=0.97
+19:53:14 step=cooling zones(b,m,l,g)= 47000 46000 46000 46000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=150000000 load=0.9
+19:53:16 step=cooling zones(b,m,l,g)= 46000 45000 45000 46000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=150000000 load=0.97
+19:53:19 step=cooling zones(b,m,l,g)= 47000 45000 45000 45000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1945000 1885000 gpu=150000000 load=0.
+19:53:21 step=cooling zones(b,m,l,g)= 46000 45000 45000 46000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=150000000 load=0.89
+19:53:23 step=cooling zones(b,m,l,g)= 45000 45000 45000 45000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=150000000 load=0.82
+19:53:25 step=cooling zones(b,m,l,g)= 46000 45000 45000 45000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 2687000 gpu=150000000 load=0.
+19:53:27 step=cooling zones(b,m,l,g)= 62000 46000 48000 46000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1795000 2687000 gpu=150000000 load=0.
+19:53:29 step=cooling zones(b,m,l,g)= 46000 45000 45000 45000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1197000 1945000 2687000 gpu=150000000 load=0.
+19:53:31 step=cooling zones(b,m,l,g)= 46000 44000 44000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1795000 1999000 gpu=150000000 load=0.
+19:53:33 step=cooling zones(b,m,l,g)= 44000 44000 44000 45000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 1885000 gpu=150000000 load=0.
+19:53:36 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 2687000 gpu=150000000 load=0.84
+19:53:38 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1945000 700000 gpu=150000000 load=0.7
+19:53:40 step=cooling zones(b,m,l,g)= 44000 44000 43000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1795000 1745000 gpu=150000000 load=0.
+19:53:42 step=cooling zones(b,m,l,g)= 44000 43000 43000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1549000 700000 gpu=150000000 load=0.77
+19:53:44 step=cooling zones(b,m,l,g)= 44000 44000 44000 43000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1795000 2687000 gpu=150000000 load=0.8
+19:53:46 step=cooling zones(b,m,l,g)= 44000 44000 43000 43000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 2687000 gpu=150000000 load=0.8
+19:53:48 step=cooling zones(b,m,l,g)= 49000 45000 46000 45000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 1164000 gpu=150000000 load=0.8
+19:53:50 step=cooling zones(b,m,l,g)= 44000 44000 43000 43000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 1885000 gpu=150000000 load=0.8
+19:53:53 step=five2x zones(b,m,l,g)= 46000 45000 45000 45000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1795000 2687000 gpu=302000000 load=1.0
+19:53:55 step=five2x zones(b,m,l,g)= 49000 46000 47000 49000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=1.06
+19:53:57 step=five2x zones(b,m,l,g)= 48000 46000 47000 50000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 700000 gpu=723000000 load=1.06
+19:53:59 step=five2x zones(b,m,l,g)= 48000 47000 47000 49000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=302000000 load=1.21
+19:54:01 step=five2x zones(b,m,l,g)= 52000 49000 50000 55000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 955000 1065000 1396000 gpu=723000000 load=1.21
+19:54:03 step=five2x zones(b,m,l,g)= 79000 67000 67000 60000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=1.9
+19:54:05 step=five2x zones(b,m,l,g)= 59000 55000 56000 58000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 1795000 700000 gpu=723000000 load=1.92
+19:54:07 step=five2x zones(b,m,l,g)= 55000 53000 54000 56000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1549000 2687000 gpu=723000000 load=1.7
+19:54:10 step=five2x zones(b,m,l,g)= 54000 53000 53000 57000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 578000 2687000 gpu=723000000 load=1.76
+19:54:12 step=five2x zones(b,m,l,g)= 77000 65000 64000 57000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=150000000 load=1.7
+19:54:14 step=five2x zones(b,m,l,g)= 79000 73000 70000 64000 bat=365 cdev(l,m,b,g)=0010 cpufreq(l,m,b)= 1950000 2367000 2499000 gpu=723000000 load=2.2
+19:54:16 step=five2x zones(b,m,l,g)= 58000 56000 57000 59000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 700000 gpu=723000000 load=2.26
+19:54:18 step=five2x zones(b,m,l,g)= 56000 55000 55000 58000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 2687000 gpu=723000000 load=2.16
+19:54:20 step=five2x zones(b,m,l,g)= 56000 54000 54000 58000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1549000 700000 gpu=723000000 load=2.16
+19:54:22 step=five2x zones(b,m,l,g)= 75000 69000 68000 60000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=150000000 load=2.7
+19:54:24 step=five2x zones(b,m,l,g)= 64000 62000 62000 63000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=2.71
+19:54:27 step=five2x zones(b,m,l,g)= 59000 57000 58000 60000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=2.71
+19:54:29 step=five2x zones(b,m,l,g)= 55000 54000 55000 55000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 955000 357000 2687000 gpu=150000000 load=2.65
+19:54:31 step=five2x zones(b,m,l,g)= 59000 55000 56000 59000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1549000 2687000 gpu=723000000 load=2.65
+19:54:33 step=five2x zones(b,m,l,g)= 84000 74000 72000 64000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=3.0
+19:54:35 step=five2x zones(b,m,l,g)= 63000 60000 62000 63000 bat=370 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=723000000 load=3.08
+19:54:37 step=five2x zones(b,m,l,g)= 59000 57000 58000 61000 bat=370 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=723000000 load=2.91
+19:54:39 step=five2x zones(b,m,l,g)= 58000 55000 55000 58000 bat=371 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1197000 578000 700000 gpu=723000000 load=2.91
+19:54:41 step=five2x zones(b,m,l,g)= 60000 56000 57000 61000 bat=371 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=2.91
+== cool
+19:58:01 step=A-hdr1 zones(b,m,l,g)= 45000 44000 44000 43000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1795000 700000 gpu=150000000 load=0.56
+19:58:03 step=A-hdr1 zones(b,m,l,g)= 46000 45000 45000 47000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=0.84
+19:58:05 step=A-hdr1 zones(b,m,l,g)= 48000 46000 46000 49000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=0.84
+19:58:07 step=A-hdr1 zones(b,m,l,g)= 47000 46000 47000 47000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1795000 700000 gpu=302000000 load=0.84
+19:58:09 step=A-hdr1 zones(b,m,l,g)= 72000 68000 62000 53000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=302000000 load=1.0
+19:58:11 step=A-hdr1 zones(b,m,l,g)= 75000 65000 67000 61000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1945000 2687000 gpu=723000000 load=1.0
+19:58:13 step=A-hdr1 zones(b,m,l,g)= 54000 54000 53000 55000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=1.09
+19:58:16 step=cooling zones(b,m,l,g)= 52000 51000 52000 53000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1795000 700000 gpu=302000000 load=1.09
+19:58:18 step=cooling zones(b,m,l,g)= 49000 48000 47000 49000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=150000000 load=1.0
+19:58:20 step=cooling zones(b,m,l,g)= 47000 47000 46000 47000 bat=359 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1795000 2687000 gpu=150000000 load=1.
+19:58:22 step=A-night1 zones(b,m,l,g)= 50000 47000 48000 48000 bat=360 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1795000 700000 gpu=723000000 load=1.
+19:58:24 step=A-night1 zones(b,m,l,g)= 51000 49000 49000 52000 bat=360 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=723000000 load=1.
+19:58:26 step=A-night1 zones(b,m,l,g)= 52000 50000 50000 53000 bat=360 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 2687000 gpu=723000000 load=1.
+19:58:28 step=A-night1 zones(b,m,l,g)= 51000 51000 51000 51000 bat=360 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 910000 700000 gpu=302000000 load=1.0
+19:58:30 step=A-night1 zones(b,m,l,g)= 62000 59000 56000 55000 bat=360 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=337000000 load=1
+19:58:33 step=A-night1 zones(b,m,l,g)= 86000 70000 69000 63000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=1
+19:58:35 step=A-night1 zones(b,m,l,g)= 58000 55000 56000 58000 bat=361 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 357000 700000 gpu=723000000 load=1.7
+19:58:37 step=A-night1 zones(b,m,l,g)= 55000 54000 54000 56000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1795000 700000 gpu=723000000 load=1.
+19:58:39 step=cooling zones(b,m,l,g)= 51000 50000 50000 50000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 700000 gpu=150000000 load=1.90
+19:58:41 step=cooling zones(b,m,l,g)= 49000 48000 48000 49000 bat=362 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1549000 1745000 gpu=150000000 load=1.9
+19:58:43 step=B-2x zones(b,m,l,g)= 50000 49000 50000 50000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 1885000 gpu=302000000 load=1.83
+19:58:45 step=B-2x zones(b,m,l,g)= 52000 50000 51000 53000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 578000 2687000 gpu=723000000 load=1.83
+19:58:47 step=B-2x zones(b,m,l,g)= 66000 52000 53000 53000 bat=363 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1098000 357000 2687000 gpu=723000000 load=2.00
+19:58:50 step=B-2x zones(b,m,l,g)= 51000 50000 50000 51000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 955000 357000 700000 gpu=150000000 load=2.00
+19:58:52 step=B-2x zones(b,m,l,g)= 66000 68000 64000 57000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=2.00
+19:58:54 step=B-2x zones(b,m,l,g)= 55000 53000 54000 56000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 700000 gpu=723000000 load=1.92
+19:58:56 step=cooling zones(b,m,l,g)= 54000 52000 53000 54000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 2687000 gpu=150000000 load=1.92
+19:58:58 step=cooling zones(b,m,l,g)= 50000 50000 49000 50000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=150000000 load=1.7
+19:59:00 step=cooling zones(b,m,l,g)= 48000 48000 48000 48000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 1885000 gpu=150000000 load=1.7
+19:59:02 step=B-3x zones(b,m,l,g)= 51000 49000 50000 50000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1549000 2687000 gpu=302000000 load=2.03
+19:59:04 step=B-3x zones(b,m,l,g)= 51000 51000 51000 53000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1328000 1164000 gpu=337000000 load=2.03
+19:59:07 step=B-3x zones(b,m,l,g)= 54000 51000 53000 54000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 700000 gpu=723000000 load=2.03
+19:59:09 step=B-3x zones(b,m,l,g)= 54000 50000 51000 54000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1795000 700000 gpu=723000000 load=1.94
+19:59:11 step=B-3x zones(b,m,l,g)= 72000 62000 61000 59000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=150000000 load=1.94
+19:59:13 step=B-3x zones(b,m,l,g)= 55000 54000 54000 56000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 648000 2294000 gpu=723000000 load=2.27
+19:59:15 step=B-3x zones(b,m,l,g)= 55000 53000 54000 56000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 1795000 700000 gpu=723000000 load=2.27
+19:59:17 step=cooling zones(b,m,l,g)= 50000 50000 50000 51000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1065000 1999000 gpu=150000000 load=2.
+19:59:19 step=cooling zones(b,m,l,g)= 49000 49000 48000 49000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1549000 1745000 gpu=150000000 load=2.
+19:59:21 step=cooling zones(b,m,l,g)= 47000 48000 47000 48000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1795000 700000 gpu=150000000 load=2.1
+19:59:23 step=cooling zones(b,m,l,g)= 47000 47000 47000 47000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1418000 1885000 gpu=150000000 load=1.9
+19:59:25 step=cooling zones(b,m,l,g)= 46000 46000 45000 46000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=150000000 load=1.99
+19:59:28 step=cooling zones(b,m,l,g)= 46000 46000 45000 46000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1549000 2687000 gpu=150000000 load=1.
+19:59:30 step=cooling zones(b,m,l,g)= 47000 46000 46000 46000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1795000 700000 gpu=150000000 load=1.83
+19:59:32 step=cooling zones(b,m,l,g)= 45000 45000 45000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 2687000 gpu=150000000 load=1.8
+19:59:34 step=cooling zones(b,m,l,g)= 46000 45000 45000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1549000 2687000 gpu=150000000 load=1.
+19:59:36 step=cooling zones(b,m,l,g)= 45000 45000 44000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1549000 2687000 gpu=150000000 load=1.
+19:59:38 step=cooling zones(b,m,l,g)= 45000 45000 45000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 357000 700000 gpu=150000000 load=1.55
+19:59:40 step=cooling zones(b,m,l,g)= 45000 45000 44000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 700000 gpu=150000000 load=1.5
+19:59:42 step=cooling zones(b,m,l,g)= 47000 45000 44000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 700000 gpu=150000000 load=1.4
+19:59:45 step=cooling zones(b,m,l,g)= 44000 44000 44000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 700000 gpu=150000000 load=1.43
+19:59:47 step=cooling zones(b,m,l,g)= 44000 44000 44000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 1885000 gpu=150000000 load=1.4
+19:59:49 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 700000 gpu=150000000 load=1.31
+19:59:51 step=cooling zones(b,m,l,g)= 46000 44000 44000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 1999000 gpu=150000000 load=1.3
+19:59:53 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 1885000 gpu=150000000 load=1.2
+19:59:55 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=150000000 load=1.29
+19:59:57 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1549000 2687000 gpu=150000000 load=1.
+19:59:59 step=cooling zones(b,m,l,g)= 45000 44000 44000 43000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=150000000 load=1.1
+20:00:02 step=cooling zones(b,m,l,g)= 45000 44000 44000 44000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1795000 2687000 gpu=150000000 load=1.1
+20:00:04 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 700000 gpu=150000000 load=1.0
+20:00:06 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 700000 gpu=150000000 load=1.09
+20:00:08 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1549000 700000 gpu=150000000 load=1.0
+20:00:10 step=cooling zones(b,m,l,g)= 44000 44000 44000 43000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 357000 2687000 gpu=150000000 load=1.0
+20:00:12 step=cooling zones(b,m,l,g)= 45000 44000 44000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 1885000 gpu=150000000 load=1.0
+20:00:14 step=cooling zones(b,m,l,g)= 44000 44000 43000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 700000 gpu=150000000 load=0.92
+20:00:16 step=cooling zones(b,m,l,g)= 45000 45000 44000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1945000 2687000 gpu=150000000 load=0.9
+20:00:19 step=cooling zones(b,m,l,g)= 44000 45000 44000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 1885000 gpu=150000000 load=0.
+20:00:21 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1795000 1885000 gpu=150000000 load=0.
+20:00:23 step=cooling zones(b,m,l,g)= 44000 44000 43000 44000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=150000000 load=0.78
+20:00:25 step=cooling zones(b,m,l,g)= 44000 44000 43000 44000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 2687000 gpu=150000000 load=0.7
+20:00:27 step=B-hdr1 zones(b,m,l,g)= 53000 50000 48000 47000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 1164000 gpu=649000000 load=0.7
+20:00:29 step=B-hdr1 zones(b,m,l,g)= 48000 46000 47000 50000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 700000 gpu=723000000 load=1.12
+20:00:31 step=B-hdr1 zones(b,m,l,g)= 50000 48000 49000 51000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=723000000 load=1.12
+20:00:33 step=B-hdr1 zones(b,m,l,g)= 51000 49000 49000 54000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1549000 2687000 gpu=723000000 load=1.3
+20:00:35 step=B-hdr1 zones(b,m,l,g)= 62000 65000 61000 55000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=1.3
+20:00:37 step=B-hdr1 zones(b,m,l,g)= 63000 60000 63000 59000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 1418000 700000 gpu=723000000 load=1.56
+20:00:40 step=B-hdr1 zones(b,m,l,g)= 55000 54000 54000 56000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 1885000 gpu=723000000 load=1.5
+20:00:42 step=cooling zones(b,m,l,g)= 51000 50000 51000 51000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1418000 700000 gpu=150000000 load=1.5
+20:00:44 step=cooling zones(b,m,l,g)= 49000 48000 48000 48000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 700000 gpu=150000000 load=1.43
+20:00:46 step=B-night1 zones(b,m,l,g)= 49000 48000 48000 48000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2130000 2687000 gpu=337000000 load=1
+20:00:48 step=B-night1 zones(b,m,l,g)= 51000 49000 50000 52000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 2687000 gpu=723000000 load=1
+20:00:50 step=B-night1 zones(b,m,l,g)= 53000 50000 50000 53000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 2687000 gpu=723000000 load=1
+20:00:52 step=B-night1 zones(b,m,l,g)= 53000 51000 51000 54000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=1.
+20:00:55 step=B-night1 zones(b,m,l,g)= 53000 51000 51000 54000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 1795000 700000 gpu=723000000 load=1.
+20:00:57 step=B-night1 zones(b,m,l,g)= 65000 67000 64000 57000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 2687000 gpu=723000000 load=1
+20:00:59 step=B-night1 zones(b,m,l,g)= 64000 69000 65000 61000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1098000 1418000 2687000 gpu=723000000 load=2
+20:01:01 step=B-night1 zones(b,m,l,g)= 58000 56000 55000 58000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=723000000 load=2.4
+== cool2
+20:01:34 step=cooling zones(b,m,l,g)= 46000 45000 46000 46000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1065000 1885000 gpu=150000000 load=1.
+20:01:36 step=cooling zones(b,m,l,g)= 45000 45000 45000 45000 bat=369 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 2687000 gpu=150000000 load=1.5
+20:01:38 step=cooling zones(b,m,l,g)= 47000 45000 44000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1795000 1885000 gpu=150000000 load=1.
+20:01:40 step=cooling zones(b,m,l,g)= 45000 45000 44000 45000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1328000 700000 gpu=150000000 load=1.38
+20:01:42 step=cooling zones(b,m,l,g)= 45000 45000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1549000 700000 gpu=150000000 load=1.38
+20:01:44 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1795000 700000 gpu=150000000 load=1.27
+20:01:46 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 700000 gpu=150000000 load=1.27
+20:01:48 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 700000 gpu=150000000 load=1.17
+20:01:51 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 1885000 gpu=150000000 load=1.1
+20:01:53 step=cooling zones(b,m,l,g)= 45000 45000 45000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 700000 gpu=150000000 load=1.07
+20:01:55 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 1795000 1999000 gpu=150000000 load=1.
+20:01:57 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=368 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 1549000 2687000 gpu=150000000 load=1.
+20:01:59 step=cooling zones(b,m,l,g)= 44000 44000 44000 43000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1221000 2687000 gpu=150000000 load=0.
+20:02:01 step=cooling zones(b,m,l,g)= 44000 43000 43000 44000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 1885000 gpu=150000000 load=0.99
+20:02:03 step=cooling zones(b,m,l,g)= 44000 44000 44000 44000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 700000 gpu=150000000 load=0.99
+20:02:06 step=cooling zones(b,m,l,g)= 44000 43000 44000 43000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 2687000 gpu=150000000 load=0.9
+20:02:08 step=cooling zones(b,m,l,g)= 49000 45000 46000 45000 bat=367 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 357000 2687000 gpu=150000000 load=0.9
+20:02:10 step=cooling zones(b,m,l,g)= 44000 44000 43000 44000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 357000 2687000 gpu=150000000 load=0.9
+20:02:12 step=cooling zones(b,m,l,g)= 44000 44000 42000 43000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=150000000 load=0.99
+20:02:14 step=cooling zones(b,m,l,g)= 44000 44000 44000 43000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 357000 1885000 gpu=150000000 load=1.0
+20:02:16 step=cooling zones(b,m,l,g)= 44000 43000 43000 43000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1425000 357000 1885000 gpu=150000000 load=1.0
+20:02:18 step=cooling zones(b,m,l,g)= 44000 44000 44000 43000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1696000 357000 2687000 gpu=150000000 load=0.9
+20:02:20 step=cooling zones(b,m,l,g)= 44000 43000 43000 43000 bat=366 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 2687000 gpu=150000000 load=0.98
+20:02:23 step=cooling zones(b,m,l,g)= 44000 43000 42000 43000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 2687000 gpu=150000000 load=0.91
+20:02:25 step=A-2x zones(b,m,l,g)= 50000 49000 48000 45000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 2687000 gpu=649000000 load=0.91
+20:02:27 step=A-2x zones(b,m,l,g)= 47000 46000 46000 49000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 2687000 gpu=723000000 load=0.91
+20:02:29 step=A-2x zones(b,m,l,g)= 47000 46000 47000 49000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 700000 gpu=723000000 load=0.83
+20:02:31 step=A-2x zones(b,m,l,g)= 49000 47000 48000 48000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 1549000 2687000 gpu=150000000 load=0.83
+20:02:33 step=A-2x zones(b,m,l,g)= 60000 50000 53000 57000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1548000 1549000 1164000 gpu=723000000 load=0.77
+20:02:35 step=A-2x zones(b,m,l,g)= 60000 58000 58000 58000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1849000 357000 2687000 gpu=723000000 load=0.77
+20:02:38 step=A-2x zones(b,m,l,g)= 54000 53000 53000 55000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 2687000 gpu=723000000 load=0.78
+20:02:40 step=cooling zones(b,m,l,g)= 52000 51000 51000 51000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=150000000 load=0.78
+20:02:42 step=cooling zones(b,m,l,g)= 49000 49000 47000 48000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 357000 1557000 gpu=150000000 load=0.78
+20:02:44 step=A-3x zones(b,m,l,g)= 47000 47000 47000 47000 bat=364 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 2367000 700000 gpu=723000000 load=0.72
+20:02:46 step=A-3x zones(b,m,l,g)= 50000 49000 49000 51000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1549000 700000 gpu=723000000 load=0.72
+20:02:48 step=A-3x zones(b,m,l,g)= 49000 49000 49000 49000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 357000 700000 gpu=302000000 load=1.06
+20:02:50 step=A-3x zones(b,m,l,g)= 51000 50000 50000 53000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 1795000 2687000 gpu=723000000 load=1.06
+20:02:52 step=A-3x zones(b,m,l,g)= 54000 50000 51000 57000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1328000 787000 2687000 gpu=723000000 load=1.14
+20:02:55 step=A-3x zones(b,m,l,g)= 57000 54000 55000 54000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 820000 1065000 700000 gpu=723000000 load=1.14
+20:02:57 step=A-3x zones(b,m,l,g)= 55000 53000 54000 56000 bat=365 cdev(l,m,b,g)=0000 cpufreq(l,m,b)= 1950000 357000 1745000 gpu=723000000 load=1.14
+== affinity (B)
+19:58:50 omacam-merge-0 0-6
+19:58:50 omacam-merge-1 0-6
+19:58:50 omacam-merge-2 0-6
+19:58:50 omacam-merge-3 0-6
+19:58:50 omacam-merge-4 0-6
+19:58:50 omacam-merge-5 0-6
+19:58:50 omacam-merge-6 0-6
+19:58:52 omacam-merge-0 0-6
+19:58:52 omacam-merge-1 0-6
+19:58:52 omacam-merge-2 0-6
+19:58:52 omacam-merge-3 0-6
+19:58:52 omacam-merge-4 0-6
+19:58:52 omacam-merge-5 0-6
+19:58:52 omacam-merge-6 0-6
+19:59:11 omacam-merge-0 0-6
+19:59:11 omacam-merge-1 0-6
+19:59:11 omacam-merge-2 0-6
+19:59:11 omacam-merge-3 0-6
+19:59:11 omacam-merge-4 0-6
+19:59:11 omacam-merge-5 0-6
+19:59:11 omacam-merge-6 0-6
+20:00:35 omacam-merge-0 0-6
+20:00:35 omacam-merge-1 0-6
+20:00:35 omacam-merge-2 0-6
+20:00:35 omacam-merge-3 0-6
+20:00:35 omacam-merge-4 0-6
+20:00:35 omacam-merge-5 0-6
+20:00:35 omacam-merge-6 0-6
+20:00:36 omacam-merge-0 0-6
+20:00:36 omacam-merge-1 0-6
+20:00:36 omacam-merge-2 0-6
+20:00:36 omacam-merge-3 0-6
+20:00:36 omacam-merge-4 0-6
+20:00:36 omacam-merge-5 0-6
+20:00:36 omacam-merge-6 0-6
+20:00:37 omacam-merge-0 0-6
+20:00:37 omacam-merge-1 0-6
+20:00:37 omacam-merge-2 0-6
+20:00:56 omacam-merge-0 0-6
+20:00:56 omacam-merge-1 0-6
+20:00:56 omacam-merge-2 0-6
+20:00:56 omacam-merge-3 0-6
+20:00:56 omacam-merge-4 0-6
+20:00:56 omacam-merge-5 0-6
+20:00:56 omacam-merge-6 0-6
+20:00:57 omacam-merge-0 0-6
+20:00:57 omacam-merge-1 0-6
+20:00:57 omacam-merge-2 0-6
+20:00:57 omacam-merge-3 0-6
+20:00:57 omacam-merge-4 0-6
+20:00:57 omacam-merge-5 0-6
+20:00:57 omacam-merge-6 0-6
+20:00:58 omacam-merge-0 0-6
+20:00:58 omacam-merge-1 0-6
+20:00:58 omacam-merge-2 0-6
+20:00:58 omacam-merge-3 0-6
+20:00:58 omacam-merge-4 0-6
+20:00:58 omacam-merge-5 0-6
+20:00:58 omacam-merge-6 0-6
