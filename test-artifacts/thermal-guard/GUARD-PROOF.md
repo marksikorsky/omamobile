@@ -27,3 +27,10 @@ No cooling-device statistics in this kernel (CONFIG_THERMAL_STATISTICS off) and 
 ## Kernel source and DT (thermal-sysfs.txt, thermal-zones-live.dts)
 - Kernel source: marksikorsky/linux-omamobile branch claude/project-thread-m7ssim, commit 51e36fe00 = komodo-f2 75ccbd795 plus the working-tree changes, with the phone's /proc/config.gz as komodo-tfp2.config.
 - The thermal-zones node of the running DTB matches the one compiled from that tree's zumapro-komodo.dts. The running DTB as a whole is not from that tree: it also has fingerprint, battery and NFC nodes from the board PR branches.
+
+## SoC hold rule (`--soc-hold N`, added 2026-12-23 21:48Z)
+Short single-reading spikes on big (71 °C in R3 (b), 86 °C in R2) stopped every 2× camera step at a 70 °C limit. With `--soc-hold 2` the SoC limit needs two readings in a row at or above it (readings every 2 s); without the flag nothing changes (hold 1). The 75 °C cap always acts on one reading; the battery limit acts on one reading as before. Proof with emul_temp on big-thermal and empty sleep tests, no load (hold-proof.sh, hold-proof-output.txt):
+- (e) limit 70, hold 2, one reading at 71 then back: guard logged over=1, then over=0; the test stayed active.
+- (f) the same, two readings at 71: over=1, over=2, `KILL: SoC 71000 >= 70000, 2 reading(s) in a row`; test gone at once.
+- (g) limit 70, hold 2, one reading at 75: `KILL: SoC 75000 >= cap 75000 (one reading)` on that reading; test gone.
+- Afterwards big back at 44 °C, every cooling device at 0.
