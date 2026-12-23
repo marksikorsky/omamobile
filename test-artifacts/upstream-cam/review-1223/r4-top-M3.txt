@@ -1,0 +1,86 @@
+top - 18:54:24 up 8 min,  1 user,  load average: 0.88, 0.53, 0.28
+Threads: 19 total, 1 running, 18 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s): 10.0 us,  9.4 sy,  0.0 ni, 78.8 id,  0.0 wa,  1.2 hi,  0.6 si,  0.0 st 
+MiB Mem :  15462.0 total,   5195.1 used,  10266.9 avail,   3636.5 buff/cache    
+MiB Swap:   7730.5 total,      0.0 used,   7730.5 free.    9064.6 free Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  13728 marcus    20   0 2249676 306108  87520 R  44.6   1.9   0:03.29 omacam-+
+  13753 marcus    20   0 2249676 258996  87520 S  29.8   1.6   0:01.30 omacam-+
+  13919 marcus    20   0 2249676 258996  87520 S  24.8   1.6   0:01.51 SWIspWo+
+  13918 marcus    20   0 2249676 258996  87520 S   5.0   1.6   0:00.08 IPAProx+
+  13743 marcus    20   0 2249676 306108  87520 S   0.0   1.9   0:00.00 pool-sp+
+  13744 marcus    20   0 2249676 306108  87520 S   0.0   1.9   0:00.00 gmain
+  13745 marcus    20   0 2249676 306108  87520 S   0.0   1.9   0:00.00 gdbus
+  13746 marcus    20   0 2249676 306108  87520 S   0.0   1.9   0:00.05 [pango]+
+  13748 marcus    20   0 2249676 306108  87520 S   0.0   1.9   0:00.03 pool-0
+  13749 marcus    20   0 2249676 293812  87520 S   0.0   1.9   0:00.00 dconf w+
+  13752 marcus    20   0 2249676 275380  87520 S   0.0   1.7   0:00.00 omacam-+
+  13754 marcus    20   0 2249676 258996  87520 S   0.0   1.6   0:00.67 CameraM+
+  13755 marcus    20   0 2249676 258996  87520 S   0.0   1.6   0:00.00 pool-1
+  13756 marcus    20   0 2249676 258996  87520 S   0.0   1.6   0:00.00 pool-2
+  13758 marcus    39  19 2249676 258996  87520 S   0.0   1.6   0:00.00 omacam-+
+  13760 marcus    39  19 2249676 258996  87520 S   0.0   1.6   0:00.00 omacam:+
+  13763 marcus    39  19 2249676 258996  87520 S   0.0   1.6   0:00.00 omacam:+
+  13766 marcus    39  19 2249676 258996  87520 S   0.0   1.6   0:00.00 omacam-+
+  13920 marcus    39  19 2249676 256952  87520 S   0.0   1.6   0:00.00 omacam:+
+
+top - 18:54:29 up 8 min,  1 user,  load average: 0.97, 0.56, 0.29
+Threads: 19 total, 0 running, 19 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s): 12.2 us,  7.9 sy,  0.0 ni, 78.4 id,  0.0 wa,  1.3 hi,  0.2 si,  0.0 st 
+MiB Mem :  15462.0 total,   5076.7 used,  10385.3 avail,   3642.9 buff/cache    
+MiB Swap:   7730.5 total,      0.0 used,   7730.5 free.    9177.6 free Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  13728 marcus    20   0 2249672 306108  87520 S  44.2   1.9   0:05.50 omacam-+
+  13919 marcus    20   0 2249672 306108  87520 S  35.2   1.9   0:03.27 SWIspWo+
+  13753 marcus    20   0 2249672 306108  87520 S  27.6   1.9   0:02.68 omacam-+
+  13754 marcus    20   0 2249672 306108  87520 S   4.2   1.9   0:00.88 CameraM+
+  13918 marcus    20   0 2249672 306108  87520 S   1.6   1.9   0:00.16 IPAProx+
+  13763 marcus    39  19 2249672 306108  87520 S   0.2   1.9   0:00.01 omacam:+
+  13743 marcus    20   0 2249672 306108  87520 S   0.0   1.9   0:00.00 pool-sp+
+  13744 marcus    20   0 2249672 306108  87520 S   0.0   1.9   0:00.00 gmain
+  13745 marcus    20   0 2249672 306108  87520 S   0.0   1.9   0:00.00 gdbus
+  13746 marcus    20   0 2249672 306108  87520 S   0.0   1.9   0:00.05 [pango]+
+  13748 marcus    20   0 2249672 306108  87520 S   0.0   1.9   0:00.03 pool-0
+  13749 marcus    20   0 2249672 306108  87520 S   0.0   1.9   0:00.00 dconf w+
+  13752 marcus    20   0 2249672 306108  87520 S   0.0   1.9   0:00.00 omacam-+
+  13755 marcus    20   0 2249672 306108  87520 S   0.0   1.9   0:00.00 pool-1
+  13756 marcus    20   0 2249672 306108  87520 S   0.0   1.9   0:00.00 pool-2
+  13758 marcus    39  19 2249672 306108  87520 S   0.0   1.9   0:00.00 omacam-+
+  13760 marcus    39  19 2249672 306108  87520 S   0.0   1.9   0:00.00 omacam:+
+  13766 marcus    39  19 2249672 306108  87520 S   0.0   1.9   0:00.00 omacam-+
+  13920 marcus    39  19 2249672 306108  87520 S   0.0   1.9   0:00.00 omacam:+
+
+top - 18:54:34 up 8 min,  1 user,  load average: 1.13, 0.60, 0.30
+Threads: 16 total, 1 running, 15 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s): 11.4 us,  7.9 sy,  0.0 ni, 79.2 id,  0.0 wa,  1.3 hi,  0.2 si,  0.0 st 
+MiB Mem :  15462.0 total,   5157.5 used,  10304.5 avail,   3640.6 buff/cache    
+MiB Swap:   7730.5 total,      0.0 used,   7730.5 free.    9096.7 free Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  13728 marcus    20   0 2348864 328352  87520 R  44.0   2.1   0:07.70 omacam-+
+  13919 marcus    20   0 2348864 330400  87520 S  29.4   2.1   0:04.74 SWIspWo+
+  13753 marcus    20   0 2348864 330400  87520 S  26.0   2.1   0:03.98 omacam-+
+  13754 marcus    20   0 2348864 330400  87520 S   4.6   2.1   0:01.11 CameraM+
+  13918 marcus    20   0 2348864 330400  87520 S   1.8   2.1   0:00.25 IPAProx+
+  13743 marcus    20   0 2348864 328352  87520 S   0.0   2.1   0:00.00 pool-sp+
+  13744 marcus    20   0 2348864 328352  87520 S   0.0   2.1   0:00.00 gmain
+  13745 marcus    20   0 2348864 328352  87520 S   0.0   2.1   0:00.00 gdbus
+  13746 marcus    20   0 2348864 328352  87520 S   0.0   2.1   0:00.05 [pango]+
+  13749 marcus    20   0 2348864 330400  87520 S   0.0   2.1   0:00.00 dconf w+
+  13752 marcus    20   0 2348864 330400  87520 S   0.0   2.1   0:00.00 omacam-+
+  13758 marcus    39  19 2348864 330400  87520 S   0.0   2.1   0:00.00 omacam-+
+  13760 marcus    39  19 2348864 330400  87520 S   0.0   2.1   0:00.00 omacam:+
+  13763 marcus    39  19 2348864 330400  87520 S   0.0   2.1   0:00.01 omacam:+
+  13766 marcus    39  19 2348864 330400  87520 S   0.0   2.1   0:00.00 omacam-+
+  13920 marcus    39  19 2348864 330400  87520 S   0.0   2.1   0:00.00 omacam:+
+
+top - 18:54:39 up 8 min,  1 user,  load average: 1.04, 0.59, 0.30
+Threads: 0 total, 0 running, 0 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s): 11.1 us,  8.0 sy,  0.0 ni, 79.4 id,  0.0 wa,  1.2 hi,  0.2 si,  0.0 st 
+MiB Mem :  15462.0 total,   4510.1 used,  10951.9 avail,   3321.4 buff/cache    
+MiB Swap:   7730.5 total,      0.0 used,   7730.5 free.    9737.9 free Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+

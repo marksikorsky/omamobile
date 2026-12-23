@@ -1,0 +1,6 @@
+cam-M1.txt:[0:06:37.601282664] [11261]  INFO Camera camera.cpp:1216 configuring streams: (0) 2036x1536-ABGR8888/sRGB (1) 4080x3072-SGRBG10_CSI2P/RAW
+cam-M1.txt:[0:06:37.601518423] [11263]  INFO SoftwareIsp software_isp.cpp:339 Input 4080x3072-GRBG-10-CSI2P stride 5120
+cam-M1.txt:[0:06:37.652873077] [11279]  INFO eGL egl.cpp:456 EGL: GL_RENDERER: Mali-G715 MC7 (Panfrost)
+cam-M2.txt:[0:07:25.458735690] [12636]  INFO Camera camera.cpp:1216 configuring streams: (0) 4072x3072-ABGR8888/sRGB (1) 4080x3072-SGRBG10_CSI2P/RAW
+cam-M2.txt:[0:07:25.458891004] [12637]  INFO SoftwareIsp software_isp.cpp:339 Input 4080x3072-GRBG-10-CSI2P stride 5120
+cam-M2.txt:[0:07:25.566677788] [12643]  INFO eGL egl.cpp:456 EGL: GL_RENDERER: Mali-G715 MC7 (Panfrost)
