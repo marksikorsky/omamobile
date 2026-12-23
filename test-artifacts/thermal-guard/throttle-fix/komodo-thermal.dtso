@@ -1,0 +1,265 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * TEST ONLY: the thermal zones of zumapro-komodo.dts (linux-omamobile branch
+ * claude/project-thread-g45bef) as an overlay for the running komodo DTB,
+ * whose exact source is not in any branch. Needs a base DTB with __symbols__.
+ */
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/thermal/thermal.h>
+
+&hsi2c6 {
+	fuel_gauge: fuel-gauge@36 {
+		#thermal-sensor-cells = <0>;
+	};
+};
+
+&{/} {
+	thermal-zones {
+		big-thermal {
+			trips {
+				big_warm: big-warm {
+					temperature = <75000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				big_hotter: big-hotter {
+					temperature = <85000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				big_severe: big-severe {
+					temperature = <90000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+			};
+
+			cooling-maps {
+				map0 {
+					cooling-device = <&cpu7 5 8>;
+				};
+
+				map2 {
+					trip = <&big_warm>;
+					cooling-device = <&cpu7 3 5>;
+				};
+
+				map3 {
+					trip = <&big_hotter>;
+					cooling-device = <&cpu7 8 10>;
+				};
+
+				map4 {
+					trip = <&big_severe>;
+					cooling-device = <&cpu7 10 11>;
+				};
+			};
+		};
+
+		mid-thermal {
+			trips {
+				mid_warm: mid-warm {
+					temperature = <75000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				mid_hotter: mid-hotter {
+					temperature = <85000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				mid_severe: mid-severe {
+					temperature = <90000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+			};
+
+			cooling-maps {
+				map0 {
+					cooling-device = <&cpu4 4 7>;
+				};
+
+				map2 {
+					trip = <&mid_warm>;
+					cooling-device = <&cpu4 2 4>;
+				};
+
+				map3 {
+					trip = <&mid_hotter>;
+					cooling-device = <&cpu4 7 11>;
+				};
+
+				map4 {
+					trip = <&mid_severe>;
+					cooling-device = <&cpu4 11 14>;
+				};
+			};
+		};
+
+		little-thermal {
+			trips {
+				little_warm: little-warm {
+					temperature = <75000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				little_hotter: little-hotter {
+					temperature = <85000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				little_severe: little-severe {
+					temperature = <90000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+			};
+
+			cooling-maps {
+				map0 {
+					cooling-device = <&cpu0 2 5>;
+				};
+
+				map2 {
+					trip = <&little_warm>;
+					cooling-device = <&cpu0 1 2>;
+				};
+
+				map3 {
+					trip = <&little_hotter>;
+					cooling-device = <&cpu0 5 8>;
+				};
+
+				map4 {
+					trip = <&little_severe>;
+					cooling-device = <&cpu0 8 11>;
+				};
+			};
+		};
+
+		gpu-thermal {
+			polling-delay-passive = <250>;
+			polling-delay = <1000>;
+
+			trips {
+				gpu_warm: gpu-warm {
+					temperature = <75000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				gpu-alert {
+					temperature = <80000>;
+				};
+
+				gpu_hotter: gpu-hotter {
+					temperature = <85000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				gpu_severe: gpu-severe {
+					temperature = <90000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+
+				gpu_hot: gpu-hot {
+					temperature = <95000>;
+					hysteresis = <5000>;
+					type = "passive";
+				};
+			};
+
+			cooling-maps {
+				map0 {
+					cooling-device = <&gpu 3 5>;
+				};
+
+				map2 {
+					trip = <&gpu_warm>;
+					cooling-device = <&gpu 2 3>;
+				};
+
+				map3 {
+					trip = <&gpu_hotter>;
+					cooling-device = <&gpu 5 8>;
+				};
+
+				map4 {
+					trip = <&gpu_severe>;
+					cooling-device = <&gpu 8 9>;
+				};
+
+				map5 {
+					trip = <&gpu_hot>;
+					cooling-device = <&gpu 9 THERMAL_NO_LIMIT>;
+				};
+			};
+		};
+
+		/*
+		 * The battery's thermistor, the only sensor read here that
+		 * follows the case instead of the die: a long load can heat the
+		 * whole phone with the SoC zones still under 60 C. Each trip
+		 * sets one fixed level (the SoC zones' 80, 85 and 90 C rows), as
+		 * the reading moves in tenths of a degree and step_wise would
+		 * follow its noise. No critical trip: a bad reading must not
+		 * power the phone off.
+		 */
+		battery-thermal {
+			polling-delay-passive = <2000>;
+			polling-delay = <10000>;
+			thermal-sensors = <&fuel_gauge>;
+
+			trips {
+				battery_warm: battery-warm {
+					temperature = <40000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				battery_hot: battery-hot {
+					temperature = <43000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				battery_severe: battery-severe {
+					temperature = <46000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+			};
+
+			cooling-maps {
+				map0 {
+					trip = <&battery_warm>;
+					cooling-device = <&cpu7 5 5>, <&cpu4 4 4>,
+							 <&cpu0 2 2>, <&gpu 3 3>;
+				};
+
+				map1 {
+					trip = <&battery_hot>;
+					cooling-device = <&cpu7 8 8>, <&cpu4 7 7>,
+							 <&cpu0 5 5>, <&gpu 5 5>;
+				};
+
+				map2 {
+					trip = <&battery_severe>;
+					cooling-device = <&cpu7 10 10>, <&cpu4 11 11>,
+							 <&cpu0 8 8>, <&gpu 8 8>;
+				};
+			};
+		};
+	};
+};
