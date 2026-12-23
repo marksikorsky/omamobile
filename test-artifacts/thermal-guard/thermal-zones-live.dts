@@ -1,0 +1,167 @@
+/dts-v1/;
+
+/ {
+
+	thermal-zones {
+
+		little-thermal {
+			thermal-sensors = <0x11 0x02>;
+			polling-delay-passive = <0xfa>;
+			polling-delay = <0x3e8>;
+
+			cooling-maps {
+
+				map1 {
+					cooling-device = <0x02 0x0b 0xffffffff>;
+					trip = <0x17>;
+				};
+
+				map0 {
+					cooling-device = <0x02 0xffffffff 0xffffffff>;
+					trip = <0x16>;
+				};
+			};
+
+			trips {
+
+				little-crit {
+					phandle = <0xa5>;
+					hysteresis = <0x7d0>;
+					type = "critical";
+					temperature = <0x19a28>;
+				};
+
+				little-hot {
+					phandle = <0x17>;
+					hysteresis = <0x2710>;
+					type = "passive";
+					temperature = <0x17318>;
+				};
+
+				little-alert {
+					phandle = <0x16>;
+					hysteresis = <0x1388>;
+					type = "passive";
+					temperature = <0x13880>;
+				};
+			};
+		};
+
+		mid-thermal {
+			thermal-sensors = <0x11 0x01>;
+			polling-delay-passive = <0xfa>;
+			polling-delay = <0x3e8>;
+
+			cooling-maps {
+
+				map1 {
+					cooling-device = <0x06 0x0e 0xffffffff>;
+					trip = <0x15>;
+				};
+
+				map0 {
+					cooling-device = <0x06 0xffffffff 0xffffffff>;
+					trip = <0x14>;
+				};
+			};
+
+			trips {
+
+				mid-alert {
+					phandle = <0x14>;
+					hysteresis = <0x1388>;
+					type = "passive";
+					temperature = <0x13880>;
+				};
+
+				mid-crit {
+					phandle = <0xa4>;
+					hysteresis = <0x7d0>;
+					type = "critical";
+					temperature = <0x19a28>;
+				};
+
+				mid-hot {
+					phandle = <0x15>;
+					hysteresis = <0x2710>;
+					type = "passive";
+					temperature = <0x17318>;
+				};
+			};
+		};
+
+		gpu-thermal {
+			thermal-sensors = <0x11 0x03>;
+			polling-delay-passive = <0x3e8>;
+			polling-delay = <0x7d0>;
+
+			cooling-maps {
+
+				map0 {
+					cooling-device = <0x19 0xffffffff 0xffffffff>;
+					trip = <0x18>;
+				};
+			};
+
+			trips {
+
+				gpu-alert {
+					phandle = <0x18>;
+					hysteresis = <0x1388>;
+					type = "passive";
+					temperature = <0x14c08>;
+				};
+
+				gpu-crit {
+					phandle = <0xa6>;
+					hysteresis = <0x7d0>;
+					type = "critical";
+					temperature = <0x19a28>;
+				};
+			};
+		};
+
+		big-thermal {
+			thermal-sensors = <0x11 0x00>;
+			polling-delay-passive = <0xfa>;
+			polling-delay = <0x3e8>;
+
+			cooling-maps {
+
+				map1 {
+					cooling-device = <0x09 0x0b 0xffffffff>;
+					trip = <0x13>;
+				};
+
+				map0 {
+					cooling-device = <0x09 0xffffffff 0xffffffff>;
+					trip = <0x12>;
+				};
+			};
+
+			trips {
+
+				big-hot {
+					phandle = <0x13>;
+					hysteresis = <0x2710>;
+					type = "passive";
+					temperature = <0x17318>;
+				};
+
+				big-crit {
+					phandle = <0xa3>;
+					hysteresis = <0x7d0>;
+					type = "critical";
+					temperature = <0x19a28>;
+				};
+
+				big-alert {
+					phandle = <0x12>;
+					hysteresis = <0x1388>;
+					type = "passive";
+					temperature = <0x13880>;
+				};
+			};
+		};
+	};
+};

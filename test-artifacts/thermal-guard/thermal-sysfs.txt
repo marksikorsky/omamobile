@@ -1,0 +1,32 @@
+== thermal_zone0 type=big-thermal temp=44000 policy=step_wise mode=enabled
+  trip_point_0 temp=80000 type=passive hyst=5000
+  trip_point_1 temp=95000 type=passive hyst=10000
+  trip_point_2 temp=105000 type=critical hyst=2000
+  cdev0 -> cpufreq-cpu7 trip=0 weight=0
+  cdev1 -> cpufreq-cpu7 trip=1 weight=0
+== thermal_zone1 type=mid-thermal temp=43000 policy=step_wise mode=enabled
+  trip_point_0 temp=80000 type=passive hyst=5000
+  trip_point_1 temp=95000 type=passive hyst=10000
+  trip_point_2 temp=105000 type=critical hyst=2000
+  cdev0 -> cpufreq-cpu4 trip=0 weight=0
+  cdev1 -> cpufreq-cpu4 trip=1 weight=0
+== thermal_zone2 type=little-thermal temp=43000 policy=step_wise mode=enabled
+  trip_point_0 temp=80000 type=passive hyst=5000
+  trip_point_1 temp=95000 type=passive hyst=10000
+  trip_point_2 temp=105000 type=critical hyst=2000
+  cdev0 -> cpufreq-cpu0 trip=0 weight=0
+  cdev1 -> cpufreq-cpu0 trip=1 weight=0
+== thermal_zone3 type=gpu-thermal temp=43000 policy=step_wise mode=enabled
+  trip_point_0 temp=85000 type=passive hyst=5000
+  trip_point_1 temp=105000 type=critical hyst=2000
+  cdev0 -> devfreq-1f000000.gpu trip=0 weight=0
+== thermal_zone4 type=max77779-battery temp=35300 policy=step_wise mode=enabled
+  trip_point_* temp= type= hyst=
+== cooling_device0 type=cpufreq-cpu0 max=11 cur=0
+== cooling_device1 type=cpufreq-cpu4 max=14 cur=0
+== cooling_device2 type=cpufreq-cpu7 max=11 cur=0
+== cooling_device3 type=devfreq-1f000000.gpu max=9 cur=0
+== policy0 cpus=0 1 2 3 avail=324000 610000 820000 955000 1098000 1197000 1328000 1425000 1548000 1696000 1849000 1950000 
+== policy4 cpus=4 5 6 avail=357000 578000 648000 787000 910000 1065000 1221000 1328000 1418000 1549000 1795000 1945000 2130000 2245000 2367000 
+== policy7 cpus=7 avail=700000 1164000 1396000 1557000 1745000 1885000 1999000 2147000 2294000 2363000 2499000 2687000 
+== gpu devfreq avail=150000000 302000000 337000000 376000000 419000000 467000000 521000000 580000000 649000000 723000000

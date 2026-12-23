@@ -22,4 +22,8 @@
 - Also seen: a one-sample big spike of 57 °C at idle killed a sleep test under the default 55 °C limit; the guard acts on a single reading, by design.
 
 ## Kernel throttling (throttle.txt)
-No cooling-device statistics in this kernel (CONFIG_THERMAL_STATISTICS off) and the reboot cleared R2's state. With emul_temp: big at 82 °C → cooling_device2 state 1, policy7 max 2687 → 2499 MHz; GPU at 86 °C → state 1, max 723 → 649 MHz; both back at once at 0. The zones have no polling/passive delay, so step_wise never goes past state 1 while the temperature stays above the trip: one 7-10 % step is all the throttling there is. Trip points: CPU passive 80/95 °C, GPU passive 85 °C, critical 105 °C.
+No cooling-device statistics in this kernel (CONFIG_THERMAL_STATISTICS off) and the reboot cleared R2's state. With emul_temp: big at 82 °C → cooling_device2 state 1, policy7 max 2687 → 2499 MHz; GPU at 86 °C → state 1, max 723 → 649 MHz; both back at once at 0. The DT gives every zone polling-delay 1000 ms and polling-delay-passive 250 ms (thermal-zones-live.dts; this kernel has no polling_delay files in sysfs). With an emulated temperature that does not change, step_wise sees a stable trend and stays at state 1, so this test shows the first step (7-10 %) only, not how far it goes when the real temperature keeps rising. Trip points: CPU passive 80/95 °C, GPU passive 85 °C, critical 105 °C.
+
+## Kernel source and DT (thermal-sysfs.txt, thermal-zones-live.dts)
+- Kernel source: marksikorsky/linux-omamobile branch claude/project-thread-m7ssim, commit 51e36fe00 = komodo-f2 75ccbd795 plus the working-tree changes, with the phone's /proc/config.gz as komodo-tfp2.config.
+- The thermal-zones node of the running DTB matches the one compiled from that tree's zumapro-komodo.dts. The running DTB as a whole is not from that tree: it also has fingerprint, battery and NFC nodes from the board PR branches.
