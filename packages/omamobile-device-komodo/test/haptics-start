@@ -5,9 +5,11 @@ set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 fail() { echo "not ok - $*"; exit 1; }
-mkdir -p "$tmp/bin" "$tmp/dt/soc/i2c@0/haptic-driver@43" "$tmp/state"
-printf 'cirrus,cs40l26a\0' > "$tmp/dt/soc/i2c@0/haptic-driver@43/compatible"
-printf 'okay\0' > "$tmp/dt/soc/i2c@0/haptic-driver@43/status"
+mkdir -p "$tmp/bin" "$tmp/fdt/soc/i2c@0/haptic-driver@43" "$tmp/state"
+# A symlink, as /proc/device-tree is.
+ln -s fdt "$tmp/dt"
+printf 'cirrus,cs40l26a\0' > "$tmp/fdt/soc/i2c@0/haptic-driver@43/compatible"
+printf 'okay\0' > "$tmp/fdt/soc/i2c@0/haptic-driver@43/status"
 cat > "$tmp/bin/modprobe" <<'STUB'
 #!/bin/bash
 echo "$*" >> "$MODPROBE_LOG"
@@ -29,6 +31,6 @@ grep -qx cs40l26_vibra "$tmp/log" || fail "the driver loads"
 [[ ! -s $tmp/log && $out == *"haptics stay off"* ]] || fail "the next boot keeps haptics off: $out"
 run --retry >/dev/null
 grep -qx cs40l26_vibra "$tmp/log" && [[ ! -e $tmp/state/komodo-haptics-started ]] || fail "--retry loads again"
-printf 'disabled\0' > "$tmp/dt/soc/i2c@0/haptic-driver@43/status"; : > "$tmp/log"; run >/dev/null
+printf 'disabled\0' > "$tmp/fdt/soc/i2c@0/haptic-driver@43/status"; : > "$tmp/log"; run >/dev/null
 [[ ! -s $tmp/log ]] || fail "a disabled node is skipped"
 echo "ok - haptics load behind a hang marker; a hung load keeps them off until --retry"

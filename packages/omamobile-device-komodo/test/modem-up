@@ -24,7 +24,7 @@ run() {
     OMAMOBILE_MODEM_RUN="$tmp/run" OMAMOBILE_MODEM_STOP_WITNESS_VERSION="$tmp/lib/stop-witness-version" \
     OMAMOBILE_DT="$tmp/dt" OMAMOBILE_SYS="$tmp/sys" OMAMOBILE_MODEM_LOG="$tmp/log" \
     OMAMOBILE_KOMODO_KERNEL_425="$tmp/etc/has-425" MODINFO_PARM="$tmp/parm" \
-    OMAMOBILE_BOOT_ID="$tmp/boot_id" \
+    OMAMOBILE_BOOT_ID="$tmp/boot_id" OMAMOBILE_UNAME_R=7.3.0-omamobile-gabc \
     "$here/bin/omamobile-komodo-modem-up" 2>&1 || true
 }
 echo 0123 > "$tmp/boot_id"
@@ -42,7 +42,10 @@ echo 'elbi_order:zumapro ELBI writes (int)' > "$tmp/parm"
 out=$(run)
 [[ $out != *"isn't known to carry"* && -e $tmp/latch ]] || fail "a development kernel with elbi_order goes on: $out"
 rm -f "$tmp/parm"
-touch "$tmp/etc/has-425"
+printf '7.3.0-omamobile-gother\n' > "$tmp/etc/has-425"
+out=$(run)
+[[ $out == *"isn't known to carry"* && ! -e $tmp/latch ]] || fail "another release in the list doesn't count: $out"
+printf '7.3.0-omamobile-gother\n7.3.0-omamobile-gabc\n' > "$tmp/etc/has-425"
 out=$(run)
 [[ $out != *"isn't known to carry"* && -e $tmp/latch ]] || fail "the owner's statement lets it go on: $out"
-echo "ok - the owner's statement or a development kernel's elbi_order lets the start go on"
+echo "ok - only the running release listed by the owner, or a development kernel's elbi_order lets the start go on"

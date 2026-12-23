@@ -6,7 +6,7 @@
 # CP alone (stock restarts it after a modem crash); it never powers the modem
 # or writes an NV partition. As the Pixel 10a's (#1184).
 # Opt-in, off by default (a closed daemon run as root, as on the 7 Pro,
-# derekross/omamobile#1189): it runs only once the owner has created
+# omamobile/omamobile#1189): it runs only once the owner has created
 # /etc/omamobile/modem-svc-enable.
 [Unit]
 Description=Google's modem service platform (Pixel 9 Pro XL modem)

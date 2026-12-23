@@ -21,12 +21,13 @@ case ${1:-} in
   *) log 'usage: omamobile-komodo-haptics-start [--retry]'; exit 2 ;;
 esac
 
-# The node, wherever the board file puts its bus.
+# The node, wherever the board file puts its bus. /proc/device-tree is a
+# symlink: the trailing slash makes find follow it.
 node=
 while IFS= read -r -d '' c; do
   compat=$(tr '\0' '\n' < "$c")
   if grep -qx 'cirrus,cs40l26a' <<< "$compat"; then node=${c%/compatible}; break; fi
-done < <(find "$dt" -name compatible -path '*haptic*' -print0 2>/dev/null)
+done < <(find "$dt/" -name compatible -path '*haptic*' -print0 2>/dev/null)
 [[ -n $node ]] || { log 'no CS40L26 in this device tree; skipped'; exit 0; }
 status=okay
 [[ -e $node/status ]] && status=$(tr -d '\0' < "$node/status")

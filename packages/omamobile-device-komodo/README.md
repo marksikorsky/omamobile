@@ -94,7 +94,10 @@ It is opt-in: enable `omamobile-komodo-modem-boot.service`. It needs a
 kernel with the gs201-cp Zumapro reset after PHY power-on
 (omamobile/linux-omamobile#425): without it the link's power reset hung
 this phone. The kernel exposes nothing the script can check, so the
-service is left to the person who built that kernel. The generic
+person who built a kernel with #425 adds its release, as `uname -r`
+prints it, to `/etc/omamobile/komodo-kernel-has-425` (one per line). The
+script refuses, before anything loads, when the running release is not
+listed; a new kernel needs its own line. The generic
 `omamobile-modem.service` stays off on komodo while this script is
 installed.
 

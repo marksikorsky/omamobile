@@ -3,7 +3,7 @@
 # Start the Pixel 9 Pro XL's AoC (audio and sensor DSP), hang-safe, in stages.
 # Adapted from Omamobile's omamobile-tegu-aoc-start and
 # omamobile-husky-aoc-start (MIT License, Copyright (c) 2026 Derek Ross and
-# Omamobile contributors), https://github.com/derekross/omamobile
+# Omamobile contributors), https://github.com/omamobile/omamobile
 # The MIT permission notice is the one in this repository's LICENSE.
 #
 # Runs ON THE PHONE, as root. NO WARRANTY. An earlier draft of this script (same logic) ran on our
