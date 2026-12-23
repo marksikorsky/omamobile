@@ -1,0 +1,460 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: marksikorsky <75419115+marksikorsky@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 21:52:49 +0000
+Subject: [PATCH] software_isp: debayer_egl: Take ScalerCrop
+
+An application showing a zoomed view of a large sensor mode had to take
+the whole frame and cut the middle out itself. On the Pixel 9 Pro XL's
+12 MP mode that is 50 MB of XRGB a frame, debayered, filtered and copied
+at 19 frames a second to show a quarter of it, and the phone heats
+quickly.
+
+Let the GPU debayer show a part of its input: the fragment shader runs
+once per output pixel, so a crop of the output's size comes out pixel
+for pixel and costs what an input of that size would. The defective
+pixel pass is limited to the crop too, and the statistics follow it, so
+exposure, white balance and focus go by what the output shows.
+
+The soft ISP offers the standard ScalerCrop control when the debayer in
+use can crop (the CPU debayer can't). Its largest value, and its
+default, is the sensor's analogue crop: all of the input, drawn as
+before. Its smallest has one input pixel per output pixel, since the
+shader takes the nearest pixel and an enlargement would show as
+blocks. A requested crop is cut to the output's shape around its own
+centre. The crop a frame was made with is in its request's metadata.
+
+The sensor mode still follows the largest stream, so an application
+that wants a small output from a large mode asks for a raw stream of
+the mode's size beside it; the raw stream is the capture buffer
+itself, not a copy.
+---
+ .../internal/software_isp/software_isp.h      |  12 ++
+ src/ipa/simple/soft_simple.cpp                |   5 +-
+ src/libcamera/pipeline/simple/simple.cpp      |  10 +-
+ src/libcamera/software_isp/debayer.h          |   3 +
+ src/libcamera/software_isp/debayer_egl.cpp    |  86 ++++++++++++--
+ src/libcamera/software_isp/debayer_egl.h      |   9 ++
+ src/libcamera/software_isp/software_isp.cpp   | 111 ++++++++++++++++++
+ 7 files changed, 220 insertions(+), 16 deletions(-)
+
+diff --git a/include/libcamera/internal/software_isp/software_isp.h b/include/libcamera/internal/software_isp/software_isp.h
+index a92dff8..cb3ab8d 100644
+--- a/include/libcamera/internal/software_isp/software_isp.h
++++ b/include/libcamera/internal/software_isp/software_isp.h
+@@ -11,6 +11,7 @@
+ #include <functional>
+ #include <map>
+ #include <memory>
++#include <optional>
+ #include <stdint.h>
+ #include <string>
+ #include <tuple>
+@@ -84,6 +85,8 @@ public:
+ 
+ 	void process(uint32_t frame, FrameBuffer *input, FrameBuffer *output);
+ 
++	std::optional<Rectangle> scalerCrop() const;
++
+ 	Signal<FrameBuffer *> inputBufferReady;
+ 	Signal<FrameBuffer *> outputBufferReady;
+ 	Signal<uint32_t, uint32_t> ispStatsReady;
+@@ -97,6 +100,7 @@ private:
+ 	void statsReady(uint32_t frame, uint32_t bufferId);
+ 	void inputReady(FrameBuffer *input);
+ 	void outputReady(FrameBuffer *output);
++	void setScalerCrop(const Rectangle &crop);
+ 	std::unique_ptr<Debayer> debayer_;
+ 	/* Owned by debayer_. */
+ 	SwStatsCpu *stats_ = nullptr;
+@@ -108,6 +112,14 @@ private:
+ 	/* The camera's controls, which depend on the configured sensor mode */
+ 	ControlInfoMap *ipaControls_ = nullptr;
+ 
++	/* The input's field of view, in the sensor's native pixels */
++	Rectangle cropMax_;
++	Size cropInputSize_;
++	Size cropOutputSize_;
++	/* The crop in use, in the sensor's native pixels and in input pixels */
++	Rectangle scalerCrop_;
++	Rectangle cropInput_;
++
+ 	std::unique_ptr<ipa::soft::IPAProxySoft> ipa_;
+ 	std::deque<FrameBuffer *> queuedInputBuffers_;
+ 	std::deque<FrameBuffer *> queuedOutputBuffers_;
+diff --git a/src/ipa/simple/soft_simple.cpp b/src/ipa/simple/soft_simple.cpp
+index 0b5376d..70db269 100644
+--- a/src/ipa/simple/soft_simple.cpp
++++ b/src/ipa/simple/soft_simple.cpp
+@@ -258,9 +258,8 @@ int IPASoftSimple::init(const IPASettings &settings,
+ 
+ 	/*
+ 	 * AfWindows are in the coordinates of the sensor's active area, which
+-	 * stand for the whole picture the application gets: the simple
+-	 * pipeline has no ScalerCrop, and the statistics cover what the
+-	 * output shows.
++	 * stand for the whole picture the application gets, under a
++	 * ScalerCrop too: the statistics cover what the output shows.
+ 	 */
+ 	const Size &area = sensorInfo.activeAreaSize;
+ 	if (!area.isNull()) {
+diff --git a/src/libcamera/pipeline/simple/simple.cpp b/src/libcamera/pipeline/simple/simple.cpp
+index bfadaf9..d08ddb0 100644
+--- a/src/libcamera/pipeline/simple/simple.cpp
++++ b/src/libcamera/pipeline/simple/simple.cpp
+@@ -969,9 +969,14 @@ void SimpleCameraData::imageBufferReady(FrameBuffer *buffer)
+ 			return;
+ 		}
+ 
+-		if (converter_)
++		if (converter_) {
+ 			converter_->queueBuffers(buffer, conversionQueue_.front().outputs);
+-		else
++		} else {
++			/* The crop this frame is made with */
++			const std::optional<Rectangle> crop = swIsp_->scalerCrop();
++			if (crop)
++				request->_d()->metadata().set(controls::ScalerCrop, *crop);
++
+ 			/*
+ 			 * request->sequence() cannot be retrieved from `buffer' inside
+ 			 * queueBuffers because unique_ptr's make buffer->request() invalid
+@@ -979,6 +984,7 @@ void SimpleCameraData::imageBufferReady(FrameBuffer *buffer)
+ 			 */
+ 			swIsp_->queueBuffers(request->sequence(), buffer,
+ 					     conversionQueue_.front().outputs);
++		}
+ 
+ 		conversionQueue_.pop();
+ 		return;
+diff --git a/src/libcamera/software_isp/debayer.h b/src/libcamera/software_isp/debayer.h
+index 28f1b85..ffc17ef 100644
+--- a/src/libcamera/software_isp/debayer.h
++++ b/src/libcamera/software_isp/debayer.h
+@@ -54,6 +54,9 @@ public:
+ 
+ 	virtual SizeRange sizes(PixelFormat inputFormat, const Size &inputSize) = 0;
+ 
++	virtual bool cropSupported() const { return false; }
++	virtual void setCrop([[maybe_unused]] const Rectangle &crop) {}
++
+ 	virtual const SharedFD &getStatsFD() = 0;
+ 
+ 	unsigned int frameSize() { return outputConfig_.frameSize; }
+diff --git a/src/libcamera/software_isp/debayer_egl.cpp b/src/libcamera/software_isp/debayer_egl.cpp
+index 4ce7225..9cd250f 100644
+--- a/src/libcamera/software_isp/debayer_egl.cpp
++++ b/src/libcamera/software_isp/debayer_egl.cpp
+@@ -11,6 +11,7 @@
+ 
+ #include <algorithm>
+ #include <assert.h>
++#include <cmath>
+ #include <memory>
+ #include <stdlib.h>
+ #include <string>
+@@ -370,7 +371,9 @@ int DebayerEGL::configure(const StreamConfiguration &inputCfg,
+ 				    static_cast<unsigned int>(outputCfg.size.width / scale)),
+ 			   std::min(inputCfg.size.height,
+ 				    static_cast<unsigned int>(outputCfg.size.height / scale)));
+-	stats_->setWindow(Rectangle(visible));
++	visible_ = Rectangle(visible);
++	crop_ = Rectangle();
++	stats_->setWindow(visible_);
+ 
+ 	inputBufferCount_ = inputCfg.bufferCount;
+ 	outputBufferCount_ = outputCfg.bufferCount;
+@@ -378,6 +381,33 @@ int DebayerEGL::configure(const StreamConfiguration &inputCfg,
+ 	return 0;
+ }
+ 
++/**
++ * \brief Show only a part of the input
++ * \param[in] crop The part to show, in input pixels, or a null rectangle for
++ * the whole input
++ *
++ * The crop fills the output. The shader samples the input once per output
++ * pixel, so a crop of the output's size is shown pixel for pixel and costs
++ * what an input of that size would. The statistics follow the crop: exposure,
++ * white balance and focus then go by what the output shows.
++ *
++ * This runs in the debayer's thread, between two frames.
++ */
++void DebayerEGL::setCrop(const Rectangle &crop)
++{
++	const Rectangle input(0, 0, width_, height_);
++	const Rectangle bounded = crop.boundedTo(input);
++
++	if (crop.isNull() || !bounded.width || !bounded.height || bounded == input) {
++		crop_ = Rectangle();
++		stats_->setWindow(visible_);
++		return;
++	}
++
++	crop_ = bounded;
++	stats_->setWindow(crop_);
++}
++
+ Size DebayerEGL::patternSize(PixelFormat inputFormat)
+ {
+ 	DebayerEGL::DebayerInputConfig config;
+@@ -440,12 +470,27 @@ void DebayerEGL::setShaderVariableValues(eGLImage &eglImageIn, const DebayerPara
+ 	 */
+ 	GLfloat scale = std::max((GLfloat)outputSize_.width / nativeOutputSize_.width,
+ 				 (GLfloat)outputSize_.height / nativeOutputSize_.height);
+-	GLfloat trans = -(1.0f - scale);
++	GLfloat scaleX = scale;
++	GLfloat scaleY = scale;
++	/* The part of the input to draw, in texture coordinates */
++	GLfloat left = 0.0f, top = 0.0f, right = 1.0f, bottom = 1.0f;
++	if (!crop_.isNull()) {
++		/*
++		 * A crop fills the output: draw it over exactly the output's
++		 * part of the viewport, which has the input's size.
++		 */
++		scaleX = (GLfloat)outputSize_.width / width_;
++		scaleY = (GLfloat)outputSize_.height / height_;
++		left = (GLfloat)crop_.x / width_;
++		top = (GLfloat)crop_.y / height_;
++		right = (GLfloat)(crop_.x + crop_.width) / width_;
++		bottom = (GLfloat)(crop_.y + crop_.height) / height_;
++	}
+ 	GLfloat projMatrix[] = {
+-		scale, 0, 0, 0,
+-		0, scale, 0, 0,
++		scaleX, 0, 0, 0,
++		0, scaleY, 0, 0,
+ 		0, 0, 1, 0,
+-		trans, trans, 0, 1
++		-(1.0f - scaleX), -(1.0f - scaleY), 0, 1
+ 	};
+ 	/* Static const coordinates */
+ 	static const GLfloat vcoordinates[4][2] = {
+@@ -454,12 +499,14 @@ void DebayerEGL::setShaderVariableValues(eGLImage &eglImageIn, const DebayerPara
+ 		{ +1.0f, +1.0f },
+ 		{ +1.0f, -1.0f },
+ 	};
+-	static const GLfloat tcoordinates[4][2] = {
+-		{ 0.0f, 0.0f },
+-		{ 0.0f, 1.0f },
+-		{ 1.0f, 1.0f },
+-		{ 1.0f, 0.0f },
+-	};
++	/* Read by glDrawArrays(), so it outlives this function. */
++	tcoordinates_ = { {
++		{ left, top },
++		{ left, bottom },
++		{ right, bottom },
++		{ right, top },
++	} };
++	const GLfloat *tcoordinates = tcoordinates_[0].data();
+ 
+ 	/* vertexIn - bayer_8.vert */
+ 	glEnableVertexAttribArray(attributeVertex_);
+@@ -724,7 +771,24 @@ int DebayerEGL::correctDefects(eGLImage &eglImageIn)
+ 	glUniform1f(dpcUniformStrideFactor_, 1.0f);
+ 
+ 	glViewport(0, 0, dpcImage_->width_, dpcImage_->height_);
++	if (!crop_.isNull()) {
++		/*
++		 * Only the crop is shown: correct it and the few pixels
++		 * around it that the debayer reads.
++		 */
++		constexpr int margin = 8;
++		const float bytes = static_cast<float>(dpcImage_->width_) / width_;
++		const int x0 = std::max(0, static_cast<int>((crop_.x - margin) * bytes));
++		const int x1 = std::min<int>(dpcImage_->width_,
++					    std::ceil((crop_.x + crop_.width + margin) * bytes));
++		const int y0 = std::max(0, crop_.y - margin);
++		const int y1 = std::min<int>(dpcImage_->height_,
++					    crop_.y + crop_.height + margin);
++		glEnable(GL_SCISSOR_TEST);
++		glScissor(x0, y0, x1 - x0, y1 - y0);
++	}
+ 	glDrawArrays(GL_TRIANGLE_FAN, 0, DEBAYER_OPENGL_COORDS);
++	glDisable(GL_SCISSOR_TEST);
+ 
+ 	return 0;
+ }
+diff --git a/src/libcamera/software_isp/debayer_egl.h b/src/libcamera/software_isp/debayer_egl.h
+index 1a6e937..f706974 100644
+--- a/src/libcamera/software_isp/debayer_egl.h
++++ b/src/libcamera/software_isp/debayer_egl.h
+@@ -9,6 +9,7 @@
+ 
+ #pragma once
+ 
++#include <array>
+ #include <deque>
+ #include <memory>
+ #include <stdint.h>
+@@ -61,6 +62,9 @@ public:
+ 
+ 	SizeRange sizes(PixelFormat inputFormat, const Size &inputSize) override;
+ 
++	bool cropSupported() const override { return true; }
++	void setCrop(const Rectangle &crop) override;
++
+ private:
+ 	static int getInputConfig(PixelFormat inputFormat, DebayerInputConfig &config);
+ 	static int getOutputConfig(PixelFormat outputFormat, DebayerOutputConfig &config);
+@@ -162,6 +166,11 @@ private:
+ 
+ 	Size nativeOutputSize_;
+ 	Rectangle window_;
++	/* The part of the input the statistics cover without a crop */
++	Rectangle visible_;
++	/* The part of the input to show, in input pixels; null for all of it */
++	Rectangle crop_;
++	std::array<std::array<GLfloat, 2>, 4> tcoordinates_;
+ 	std::unique_ptr<SwStatsCpu> stats_;
+ 	eGL egl_;
+ 	uint32_t width_;
+diff --git a/src/libcamera/software_isp/software_isp.cpp b/src/libcamera/software_isp/software_isp.cpp
+index 8c1b19f..96452e7 100644
+--- a/src/libcamera/software_isp/software_isp.cpp
++++ b/src/libcamera/software_isp/software_isp.cpp
+@@ -7,6 +7,8 @@
+ 
+ #include "libcamera/internal/software_isp/software_isp.h"
+ 
++#include <algorithm>
++#include <cmath>
+ #include <memory>
+ #include <optional>
+ #include <stdint.h>
+@@ -21,6 +23,7 @@
+ #include <libcamera/base/thread.h>
+ #include <libcamera/base/utils.h>
+ 
++#include <libcamera/control_ids.h>
+ #include <libcamera/controls.h>
+ #include <libcamera/formats.h>
+ #include <libcamera/stream.h>
+@@ -336,6 +339,38 @@ int SoftwareIsp::configure(const StreamConfiguration &inputCfg,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	/*
++	 * A debayer that can show a part of its input takes ScalerCrop. The
++	 * whole input is the sensor's analogue crop, so that is the largest
++	 * crop, and the default. The smallest has one input pixel for each
++	 * output pixel: a digital zoom past that point is the application's.
++	 */
++	const Rectangle &analogCrop = configInfo.sensorInfo.analogCrop;
++	cropMax_ = Rectangle();
++	cropInput_ = Rectangle();
++	if (debayer_->cropSupported() && outputCfgs.size() == 1 &&
++	    analogCrop.width && analogCrop.height) {
++		cropMax_ = analogCrop;
++		cropInputSize_ = inputCfg.size;
++		cropOutputSize_ = outputCfgs[0].get().size.boundedTo(inputCfg.size);
++		scalerCrop_ = cropMax_;
++	}
++	if (ipaControls_) {
++		ControlInfoMap::Map map(ipaControls_->begin(), ipaControls_->end());
++		map.erase(&controls::ScalerCrop);
++		if (!cropMax_.isNull()) {
++			const Size min(
++				static_cast<uint64_t>(cropOutputSize_.width) * cropMax_.width /
++					cropInputSize_.width,
++				static_cast<uint64_t>(cropOutputSize_.height) * cropMax_.height /
++					cropInputSize_.height);
++			map[&controls::ScalerCrop] =
++				ControlInfo(Rectangle(cropMax_.x, cropMax_.y, min.width, min.height),
++					    cropMax_, cropMax_);
++		}
++		*ipaControls_ = ControlInfoMap(std::move(map), controls::controls);
++	}
++
+ 	LOG(SoftwareIsp, Info)
+ 		<< "Input " << inputCfg.size
+ 		<< "-" << BayerFormat::fromPixelFormat(inputCfg.pixelFormat)
+@@ -371,9 +406,85 @@ int SoftwareIsp::exportBuffers(const Stream *stream, unsigned int count,
+  */
+ void SoftwareIsp::queueRequest(const uint32_t frame, const ControlList &controls)
+ {
++	const auto &crop = controls.get(controls::ScalerCrop);
++	if (crop)
++		setScalerCrop(*crop);
++
+ 	ipa_->queueRequest(frame, controls);
+ }
+ 
++/**
++ * \brief Show a part of the sensor's picture
++ * \param[in] crop The part to show, in the sensor's native pixels
++ *
++ * The crop is brought inside the input's field of view, cut to the output's
++ * shape around its own centre, and kept from holding fewer pixels than the
++ * output has. It applies to the frames passed to process() from now on, so
++ * scalerCrop() tells what a frame was made with at the time it is passed.
++ */
++void SoftwareIsp::setScalerCrop(const Rectangle &crop)
++{
++	if (cropMax_.isNull())
++		return;
++
++	Rectangle bounded = crop.boundedTo(cropMax_);
++	if (!bounded.width || !bounded.height)
++		bounded = cropMax_;
++
++	/* In input pixels */
++	const Size &in = cropInputSize_;
++	const Size &out = cropOutputSize_;
++	const double sx = static_cast<double>(in.width) / cropMax_.width;
++	const double sy = static_cast<double>(in.height) / cropMax_.height;
++	double w = bounded.width * sx;
++	double h = bounded.height * sy;
++	const double cx = (bounded.x - cropMax_.x) * sx + w / 2;
++	const double cy = (bounded.y - cropMax_.y) * sy + h / 2;
++
++	const double shape = static_cast<double>(out.width) / out.height;
++	if (w > h * shape)
++		w = h * shape;
++	else
++		h = w / shape;
++	if (w < out.width || h < out.height) {
++		w = out.width;
++		h = out.height;
++	}
++
++	const unsigned int width = std::min<unsigned int>(std::lround(w), in.width) & ~1U;
++	const unsigned int height = std::min<unsigned int>(std::lround(h), in.height) & ~1U;
++	const int x = std::clamp<long>(std::lround(cx - width / 2.0), 0, in.width - width) & ~1;
++	const int y = std::clamp<long>(std::lround(cy - height / 2.0), 0, in.height - height) & ~1;
++	const Rectangle input(x, y, width, height);
++	if (input == cropInput_)
++		return;
++
++	cropInput_ = input;
++	scalerCrop_ = Rectangle(cropMax_.x + std::lround(x / sx),
++				cropMax_.y + std::lround(y / sy),
++				std::lround(width / sx), std::lround(height / sy));
++
++	LOG(SoftwareIsp, Debug) << "ScalerCrop " << scalerCrop_ << ", input " << input;
++
++	/* All of the input is the debayer's own, uncropped path. */
++	const bool whole = width >= (in.width & ~1U) && height >= (in.height & ~1U);
++	debayer_->invokeMethod(&Debayer::setCrop, ConnectionTypeQueued,
++			       whole ? Rectangle() : input);
++}
++
++/**
++ * \brief The crop the next frame passed to process() is made with
++ * \return The crop in the sensor's native pixels, or std::nullopt when the
++ * debayer in use can't crop
++ */
++std::optional<Rectangle> SoftwareIsp::scalerCrop() const
++{
++	if (cropMax_.isNull())
++		return std::nullopt;
++
++	return scalerCrop_;
++}
++
+ /**
+  * \brief Queue buffers to Software ISP
+  * \param[in] frame The frame number
+-- 
+2.43.0
+
