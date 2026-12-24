@@ -1,0 +1,20 @@
+[    4.195120] max77779-battery 1-0036: Fuel gauge; firmware 3.8; device tree battery model present; temperature reported
+[  156.159057] ------------[ cut here ]------------
+[  156.159072] WARNING: drivers/power/supply/power_supply_core.c:1916 at power_supply_unregister+0xd0/0xd8, CPU#5: rmmod/4653
+[  156.159100] Modules linked in: rfcomm algif_hash algif_skcipher af_alg snd_soc_cs35l41_spi snd_soc_cs35l41 snd_soc_wm_adsp snd_soc_cs35l41_lib brcmfmac_wcc aoc_char_dev aoc_alsa_dev aoc_alsa_dev_util snd_soc_core snd_pcm_dmaengine snd_compress snd_pcm snd_timer snd soundcore aoc_channel_dev aoc_core mailbox_wc bnep gs201_aoc_sysmmu gsa trusty_virtio trusty_ipc trusty_log panthor drm_gpuvm drm_exec gpu_sched trusty_core brcmfmac brcmutil hci_uart ledtrig_pattern btqca btbcm bluetooth ecdh_generic ecc tcpci_maxim cs40l26_vibra tcpci cs_dsp tcpm leds_lm3644 ff_memless max77779_charger(-) max77779_battery pcie_gs201 phy_zuma_pcie gs101_acpm_tmu clk_acpm cfg80211 rfkill ip6t_REJECT nf_reject_ipv6 xt_hl ip6t_rt ipt_REJECT nf_reject_ipv4 xt_LOG nf_log_syslog nft_limit xt_limit xt_addrtype xt_tcpudp overlay xt_conntrack nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_compat x_tables nf_tables binfmt_misc fuse zstd zram 842_decompress 842_compress lz4hc_compress zsmalloc zstd_compress
+[  156.159221] pc : power_supply_unregister+0xd0/0xd8
+[  156.159227] lr : devm_power_supply_release+0x1c/0x30
+[  156.159287] Call trace:
+[  156.159291]  power_supply_unregister+0xd0/0xd8 (P)
+[  156.159297]  devm_power_supply_release+0x1c/0x30
+[  156.159379]  driver_unregister+0x3c/0x68
+[  156.159394]  cleanup_module+0x18/0x278 [max77779_charger]
+[  156.239896] max77779_charger_testonly: loading out-of-tree module taints kernel.
+[  156.243015] max77779-charger 1-0069: charge voltage 4350000 uV as found, JEITA on
+[  156.260723] max77779-battery 1-0036: Fuel gauge; firmware 3.8; device tree battery model present; temperature reported
+[  166.377567] max77779-charger 1-0069: battery at 32.1 C: charge voltage 4480000 uV
+[  238.051150] max77779-charger 1-0069: no battery temperature: charging stopped until it is back
+[  261.699311] max77779-battery 1-0036: Fuel gauge; firmware 3.8; device tree battery model present; temperature reported
+[  268.772119] max77779-charger 1-0069: battery temperature back: 31.7 C
+[  268.773605] max77779-charger 1-0069: battery at 31.7 C: charging allowed
+[  281.796055] Error: Driver 'max77779-charger' is already registered, aborting...

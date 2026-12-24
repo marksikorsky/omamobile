@@ -1,0 +1,6 @@
+Linux marcus-phone 7.3.0-rc6-omamobile-komodo-rv459+ #1 SMP PREEMPT Wed Dec 23 23:27:58 UTC 2026 aarch64 GNU/Linux
+fbcon=font:TER16x32 gs_decon.stage=1 clk_ignore_unused pd_ignore_unused rdinit=/init panic=10 mem_sleep_default=s2idle clk_ignore_unused pd_ignore_unused printk.devkmsg=on bootconfig reboot=warm gs_decon.stage=2 gs_decon.fbdev=1 gs_dsim_cmd.allow_tx=1 console=null exynos_drm.panel_name=google-km4.20a8a00a tcpci_max77759.conf_sbu=0 arm64.nomte ufs_pixel_fips140.fips_first_lba=151942 ufs_pixel_fips140.fips_last_lba=152453 ufs_pixel_fips140.fips_lu=0 ufs_pixel_fips140.use_hw_keys=true id_aa64mmfr1.vh=0  bootconfig
+fbcon=font:TER16x32 gs_decon.stage=1 clk_ignore_unused pd_ignore_unused rdinit=/init panic=10 mem_sleep_default=s2idle clk_ignore_unused pd_ignore_unused printk.devkmsg=on bootconfig reboot=warm gs_decon.stage=2 gs_decon.fbdev=1 gs_dsim_cmd.allow_tx=1 console=null exynos_drm.panel_name=google-km4.20a8a00a tcpci_max77759.conf_sbu=0 arm64.nomte ufs_pixel_fips140.fips_first_lba=151942 ufs_pixel_fips140.fips_last_lba=152453 ufs_pixel_fips140.fips_lu=0 ufs_pixel_fips140.use_hw_keys=true id_aa64mmfr1.vh=0  bootconfig
+
+androidboot.bootreason = "watchdog", "apc", "early"
+androidboot.slot_suffix = "_b"

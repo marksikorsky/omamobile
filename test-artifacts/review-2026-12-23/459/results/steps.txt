@@ -1,0 +1,8 @@
+== 23:24:13 start 7.3.0-rc6-omamobile-komodo-rv459+
+== 23:24:13 zones ok: big-thermal mid-thermal little-thermal gpu-thermal battery-thermal 
+== 23:25:09 wifi/bt done
+== 23:25:09 sound done
+== 23:26:38 thermal-emul rc=0 RESULT: PASS
+== 23:29:04 450b done
+== 23:29:05 smoke rc=0
+== 23:29:06 END: all steps

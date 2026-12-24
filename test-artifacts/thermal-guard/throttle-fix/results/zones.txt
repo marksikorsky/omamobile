@@ -1,0 +1,10 @@
+thermal_zone0 big-thermal 51000 step_wise
+thermal_zone1 mid-thermal 48000 step_wise
+thermal_zone2 little-thermal 47000 step_wise
+thermal_zone3 gpu-thermal 44000 step_wise
+thermal_zone4 max77779-battery 32300 step_wise
+thermal_zone5 battery-thermal 32300 step_wise
+cooling_device0 cpufreq-cpu0 0/11
+cooling_device1 cpufreq-cpu4 0/14
+cooling_device2 cpufreq-cpu7 0/11
+cooling_device3 devfreq-1f000000.gpu 0/9

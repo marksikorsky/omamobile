@@ -1,0 +1,23 @@
+             zumapro_gout_hsi0_usi1_pclk 0       0        0        213000000   0          0     50000      Y               111c0000.spi                    spi                      
+                      zumapro_mout_hsi0_usi1_local 0       0        0        399360000   0          0     50000      Y                        deviceless                      no_connection_id         
+                         zumapro_gout_hsi0_usi1_source 0       0        0        399360000   0          0     50000      Y                           deviceless                      no_connection_id         
+                            zumapro_dout_hsi0_usi1 0       0        0        24960000    0          0     50000      Y                              deviceless                      no_connection_id         
+                               zumapro_gout_hsi0_usi1_ip 0       0        0        24960000    0          0     50000      Y                                 111c0000.spi                    spi_busclk0              
+[    8.744869] cs35l41 spi1.0: Subsystem ID: komodo
+[    8.746105] cs35l41 spi1.0: Cirrus Logic CS35L41 (35a40), Revision: B2
+[    8.762507] cs35l41 spi1.1: Subsystem ID: komodo
+[    8.764481] cs35l41 spi1.1: Cirrus Logic CS35L41 (35a40), Revision: B2
+[   12.263066] cs35l41 spi1.0: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: format 3 timestamp 0x64903825
+[   12.263083] cs35l41 spi1.0: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: Mon 19 Jun 2023 13:12:37 W. Europe Daylight Time
+[   12.331601] cs35l41 spi1.0: DSP1: Firmware: 400a4 vendor: 0x2 v0.66.0, 2 algorithms
+[   12.331907] cs35l41 spi1.0: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo-top.bin (v1): v0.66.0
+[   12.331928] cs35l41 spi1.0: DSP1: Protection: C:\Users\<user>\Documents\Prince_Customer_Tuning\Google_Taiwan\KM4_CM4_TK4_EVT_Deliverable_240429\
+[   12.344276] cs35l41 spi1.1: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: format 3 timestamp 0x64903825
+[   12.344291] cs35l41 spi1.1: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: Mon 19 Jun 2023 13:12:37 W. Europe Daylight Time
+[   12.416991] cs35l41 spi1.1: DSP1: Firmware: 400a4 vendor: 0x2 v0.66.0, 2 algorithms
+[   12.417347] cs35l41 spi1.1: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo-bottom.bin (v1): v0.66.0
+[   12.417366] cs35l41 spi1.1: DSP1: Protection: C:\Users\<user>\Documents\Prince_Customer_Tuning\Google_Taiwan\KM4_CM4_TK4_EVT_Deliverable_240429\
+[   12.440248] cs35l41 spi1.0: DSP1: Legacy support not available
+[   12.441342] cs35l41 spi1.1: DSP1: Legacy support not available
+ 0 [googlekomodoaoc]: aoc-snd-card - google,komodo-aoc-snd-card
+                      google,komodo-aoc-snd-card

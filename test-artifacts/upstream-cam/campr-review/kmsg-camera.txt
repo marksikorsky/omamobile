@@ -1,0 +1,290 @@
+6,5,0,-;Reserved memory: created CMA memory pool at 0x00000000d0000000, size 64 MiB
+6,50,0,-;cma: Reserved 384 MiB at 0x000000009d000000
+6,256,20898,-;Memory: 15356100K/16777216K available (22144K kernel code, 7310K rwdata, 16512K rodata, 4032K init, 1024K bss, 954460K reserved, 458752K cma-reserved)
+6,278,72577,-;/soc/csis@1c060000: Fixed dependency cycle(s) with /soc/usi@108800c0/i2c@10880000/camera@33
+6,279,72610,-;/soc/usi@108800c0/i2c@10880000/camera@33: Fixed dependency cycle(s) with /soc/csis@1c060000
+6,280,72709,-;/soc/csis@1c050000: Fixed dependency cycle(s) with /soc/usi@108900c0/i2c@10890000/camera@1a
+6,281,72737,-;/soc/usi@108900c0/i2c@10890000/camera@1a: Fixed dependency cycle(s) with /soc/csis@1c050000
+6,282,72825,-;/soc/csis@1c0a0000: Fixed dependency cycle(s) with /soc/usi@108a00c0/i2c@108a0000/camera@1a
+6,283,72853,-;/soc/usi@108a00c0/i2c@108a0000/camera@1a: Fixed dependency cycle(s) with /soc/csis@1c0a0000
+6,284,72986,-;/soc/csis@1c040000: Fixed dependency cycle(s) with /soc/usi@108c00c0/i2c@108c0000/camera@3d
+6,285,73014,-;/soc/usi@108c00c0/i2c@108c0000/camera@3d: Fixed dependency cycle(s) with /soc/csis@1c040000
+6,723,5818255,-;gs201-csis 1c040000.csis: link 0 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+ DEVICE=+platform:1c040000.csis
+6,724,5818990,-;gs201-csis 1c050000.csis: link 1 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+ DEVICE=+platform:1c050000.csis
+6,725,5820222,-;gs201-csis 1c060000.csis: link 2 -> WDMA context 0, 2 C-PHY trios, LRTE packet delimiters
+ DEVICE=+platform:1c060000.csis
+6,726,5820707,-;gs201-csis 1c0a0000.csis: link 6 -> WDMA context 0, 3 C-PHY trios, LRTE packet delimiters
+ DEVICE=+platform:1c0a0000.csis
+6,727,5831533,-;imx386 0-0033: model 0x0858
+6,728,5831982,-;s5kgn1 4-003d: S5KGNK, model 0x08ef
+6,730,5879793,-;imx386 1-001a: model 0x0858
+6,731,5907516,-;imx386 2-001a: model 0x0858
+3,756,26825770,-;cma: __cma_alloc_frozen: reserved: alloc failed, req-size: 49152 pages, ret: -16
+6,757,26825785,-;cma: number of available pages: 
+6,758,26825786,-;cma: range 0: +122@1158+47872@50432
+6,759,26825792,-;cma: 
+3,761,27079156,-;cma: __cma_alloc_frozen: reserved: alloc failed, req-size: 49152 pages, ret: -16
+6,762,27079174,-;cma: number of available pages: 
+6,763,27079175,-;cma: range 0: +122@1158+47872@50432
+6,764,27079185,-;cma: 
+3,766,27269126,-;cma: __cma_alloc_frozen: reserved: alloc failed, req-size: 49152 pages, ret: -16
+6,767,27269142,-;cma: number of available pages: 
+6,768,27269143,-;cma: range 0: +122@1158+47872@50432
+6,769,27269149,-;cma: 
+6,771,27612996,-;gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:a9100000; LOCH_EN 0x00000001
+ DEVICE=+platform:1c050000.csis
+6,772,27613737,-;gs201-mipi-dcphy-rx 1c100000.phy: PHY settings from omamobile/camera/zumapro-dcphy.bin: D-PHY 26 writes, 92 rate ranges; C-PHY 22 writes, 2 rate ranges
+6,773,27614348,-;gs201-mipi-dcphy-rx 1c100000.phy: link 1: C-PHY 3 trios at 1961984000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x2, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+6,774,27615794,-;gs201-csis 1c050000.csis: link 1 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c050000.csis
+6,775,27817289,-;imx386 1-001a: streaming 4032x3024: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 0, digital gain 0x100, test pattern 0
+6,776,27817378,-;gs201-csis 1c050000.csis: link 1 on: 4032x3024 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000008/0x00000000 FRM_CNT 0x00000003; CAM 0 Hz, INT 533000000 Hz
+ DEVICE=+platform:1c050000.csis
+6,777,30576784,-;gs201-csis 1c050000.csis: LoCH 0 at stop: frame 83, done frame 83, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c050000.csis
+6,778,30576839,-;gs201-csis 1c050000.csis: link 1 off: FRM_CNT 0x00000054 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 168 link interrupts
+ DEVICE=+platform:1c050000.csis
+6,779,30577051,-;imx386 1-001a: stopping: frame_count 84
+6,780,30580924,-;gs201-csis 1c050000.csis: stopped: FS 84 FE 84 link errors 168 (last 0x00000008), WDMA done 63 errors 0 (last 0x00000000), dropped 21, missed frame ends 0
+ DEVICE=+platform:1c050000.csis
+6,781,30580954,-;gs201-csis 1c050000.csis: INT0 error bits: b3 x168
+ DEVICE=+platform:1c050000.csis
+6,782,30580970,-;gs201-csis 1c050000.csis: link FS by VC: b0 x84
+ DEVICE=+platform:1c050000.csis
+6,783,30580983,-;gs201-csis 1c050000.csis: link FE by VC: b0 x84
+ DEVICE=+platform:1c050000.csis
+6,784,30580996,-;gs201-csis 1c050000.csis: WDMA FS by channel: b0 x84
+ DEVICE=+platform:1c050000.csis
+6,785,30581009,-;gs201-csis 1c050000.csis: WDMA FE by channel: b0 x84
+ DEVICE=+platform:1c050000.csis
+6,786,30852282,-;gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:a9100000; LOCH_EN 0x00000001
+ DEVICE=+platform:1c050000.csis
+6,787,30852914,-;gs201-mipi-dcphy-rx 1c100000.phy: link 1: C-PHY 3 trios at 1961984000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x2, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+6,788,30854470,-;gs201-csis 1c050000.csis: link 1 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c050000.csis
+6,789,31125142,-;imx386 1-001a: streaming 4032x3024: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+6,790,31125196,-;gs201-csis 1c050000.csis: link 1 on: 4032x3024 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000008/0x00000000 FRM_CNT 0x00000003; CAM 0 Hz, INT 533000000 Hz
+ DEVICE=+platform:1c050000.csis
+6,793,33964125,-;gs201-csis 1c050000.csis: LoCH 0 at stop: frame 86, done frame 86, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c050000.csis
+6,794,33967188,-;gs201-csis 1c050000.csis: link 1 off: FRM_CNT 0x00000057 SRC0/1 0x00000008/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 173 link interrupts
+ DEVICE=+platform:1c050000.csis
+6,795,33968253,-;imx386 1-001a: stopping: frame_count 87
+6,796,33972242,-;gs201-csis 1c050000.csis: stopped: FS 87 FE 86 link errors 173 (last 0x00000008), WDMA done 65 errors 0 (last 0x00000000), dropped 22, missed frame ends 0
+ DEVICE=+platform:1c050000.csis
+6,797,33972267,-;gs201-csis 1c050000.csis: INT0 error bits: b3 x173
+ DEVICE=+platform:1c050000.csis
+6,798,33972281,-;gs201-csis 1c050000.csis: link FS by VC: b0 x87
+ DEVICE=+platform:1c050000.csis
+6,799,33972291,-;gs201-csis 1c050000.csis: link FE by VC: b0 x86
+ DEVICE=+platform:1c050000.csis
+6,800,33972303,-;gs201-csis 1c050000.csis: WDMA FS by channel: b0 x87
+ DEVICE=+platform:1c050000.csis
+6,801,33972313,-;gs201-csis 1c050000.csis: WDMA FE by channel: b0 x87
+ DEVICE=+platform:1c050000.csis
+6,802,34318488,-;gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:a9100000; LOCH_EN 0x00000001
+ DEVICE=+platform:1c050000.csis
+6,803,34319548,-;gs201-mipi-dcphy-rx 1c100000.phy: link 1: C-PHY 3 trios at 1961984000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x2, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+6,804,34321081,-;gs201-csis 1c050000.csis: link 1 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c050000.csis
+6,805,34593132,-;imx386 1-001a: streaming 4032x3024: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+6,806,34593213,-;gs201-csis 1c050000.csis: link 1 on: 4032x3024 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000000/0x00000000 FRM_CNT 0x00000002; CAM 0 Hz, INT 533000000 Hz
+ DEVICE=+platform:1c050000.csis
+6,809,37354001,-;gs201-csis 1c050000.csis: LoCH 0 at stop: frame 83, done frame 83, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c050000.csis
+6,810,37354063,-;gs201-csis 1c050000.csis: link 1 off: FRM_CNT 0x00000054 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 168 link interrupts
+ DEVICE=+platform:1c050000.csis
+6,811,37354296,-;imx386 1-001a: stopping: frame_count 84
+6,812,37358243,-;gs201-csis 1c050000.csis: stopped: FS 84 FE 84 link errors 168 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 20, missed frame ends 0
+ DEVICE=+platform:1c050000.csis
+6,813,37358271,-;gs201-csis 1c050000.csis: INT0 error bits: b3 x168
+ DEVICE=+platform:1c050000.csis
+6,814,37358286,-;gs201-csis 1c050000.csis: link FS by VC: b0 x84
+ DEVICE=+platform:1c050000.csis
+6,815,37358298,-;gs201-csis 1c050000.csis: link FE by VC: b0 x84
+ DEVICE=+platform:1c050000.csis
+6,816,37358310,-;gs201-csis 1c050000.csis: WDMA FS by channel: b0 x84
+ DEVICE=+platform:1c050000.csis
+6,817,37358322,-;gs201-csis 1c050000.csis: WDMA FE by channel: b0 x84
+ DEVICE=+platform:1c050000.csis
+6,818,42683464,-;gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:a9100000; LOCH_EN 0x00000001
+ DEVICE=+platform:1c060000.csis
+6,819,42684083,-;gs201-mipi-dcphy-rx 1c100000.phy: link 2: C-PHY 2 trios at 1961984000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x4, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+6,820,42685600,-;gs201-csis 1c060000.csis: link 2 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c060000.csis
+6,821,42840582,-;imx386 0-0033: streaming 4032x3024: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 0, digital gain 0x100, test pattern 0
+6,822,42840637,-;gs201-csis 1c060000.csis: link 2 on: 4032x3024 DT 0x2b, 2 C-PHY trios; CMN_CTRL 0x00205d01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000000/0x00000000 FRM_CNT 0x00000002; CAM 0 Hz, INT 533000000 Hz
+ DEVICE=+platform:1c060000.csis
+6,823,45561769,-;gs201-csis 1c060000.csis: LoCH 0 at stop: frame 82, done frame 82, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c060000.csis
+6,824,45562444,-;gs201-csis 1c060000.csis: link 2 off: FRM_CNT 0x00000053 SRC0/1 0x00000008/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205d01, 165 link interrupts
+ DEVICE=+platform:1c060000.csis
+6,825,45563377,-;imx386 0-0033: stopping: frame_count 83
+6,826,45567397,-;gs201-csis 1c060000.csis: stopped: FS 83 FE 82 link errors 165 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 19, missed frame ends 0
+ DEVICE=+platform:1c060000.csis
+6,827,45567420,-;gs201-csis 1c060000.csis: INT0 error bits: b3 x165
+ DEVICE=+platform:1c060000.csis
+6,828,45567430,-;gs201-csis 1c060000.csis: link FS by VC: b0 x83
+ DEVICE=+platform:1c060000.csis
+6,829,45567437,-;gs201-csis 1c060000.csis: link FE by VC: b0 x82
+ DEVICE=+platform:1c060000.csis
+6,830,45567445,-;gs201-csis 1c060000.csis: WDMA FS by channel: b0 x83
+ DEVICE=+platform:1c060000.csis
+6,831,45567452,-;gs201-csis 1c060000.csis: WDMA FE by channel: b0 x83
+ DEVICE=+platform:1c060000.csis
+6,832,45918428,-;gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:a9100000; LOCH_EN 0x00000001
+ DEVICE=+platform:1c060000.csis
+6,833,45919139,-;gs201-mipi-dcphy-rx 1c100000.phy: link 2: C-PHY 2 trios at 1961984000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x4, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+6,834,45920663,-;gs201-csis 1c060000.csis: link 2 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c060000.csis
+6,835,46085300,-;imx386 0-0033: streaming 4032x3024: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+6,836,46085376,-;gs201-csis 1c060000.csis: link 2 on: 4032x3024 DT 0x2b, 2 C-PHY trios; CMN_CTRL 0x00205d01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000008/0x00000000 FRM_CNT 0x00000003; CAM 0 Hz, INT 533000000 Hz
+ DEVICE=+platform:1c060000.csis
+6,837,48834593,-;gs201-csis 1c060000.csis: LoCH 0 at stop: frame 83, done frame 83, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c060000.csis
+6,838,48834851,-;gs201-csis 1c060000.csis: link 2 off: FRM_CNT 0x00000054 SRC0/1 0x00000008/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205d01, 167 link interrupts
+ DEVICE=+platform:1c060000.csis
+6,839,48835958,-;imx386 0-0033: stopping: frame_count 84
+6,840,48838682,-;gs201-csis 1c060000.csis: stopped: FS 84 FE 84 link errors 168 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 20, missed frame ends 0
+ DEVICE=+platform:1c060000.csis
+6,841,48838694,-;gs201-csis 1c060000.csis: INT0 error bits: b3 x168
+ DEVICE=+platform:1c060000.csis
+6,842,48838701,-;gs201-csis 1c060000.csis: link FS by VC: b0 x84
+ DEVICE=+platform:1c060000.csis
+6,843,48838707,-;gs201-csis 1c060000.csis: link FE by VC: b0 x84
+ DEVICE=+platform:1c060000.csis
+6,844,48838712,-;gs201-csis 1c060000.csis: WDMA FS by channel: b0 x84
+ DEVICE=+platform:1c060000.csis
+6,845,48838717,-;gs201-csis 1c060000.csis: WDMA FE by channel: b0 x84
+ DEVICE=+platform:1c060000.csis
+6,848,54114917,-;gs201-csis 1c060000.csis: LoCH 0 on: link 2, CTL 0x02000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:a9100000; LOCH_EN 0x00000001
+ DEVICE=+platform:1c060000.csis
+6,849,54115586,-;gs201-mipi-dcphy-rx 1c100000.phy: link 2: C-PHY 2 trios at 1961984000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x4, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+6,850,54117106,-;gs201-csis 1c060000.csis: link 2 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c060000.csis
+6,851,54272840,-;imx386 0-0033: streaming 4032x3024: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+6,852,54272894,-;gs201-csis 1c060000.csis: link 2 on: 4032x3024 DT 0x2b, 2 C-PHY trios; CMN_CTRL 0x00205d01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000000/0x00000000 FRM_CNT 0x00000002; CAM 0 Hz, INT 533000000 Hz
+ DEVICE=+platform:1c060000.csis
+6,853,57002667,-;gs201-csis 1c060000.csis: LoCH 0 at stop: frame 82, done frame 82, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c060000.csis
+6,854,57002733,-;gs201-csis 1c060000.csis: link 2 off: FRM_CNT 0x00000053 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205d01, 166 link interrupts
+ DEVICE=+platform:1c060000.csis
+6,855,57002892,-;imx386 0-0033: stopping: frame_count 83
+6,856,57007048,-;gs201-csis 1c060000.csis: stopped: FS 83 FE 83 link errors 166 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 19, missed frame ends 0
+ DEVICE=+platform:1c060000.csis
+6,857,57007084,-;gs201-csis 1c060000.csis: INT0 error bits: b3 x166
+ DEVICE=+platform:1c060000.csis
+6,858,57007102,-;gs201-csis 1c060000.csis: link FS by VC: b0 x83
+ DEVICE=+platform:1c060000.csis
+6,859,57007116,-;gs201-csis 1c060000.csis: link FE by VC: b0 x83
+ DEVICE=+platform:1c060000.csis
+6,860,57007131,-;gs201-csis 1c060000.csis: WDMA FS by channel: b0 x83
+ DEVICE=+platform:1c060000.csis
+6,861,57007144,-;gs201-csis 1c060000.csis: WDMA FE by channel: b0 x83
+ DEVICE=+platform:1c060000.csis
+6,862,57303033,-;gs201-csis 1c0a0000.csis: LoCH 0 on: link 6, CTL 0x06000200 RESOL 0x0ab00f00, 4800 bytes a line, format 4, slot 0 0x0:a7900000; LOCH_EN 0x00000001
+ DEVICE=+platform:1c0a0000.csis
+6,863,57303740,-;gs201-mipi-dcphy-rx 1c100000.phy: link 6: C-PHY 3 trios at 1961984000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x60, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+6,864,57305277,-;gs201-csis 1c0a0000.csis: link 6 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c0a0000.csis
+6,865,57480953,-;imx386 2-001a: streaming 3840x2736: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 0, digital gain 0x100, test pattern 0
+6,866,57481001,-;gs201-csis 1c0a0000.csis: link 6 on: 3840x2736 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000000/0x00000000 FRM_CNT 0x00000003; CAM 0 Hz, INT 533000000 Hz
+ DEVICE=+platform:1c0a0000.csis
+6,867,59878348,-;gs201-csis 1c0a0000.csis: LoCH 0 at stop: frame 73, done frame 73, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c0a0000.csis
+6,868,59881647,-;gs201-csis 1c0a0000.csis: link 6 off: FRM_CNT 0x0000004a SRC0/1 0x00000008/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 147 link interrupts
+ DEVICE=+platform:1c0a0000.csis
+6,869,59882529,-;imx386 2-001a: stopping: frame_count 74
+6,870,59885838,-;gs201-csis 1c0a0000.csis: stopped: FS 74 FE 73 link errors 147 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 10, missed frame ends 0
+ DEVICE=+platform:1c0a0000.csis
+6,871,59885872,-;gs201-csis 1c0a0000.csis: INT0 error bits: b3 x147
+ DEVICE=+platform:1c0a0000.csis
+6,872,59885888,-;gs201-csis 1c0a0000.csis: link FS by VC: b0 x74
+ DEVICE=+platform:1c0a0000.csis
+6,873,59885901,-;gs201-csis 1c0a0000.csis: link FE by VC: b0 x73
+ DEVICE=+platform:1c0a0000.csis
+6,874,59885913,-;gs201-csis 1c0a0000.csis: WDMA FS by channel: b0 x74
+ DEVICE=+platform:1c0a0000.csis
+6,875,59885925,-;gs201-csis 1c0a0000.csis: WDMA FE by channel: b0 x74
+ DEVICE=+platform:1c0a0000.csis
+6,876,65247541,-;gs201-csis 1c0a0000.csis: LoCH 0 on: link 6, CTL 0x06000200 RESOL 0x0ab00f00, 4800 bytes a line, format 4, slot 0 0x0:a7900000; LOCH_EN 0x00000001
+ DEVICE=+platform:1c0a0000.csis
+6,877,65249132,-;gs201-mipi-dcphy-rx 1c100000.phy: link 6: C-PHY 3 trios at 1961984000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x60, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+6,878,65250669,-;gs201-csis 1c0a0000.csis: link 6 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c0a0000.csis
+6,879,65429336,-;imx386 2-001a: streaming 3840x2736: mode_select 1, frame_count 255 -> 3 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+6,880,65429378,-;gs201-csis 1c0a0000.csis: link 6 on: 3840x2736 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000008/0x00000000 FRM_CNT 0x00000003; CAM 0 Hz, INT 533000000 Hz
+ DEVICE=+platform:1c0a0000.csis
+6,881,67831093,-;gs201-csis 1c0a0000.csis: LoCH 0 at stop: frame 73, done frame 73, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c0a0000.csis
+6,882,67833493,-;gs201-csis 1c0a0000.csis: link 6 off: FRM_CNT 0x0000004a SRC0/1 0x00000008/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 147 link interrupts
+ DEVICE=+platform:1c0a0000.csis
+6,883,67834497,-;imx386 2-001a: stopping: frame_count 74
+6,884,67837846,-;gs201-csis 1c0a0000.csis: stopped: FS 74 FE 73 link errors 147 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 10, missed frame ends 0
+ DEVICE=+platform:1c0a0000.csis
+6,885,67837878,-;gs201-csis 1c0a0000.csis: INT0 error bits: b3 x147
+ DEVICE=+platform:1c0a0000.csis
+6,886,67837893,-;gs201-csis 1c0a0000.csis: link FS by VC: b0 x74
+ DEVICE=+platform:1c0a0000.csis
+6,887,67837906,-;gs201-csis 1c0a0000.csis: link FE by VC: b0 x73
+ DEVICE=+platform:1c0a0000.csis
+6,888,67837918,-;gs201-csis 1c0a0000.csis: WDMA FS by channel: b0 x74
+ DEVICE=+platform:1c0a0000.csis
+6,889,67837929,-;gs201-csis 1c0a0000.csis: WDMA FE by channel: b0 x74
+ DEVICE=+platform:1c0a0000.csis
+6,890,68156133,-;gs201-csis 1c0a0000.csis: LoCH 0 on: link 6, CTL 0x06000200 RESOL 0x0ab00f00, 4800 bytes a line, format 4, slot 0 0x0:a7900000; LOCH_EN 0x00000001
+ DEVICE=+platform:1c0a0000.csis
+6,891,68156833,-;gs201-mipi-dcphy-rx 1c100000.phy: link 6: C-PHY 3 trios at 1961984000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x60, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+6,892,68158399,-;gs201-csis 1c0a0000.csis: link 6 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c0a0000.csis
+6,893,68333290,-;imx386 2-001a: streaming 3840x2736: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+6,894,68333378,-;gs201-csis 1c0a0000.csis: link 6 on: 3840x2736 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000008/0x00000000 FRM_CNT 0x00000003; CAM 0 Hz, INT 533000000 Hz
+ DEVICE=+platform:1c0a0000.csis
+6,895,70731352,-;gs201-csis 1c0a0000.csis: LoCH 0 at stop: frame 73, done frame 73, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c0a0000.csis
+6,896,70734402,-;gs201-csis 1c0a0000.csis: link 6 off: FRM_CNT 0x0000004a SRC0/1 0x00000008/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 147 link interrupts
+ DEVICE=+platform:1c0a0000.csis
+6,897,70735265,-;imx386 2-001a: stopping: frame_count 74
+6,898,70737545,-;gs201-csis 1c0a0000.csis: stopped: FS 74 FE 73 link errors 147 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 10, missed frame ends 0
+ DEVICE=+platform:1c0a0000.csis
+6,899,70737557,-;gs201-csis 1c0a0000.csis: INT0 error bits: b3 x147
+ DEVICE=+platform:1c0a0000.csis
+6,900,70737563,-;gs201-csis 1c0a0000.csis: link FS by VC: b0 x74
+ DEVICE=+platform:1c0a0000.csis
+6,901,70737568,-;gs201-csis 1c0a0000.csis: link FE by VC: b0 x73
+ DEVICE=+platform:1c0a0000.csis
+6,902,70737571,-;gs201-csis 1c0a0000.csis: WDMA FS by channel: b0 x74
+ DEVICE=+platform:1c0a0000.csis
+6,903,70737576,-;gs201-csis 1c0a0000.csis: WDMA FE by channel: b0 x74
+ DEVICE=+platform:1c0a0000.csis
+3,904,70988072,-;cma: __cma_alloc_frozen: reserved: alloc failed, req-size: 49152 pages, ret: -16
+6,905,70988090,-;cma: number of available pages: 
+6,906,70988091,-;cma: range 0: +122@1158+47872@50432
+6,907,70988099,-;cma: 
+6,909,78778177,-;gs201-csis 1c050000.csis: LoCH 0 on: link 1, CTL 0x01000200 RESOL 0x0bd00fc0, 5056 bytes a line, format 4, slot 0 0x0:a9100000; LOCH_EN 0x00000001
+ DEVICE=+platform:1c050000.csis
+6,910,78778804,-;gs201-mipi-dcphy-rx 1c100000.phy: link 1: C-PHY 3 trios at 1961984000 sps, settle 0; PMU 0x3ebc = 0x1, reset 0x2, clock lane GNR_CON0 0x0, bias 0x10 0x110 0x3223 0x0 0x240
+6,911,78780344,-;gs201-csis 1c050000.csis: link 1 after soft reset: CMN_CTRL 0x00005000 ISP_CONFIG 0x000000fc 0x000100fc 0x000200fc 0x000300fc DBG 0x00000000
+ DEVICE=+platform:1c050000.csis
+6,912,79017332,-;imx386 1-001a: streaming 4032x3024: mode_select 1, frame_count 255 -> 2 in 100 ms, mclk 24576000 Hz; frame_length 3903, exposure 3893, analogue gain 480, digital gain 0x100, test pattern 0
+6,913,79017416,-;gs201-csis 1c050000.csis: link 1 on: 4032x3024 DT 0x2b, 3 C-PHY trios; CMN_CTRL 0x00205e01 PHY_CMN 0x00000000 INT_MSK0/1 0x00fff077/0x0000007e SRC0/1 0x00000008/0x00000000 FRM_CNT 0x00000003; CAM 0 Hz, INT 533000000 Hz
+ DEVICE=+platform:1c050000.csis
+6,914,89831250,-;gs201-csis 1c050000.csis: LoCH 0 at stop: frame 322, done frame 322, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+ DEVICE=+platform:1c050000.csis
+6,915,89831295,-;gs201-csis 1c050000.csis: link 1 off: FRM_CNT 0x00000143 SRC0/1 0x00000000/0x00000000 FS/FE 0x00000000/0x00000000 CMN_CTRL 0x00205e01, 646 link interrupts
+ DEVICE=+platform:1c050000.csis
+6,916,89831544,-;imx386 1-001a: stopping: frame_count 69
+6,917,89834602,-;gs201-csis 1c050000.csis: stopped: FS 323 FE 323 link errors 646 (last 0x00000008), WDMA done 244 errors 0 (last 0x00000000), dropped 79, missed frame ends 0
+ DEVICE=+platform:1c050000.csis
+6,918,89834625,-;gs201-csis 1c050000.csis: INT0 error bits: b3 x646
+ DEVICE=+platform:1c050000.csis
+6,919,89834637,-;gs201-csis 1c050000.csis: link FS by VC: b0 x323
+ DEVICE=+platform:1c050000.csis
+6,920,89834646,-;gs201-csis 1c050000.csis: link FE by VC: b0 x323
+ DEVICE=+platform:1c050000.csis
+6,921,89834654,-;gs201-csis 1c050000.csis: WDMA FS by channel: b0 x323
+ DEVICE=+platform:1c050000.csis
+6,922,89834661,-;gs201-csis 1c050000.csis: WDMA FE by channel: b0 x323
+ DEVICE=+platform:1c050000.csis

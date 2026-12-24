@@ -1,0 +1,354 @@
+[    3.893847] Bluetooth: Core ver 2.22
+[    3.893901] NET: Registered PF_BLUETOOTH protocol family
+[    3.893903] Bluetooth: HCI device and connection manager initialized
+[    3.893910] Bluetooth: HCI socket layer initialized
+[    3.893913] Bluetooth: L2CAP socket layer initialized
+[    3.894015] Bluetooth: SCO socket layer initialized
+[    3.897357] Bluetooth: HCI UART driver ver 2.3
+[    3.897362] Bluetooth: HCI UART protocol H4 registered
+[    3.897387] Bluetooth: HCI UART protocol LL registered
+[    3.897568] Bluetooth: HCI UART protocol Broadcom registered
+[    3.897575] Bluetooth: HCI UART protocol QCA registered
+[    3.897580] Bluetooth: HCI UART protocol Marvell registered
+[    3.897977] hci_uart_bcm serial0-0: supply vbat not found, using dummy regulator
+[    3.898054] hci_uart_bcm serial0-0: supply vddio not found, using dummy regulator
+[    4.251248] brcmfmac 0000:01:00.0: assigned reserved memory node wifi-dma-pool
+[    4.251516] brcmfmac 0000:01:00.0: enabling device (0000 -> 0002)
+[    4.251695] brcmfmac 0000:01:00.0: BCM4390 rev 5: PFM kickstart set (ssctrl was 0x00080080)
+[    4.326361] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[    4.326377] Bluetooth: BNEP filters: protocol multicast
+[    4.326390] Bluetooth: BNEP socket layer initialized
+[    4.338098] brcmfmac: brcmf_chip_sysmem_ramsize: BCM4390: SYSMEM reports 3276800 bytes, using 3276800
+[    4.338189] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac4390b1-pcie for chip BCM4390/5
+[    4.344940] aoc: found aoc with interrupt:0 dram:[mem 0x94000000-0x96ffffff]
+[    4.345709] brcmfmac: brcmf_chip_sysmem_ramsize: BCM4390: SYSMEM reports 3276800 bytes, using 3276800
+[    4.346496] aoc: unsupported dmic power list, err = -22.
+[    4.346549] aoc 154b0000.aoc: failed to register acpm aoc reset callback
+[    4.807916] alsa: aoc_path_init
+[    4.807944] alsa: aoc_path_probe
+[    4.810098] alsa: aoc_card_init
+[    4.810160] alsa: aoc_snd_card_probe
+[    4.810162] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    4.816848] aoc 154b0000.aoc: attempting to load firmware "aoc-komodo.bin"
+[    4.848343] Bluetooth: hci0: BCM: chip id 200
+[    4.848613] Bluetooth: hci0: BCM: features 0x0f
+[    4.848650] aoc: AoC board id 0x40802 rev 0x10000
+[    4.849246] aoc: successfully loaded firmware version 16099865-polygon type release
+[    4.849252] aoc 154b0000.aoc: AoC using default DVFS on this device.
+[    4.849325] aoc 154b0000.aoc: Loading signed aoc image
+[    4.849565] google-gsa 16490000.gsa: TZ: com.android.trusty.gsa.hwmgr.aoc connected
+[    4.852261] google-gsa 16490000.gsa: AoC cmd 0 (Trusty): 0
+[    4.856263] google-gsa 16490000.gsa: loading AoC image: header 0x00000000b01ac000 body 0x0000000094000000
+[    4.884641] aoc 154b0000.aoc: preventing AP from sleep for 2 sec for aoc boot
+[    4.885177] google-gsa 16490000.gsa: AoC cmd 1 (Trusty): 2
+[    5.035840] Bluetooth: hci0: BCM4390B1
+[    5.035863] Bluetooth: hci0: BCM (002.002.008) build 0000
+[    5.039661] Bluetooth: hci0: BCM 'brcm/BCM.google,zumapro-komodo.hcd' Patch
+[    5.521651] aoc: firmware version 16099865-polygon did become online with 94 services
+[    5.544043] aoc_chan: probe service with name com.google.usf
+[    5.544334] aoc_chan com.google.usf: Demux handler started!
+[    5.544451] aoc_chan: probe service with name com.google.usf.non_wake_up
+[    5.545100] aoc_chan com.google.usf.non_wake_up: Demux handler started!
+[    5.545225] aoc_chan: probe service with name com.google.chre
+[    5.545521] aoc_chan com.google.chre: Demux handler started!
+[    5.545612] aoc_chan: probe service with name com.google.chre.non_wake_up
+[    5.546193] alsa: aoc_snd_card_probe
+[    5.546198] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.548454] aoc_chan com.google.chre.non_wake_up: Demux handler started!
+[    5.549515] aoc_chan: probe service with name usf_sh_mem_doorbell
+[    5.551257] alsa: aoc_snd_card_probe
+[    5.551265] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.554100] aoc_alsa audio_output_control: services 0: audio_output_control vs. audio_output_control
+[    5.554114] aoc_alsa audio_output_control: services number 32 vs. reg number 1
+[    5.554321] aoc_alsa audio_input_control: services 1: audio_input_control vs. audio_input_control
+[    5.554331] aoc_alsa audio_input_control: services number 32 vs. reg number 2
+[    5.555220] alsa: aoc_snd_card_probe
+[    5.555223] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.556201] alsa: aoc_snd_card_probe
+[    5.556204] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.560324] alsa: aoc_snd_card_probe
+[    5.560327] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.562736] alsa: aoc_snd_card_probe
+[    5.562744] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.564132] alsa: aoc_snd_card_probe
+[    5.564137] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.564982] aoc_alsa audio_playback0: services 2: audio_playback0 vs. audio_playback0
+[    5.564996] aoc_alsa audio_playback0: services number 32 vs. reg number 3
+[    5.565094] aoc_alsa audio_playback1: services 3: audio_playback1 vs. audio_playback1
+[    5.565101] aoc_alsa audio_playback1: services number 32 vs. reg number 4
+[    5.565791] alsa: aoc_snd_card_probe
+[    5.565797] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.570509] aoc_alsa audio_playback2: services 4: audio_playback2 vs. audio_playback2
+[    5.570526] aoc_alsa audio_playback2: services number 32 vs. reg number 5
+[    5.572102] alsa: aoc_snd_card_probe
+[    5.572106] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.572335] aoc_alsa audio_playback3: services 5: audio_playback3 vs. audio_playback3
+[    5.572349] aoc_alsa audio_playback3: services number 32 vs. reg number 6
+[    5.573107] aoc_alsa audio_playback4: services 6: audio_playback4 vs. audio_playback4
+[    5.573120] aoc_alsa audio_playback4: services number 32 vs. reg number 7
+[    5.573199] alsa: aoc_snd_card_probe
+[    5.573203] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.573321] aoc_alsa audio_playback5: services 7: audio_playback5 vs. audio_playback5
+[    5.573332] aoc_alsa audio_playback5: services number 32 vs. reg number 8
+[    5.573433] aoc_alsa audio_playback6: services 8: audio_playback6 vs. audio_playback6
+[    5.573441] aoc_alsa audio_playback6: services number 32 vs. reg number 9
+[    5.573908] alsa: aoc_snd_card_probe
+[    5.573911] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.578179] aoc_alsa audio_raw: services 9: audio_raw vs. audio_raw
+[    5.578201] aoc_alsa audio_raw: services number 32 vs. reg number 10
+[    5.578269] aoc_alsa audio_ultrasonic: services 10: audio_ultrasonic vs. audio_ultrasonic
+[    5.578277] aoc_alsa audio_ultrasonic: services number 32 vs. reg number 11
+[    5.578332] aoc_alsa audio_immersive: services 11: audio_immersive vs. audio_immersive
+[    5.578339] aoc_alsa audio_immersive: services number 32 vs. reg number 12
+[    5.579007] alsa: aoc_snd_card_probe
+[    5.579011] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.581227] aoc_alsa audio_haptics: services 12: audio_haptics vs. audio_haptics
+[    5.581241] aoc_alsa audio_haptics: services number 32 vs. reg number 13
+[    5.581352] aoc_alsa audio_hifiin: services 13: audio_hifiin vs. audio_hifiin
+[    5.581361] aoc_alsa audio_hifiin: services number 32 vs. reg number 14
+[    5.582063] aoc_alsa audio_hifiout: services 14: audio_hifiout vs. audio_hifiout
+[    5.582075] aoc_alsa audio_hifiout: services number 32 vs. reg number 15
+[    5.582146] aoc_alsa audio_voip_rx: services 15: audio_voip_rx vs. audio_voip_rx
+[    5.582153] aoc_alsa audio_voip_rx: services number 32 vs. reg number 16
+[    5.583603] alsa: aoc_snd_card_probe
+[    5.583605] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.585537] aoc_alsa audio_incall_pb_0: services 16: audio_incall_pb_0 vs. audio_incall_pb_0
+[    5.585551] aoc_alsa audio_incall_pb_0: services number 32 vs. reg number 17
+[    5.585662] aoc_alsa audio_incall_pb_1: services 17: audio_incall_pb_1 vs. audio_incall_pb_1
+[    5.585670] aoc_alsa audio_incall_pb_1: services number 32 vs. reg number 18
+[    5.585732] aoc_alsa audio_incall_pb_2: services 18: audio_incall_pb_2 vs. audio_incall_pb_2
+[    5.585739] aoc_alsa audio_incall_pb_2: services number 32 vs. reg number 19
+[    5.594304] alsa: aoc_snd_card_probe
+[    5.594309] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.595296] aoc_alsa audio_incall_cap_0: services 19: audio_incall_cap_0 vs. audio_incall_cap_0
+[    5.595310] aoc_alsa audio_incall_cap_0: services number 32 vs. reg number 20
+[    5.595473] aoc_alsa audio_incall_cap_1: services 20: audio_incall_cap_1 vs. audio_incall_cap_1
+[    5.595482] aoc_alsa audio_incall_cap_1: services number 32 vs. reg number 21
+[    5.595576] aoc_alsa audio_incall_cap_2: services 21: audio_incall_cap_2 vs. audio_incall_cap_2
+[    5.595584] aoc_alsa audio_incall_cap_2: services number 32 vs. reg number 22
+[    5.595765] alsa: aoc_snd_card_probe
+[    5.595767] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.598810] alsa: aoc_snd_card_probe
+[    5.598817] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.604025] alsa: aoc_snd_card_probe
+[    5.604030] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.605440] alsa: aoc_snd_card_probe
+[    5.605443] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.607017] aoc_alsa audio_capture0: services 22: audio_capture0 vs. audio_capture0
+[    5.607031] aoc_alsa audio_capture0: services number 32 vs. reg number 23
+[    5.607096] aoc_alsa audio_capture1: services 23: audio_capture1 vs. audio_capture1
+[    5.607103] aoc_alsa audio_capture1: services number 32 vs. reg number 24
+[    5.607197] aoc_alsa audio_capture2: services 24: audio_capture2 vs. audio_capture2
+[    5.607209] aoc_alsa audio_capture2: services number 32 vs. reg number 25
+[    5.607309] aoc_alsa audio_capture3: services 25: audio_capture3 vs. audio_capture3
+[    5.607315] aoc_alsa audio_capture3: services number 32 vs. reg number 26
+[    5.607396] aoc_alsa ultrasonic_capture: services 26: ultrasonic_capture vs. ultrasonic_capture
+[    5.607403] aoc_alsa ultrasonic_capture: services number 32 vs. reg number 27
+[    5.607670] aoc_alsa audio_voip_tx: services 27: audio_voip_tx vs. audio_voip_tx
+[    5.607678] aoc_alsa audio_voip_tx: services number 32 vs. reg number 28
+[    5.608408] alsa: aoc_snd_card_probe
+[    5.608415] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.608790] aoc_alsa decoder_eof: services 28: decoder_eof vs. decoder_eof
+[    5.608804] aoc_alsa decoder_eof: services number 32 vs. reg number 29
+[    5.608855] aoc_alsa audio_android_aec: services 29: audio_android_aec vs. audio_android_aec
+[    5.608861] aoc_alsa audio_android_aec: services number 32 vs. reg number 30
+[    5.608913] aoc_alsa audio_capture_inject: services 30: audio_capture_inject vs. audio_capture_inject
+[    5.608919] aoc_alsa audio_capture_inject: services number 32 vs. reg number 31
+[    5.612983] alsa: aoc_snd_card_probe
+[    5.612990] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.615962] alsa: aoc_snd_card_probe
+[    5.615970] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[    5.619286] aoc_alsa audio_hotword_tap: services 31: audio_hotword_tap vs. audio_hotword_tap
+[    5.619301] aoc_alsa audio_hotword_tap: services number 32 vs. reg number 32
+[    5.619308] aoc_alsa audio_hotword_tap: alsa-aoc communication is ready!
+[    5.624128] alsa: aoc_snd_card_probe
+[    5.624351] alsa: Cannot find aoc device node
+[    5.633462] alsa: aoc_of_parse_dai_link: register sound card later
+[    5.633476] alsa: aoc_snd_card_parse_of: fail to parse fai_link -517
+[    5.635708] alsa: aoc_snd_card_probe
+[    5.635897] alsa: Cannot find aoc device node
+[    5.636113] alsa: aoc_of_parse_dai_link: register sound card later
+[    5.636122] alsa: aoc_snd_card_parse_of: fail to parse fai_link -517
+[    5.637872] alsa: aoc_snd_card_probe
+[    5.638383] alsa: Cannot find aoc device node
+[    5.638513] alsa: aoc_of_parse_dai_link: register sound card later
+[    5.638518] alsa: aoc_snd_card_parse_of: fail to parse fai_link -517
+[    5.639403] alsa: aoc_snd_card_probe
+[    5.639484] alsa: Cannot find aoc device node
+[    5.639590] alsa: aoc_of_parse_dai_link: register sound card later
+[    5.639593] alsa: aoc_snd_card_parse_of: fail to parse fai_link -517
+[    5.641454] alsa: aoc_snd_card_probe
+[    5.641628] alsa: Cannot find aoc device node
+[    5.648404] alsa: aoc_of_parse_dai_link: register sound card later
+[    5.648417] alsa: aoc_snd_card_parse_of: fail to parse fai_link -517
+[    5.721925] workqueue: work func brcmf_pcie_poll_worker [brcmfmac] enqueued on deprecated workqueue. Use system_{percpu|dfl}_wq instead.
+[    6.005982] brcmfmac: brcmf_c_process_txcap_blob: TxCap blob found, loading
+[    6.015303] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4390/5 wl0: Sep 17 2026 16:08:08 version 27.10.1121.57.30 (ge2638ec b1 release24) FWID 01-2d6ca23d
+[    6.024770] ieee80211 phy0: brcmf_c_set_joinpref_default: Set join_pref error (-52)
+[    6.220934] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 169
+[    6.220967] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 173
+[    6.220983] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 177
+[    6.221001] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 169
+[    6.221012] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 173
+[    6.221023] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 177
+[    6.221039] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 169
+[    6.221049] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 173
+[    6.221059] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 177
+[    6.221074] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 169
+[    6.221084] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 173
+[    6.221094] ieee80211 phy0: brcmf_construct_chaninfo: Ignoring unexpected firmware channel 177
+[    6.269309] brcmfmac 0000:01:00.0 wlp1s0: renamed from wlan0
+[    6.918192] aoc 154b0000.aoc: re-enabling low power mode
+[    8.642079] ieee80211 phy0: brcmf_p2p_create_p2pdev: timeout occurred
+[    8.642119] ieee80211 phy0: brcmf_cfg80211_add_iface: add iface p2p-dev-wlp1s0 type 10 failed: err=-5
+[    8.744869] cs35l41 spi1.0: Subsystem ID: komodo
+[    8.746105] cs35l41 spi1.0: Cirrus Logic CS35L41 (35a40), Revision: B2
+[    8.748904] alsa: aoc_snd_card_probe
+[    8.749125] alsa: Cannot find aoc device node
+[    8.749407] alsa: aoc_of_parse_dai_link: register sound card later
+[    8.749418] alsa: aoc_snd_card_parse_of: fail to parse fai_link -517
+[    8.762507] cs35l41 spi1.1: Subsystem ID: komodo
+[    8.764481] cs35l41 spi1.1: Cirrus Logic CS35L41 (35a40), Revision: B2
+[    8.766548] alsa: aoc_snd_card_probe
+[    8.766738] alsa: Cannot find aoc device node
+[    8.767326] alsa: aoc_of_parse_hs_jack: no hs jack
+[    8.773437] alsa: aoc_speaker_limits: Top Digital PCM Volume: limit 817, initial 657: 0
+[    8.773459] alsa: aoc_speaker_limits: Top Analog PCM Volume: limit 10: 0
+[    8.773524] alsa: aoc_speaker_limits: Bottom Digital PCM Volume: limit 817, initial 657: 0
+[    8.773534] alsa: aoc_speaker_limits: Bottom Analog PCM Volume: limit 10: 0
+[    8.928900] Bluetooth: hci0: BCM: features 0x0f
+[    8.930108] Bluetooth: hci0: BCM4390B1 P24 G6BB_V27_KM4 BR:1455 FW:42fac5660f CFG:62fe4972e8 [Baseline: 1474]
+[    8.930129] Bluetooth: hci0: BCM (002.002.008) build 0474
+[    8.956433] Bluetooth: hci0: Failed to read codec capabilities (-22)
+[    8.956793] Bluetooth: hci0: Failed to read codec capabilities (-22)
+[    8.957139] Bluetooth: hci0: Failed to read codec capabilities (-22)
+[    8.957486] Bluetooth: hci0: Failed to read codec capabilities (-22)
+[    8.957833] Bluetooth: hci0: Failed to read codec capabilities (-22)
+[    8.958185] Bluetooth: hci0: Failed to read codec capabilities (-22)
+[    8.958539] Bluetooth: hci0: Failed to read codec capabilities (-22)
+[    8.959978] Bluetooth: MGMT ver 1.23
+[   10.096179] aoc_chan com.google.usf: New client with channel ID 2
+[   10.096232] aoc_chan com.google.usf.non_wake_up: New client with channel ID 3
+[   11.877352] ieee80211 phy0: brcmf_c_set_joinpref_default: Set join_pref error (-52)
+[   12.004719] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.005746] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.025663] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.046116] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.066574] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.087047] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.107535] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.128678] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.148541] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.168971] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.189391] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.209938] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.230414] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.250888] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.263066] cs35l41 spi1.0: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: format 3 timestamp 0x64903825
+[   12.263083] cs35l41 spi1.0: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: Mon 19 Jun 2023 13:12:37 W. Europe Daylight Time
+[   12.271484] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.291844] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.312594] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.331601] cs35l41 spi1.0: DSP1: Firmware: 400a4 vendor: 0x2 v0.66.0, 2 algorithms
+[   12.331907] cs35l41 spi1.0: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo-top.bin (v1): v0.66.0
+[   12.331928] cs35l41 spi1.0: DSP1: Protection: C:\Users\<user>\Documents\Prince_Customer_Tuning\Google_Taiwan\KM4_CM4_TK4_EVT_Deliverable_240429\
+[   12.344276] cs35l41 spi1.1: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: format 3 timestamp 0x64903825
+[   12.344291] cs35l41 spi1.1: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo.wmfw: Mon 19 Jun 2023 13:12:37 W. Europe Daylight Time
+[   12.416991] cs35l41 spi1.1: DSP1: Firmware: 400a4 vendor: 0x2 v0.66.0, 2 algorithms
+[   12.417347] cs35l41 spi1.1: DSP1: cirrus/cs35l41-dsp1-spk-prot-komodo-bottom.bin (v1): v0.66.0
+[   12.417366] cs35l41 spi1.1: DSP1: Protection: C:\Users\<user>\Documents\Prince_Customer_Tuning\Google_Taiwan\KM4_CM4_TK4_EVT_Deliverable_240429\
+[   12.430218] alsa: aoc_path_put: set ep 5 hw_id 0x6 enable 1 chip 000000001e1cd5db
+[   12.430272] alsa: alsa-aoc cmd [output] id 0x010f, size 11, cntr 1
+[   12.431080] alsa: alsa-aoc cmd [input] id 0x00fb, size 9, cntr 2
+[   12.432654] alsa: alsa-aoc cmd [input] id 0x00fc, size 9, cntr 3
+[   12.434588] alsa: alsa-aoc cmd [input] id 0x00eb, size 18, cntr 4
+[   12.434744] alsa: alsa-aoc cmd [input] id 0x00e9, size 18, cntr 5
+[   12.436594] alsa: aoc_path_put: set ep 0 hw_id 0xa enable 1 chip 000000001e1cd5db
+[   12.440248] cs35l41 spi1.0: DSP1: Legacy support not available
+[   12.441342] cs35l41 spi1.1: DSP1: Legacy support not available
+[   12.444871] alsa: alsa-aoc cmd [output] id 0x00ce, size 28, cntr 6
+[   12.445319] alsa: alsa-aoc cmd [output] id 0x012a, size 18, cntr 7
+[   12.447539] alsa: alsa-aoc cmd [input] id 0x00e0, size 22, cntr 8
+[   12.447993] alsa: alsa-aoc cmd [input] id 0x0167, size 17, cntr 9
+[   12.448177] alsa: alsa-aoc cmd [input] id 0x00e9, size 18, cntr 10
+[   12.475420] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.477164] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.477943] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.484317] ieee80211 phy0: brcmf_msgbuf_process_rx_complete: Received unexpected monitor pkt
+[   12.494838] alsa: aoc_record_filter_runtime_control: port 0xc000000a runtime 0
+[   12.495519] alsa: aoc_audio_close: record stop
+[   12.497277] alsa: aoc_path_put: set ep 0 hw_id 0xa enable 0 chip 000000001e1cd5db
+[   12.497347] alsa: aoc_path_put: set ep 5 hw_id 0x6 enable 0 chip 000000001e1cd5db
+[   12.499802] alsa: aoc_path_put: set ep 5 hw_id 0x6 enable 1 chip 000000001e1cd5db
+[   12.509245] alsa: aoc_path_put: set ep 0 hw_id 0xa enable 1 chip 000000001e1cd5db
+[   12.570379] alsa: aoc_record_filter_runtime_control: port 0xc000000a runtime 0
+[   12.571045] alsa: aoc_audio_close: record stop
+[   12.572122] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.572133] google-aoc-snd-incall aoc_incall_drv: pcm device open (18)
+[   12.573880] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.573886] google-aoc-snd-incall aoc_incall_drv: pcm device open (19)
+[   12.575834] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.575839] google-aoc-snd-incall aoc_incall_drv: pcm device open (20)
+[   12.577800] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.577805] google-aoc-snd-incall aoc_incall_drv: pcm device open (21)
+[   12.579891] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.579898] google-aoc-snd-incall aoc_incall_drv: pcm device open (22)
+[   12.583224] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.583242] google-aoc-snd-incall aoc_incall_drv: pcm device open (25)
+[   12.584108] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.584123] google-aoc-snd-incall aoc_incall_drv: pcm device open (26)
+[   12.586531] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.586551] google-aoc-snd-incall aoc_incall_drv: pcm device open (27)
+[   12.588440] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.588457] google-aoc-snd-incall aoc_incall_drv: pcm device open (29)
+[   12.590911] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.590926] google-aoc-snd-incall aoc_incall_drv: pcm device open (31)
+[   12.592210] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.592226] google-aoc-snd-incall aoc_incall_drv: pcm device open (32)
+[   12.594425] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.594442] google-aoc-snd-incall aoc_incall_drv: pcm device open (33)
+[   12.594453] google-aoc-snd-incall aoc_incall_drv: ERR:-22 fail to alloc service for audio_incall_cap_3
+[   12.594460] google-aoc-snd-incall aoc_incall_drv: ASoC error (-22): at snd_soc_component_open() on aoc_incall_drv
+[   12.806910] alsa: aoc_path_put: set ep 5 hw_id 0x6 enable 1 chip 000000001e1cd5db
+[   12.813301] alsa: aoc_path_put: set ep 0 hw_id 0xa enable 1 chip 000000001e1cd5db
+[   12.876831] alsa: aoc_record_filter_runtime_control: port 0xc000000a runtime 0
+[   12.877461] alsa: aoc_audio_close: record stop
+[   12.877726] alsa: aoc_path_put: set ep 0 hw_id 0xa enable 0 chip 000000001e1cd5db
+[   12.877798] alsa: aoc_path_put: set ep 5 hw_id 0x6 enable 0 chip 000000001e1cd5db
+[   12.880356] alsa: aoc_path_put: set ep 5 hw_id 0x6 enable 1 chip 000000001e1cd5db
+[   12.889805] alsa: aoc_path_put: set ep 0 hw_id 0xa enable 1 chip 000000001e1cd5db
+[   12.951233] alsa: aoc_record_filter_runtime_control: port 0xc000000a runtime 0
+[   12.951925] alsa: aoc_audio_close: record stop
+[   12.954118] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.954123] google-aoc-snd-incall aoc_incall_drv: pcm device open (18)
+[   12.955956] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.955959] google-aoc-snd-incall aoc_incall_drv: pcm device open (19)
+[   12.957947] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.957950] google-aoc-snd-incall aoc_incall_drv: pcm device open (20)
+[   12.959915] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.959918] google-aoc-snd-incall aoc_incall_drv: pcm device open (21)
+[   12.961904] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.961906] google-aoc-snd-incall aoc_incall_drv: pcm device open (22)
+[   12.964383] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.964387] google-aoc-snd-incall aoc_incall_drv: pcm device open (25)
+[   12.965617] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.965620] google-aoc-snd-incall aoc_incall_drv: pcm device open (26)
+[   12.967631] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.967635] google-aoc-snd-incall aoc_incall_drv: pcm device open (27)
+[   12.969661] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.969664] google-aoc-snd-incall aoc_incall_drv: pcm device open (29)
+[   12.972000] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.972002] google-aoc-snd-incall aoc_incall_drv: pcm device open (31)
+[   12.973671] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.973673] google-aoc-snd-incall aoc_incall_drv: pcm device open (32)
+[   12.975644] google-aoc-snd-incall aoc_incall_drv: stream (0)
+[   12.975647] google-aoc-snd-incall aoc_incall_drv: pcm device open (33)
+[   12.975650] google-aoc-snd-incall aoc_incall_drv: ERR:-22 fail to alloc service for audio_incall_cap_3
+[   12.975653] google-aoc-snd-incall aoc_incall_drv: ASoC error (-22): at snd_soc_component_open() on aoc_incall_drv
+[   13.073680] alsa: aoc_audio_close: record stop
+[   13.104491] alsa: aoc_audio_close: record stop
+[   13.105542] alsa: aoc_audio_close: record stop
+[   13.107458] Bluetooth: RFCOMM TTY layer initialized
+[   13.107479] Bluetooth: RFCOMM socket layer initialized
+[   13.107493] Bluetooth: RFCOMM ver 1.11
+[  156.159100] Modules linked in: rfcomm algif_hash algif_skcipher af_alg snd_soc_cs35l41_spi snd_soc_cs35l41 snd_soc_wm_adsp snd_soc_cs35l41_lib brcmfmac_wcc aoc_char_dev aoc_alsa_dev aoc_alsa_dev_util snd_soc_core snd_pcm_dmaengine snd_compress snd_pcm snd_timer snd soundcore aoc_channel_dev aoc_core mailbox_wc bnep gs201_aoc_sysmmu gsa trusty_virtio trusty_ipc trusty_log panthor drm_gpuvm drm_exec gpu_sched trusty_core brcmfmac brcmutil hci_uart ledtrig_pattern btqca btbcm bluetooth ecdh_generic ecc tcpci_maxim cs40l26_vibra tcpci cs_dsp tcpm leds_lm3644 ff_memless max77779_charger(-) max77779_battery pcie_gs201 phy_zuma_pcie gs101_acpm_tmu clk_acpm cfg80211 rfkill ip6t_REJECT nf_reject_ipv6 xt_hl ip6t_rt ipt_REJECT nf_reject_ipv4 xt_LOG nf_log_syslog nft_limit xt_limit xt_addrtype xt_tcpudp overlay xt_conntrack nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_compat x_tables nf_tables binfmt_misc fuse zstd zram 842_decompress 842_compress lz4hc_compress zsmalloc zstd_compress

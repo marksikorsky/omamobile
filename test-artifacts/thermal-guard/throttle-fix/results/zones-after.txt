@@ -1,0 +1,7 @@
+thermal_zone0 big-thermal 39000
+thermal_zone1 mid-thermal 39000
+thermal_zone2 little-thermal 39000
+thermal_zone3 gpu-thermal 39000
+thermal_zone4 max77779-battery 32100
+thermal_zone5 battery-thermal 32100
+0 0 0 0 

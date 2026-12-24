@@ -1,0 +1,4 @@
+[    0.030307] thermal_sys: Registered thermal governor 'step_wise'
+[    0.030310] thermal_sys: Registered thermal governor 'power_allocator'
+[    3.706364] gs101-acpm-tmu firmware:power-management:thermal-sensor: 4 thermal zones
+[    4.195120] max77779-battery 1-0036: Fuel gauge; firmware 3.8; device tree battery model present; temperature reported

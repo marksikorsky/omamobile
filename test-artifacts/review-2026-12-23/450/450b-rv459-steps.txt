@@ -1,0 +1,19 @@
+[23:26:38] before: status=Full cv= cvmax= T=321 off=
+[23:26:58] 1 offset0 (expect Charging, CV 4480000): status=Full cv=4480000 cvmax=4480000 T=320 off=
+/var/lib/k-rv/r450b.sh: line 5: /sys/module/max77779_charger/parameters/test_temp_offset: No such file or directory
+target 485 (T=320)
+[23:27:18] 2a 48.5 (expect charging stopped): status=Full cv=4480000 cvmax=4480000 T=320 off=
+/var/lib/k-rv/r450b.sh: line 5: /sys/module/max77779_charger/parameters/test_temp_offset: No such file or directory
+target 455 (T=320)
+[23:27:38] 2b 45.5 (expect 4200000 THEN allowed): status=Full cv=4480000 cvmax=4480000 T=319 off=
+/var/lib/k-rv/r450b.sh: line 10: /sys/module/max77779_charger/parameters/test_temp_offset: No such file or directory
+[23:27:58] 2c offset 0 (expect 4480000): status=Full cv=4480000 cvmax=4480000 T=318 off=
+gauge 1-0036 unbound
+rmmod: ERROR: Module max77779_charger is not currently loaded
+insmod: ERROR: could not insert module /var/lib/k-rv/max77779_charger_testonly.ko: File exists
+[23:28:23] 3a probe at 4.48 without gauge (expect one 'no battery temperature', Not charging): status=Not charging cv=4480000 cvmax=4480000 T=NA off=
+[23:28:43] 3b gauge back (expect back, allowed): status=Charging cv=4480000 cvmax=4480000 T=317 off=
+rmmod: ERROR: Module max77779_charger is not currently loaded
+modprobe: ERROR: could not insert 'max77779_charger': Device or resource busy
+[23:29:04] 4 normal module back: status=Charging cv=4480000 cvmax=4480000 T=316 off=
+== kernel log

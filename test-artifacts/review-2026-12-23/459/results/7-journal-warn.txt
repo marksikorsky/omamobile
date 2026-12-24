@@ -1,0 +1,93 @@
+Dec 23 23:24:15 marcus-phone kernel: not support hac amp
+Dec 23 23:24:15 marcus-phone wireplumber[1850]: spa.alsa: Unable to load mixer: Invalid argument
+Dec 23 23:24:15 marcus-phone kernel: not support hac amp
+Dec 23 23:24:15 marcus-phone wireplumber[1850]: spa.alsa: Failed to find a working mixer device (_ucm0002.hw:googlekomodoaoc).
+Dec 23 23:24:15 marcus-phone wireplumber[1850]: spa.alsa: Unable to load mixer: Invalid argument
+Dec 23 23:24:15 marcus-phone kernel: not support hac amp
+Dec 23 23:24:15 marcus-phone wireplumber[1850]: spa.alsa: Unable to load mixer: Invalid argument
+Dec 23 23:24:15 marcus-phone wireplumber[1850]: m-reserve-device: wp_reserve_device_own_name: assertion 'self->owner_id == 0' failed
+Dec 23 23:24:15 marcus-phone kernel: not support hac amp
+Dec 23 23:24:15 marcus-phone udisksd[2305]: Drive has no vendor/model/serial.
+Dec 23 23:24:15 marcus-phone wireplumber[1850]: wplua: [string "alsa.lua"]:519: attempt to index a nil value (field '?')
+                                                stack traceback:
+                                                        [string "alsa.lua"]:519: in function <[string "alsa.lua"]:360>
+Dec 23 23:24:15 marcus-phone wireplumber[1850]: wplua: [string "alsa.lua"]:519: attempt to index a nil value (field '?')
+                                                stack traceback:
+                                                        [string "alsa.lua"]:519: in function <[string "alsa.lua"]:360>
+Dec 23 23:24:15 marcus-phone udisksd[2305]: Partitions found on device '/dev/sda' but couldn't read partition table signature: Failed to assign the new context to disk '/dev/sda': No such file or directory
+Dec 23 23:24:18 marcus-phone kernel: kauditd_printk_skb: 123 callbacks suppressed
+Dec 23 23:24:36 marcus-phone kernel: kauditd_printk_skb: 99 callbacks suppressed
+Dec 23 23:24:48 marcus-phone kernel: kauditd_printk_skb: 102 callbacks suppressed
+Dec 23 23:24:59 marcus-phone kernel: kauditd_printk_skb: 102 callbacks suppressed
+Dec 23 23:24:59 marcus-phone (sd-pam)[3470]: pam_systemd(systemd-user:session): Varlink call io.systemd.Login.ReleaseSession failed: io.systemd.Login.NoSuchSession
+Dec 23 23:25:09 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:25:20 marcus-phone kernel: kauditd_printk_skb: 99 callbacks suppressed
+Dec 23 23:25:31 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:25:42 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:25:53 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:26:04 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:26:14 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:26:15 marcus-phone komodo-boot-success: devinfo is /dev/sdd1 on /dev/sdd
+Dec 23 23:26:15 marcus-phone komodo-boot-success: slot b already successful
+Dec 23 23:26:25 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:26:25 marcus-phone (sd-pam)[4314]: pam_systemd(systemd-user:session): Varlink call io.systemd.Login.ReleaseSession failed: io.systemd.Login.NoSuchSession
+Dec 23 23:26:36 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:26:38 marcus-phone kernel: WARNING: drivers/power/supply/power_supply_core.c:1916 at power_supply_unregister+0xd0/0xd8, CPU#5: rmmod/4653
+Dec 23 23:26:38 marcus-phone kernel: Modules linked in: rfcomm algif_hash algif_skcipher af_alg snd_soc_cs35l41_spi snd_soc_cs35l41 snd_soc_wm_adsp snd_soc_cs35l41_lib brcmfmac_wcc aoc_char_dev aoc_alsa_dev aoc_alsa_dev_util snd_soc_core snd_pcm_dmaengine snd_compress snd_pcm snd_timer snd soundcore aoc_channel_dev aoc_core mailbox_wc bnep gs201_aoc_sysmmu gsa trusty_virtio trusty_ipc trusty_log panthor drm_gpuvm drm_exec gpu_sched trusty_core brcmfmac brcmutil hci_uart ledtrig_pattern btqca btbcm bluetooth ecdh_generic ecc tcpci_maxim cs40l26_vibra tcpci cs_dsp tcpm leds_lm3644 ff_memless max77779_charger(-) max77779_battery pcie_gs201 phy_zuma_pcie gs101_acpm_tmu clk_acpm cfg80211 rfkill ip6t_REJECT nf_reject_ipv6 xt_hl ip6t_rt ipt_REJECT nf_reject_ipv4 xt_LOG nf_log_syslog nft_limit xt_limit xt_addrtype xt_tcpudp overlay xt_conntrack nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_compat x_tables nf_tables binfmt_misc fuse zstd zram 842_decompress 842_compress lz4hc_compress zsmalloc zstd_compress
+Dec 23 23:26:38 marcus-phone kernel: CPU: 5 UID: 0 PID: 4653 Comm: rmmod Tainted: G S      W           7.3.0-rc6-omamobile-komodo-rv459+ #1 PREEMPT 
+Dec 23 23:26:38 marcus-phone kernel: Tainted: [S]=CPU_OUT_OF_SPEC, [W]=WARN
+Dec 23 23:26:38 marcus-phone kernel: Hardware name: Google Pixel 9 Pro XL (DT)
+Dec 23 23:26:38 marcus-phone kernel: pstate: 83400005 (Nzcv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+Dec 23 23:26:38 marcus-phone kernel: pc : power_supply_unregister+0xd0/0xd8
+Dec 23 23:26:38 marcus-phone kernel: lr : devm_power_supply_release+0x1c/0x30
+Dec 23 23:26:38 marcus-phone kernel: sp : ffff80008bd7bb70
+Dec 23 23:26:38 marcus-phone kernel: x29: ffff80008bd7bb70 x28: ffff00081dc290c0 x27: 0000000000000000
+Dec 23 23:26:38 marcus-phone kernel: x26: 0000000000000000 x25: 0000000000000000 x24: ffff00080a58d500
+Dec 23 23:26:38 marcus-phone kernel: x23: ffff80008bd7bbb8 x22: ffffa796e74e293c x21: 0000000000000007
+Dec 23 23:26:38 marcus-phone kernel: x20: ffff00081492e480 x19: ffff000809739000 x18: 0000000000000000
+Dec 23 23:26:38 marcus-phone kernel: x17: 4255530035656e6f x16: 7a5f6c616d726568 x15: 00000000c5672a10
+Dec 23 23:26:38 marcus-phone kernel: x14: 0000000000000000 x13: ffff000807734498 x12: 0000000000000701
+Dec 23 23:26:38 marcus-phone kernel: x11: 000000000000003c x10: 0000000000000006 x9 : 00000000ffffffff
+Dec 23 23:26:38 marcus-phone kernel: x8 : 0000000000000001 x7 : 45440065766f6d65 x6 : 0000000000000000
+Dec 23 23:26:38 marcus-phone kernel: x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+Dec 23 23:26:38 marcus-phone kernel: x2 : ffffa796e74e293c x1 : ffff00081492e500 x0 : ffff000809739000
+Dec 23 23:26:38 marcus-phone kernel: Call trace:
+Dec 23 23:26:38 marcus-phone kernel:  power_supply_unregister+0xd0/0xd8 (P)
+Dec 23 23:26:38 marcus-phone kernel:  devm_power_supply_release+0x1c/0x30
+Dec 23 23:26:38 marcus-phone kernel:  dr_node_release+0x20/0x38
+Dec 23 23:26:38 marcus-phone kernel:  devres_release_group+0x12c/0x188
+Dec 23 23:26:38 marcus-phone kernel:  i2c_device_remove+0x50/0xd0
+Dec 23 23:26:38 marcus-phone kernel:  device_release_driver_internal+0x174/0x290
+Dec 23 23:26:38 marcus-phone kernel:  device_links_unbind_consumers+0xec/0x128
+Dec 23 23:26:38 marcus-phone kernel:  device_release_driver_internal+0xcc/0x290
+Dec 23 23:26:38 marcus-phone kernel:  driver_detach+0x9c/0xe8
+Dec 23 23:26:38 marcus-phone kernel:  bus_remove_driver+0xe8/0x170
+Dec 23 23:26:38 marcus-phone kernel:  driver_unregister+0x3c/0x68
+Dec 23 23:26:38 marcus-phone kernel:  i2c_del_driver+0x58/0xa0
+Dec 23 23:26:38 marcus-phone kernel:  cleanup_module+0x18/0x278 [max77779_charger]
+Dec 23 23:26:38 marcus-phone kernel:  __arm64_sys_delete_module+0x1e0/0x298
+Dec 23 23:26:38 marcus-phone kernel:  invoke_syscall+0x50/0x108
+Dec 23 23:26:38 marcus-phone kernel:  el0_svc_common+0x88/0xe8
+Dec 23 23:26:38 marcus-phone kernel:  do_el0_svc+0x24/0x38
+Dec 23 23:26:38 marcus-phone kernel:  el0_svc+0x3c/0x98
+Dec 23 23:26:38 marcus-phone kernel:  el0t_64_sync_handler+0x68/0xe0
+Dec 23 23:26:38 marcus-phone kernel:  el0t_64_sync+0x198/0x1a0
+Dec 23 23:26:38 marcus-phone kernel: ---[ end trace 0000000000000000 ]---
+Dec 23 23:26:38 marcus-phone kernel: max77779_charger_testonly: loading out-of-tree module taints kernel.
+Dec 23 23:26:38 marcus-phone upowerd[1470]: USB power supply /sys/devices/platform/soc/108d00c0.usi/108d0000.i2c/i2c-1/1-0069/power_supply/max77779-charger without usb_type property, please report
+Dec 23 23:26:47 marcus-phone kernel: kauditd_printk_skb: 101 callbacks suppressed
+Dec 23 23:26:58 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:27:09 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:27:20 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:27:31 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:27:42 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:27:53 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:28:00 marcus-phone kernel: max77779-charger 1-0069: no battery temperature: charging stopped until it is back
+Dec 23 23:28:04 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:28:14 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:28:25 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:28:36 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:28:43 marcus-phone kernel: Error: Driver 'max77779-charger' is already registered, aborting...
+Dec 23 23:28:47 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:28:58 marcus-phone kernel: kauditd_printk_skb: 100 callbacks suppressed
+Dec 23 23:29:05 marcus-phone kernel: kauditd_printk_skb: 98 callbacks suppressed

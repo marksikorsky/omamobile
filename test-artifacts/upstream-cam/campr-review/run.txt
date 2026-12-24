@@ -1,0 +1,139 @@
+== run 1 23:22:18
+== zones: cooling_device0 cooling_device1 cooling_device2 cooling_device3 thermal_zone0 thermal_zone1 thermal_zone2 thermal_zone3 thermal_zone4 
+23:22:18 big-thermal=41000 mid-thermal=41000 little-thermal=41000 gpu-thermal=41000 max77779-battery=30700  bat=307
+== cameras
+Available cameras:
+1: Internal back camera (/base/soc/usi@108c00c0/i2c@108c0000/camera@3d)
+2: Internal back camera (/base/soc/usi@108900c0/i2c@10890000/camera@1a)
+3: Internal back camera (/base/soc/usi@108800c0/i2c@10880000/camera@33)
+4: Internal front camera (/base/soc/usi@108a00c0/i2c@108a0000/camera@1a)
+== cam 1 start 1
+[0:00:26.818079317] [3155] ERROR DmaBufAllocator dma_buf_allocator.cpp:231 Unable to create buffer
+[0:00:26.818746106] [3154] ERROR Allocator framebuffer_allocator.cpp:97 Stream is not part of /base/soc/usi@108c00c0/i2c@108c0000/camera@3d active configuration
+ rc=1
+== cam 1 start 2
+[0:00:27.071475151] [3190] ERROR DmaBufAllocator dma_buf_allocator.cpp:231 Unable to create buffer
+[0:00:27.072573865] [3188] ERROR Allocator framebuffer_allocator.cpp:97 Stream is not part of /base/soc/usi@108c00c0/i2c@108c0000/camera@3d active configuration
+ rc=1
+== cam 1 start 3
+[0:00:27.261434298] [3225] ERROR DmaBufAllocator dma_buf_allocator.cpp:231 Unable to create buffer
+[0:00:27.262077120] [3224] ERROR Allocator framebuffer_allocator.cpp:97 Stream is not part of /base/soc/usi@108c00c0/i2c@108c0000/camera@3d active configuration
+ rc=1
+== cam 2 start 1
+30.427502 (14.83 fps) cam0-stream0 seq: 000059 bytesused: 48771072
+30.461203 (29.67 fps) cam0-stream0 seq: 000060 bytesused: 48771072
+ rc=0
+== cam 2 start 2
+33.804415 (29.63 fps) cam0-stream0 seq: 000060 bytesused: 48771072
+33.838073 (29.71 fps) cam0-stream0 seq: 000061 bytesused: 48771072
+ rc=0
+== cam 2 start 3
+37.173268 (29.69 fps) cam0-stream0 seq: 000059 bytesused: 48771072
+37.240689 (14.83 fps) cam0-stream0 seq: 000060 bytesused: 48771072
+ rc=0
+== cam 3 start 1
+45.388567 (29.71 fps) cam0-stream0 seq: 000059 bytesused: 48771072
+45.455969 (14.84 fps) cam0-stream0 seq: 000060 bytesused: 48771072
+ rc=0
+== cam 3 start 2
+48.659457 (29.63 fps) cam0-stream0 seq: 000059 bytesused: 48771072
+48.726811 (14.85 fps) cam0-stream0 seq: 000060 bytesused: 48771072
+ rc=0
+== cam 3 start 3
+56.853806 (14.83 fps) cam0-stream0 seq: 000059 bytesused: 48771072
+56.887463 (29.71 fps) cam0-stream0 seq: 000060 bytesused: 48771072
+ rc=0
+== cam 4 start 1
+59.754735 (14.84 fps) cam0-stream0 seq: 000059 bytesused: 42024960
+59.788420 (29.69 fps) cam0-stream0 seq: 000060 bytesused: 42024960
+ rc=0
+== cam 4 start 2
+67.701904 (29.64 fps) cam0-stream0 seq: 000059 bytesused: 42024960
+67.735606 (29.67 fps) cam0-stream0 seq: 000060 bytesused: 42024960
+ rc=0
+== cam 4 start 3
+70.606377 (29.70 fps) cam0-stream0 seq: 000059 bytesused: 42024960
+70.640060 (29.69 fps) cam0-stream0 seq: 000060 bytesused: 42024960
+ rc=0
+== lenses
+v4l-subdev4 ak7375 4-000c
+v4l-subdev7 ak7375 1-000f
+== AF while camera 1 streams
+v4l-subdev4 ak7375 4-000c set 0 read 0
+v4l-subdev4 ak7375 4-000c set 1023 read 1023
+v4l-subdev4 ak7375 4-000c set 2048 read 2048
+v4l-subdev4 ak7375 4-000c set 3071 read 3071
+v4l-subdev4 ak7375 4-000c set 4095 read 4095
+v4l-subdev4 ak7375 4-000c set 2048 read 2048
+v4l-subdev7 ak7375 1-000f set 0 read 0
+v4l-subdev7 ak7375 1-000f set 1023 read 1023
+v4l-subdev7 ak7375 1-000f set 2048 read 2048
+v4l-subdev7 ak7375 1-000f set 3071 read 3071
+v4l-subdev7 ak7375 1-000f set 4095 read 4095
+v4l-subdev7 ak7375 1-000f set 2048 read 2048
+ cam rc=1
+== AF while camera 2 streams
+v4l-subdev4 ak7375 4-000c set 0 read 0
+v4l-subdev4 ak7375 4-000c set 1023 read 1023
+v4l-subdev4 ak7375 4-000c set 2048 read 2048
+v4l-subdev4 ak7375 4-000c set 3071 read 3071
+v4l-subdev4 ak7375 4-000c set 4095 read 4095
+v4l-subdev4 ak7375 4-000c set 2048 read 2048
+v4l-subdev7 ak7375 1-000f set 0 read 0
+v4l-subdev7 ak7375 1-000f set 1023 read 1023
+v4l-subdev7 ak7375 1-000f set 2048 read 2048
+v4l-subdev7 ak7375 1-000f set 3071 read 3071
+v4l-subdev7 ak7375 1-000f set 4095 read 4095
+v4l-subdev7 ak7375 1-000f set 2048 read 2048
+ cam rc=0
+== phone-smoke
+smoke rc=0
+| display | ok | card0-Unknown-1 connected, 1344x2992 |
+| GPU | ok | render node on panthor |
+| session (required) | ok | Hyprland and the Omarchy shell running |
+| lock | ok | PAM file present, the shell can lock (passwordPam true, locked true) |
+| touch | ok | Synaptics TouchComm Touchscreen |
+| buttons | ok | gpio-keys |
+| Wi-Fi | skip | no wireless interface |
+| Bluetooth | skip | no controller |
+| battery | ok | 99% Full, 31 °C |
+| sound cards | skip | none |
+| sensors | skip | no sensor proxy |
+| cameras | ok | 4 listed by libcamera |
+| thermal | ok | hottest zone 47 °C |
+
+Packages: hyprland 0.57.0-3.7, libcamera 0.7.2-4.25, mesa 1:26.2.4-1.4, omacam 0.3.3-1, omamessages 0.2.2-1, omamobile-apps 0.2.4-1, omamobile-device-komodo 0.0.14-1, omamobile-fingerprint 0.1.23-1, omamobile-firstboot 0.1.9-1, omamobile-gnss 0.2.12-1, omamobile-install-link 0.1.1-1, omamobile-keyring 20261026-1, omamobile-mirror 0.1.2-1, omamobile-modem 0.1.29-1, omamobile-modem-sit 0.3.55-1, omamobile-omarchy 0.1.60-1, omamobile-owl-widgets 0.1.3-1, omamobile-sensors 0.2.3-1, omamobile-settings 0.1.6-1, omamobile-shell 0.2.177-1, omamobile-voice 0.1.1-1, omaphone 0.2.3-1, omarchy 4.5.0-3, omatel-agent 0.2.4-2, quickshell 0.3.2.r7.g2b4501a-15
+== dmesg errors
+      1 [   89.834625] gs201-csis 1c050000.csis: INT0 error bits: b3 x646
+      1 [   89.834602] gs201-csis 1c050000.csis: stopped: FS 323 FE 323 link errors 646 (last 0x00000008), WDMA done 244 errors 0 (last 0x00000000), dropped 79, missed frame ends 0
+      1 [   89.831250] gs201-csis 1c050000.csis: LoCH 0 at stop: frame 322, done frame 322, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+      1 [   70.737557] gs201-csis 1c0a0000.csis: INT0 error bits: b3 x147
+      1 [   70.737545] gs201-csis 1c0a0000.csis: stopped: FS 74 FE 73 link errors 147 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 10, missed frame ends 0
+      1 [   70.731352] gs201-csis 1c0a0000.csis: LoCH 0 at stop: frame 73, done frame 73, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+      1 [   67.837878] gs201-csis 1c0a0000.csis: INT0 error bits: b3 x147
+      1 [   67.837846] gs201-csis 1c0a0000.csis: stopped: FS 74 FE 73 link errors 147 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 10, missed frame ends 0
+      1 [   67.831093] gs201-csis 1c0a0000.csis: LoCH 0 at stop: frame 73, done frame 73, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+      1 [   59.885872] gs201-csis 1c0a0000.csis: INT0 error bits: b3 x147
+      1 [   59.885838] gs201-csis 1c0a0000.csis: stopped: FS 74 FE 73 link errors 147 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 10, missed frame ends 0
+      1 [   59.878348] gs201-csis 1c0a0000.csis: LoCH 0 at stop: frame 73, done frame 73, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+      1 [   57.007084] gs201-csis 1c060000.csis: INT0 error bits: b3 x166
+      1 [   57.007048] gs201-csis 1c060000.csis: stopped: FS 83 FE 83 link errors 166 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 19, missed frame ends 0
+      1 [   57.002667] gs201-csis 1c060000.csis: LoCH 0 at stop: frame 82, done frame 82, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+      1 [   48.838694] gs201-csis 1c060000.csis: INT0 error bits: b3 x168
+      1 [   48.838682] gs201-csis 1c060000.csis: stopped: FS 84 FE 84 link errors 168 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 20, missed frame ends 0
+      1 [   48.834593] gs201-csis 1c060000.csis: LoCH 0 at stop: frame 83, done frame 83, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+      1 [   45.567420] gs201-csis 1c060000.csis: INT0 error bits: b3 x165
+      1 [   45.567397] gs201-csis 1c060000.csis: stopped: FS 83 FE 82 link errors 165 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 19, missed frame ends 0
+      1 [   45.561769] gs201-csis 1c060000.csis: LoCH 0 at stop: frame 82, done frame 82, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+      1 [   37.358271] gs201-csis 1c050000.csis: INT0 error bits: b3 x168
+      1 [   37.358243] gs201-csis 1c050000.csis: stopped: FS 84 FE 84 link errors 168 (last 0x00000008), WDMA done 64 errors 0 (last 0x00000000), dropped 20, missed frame ends 0
+      1 [   37.354001] gs201-csis 1c050000.csis: LoCH 0 at stop: frame 83, done frame 83, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+      1 [   33.972267] gs201-csis 1c050000.csis: INT0 error bits: b3 x173
+      1 [   33.972242] gs201-csis 1c050000.csis: stopped: FS 87 FE 86 link errors 173 (last 0x00000008), WDMA done 65 errors 0 (last 0x00000000), dropped 22, missed frame ends 0
+      1 [   33.964125] gs201-csis 1c050000.csis: LoCH 0 at stop: frame 86, done frame 86, activity 0x00000003, WDMA debug 0x00000000, AXI response errors 0x00000000
+      1 [   30.580954] gs201-csis 1c050000.csis: INT0 error bits: b3 x168
+      1 [   30.580924] gs201-csis 1c050000.csis: stopped: FS 84 FE 84 link errors 168 (last 0x00000008), WDMA done 63 errors 0 (last 0x00000000), dropped 21, missed frame ends 0
+      1 [   30.576784] gs201-csis 1c050000.csis: LoCH 0 at stop: frame 83, done frame 83, activity 0x00000001, WDMA debug 0x00000000, AXI response errors 0x00000000
+23:23:28 big-thermal=45000 mid-thermal=45000 little-thermal=45000 gpu-thermal=45000 max77779-battery=31900  bat=319
+== run 1 done rc=0
+ALLDONE

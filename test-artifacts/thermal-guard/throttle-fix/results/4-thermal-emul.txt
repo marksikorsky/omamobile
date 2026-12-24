@@ -1,0 +1,59 @@
+Running as unit: thermal-emul.service
+ok   big at 74 C: big state 0, max 2687000 kHz
+ok   big at 76 C: big state 3, max 2294000 kHz
+ok   big at 81 C: big state 5, max 1999000 kHz
+ok   big at 86 C: big state 8, max 1557000 kHz
+ok   big at 91 C: big state 10, max 1164000 kHz
+ok   big at 96 C: big state 11, max 700000 kHz
+ok   big back at 45 C: big state 0, max 2687000 kHz
+ok   mid at 74 C: mid state 0, max 2367000 kHz
+ok   mid at 76 C: mid state 2, max 2130000 kHz
+ok   mid at 81 C: mid state 4, max 1795000 kHz
+ok   mid at 86 C: mid state 7, max 1328000 kHz
+ok   mid at 91 C: mid state 11, max 787000 kHz
+ok   mid at 96 C: mid state 14, max 357000 kHz
+ok   mid back at 45 C: mid state 0, max 2367000 kHz
+ok   little at 74 C: little state 0, max 1950000 kHz
+ok   little at 76 C: little state 1, max 1849000 kHz
+ok   little at 81 C: little state 2, max 1696000 kHz
+ok   little at 86 C: little state 5, max 1328000 kHz
+ok   little at 91 C: little state 8, max 955000 kHz
+ok   little at 96 C: little state 11, max 324000 kHz
+ok   little back at 45 C: little state 0, max 1950000 kHz
+ok   gpu at 74 C: gpu state 0, max 723000 kHz
+ok   gpu at 76 C: gpu state 2, max 580000 kHz
+ok   gpu at 81 C: gpu state 3, max 521000 kHz
+ok   gpu at 86 C: gpu state 5, max 419000 kHz
+ok   gpu at 91 C: gpu state 8, max 302000 kHz
+ok   gpu at 96 C: gpu state 9, max 150000 kHz
+ok   gpu back at 45 C: gpu state 0, max 723000 kHz
+ok   battery 35 C: big state 0, max 2687000 kHz
+ok   battery 35 C: mid state 0, max 2367000 kHz
+ok   battery 35 C: little state 0, max 1950000 kHz
+ok   battery 35 C: gpu state 0, max 723000 kHz
+ok   battery 40.5 C: big state 5, max 1999000 kHz
+ok   battery 40.5 C: mid state 4, max 1795000 kHz
+ok   battery 40.5 C: little state 2, max 1696000 kHz
+ok   battery 40.5 C: gpu state 3, max 521000 kHz
+ok   battery 43.5 C: big state 8, max 1557000 kHz
+ok   battery 43.5 C: mid state 7, max 1328000 kHz
+ok   battery 43.5 C: little state 5, max 1328000 kHz
+ok   battery 43.5 C: gpu state 5, max 419000 kHz
+ok   battery 46.5 C: big state 10, max 1164000 kHz
+ok   battery 46.5 C: mid state 11, max 787000 kHz
+ok   battery 46.5 C: little state 8, max 955000 kHz
+ok   battery 46.5 C: gpu state 8, max 302000 kHz
+ok   battery back to 40.5 C: big state 5, max 1999000 kHz
+ok   battery back to 40.5 C: mid state 4, max 1795000 kHz
+ok   battery back to 40.5 C: little state 2, max 1696000 kHz
+ok   battery back to 40.5 C: gpu state 3, max 521000 kHz
+ok   battery back to 37.5 C: big state 0, max 2687000 kHz
+ok   battery back to 37.5 C: mid state 0, max 2367000 kHz
+ok   battery back to 37.5 C: little state 0, max 1950000 kHz
+ok   battery back to 37.5 C: gpu state 0, max 723000 kHz
+RESULT: PASS
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 28.040s
+             CPU time consumed: 955ms
+                   Memory peak: 4.3M (swap: 0B)
