@@ -1,0 +1,12 @@
+[Unit]
+Description=test-only rollback guard for the THERMAL-DAILY boot
+ConditionKernelVersion=*-tfp
+ConditionPathExists=/var/lib/k-thermal/pending
+DefaultDependencies=no
+After=local-fs.target
+[Service]
+ExecStart=/usr/local/bin/k-thermal-guard
+Nice=-20
+OOMScoreAdjust=-1000
+[Install]
+WantedBy=multi-user.target

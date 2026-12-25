@@ -1,0 +1,12 @@
+[Unit]
+Description=test-only gate 2 boot part (K1b + 450b rerun), runs once
+ConditionKernelVersion=*-tfp
+ConditionPathExists=/var/lib/k-gate/armed
+After=multi-user.target
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /var/lib/k-gate/gate2-boot.sh
+StandardOutput=append:/var/lib/k-gate/gate2-boot.log
+StandardError=append:/var/lib/k-gate/gate2-boot.log
+[Install]
+WantedBy=multi-user.target

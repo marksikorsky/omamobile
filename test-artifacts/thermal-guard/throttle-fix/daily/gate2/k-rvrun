@@ -1,0 +1,19 @@
+#!/bin/bash
+# test-only: #450b rerun only (zones first) in the rv459 boot; every step to /var/lib/k-rv/results with sync;
+# at the end (or a missing SoC zone) asks k-rbguard to restore tfp #2 and reboot.
+O=/var/lib/k-rv/results; mkdir -p $O; L=$O/steps.txt
+st(){ echo "== $(date +%T) $*" >> $L; sync; touch /run/k-guard-ext; }
+done_(){ st "END: $1"; echo "$1" > /run/k-guard-now; exit 0; }
+cat /dev/kmsg > $O/kmsg.txt & ( while :; do sync $O/kmsg.txt; sleep 1; done ) &
+st "start $(uname -r)"; { uname -a; cat /proc/cmdline; tr '\0' '\n' < /proc/device-tree/chosen/bootargs; echo; grep -E "slot|bootreason" /proc/bootconfig; } > $O/1-uname.txt; sync
+# thermal first: a missing SoC zone means no protection, so roll back at once
+for z in /sys/class/thermal/thermal_zone*; do echo "${z##*/} $(cat $z/type) $(cat $z/temp) $(cat $z/policy)"; done > $O/zones.txt
+for c in /sys/class/thermal/cooling_device*; do echo "${c##*/} $(cat $c/type) $(cat $c/cur_state)/$(cat $c/max_state)"; done >> $O/zones.txt
+dmesg | grep -iE "thermal|max77779" > $O/dmesg-thermal.txt; sync
+for t in big-thermal mid-thermal little-thermal gpu-thermal; do grep -q " $t " $O/zones.txt || done_ "SoC zone $t missing"; done
+st "zones ok: $(awk '{print $2}' $O/zones.txt | grep thermal | tr '\n' ' ')"
+sleep 20
+/var/lib/k-rv/r450b2.sh > $O/5-450b-steps.txt 2>&1; st "450b done"
+for z in /sys/class/thermal/thermal_zone*; do echo "${z##*/} $(cat $z/type) $(cat $z/temp)"; done > $O/zones-after.txt
+journalctl -b --no-pager -p warning | grep -v "UFW BLOCK" | tail -100 > $O/7-journal-warn.txt; dmesg > $O/dmesg.txt; sync
+done_ "all steps"

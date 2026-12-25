@@ -1,0 +1,52 @@
+removed []
+added ['//thermal-zones/battery-thermal', '//thermal-zones/battery-thermal/cooling-maps', '//thermal-zones/battery-thermal/cooling-maps/*', '//thermal-zones/battery-thermal/trips', '//thermal-zones/battery-thermal/trips/*', '//thermal-zones/big-thermal/cooling-maps/*', '//thermal-zones/big-thermal/trips/*', '//thermal-zones/gpu-thermal/cooling-maps/*', '//thermal-zones/gpu-thermal/trips/*', '//thermal-zones/little-thermal/cooling-maps/*', '//thermal-zones/little-thermal/trips/*', '//thermal-zones/mid-thermal/cooling-maps/*', '//thermal-zones/mid-thermal/trips/*']
+CHANGED //thermal-zones
+CHANGED //thermal-zones/big-thermal/trips
+CHANGED //thermal-zones/big-thermal/cooling-maps
+CHANGED //thermal-zones/big-thermal/cooling-maps/map0
+   - cooling-device = <0x09 0xffffffff 0xffffffff>;
+   + cooling-device = <0x09 0x05 0x08>;
+CHANGED //thermal-zones/mid-thermal/trips
+CHANGED //thermal-zones/mid-thermal/cooling-maps
+CHANGED //thermal-zones/mid-thermal/cooling-maps/map0
+   - cooling-device = <0x06 0xffffffff 0xffffffff>;
+   + cooling-device = <0x06 0x04 0x07>;
+CHANGED //thermal-zones/little-thermal/trips
+CHANGED //thermal-zones/little-thermal/cooling-maps
+CHANGED //thermal-zones/little-thermal/cooling-maps/map0
+   - cooling-device = <0x02 0xffffffff 0xffffffff>;
+   + cooling-device = <0x02 0x02 0x05>;
+CHANGED //thermal-zones/gpu-thermal
+   - polling-delay = <0x7d0>;
+   - polling-delay-passive = <0x3e8>;
+   + polling-delay = <0x3e8>;
+   + polling-delay-passive = <0xfa>;
+CHANGED //thermal-zones/gpu-thermal/trips
+CHANGED //thermal-zones/gpu-thermal/trips/gpu-alert
+   - temperature = <0x14c08>;
+   + temperature = <0x13880>;
+CHANGED //thermal-zones/gpu-thermal/cooling-maps
+CHANGED //thermal-zones/gpu-thermal/cooling-maps/map0
+   - cooling-device = <0x19 0xffffffff 0xffffffff>;
+   + cooling-device = <0x19 0x03 0x05>;
+CHANGED //soc/usi@108d00c0/i2c@108d0000/fuel-gauge@36
+   + #thermal-sensor-cells = <0x00>;
+   + phandle = <0x13c>;
+CHANGED //__symbols__
+   + battery_hot = "/thermal-zones/battery-thermal/trips/battery-hot";
+   + battery_severe = "/thermal-zones/battery-thermal/trips/battery-severe";
+   + battery_warm = "/thermal-zones/battery-thermal/trips/battery-warm";
+   + big_hotter = "/thermal-zones/big-thermal/trips/big-hotter";
+   + big_severe = "/thermal-zones/big-thermal/trips/big-severe";
+   + big_warm = "/thermal-zones/big-thermal/trips/big-warm";
+   + fuel_gauge = "/soc/usi@108d00c0/i2c@108d0000/fuel-gauge@36";
+   + gpu_hot = "/thermal-zones/gpu-thermal/trips/gpu-hot";
+   + gpu_hotter = "/thermal-zones/gpu-thermal/trips/gpu-hotter";
+   + gpu_severe = "/thermal-zones/gpu-thermal/trips/gpu-severe";
+   + gpu_warm = "/thermal-zones/gpu-thermal/trips/gpu-warm";
+   + little_hotter = "/thermal-zones/little-thermal/trips/little-hotter";
+   + little_severe = "/thermal-zones/little-thermal/trips/little-severe";
+   + little_warm = "/thermal-zones/little-thermal/trips/little-warm";
+   + mid_hotter = "/thermal-zones/mid-thermal/trips/mid-hotter";
+   + mid_severe = "/thermal-zones/mid-thermal/trips/mid-severe";
+   + mid_warm = "/thermal-zones/mid-thermal/trips/mid-warm";

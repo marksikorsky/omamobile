@@ -1,0 +1,265 @@
+861a862,873
+> 
+> 		battery-thermal {
+> 			thermal-sensors = <0x13c>;
+> 			polling-delay = <0x2710>;
+> 			polling-delay-passive = <0x7d0>;
+> 
+> 			cooling-maps {
+> 
+> 				map2 {
+> 					cooling-device = <0x09 0x0a 0x0a 0x06 0x0b 0x0b 0x02 0x08 0x08 0x19 0x08 0x08>;
+> 					trip = <0x13f>;
+> 				};
+862a875,910
+> 				map1 {
+> 					cooling-device = <0x09 0x08 0x08 0x06 0x07 0x07 0x02 0x05 0x05 0x19 0x05 0x05>;
+> 					trip = <0x13e>;
+> 				};
+> 
+> 				map0 {
+> 					cooling-device = <0x09 0x05 0x05 0x06 0x04 0x04 0x02 0x02 0x02 0x19 0x03 0x03>;
+> 					trip = <0x13d>;
+> 				};
+> 			};
+> 
+> 			trips {
+> 
+> 				battery_severe: battery-severe {
+> 					phandle = <0x13f>;
+> 					type = "passive";
+> 					hysteresis = <0x7d0>;
+> 					temperature = <0xb3b0>;
+> 				};
+> 
+> 				battery_hot: battery-hot {
+> 					phandle = <0x13e>;
+> 					type = "passive";
+> 					hysteresis = <0x7d0>;
+> 					temperature = <0xa7f8>;
+> 				};
+> 
+> 				battery_warm: battery-warm {
+> 					phandle = <0x13d>;
+> 					type = "passive";
+> 					hysteresis = <0x7d0>;
+> 					temperature = <0x9c40>;
+> 				};
+> 			};
+> 		};
+> 
+869a918,938
+> 				big_severe: big-severe {
+> 					phandle = <0x131>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+> 					temperature = <0x15f90>;
+> 				};
+> 
+> 				big_hotter: big-hotter {
+> 					phandle = <0x130>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+> 					temperature = <0x14c08>;
+> 				};
+> 
+> 				big_warm: big-warm {
+> 					phandle = <0x12f>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+> 					temperature = <0x124f8>;
+> 				};
+> 
+893a963,977
+> 				map4 {
+> 					cooling-device = <0x09 0x0a 0x0b>;
+> 					trip = <0x131>;
+> 				};
+> 
+> 				map3 {
+> 					cooling-device = <0x09 0x08 0x0a>;
+> 					trip = <0x130>;
+> 				};
+> 
+> 				map2 {
+> 					cooling-device = <0x09 0x03 0x05>;
+> 					trip = <0x12f>;
+> 				};
+> 
+896c980
+< 					cooling-device = <0x09 0xffffffff 0xffffffff>;
+---
+> 					cooling-device = <0x09 0x05 0x08>;
+912a997,1017
+> 				mid_severe: mid-severe {
+> 					phandle = <0x134>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+> 					temperature = <0x15f90>;
+> 				};
+> 
+> 				mid_hotter: mid-hotter {
+> 					phandle = <0x133>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+> 					temperature = <0x14c08>;
+> 				};
+> 
+> 				mid_warm: mid-warm {
+> 					phandle = <0x132>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+> 					temperature = <0x124f8>;
+> 				};
+> 
+936a1042,1056
+> 				map4 {
+> 					cooling-device = <0x06 0x0b 0x0e>;
+> 					trip = <0x134>;
+> 				};
+> 
+> 				map3 {
+> 					cooling-device = <0x06 0x07 0x0b>;
+> 					trip = <0x133>;
+> 				};
+> 
+> 				map2 {
+> 					cooling-device = <0x06 0x02 0x04>;
+> 					trip = <0x132>;
+> 				};
+> 
+939c1059
+< 					cooling-device = <0x06 0xffffffff 0xffffffff>;
+---
+> 					cooling-device = <0x06 0x04 0x07>;
+955a1076,1096
+> 				little_severe: little-severe {
+> 					phandle = <0x137>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+> 					temperature = <0x15f90>;
+> 				};
+> 
+> 				little_hotter: little-hotter {
+> 					phandle = <0x136>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+> 					temperature = <0x14c08>;
+> 				};
+> 
+> 				little_warm: little-warm {
+> 					phandle = <0x135>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+> 					temperature = <0x124f8>;
+> 				};
+> 
+979a1121,1135
+> 				map4 {
+> 					cooling-device = <0x02 0x08 0x0b>;
+> 					trip = <0x137>;
+> 				};
+> 
+> 				map3 {
+> 					cooling-device = <0x02 0x05 0x08>;
+> 					trip = <0x136>;
+> 				};
+> 
+> 				map2 {
+> 					cooling-device = <0x02 0x01 0x02>;
+> 					trip = <0x135>;
+> 				};
+> 
+982c1138
+< 					cooling-device = <0x02 0xffffffff 0xffffffff>;
+---
+> 					cooling-device = <0x02 0x02 0x05>;
+993,994c1149,1150
+< 			polling-delay-passive = <0x3e8>;
+< 			polling-delay = <0x7d0>;
+---
+> 			polling-delay-passive = <0xfa>;
+> 			polling-delay = <0x3e8>;
+999c1155,1172
+< 				gpu_alert: gpu-alert {
+---
+> 				gpu_hot: gpu-hot {
+> 					phandle = <0x13b>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+> 					temperature = <0x17318>;
+> 				};
+> 
+> 				gpu_severe: gpu-severe {
+> 					phandle = <0x13a>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+> 					temperature = <0x15f90>;
+> 				};
+> 
+> 				gpu_hotter: gpu-hotter {
+> 					phandle = <0x139>;
+> 					type = "passive";
+> 					hysteresis = <0x1388>;
+1000a1174,1178
+> 				};
+> 
+> 				gpu_warm: gpu-warm {
+> 					phandle = <0x138>;
+> 					type = "passive";
+1001a1180,1185
+> 					temperature = <0x124f8>;
+> 				};
+> 
+> 				gpu_alert: gpu-alert {
+> 					temperature = <0x13880>;
+> 					hysteresis = <0x1388>;
+1015a1200,1219
+> 				map5 {
+> 					cooling-device = <0x19 0x09 0xffffffff>;
+> 					trip = <0x13b>;
+> 				};
+> 
+> 				map4 {
+> 					cooling-device = <0x19 0x08 0x09>;
+> 					trip = <0x13a>;
+> 				};
+> 
+> 				map3 {
+> 					cooling-device = <0x19 0x05 0x08>;
+> 					trip = <0x139>;
+> 				};
+> 
+> 				map2 {
+> 					cooling-device = <0x19 0x02 0x03>;
+> 					trip = <0x138>;
+> 				};
+> 
+1018c1222
+< 					cooling-device = <0x19 0xffffffff 0xffffffff>;
+---
+> 					cooling-device = <0x19 0x03 0x05>;
+1827c2031,2033
+< 				fuel-gauge@36 {
+---
+> 				fuel_gauge: fuel-gauge@36 {
+> 					phandle = <0x13c>;
+> 					#thermal-sensor-cells = <0x00>;
+4679a4886,4902
+> 		battery_severe = "/thermal-zones/battery-thermal/trips/battery-severe";
+> 		battery_hot = "/thermal-zones/battery-thermal/trips/battery-hot";
+> 		battery_warm = "/thermal-zones/battery-thermal/trips/battery-warm";
+> 		gpu_hot = "/thermal-zones/gpu-thermal/trips/gpu-hot";
+> 		gpu_severe = "/thermal-zones/gpu-thermal/trips/gpu-severe";
+> 		gpu_hotter = "/thermal-zones/gpu-thermal/trips/gpu-hotter";
+> 		gpu_warm = "/thermal-zones/gpu-thermal/trips/gpu-warm";
+> 		little_severe = "/thermal-zones/little-thermal/trips/little-severe";
+> 		little_hotter = "/thermal-zones/little-thermal/trips/little-hotter";
+> 		little_warm = "/thermal-zones/little-thermal/trips/little-warm";
+> 		mid_severe = "/thermal-zones/mid-thermal/trips/mid-severe";
+> 		mid_hotter = "/thermal-zones/mid-thermal/trips/mid-hotter";
+> 		mid_warm = "/thermal-zones/mid-thermal/trips/mid-warm";
+> 		big_severe = "/thermal-zones/big-thermal/trips/big-severe";
+> 		big_hotter = "/thermal-zones/big-thermal/trips/big-hotter";
+> 		big_warm = "/thermal-zones/big-thermal/trips/big-warm";
+> 		fuel_gauge = "/soc/usi@108d00c0/i2c@108d0000/fuel-gauge@36";

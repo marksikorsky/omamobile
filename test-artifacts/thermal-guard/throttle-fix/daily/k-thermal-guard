@@ -1,0 +1,25 @@
+#!/bin/bash
+# test-only rollback guard for the THERMAL-DAILY boot (runs while /var/lib/k-thermal/pending exists).
+# No SSH mark (/run/k-guard-ext) within 360 s, a missing SoC zone, or /run/k-guard-now: write vkb_b 018b9d08
+# back (partition name and sha checked), remove updates/max77779_battery.ko, depmod, reboot via sysrq.
+# /run/k-thermal-ok (touched by hand after the checks) ends the guard and clears pending.
+S=/var/lib/k-thermal; K=7.3.0-rc6-omamobile-komodo-tfp; I=/var/lib/k-combo/vkb_b-tfp2.img; d=$(( $(date +%s) + 360 ))
+log(){ echo "k-thermal-guard: $*" > /dev/kmsg; echo "$(date +%T) $*" >> $S/guard.log; sync; }
+[ -e $S/pending ] || exit 0
+echo 1 > /proc/sys/kernel/sysrq; log "armed, 360s"
+back(){ log "rolling back ($1)"
+  if [ "$(grep PARTNAME /sys/class/block/sda26/uevent)" = PARTNAME=vendor_kernel_boot_b ] && [ "$(sha256sum $I | cut -c1-16)" = 018b9d08124d468f ]; then
+    dd if=$I of=/dev/sda26 bs=1M conv=fsync status=none; sync; echo 3 > /proc/sys/vm/drop_caches; log "vkb_b $(sha256sum /dev/sda26 | cut -c1-16)"
+  else log "partition or image check failed: vkb_b not written"; fi
+  rm -f /usr/lib/modules/$K/updates/max77779_battery.ko; depmod -a $K; rm -f $S/pending; systemctl disable k-thermal-guard.service
+  log "module removed, rebooting"; sync; sleep 2; echo b > /proc/sysrq-trigger; }
+sleep 45
+for t in big-thermal mid-thermal little-thermal gpu-thermal; do grep -qx $t /sys/class/thermal/thermal_zone*/type || back "zone $t missing"; done
+log "zones: $(cat /sys/class/thermal/thermal_zone*/type | tr '\n' ' ')"
+while :; do
+  [ -e /run/k-thermal-ok ] && { rm -f $S/pending; systemctl disable k-thermal-guard.service; log "confirmed, guard off"; exit 0; }
+  [ -e /run/k-guard-ext ] && { rm -f /run/k-guard-ext; d=$(( $(date +%s) + 360 )); }
+  [ -e /run/k-guard-now ] && back "asked: $(cat /run/k-guard-now)"
+  [ $(date +%s) -gt $d ] && back deadline
+  sleep 5
+done
